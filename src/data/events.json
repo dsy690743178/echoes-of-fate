@@ -1,0 +1,6863 @@
+[
+  {
+    "id": "birth_scholar_home",
+    "world": "mortal",
+    "title": "书香里的啼哭",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      0,
+      0
+    ],
+    "weight": 10,
+    "tags": [
+      "study"
+    ],
+    "text": "你出生那晚，窗外下着小雨。父亲是中学老师，抱着你时手有些抖，案头还摊着没批改完的作业本。",
+    "outcomeText": "满屋子旧书的气味，成了你来到人间的第一种记忆。",
+    "effects": {
+      "intelligence": 1,
+      "family": 1
+    },
+    "flagsSet": [
+      "birth_books"
+    ],
+    "keyEvent": true
+  },
+  {
+    "id": "birth_market_stall",
+    "world": "mortal",
+    "title": "菜市场旁的晨光",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      0,
+      0
+    ],
+    "weight": 12,
+    "text": "你出生在城南老街的一处小产房。父母在街角支着早点摊，你第一声啼哭响起时，巷子里正好飘来第一锅豆浆的香气。",
+    "outcomeText": "烟火气十足的平凡人家，把你牢牢接住了。",
+    "effects": {
+      "constitution": 1
+    },
+    "keyEvent": true
+  },
+  {
+    "id": "birth_warm_spring",
+    "world": "mortal",
+    "title": "春分落地",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      0,
+      0
+    ],
+    "weight": 5,
+    "text": "你比预产期晚来了六天，落地时正值春分，产房的窗台上摆着一盆开得正盛的海棠。护士笑着说这孩子真会挑日子。",
+    "outcomeText": "老人说春分出生的孩子，性情里自带一份不急不躁。",
+    "effects": {
+      "constitution": 1,
+      "luck": 1
+    },
+    "keyEvent": true
+  },
+  {
+    "id": "birth_rain_porch",
+    "world": "mortal",
+    "title": "屋檐下的薄霜",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      0,
+      0
+    ],
+    "weight": 9,
+    "text": "家里添你那年冬天格外冷，蜂窝煤炉子烧得很旺，父母把家里唯一一件厚棉袄裹在了你身上。",
+    "outcomeText": "日子虽然清简，但你被裹得很紧、很暖。",
+    "effects": {
+      "family": -1,
+      "constitution": 1
+    },
+    "keyEvent": true
+  },
+  {
+    "id": "birth_bright_eyes",
+    "world": "mortal",
+    "title": "初见天光",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      0,
+      0
+    ],
+    "weight": 4,
+    "text": "别的婴儿落地只会哭，你睁开眼后却安安静静地盯着天花板的灯看，眼珠乌黑发亮，把接生的老医生看得一愣。",
+    "outcomeText": "老医生开玩笑说，这孩子将来指定是个读书的料。",
+    "effects": {
+      "looks": 1,
+      "insight": 1
+    },
+    "keyEvent": true
+  },
+  {
+    "id": "birth_city_apartment",
+    "world": "mortal",
+    "title": "落地窗前的摇篮",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      0,
+      0
+    ],
+    "weight": 8,
+    "conditions": {
+      "minAttrs": {
+        "family": 2
+      }
+    },
+    "text": "你出生在市中心医院的单人病房里，家里的落地窗外能看见江景。摇篮里已经备好了三床小被子。",
+    "outcomeText": "宽裕的家境为你的起点铺了一层软垫。",
+    "effects": {
+      "family": 1,
+      "looks": 1
+    },
+    "keyEvent": true
+  },
+  {
+    "id": "m_c_zhuazhou",
+    "world": "mortal",
+    "title": "抓周宴",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      1
+    ],
+    "weight": 14,
+    "once": true,
+    "text": "周岁宴上，长辈在红布上摆开了毛笔、算盘、听诊器和一枚印章，逗你往前爬，看你先抓哪一样。",
+    "options": [
+      {
+        "label": "直奔那支毛笔",
+        "effects": {
+          "intelligence": 1,
+          "insight": 1
+        },
+        "outcomeText": "你死死攥住毛笔不撒手，爷爷笑得胡子直翘。",
+        "flagsSet": [
+          "early_literary"
+        ]
+      },
+      {
+        "label": "一把抱住算盘",
+        "effects": {
+          "family": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "拨得算盘珠子噼啪响，亲戚们都说这孩子以后精打细算。"
+      },
+      {
+        "label": "拿起印章敲桌子",
+        "effects": {
+          "looks": 1,
+          "luck": 1
+        },
+        "outcomeText": "你举着印章到处盖红印，小脸红扑扑的，逗得一屋人合不拢嘴。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_first_words",
+    "world": "mortal",
+    "title": "第一句话",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      2
+    ],
+    "weight": 12,
+    "once": true,
+    "text": "你咿咿呀呀学语，全家人都屏住呼吸围在旁边，等你说出人生的第一个词。",
+    "options": [
+      {
+        "label": "含混地喊“爸爸”",
+        "effects": {
+          "family": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "父亲愣了半天，转头假装去厨房烧水，偷偷抹了把眼角。"
+      },
+      {
+        "label": "指着窗外说“鸟”",
+        "effects": {
+          "insight": 2
+        },
+        "outcomeText": "窗外恰好掠过一只灰喜鹊，母亲惊讶你观察得这样仔细。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_fever",
+    "world": "mortal",
+    "title": "深夜高烧",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      4
+    ],
+    "weight": 10,
+    "tags": [
+      "illness"
+    ],
+    "once": true,
+    "text": "半夜你突然发起高烧，小脸烧得通红。外面下着大雨，去医院的路上冷得像冰窖。",
+    "options": [
+      {
+        "label": "靠自身免疫力硬扛",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "天亮前烧退了，你的体质像被锻打了一遍，反而结实了许多。",
+            "effects": {
+              "constitution": 2
+            }
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "高热反复了好几天，落下了支气管炎的根子。",
+            "effects": {
+              "constitution": -2
+            },
+            "flagsSet": [
+              "weak_lung"
+            ]
+          }
+        ],
+        "deathChance": 0.06
+      },
+      {
+        "label": "冒雨送去诊所输液",
+        "effects": {
+          "constitution": 1,
+          "family": -1
+        },
+        "outcomeText": "母亲抱着你在雨里跑了三条街，药水一滴一滴流进血管，你在她怀里睡得安稳。",
+        "deathChance": 0.01
+      }
+    ]
+  },
+  {
+    "id": "m_c_grandma_stories",
+    "world": "mortal",
+    "title": "蒲扇与古书",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      5
+    ],
+    "weight": 14,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "夏夜在院子里乘凉，奶奶摇着大蒲扇，给你讲嫦娥奔月和山海经里的奇兽。萤火虫在篱笆外一闪一闪。",
+    "options": [
+      {
+        "label": "缠着奶奶再讲一个",
+        "effects": {
+          "insight": 2
+        },
+        "outcomeText": "你听得入迷，那些古老的传说像种子一样落进了心里。",
+        "flagsSet": [
+          "myth_seed"
+        ]
+      },
+      {
+        "label": "数天上的星星",
+        "effects": {
+          "intelligence": 1,
+          "insight": 1
+        },
+        "outcomeText": "你仰着头数到一百多颗，数着数着就在竹椅上睡着了。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_ants_march",
+    "world": "mortal",
+    "title": "蹲着看蚂蚁搬家",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      6
+    ],
+    "weight": 12,
+    "tags": [
+      "epiphany"
+    ],
+    "once": true,
+    "text": "别的孩子在滑梯上疯跑，你却蹲在墙角看了半个下午的蚂蚁搬家，连裤子上沾了泥都没发觉。",
+    "outcomeText": "你第一次发现，小小的虫蚁也有自己的城池与道路。",
+    "effects": {
+      "insight": 2
+    }
+  },
+  {
+    "id": "m_c_kinder_separation",
+    "world": "mortal",
+    "title": "幼儿园门口的眼泪",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      4
+    ],
+    "weight": 12,
+    "once": true,
+    "text": "第一天去幼儿园，你死死抱着母亲的腿不肯松手，教室里全是小朋友的哭声。",
+    "options": [
+      {
+        "label": "哭着找妈妈",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "隔壁小床的女孩递给你半块饼干，你们成了幼儿园里最好的朋友。",
+            "effects": {
+              "looks": 1,
+              "luck": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "你抽泣了一整天，直到放学扑进母亲怀里才止住。",
+            "effects": {
+              "constitution": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "擦擦眼泪主动玩积木",
+        "effects": {
+          "intelligence": 1,
+          "looks": 1
+        },
+        "outcomeText": "你搭了一座全班最高的积木塔，老师当众奖励了你一朵小红花。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_puppy",
+    "world": "mortal",
+    "title": "纸箱里的小狗",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      4,
+      8
+    ],
+    "weight": 11,
+    "once": true,
+    "text": "你在巷子口的纸箱里发现一只被人遗弃的小奶狗，它浑身发抖，怯生生地舔了舔你的手指。",
+    "options": [
+      {
+        "label": "抱回家求爸妈收养",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "爸妈拗不过你，小狗成了你童年最忠诚的伙伴，你每天放学都跑得飞快。",
+            "effects": {
+              "constitution": 1,
+              "luck": 1
+            },
+            "flagsSet": [
+              "had_dog"
+            ]
+          },
+          {
+            "weight": 25,
+            "text": "家里条件实在有限，你只好含泪把它送给了街口爱狗的保安大叔。",
+            "effects": {
+              "insight": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "把自己的火腿肠留给它",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "outcomeText": "你蹲着看它吃完，心里酸酸的，也暖暖的。那是你第一次明白“心疼”是什么滋味。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_kindergarten_stage",
+    "world": "mortal",
+    "title": "六一儿童节汇演",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      4,
+      6
+    ],
+    "weight": 10,
+    "tags": [
+      "social"
+    ],
+    "text": "幼儿园六一汇演缺一个小领舞，老师看中了你。可上台前一天，你紧张得连动作都忘了。",
+    "options": [
+      {
+        "label": "硬着头皮上台",
+        "effects": {
+          "looks": 2
+        },
+        "outcomeText": "你在台上差点顺拐，但因为模样讨人喜欢，台下掌声反而最热烈。"
+      },
+      {
+        "label": "躲在后台当道具组",
+        "effects": {
+          "insight": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "你帮老师搬道具、递彩带，发现躲在幕后看别人发光也很有趣。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_school_entry",
+    "world": "mortal",
+    "title": "背上新书包",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      6,
+      6
+    ],
+    "weight": 100,
+    "once": true,
+    "keyEvent": true,
+    "text": "九月一日，你背着崭新的书包走进小学大门。校门口的石狮子被太阳晒得温热，你正式成为了一名小学生。",
+    "flagsSet": [
+      "entered_school"
+    ],
+    "options": [
+      {
+        "label": "挺直腰板认真听讲",
+        "effects": {
+          "intelligence": 2
+        },
+        "flagsSet": [
+          "good_student"
+        ],
+        "outcomeText": "你的坐姿标准得像棵小松树，开学第一周就当选了小组长。"
+      },
+      {
+        "label": "好奇打量新同学",
+        "effects": {
+          "looks": 1,
+          "luck": 1
+        },
+        "flagsSet": [
+          "class_star"
+        ],
+        "outcomeText": "你第一天就记住了全班二十个同学的名字，大家都爱跟你玩。"
+      },
+      {
+        "label": "盯着窗外树上的知了",
+        "effects": {
+          "insight": 2
+        },
+        "outcomeText": "老师讲课的声音渐渐远了，你看着蝉蜕，思考它到底怎么爬出壳的。"
+      }
+    ],
+    "flagsForbidden": [
+      "entered_school"
+    ]
+  },
+  {
+    "id": "m_c_pencil_case",
+    "world": "mortal",
+    "title": "弄丢的铁皮铅笔盒",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      6,
+      9
+    ],
+    "weight": 10,
+    "tags": [
+      "social"
+    ],
+    "text": "同桌新买的变形金刚铅笔盒不见了，大家都怀疑是放学后最后一个走的你拿的。",
+    "options": [
+      {
+        "label": "大声争辩，要求翻书包证明",
+        "outcomes": [
+          {
+            "weight": 65,
+            "tone": "good",
+            "text": "你的坦荡让老师信服，最后在讲台夹缝里找到了铅笔盒。同桌红着脸向你道歉。",
+            "effects": {
+              "intelligence": 1,
+              "looks": 1
+            },
+            "flagsSet": [
+              "stood_ground"
+            ]
+          },
+          {
+            "weight": 35,
+            "text": "虽然后来找到了，但那几天异样的眼光让你很难受。",
+            "effects": {
+              "insight": 1,
+              "constitution": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "一声不吭把文具借给他",
+        "effects": {
+          "looks": 2,
+          "insight": 1
+        },
+        "outcomeText": "你把半截铅笔推过去说“先用我的”。放学时，同桌悄悄塞给你一颗水果糖。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_interest_class",
+    "world": "mortal",
+    "title": "周末兴趣班的抉择",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      7,
+      11
+    ],
+    "weight": 14,
+    "once": true,
+    "text": "别的家长都在给孩子报班，母亲拿着三张宣传单问你：奥数、绘画，还是游泳？",
+    "options": [
+      {
+        "label": "奥数班",
+        "effects": {
+          "intelligence": 3,
+          "constitution": -1
+        },
+        "flagsSet": [
+          "math_seed"
+        ],
+        "outcomeText": "密密麻麻的数字符号在你眼里像迷宫一样有趣，虽然周日没了懒觉。"
+      },
+      {
+        "label": "绘画班",
+        "effects": {
+          "looks": 1,
+          "insight": 2
+        },
+        "flagsSet": [
+          "art_seed"
+        ],
+        "outcomeText": "颜料染脏了袖口，但你画下的那匹蓝色小马被贴在了画室墙上。"
+      },
+      {
+        "label": "游泳班",
+        "effects": {
+          "constitution": 3
+        },
+        "flagsSet": [
+          "swim_skill"
+        ],
+        "outcomeText": "呛了十几口水后，你终于能像条小鱼一样扎进碧蓝的池水里。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_sports_meet",
+    "world": "mortal",
+    "title": "运动会四百米",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 10,
+    "tags": [
+      "survival"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "班级四百米接力最后一棒临时缺人，体育委员急得团团转，你看向操场，举起了手。",
+    "options": [
+      {
+        "label": "拼尽全力冲上去",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你咬着牙反超了前面两个人，全班把你高高抛了起来！",
+            "effects": {
+              "constitution": 2,
+              "looks": 1
+            },
+            "flagsSet": [
+              "sports_pride"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "你跑岔了气摔在跑道上，但爬起来坚持跑完了全程。大家照样为你鼓掌。",
+            "effects": {
+              "constitution": 1,
+              "insight": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "在终点线当啦啦队",
+        "effects": {
+          "luck": 1
+        },
+        "outcomeText": "你嗓子喊哑了，负责给运动员递水，成了班里最称职的后勤官。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_composition_contest",
+    "world": "mortal",
+    "title": "作文比赛一等奖",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [
+      8,
+      12
+    ],
+    "weight": 8,
+    "tags": [
+      "study"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 3
+      }
+    },
+    "once": true,
+    "text": "你的作文《外婆的院子》在全市小学生作文比赛里拿了二等奖，题目被印在了少年报的一角。",
+    "effects": {
+      "intelligence": 2,
+      "looks": 1
+    },
+    "outcomeText": "你拿着五块钱稿费，在校门口给全家人每人买了一根冰棍。"
+  },
+  {
+    "id": "m_c_wallet_found",
+    "world": "mortal",
+    "title": "花坛边的钱包",
+    "type": "机缘",
+    "rarity": "common",
+    "ageRange": [
+      8,
+      14
+    ],
+    "weight": 8,
+    "tags": [
+      "fortune"
+    ],
+    "text": "放学路上，你在花坛边发现一个鼓鼓囊囊的棕色钱包，四下无人。",
+    "options": [
+      {
+        "label": "交给路口执勤的民警",
+        "effects": {
+          "luck": 2,
+          "intelligence": 1
+        },
+        "outcomeText": "失主第二天带着锦旗找到学校，校长在晨会上表扬了你。你心里比吃了蜜还甜。"
+      },
+      {
+        "label": "悄悄拿走里面的钱",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "你买了梦寐以求的遥控赛车，可每次路过那个花坛，心里都虚得厉害。",
+            "effects": {
+              "family": 1,
+              "luck": -2
+            },
+            "flagsSet": [
+              "stole_once"
+            ]
+          },
+          {
+            "weight": 45,
+            "text": "你刚揣进兜里就被失主家属撞见，当场被扭送到了学校教导处。",
+            "effects": {
+              "looks": -2
+            },
+            "flagsSet": [
+              "shamed_once"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_c_arcade_temptation",
+    "world": "mortal",
+    "title": "街机厅的霓虹",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      9,
+      14
+    ],
+    "weight": 10,
+    "tags": [
+      "study"
+    ],
+    "text": "校后巷新开了家游戏厅，五毛币就能玩一下午。同桌天天拉你去，而下周就是期中考试。",
+    "options": [
+      {
+        "label": "溜进去大战三百回合",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "你连闯了十几关，爽是爽透了，期中数学却只考了五十八分。",
+            "effects": {
+              "intelligence": -1,
+              "luck": 1
+            },
+            "flagsSet": [
+              "playful"
+            ]
+          },
+          {
+            "weight": 45,
+            "text": "你们玩得正嗨，教导主任破门而入把你们揪了出来，请了家长。",
+            "effects": {
+              "family": -1,
+              "intelligence": -1
+            },
+            "flagsSet": [
+              "teacher_warning"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "摇摇头回家写作业",
+        "effects": {
+          "intelligence": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "self_discipline"
+        ],
+        "outcomeText": "路灯把你的影子拉得长长的。你听着身后的喧闹，握紧了书包带。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_broken_arm",
+    "world": "mortal",
+    "title": "爬树摔下来",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 6,
+    "tags": [
+      "accident"
+    ],
+    "once": true,
+    "text": "你为了掏树上的一个鸟窝，踩着歪脖子树枝爬到了三米多高。树枝突然发出一声脆响。",
+    "options": [
+      {
+        "label": "顺势翻滚落地",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你借着灌木丛滚了两圈，只擦破点皮，爬起来撒腿就跑。",
+            "effects": {
+              "constitution": 1
+            }
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "你的胳膊摔骨折了，打着石膏过了两个月，连鸡腿都拿不稳。",
+            "effects": {
+              "constitution": -2
+            },
+            "flagsSet": [
+              "fracture_history"
+            ],
+            "deathChance": 0.01
+          }
+        ]
+      },
+      {
+        "label": "慢慢缩回手爬下来",
+        "effects": {
+          "insight": 1
+        },
+        "outcomeText": "你的手心全是汗，一点点挪回地面。回头再看那棵树，才发现实在太高了。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_library_summer",
+    "world": "mortal",
+    "title": "空调图书馆的暑假",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      8,
+      13
+    ],
+    "weight": 11,
+    "tags": [
+      "study"
+    ],
+    "text": "那年暑假特别热，家里舍不得开一整天空调，你天天泡在区图书馆里蹭凉，顺便看完了半架子世界名著。",
+    "effects": {
+      "intelligence": 2,
+      "insight": 1
+    },
+    "outcomeText": "书页间那些辽阔的世界，让你在十二平米的卧室里也能周游列国。"
+  },
+  {
+    "id": "m_c_parents_quarrel",
+    "world": "mortal",
+    "title": "客厅里的争吵声",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      6,
+      13
+    ],
+    "weight": 8,
+    "once": true,
+    "text": "深夜你被客厅的争吵声吵醒。父母在为钱和生活的重压争执，摔门声震得窗户直响。",
+    "options": [
+      {
+        "label": "悄悄开门抱住妈妈",
+        "effects": {
+          "insight": 2,
+          "family": -1
+        },
+        "outcomeText": "母亲蹲下来抱住你，眼泪落在你的肩膀上。那一刻你好像突然长大了一点。",
+        "flagsSet": [
+          "mature_early"
+        ]
+      },
+      {
+        "label": "把头埋进被子捂住耳朵",
+        "effects": {
+          "intelligence": 1,
+          "constitution": -1
+        },
+        "outcomeText": "你在被子里瞪着眼睛到天亮，第一次知道大人的世界也有解不开的难题。",
+        "flagsSet": [
+          "mature_early"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_c_lucky_lottery",
+    "world": "mortal",
+    "title": "小卖部的刮刮卡",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      7,
+      13
+    ],
+    "weight": 5,
+    "tags": [
+      "gamble",
+      "fortune"
+    ],
+    "text": "校门口小卖部搞促销，买干脆面送一张抽奖卡。你攥着零花钱，有些心痒。",
+    "options": [
+      {
+        "label": "刮开看看手气",
+        "outcomes": [
+          {
+            "weight": 25,
+            "tone": "good",
+            "text": "你居然刮中了一等奖——一台崭新的四驱车跑道！全班男生都羡慕疯了。",
+            "effects": {
+              "luck": 3,
+              "looks": 1
+            }
+          },
+          {
+            "weight": 75,
+            "text": "“谢谢惠顾”四个字清清楚楚。你又买了三包，全是“再来一包干脆面”。",
+            "effects": {
+              "luck": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "省钱买本漫画书",
+        "effects": {
+          "intelligence": 1,
+          "insight": 1
+        },
+        "outcomeText": "你把漫画翻来覆去看了十遍，连分镜台词都背了下来。"
+      }
+    ],
+    "flagsSet": [
+      "lottery_done"
+    ],
+    "flagsForbidden": [
+      "lottery_done"
+    ]
+  },
+  {
+    "id": "m_c_transfer_student",
+    "world": "mortal",
+    "title": "转学来的插班生",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      9,
+      14
+    ],
+    "weight": 10,
+    "tags": [
+      "social"
+    ],
+    "text": "班里转来一个从南方来的插班生，操着一口软软糯糯的口音，下课没人说话，孤零零地坐在座位上折纸。",
+    "options": [
+      {
+        "label": "主动拉他进我们的圈子",
+        "effects": {
+          "looks": 2,
+          "luck": 1
+        },
+        "outcomeText": "你教他说本地话，他送你折的千纸鹤。你们成了一对形影不离的好朋友。",
+        "flagsSet": [
+          "best_friend"
+        ]
+      },
+      {
+        "label": "远远看他折纸",
+        "effects": {
+          "insight": 1
+        },
+        "outcomeText": "你注意到他折的千纸鹤翅膀不太一样，回家后自己也琢磨出了新折法。"
+      }
+    ],
+    "flagsForbidden": [
+      "best_friend"
+    ]
+  },
+  {
+    "id": "m_c_new_year_money",
+    "world": "mortal",
+    "title": "压岁钱的去处",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      7,
+      14
+    ],
+    "weight": 10,
+    "once": true,
+    "text": "过年收了八百块压岁钱。母亲照例说“先帮你存着”，但今年破例允许你自己支配两百块。",
+    "options": [
+      {
+        "label": "买心仪已久的书籍和画具",
+        "effects": {
+          "intelligence": 2,
+          "insight": 1
+        },
+        "outcomeText": "你抱着一摞新书回家，觉得自己是世界上最富有的人。"
+      },
+      {
+        "label": "给奶奶买了一副手套",
+        "effects": {
+          "looks": 2,
+          "family": 1
+        },
+        "outcomeText": "奶奶嘴上埋怨你乱花钱，转头就戴着新手套去邻居家串门显摆。"
+      },
+      {
+        "label": "全塞进小猪存钱罐",
+        "effects": {
+          "family": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "你立下规矩，每天只往里面投硬币，摇晃时沉甸甸的声音让你安心。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_puberty_voice",
+    "world": "mortal",
+    "title": "声音变了，个子窜了",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      12,
+      14
+    ],
+    "weight": 12,
+    "once": true,
+    "text": "你忽然发现校服裤子短了一截，早上照镜子时，喉咙一紧，发出的声音沙哑又陌生。",
+    "effects": {
+      "constitution": 1,
+      "looks": 1
+    },
+    "outcomeText": "你在青春期的大门口探出了脑袋，身体里像住着一头跃跃欲试的小兽。"
+  },
+  {
+    "id": "m_c_secret_crush",
+    "world": "mortal",
+    "title": "作业本放在一起",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      12,
+      16
+    ],
+    "weight": 12,
+    "tags": [
+      "romance"
+    ],
+    "once": true,
+    "text": "收作业时，你的本子不小心和前排那个人的本子叠在了一起。阳光从窗户照进来，你的心跳突然漏了一拍。",
+    "options": [
+      {
+        "label": "把心事写进日记本",
+        "effects": {
+          "insight": 2,
+          "intelligence": 1
+        },
+        "outcomeText": "你没有打扰任何人，只是每天更努力地学习，想离那个发光的背影近一点。",
+        "flagsSet": [
+          "first_crush",
+          "quiet_love"
+        ]
+      },
+      {
+        "label": "鼓起勇气递去一张纸条",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "纸条传回来时只有一句话：“放学一起走吧。”你们并肩走了整条梧桐大道。",
+            "effects": {
+              "looks": 2,
+              "luck": 2
+            },
+            "flagsSet": [
+              "first_crush",
+              "puppy_love"
+            ]
+          },
+          {
+            "weight": 50,
+            "text": "纸条没有回音。你失落了一周，把那份青涩悄悄折好收进了心底。",
+            "effects": {
+              "insight": 1,
+              "intelligence": 1
+            },
+            "flagsSet": [
+              "first_crush",
+              "heartbroken_teen"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_c_rebel_haircut",
+    "world": "mortal",
+    "title": "想剪一个夸张的发型",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      13,
+      16
+    ],
+    "weight": 9,
+    "text": "你攒了两个月零花钱，想去理发店染一撮挑染，觉得这样才够酷。父亲的脸瞬间沉了下来。",
+    "options": [
+      {
+        "label": "坚持去染，表明态度",
+        "effects": {
+          "looks": 2,
+          "family": -1
+        },
+        "flagsSet": [
+          "rebel"
+        ],
+        "outcomeText": "你被父亲拎着去理发店染回了黑色，但心里那股不服输的劲儿更强了。"
+      },
+      {
+        "label": "退一步剪个利落短发",
+        "effects": {
+          "family": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "你和父亲商量后剪了个清爽的发型，镜子里的人看起来精神极了。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_math_competition",
+    "world": "mortal",
+    "title": "数学奥林匹克选拔",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [
+      12,
+      16
+    ],
+    "weight": 8,
+    "tags": [
+      "study"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 5
+      }
+    },
+    "once": true,
+    "text": "数学老师把你叫到办公室，递给你一套密密麻麻全是符号的竞赛试卷，说觉得你很有天赋。",
+    "options": [
+      {
+        "label": "加入集训队冲刺",
+        "outcomes": [
+          {
+            "weight": 55,
+            "tone": "good",
+            "text": "你熬过无数个刷题的深夜，拿下了省赛二等奖，名校招生老师注意到了你。",
+            "effects": {
+              "intelligence": 3,
+              "luck": 1
+            },
+            "flagsSet": [
+              "math_award",
+              "elite_track"
+            ]
+          },
+          {
+            "weight": 45,
+            "text": "集训强度太大，你常在深夜算题算到趴在桌上睡着，虽未获奖但眼界大开。",
+            "effects": {
+              "intelligence": 2,
+              "constitution": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "只想过普通校园生活",
+        "effects": {
+          "constitution": 2,
+          "luck": 1
+        },
+        "outcomeText": "你把时间留给了篮球场和朋友们，阳光洒在身上暖洋洋的。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_school_band",
+    "world": "mortal",
+    "title": "天台上的吉他声",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      13,
+      17
+    ],
+    "weight": 9,
+    "tags": [
+      "social",
+      "study"
+    ],
+    "text": "几个同学在天台组了一支小小的校园乐队，缺一个弹吉他的，你想起了角落里那把落灰的旧吉他。",
+    "options": [
+      {
+        "label": "苦练吉他加入乐队",
+        "effects": {
+          "looks": 2,
+          "intelligence": -1
+        },
+        "flagsSet": [
+          "band_member"
+        ],
+        "outcomeText": "指尖磨出了茧子，但当你们第一次在礼堂演出听到欢呼时，你觉得值了。"
+      },
+      {
+        "label": "帮乐队写歌词",
+        "effects": {
+          "insight": 2
+        },
+        "flagsSet": [
+          "lyric_writer"
+        ],
+        "outcomeText": "你写的《十七岁的风》成了乐队的保留曲目，同学们在毕业纪念册上抄你的词。"
+      }
+    ],
+    "flagsForbidden": [
+      "band_member"
+    ]
+  },
+  {
+    "id": "m_c_long_distance_run",
+    "world": "mortal",
+    "title": "体育中考一千米",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      14,
+      15
+    ],
+    "weight": 10,
+    "tags": [
+      "survival"
+    ],
+    "text": "体育中考的一千米长跑跑道，红色的塑胶被太阳晒得发软。发令枪响前，你心跳如鼓。",
+    "options": [
+      {
+        "label": "咬牙坚持节奏往前冲",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你冲过终点线时直接瘫在地上，但成绩满分！肺里像烧着火，心里却痛快极了。",
+            "effects": {
+              "constitution": 2,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "你拼尽了全力还是差了两秒，懊恼地捶了一下地面，决定以后每天早起晨跑。",
+            "effects": {
+              "constitution": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "体能不够，想申请缓考",
+        "effects": {
+          "constitution": -1,
+          "luck": 1
+        },
+        "outcomeText": "你补考那天超常发挥，有惊无险地拿到了合格分。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_robot_club",
+    "world": "mortal",
+    "title": "科技节的机器人",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      13,
+      17
+    ],
+    "weight": 8,
+    "tags": [
+      "study"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 4
+      }
+    },
+    "text": "科技节上，隔壁组学长演示了一台会自己避障的小车，你站在展台前看了整整一个小时不肯走。",
+    "options": [
+      {
+        "label": "报名科技社从零学起",
+        "effects": {
+          "intelligence": 3,
+          "insight": 1
+        },
+        "flagsSet": [
+          "tech_club"
+        ],
+        "outcomeText": "你啃下了第一块单片机开发板，焊电路板把手烫出泡也不在乎。"
+      },
+      {
+        "label": "借几本编程书自己看",
+        "effects": {
+          "intelligence": 2
+        },
+        "outcomeText": "你写出了人生中第一个能跑的小程序，虽然只是个简陋的猜数字游戏。"
+      }
+    ],
+    "flagsForbidden": [
+      "tech_club"
+    ]
+  },
+  {
+    "id": "m_c_stream_split",
+    "world": "mortal",
+    "title": "文理科的分岔口",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      15,
+      16
+    ],
+    "weight": 14,
+    "once": true,
+    "keyEvent": true,
+    "text": "高一下学期要分文理科了。你的物理和地理成绩都不错，历史也很有意思，班主任让你回家好好想想。",
+    "options": [
+      {
+        "label": "选理科：逻辑与创造",
+        "effects": {
+          "intelligence": 2
+        },
+        "flagsSet": [
+          "science_track"
+        ],
+        "outcomeText": "你堆起了厚厚的习题册，在公式与实验中寻找世界的答案。"
+      },
+      {
+        "label": "选文科：文字与思辨",
+        "effects": {
+          "insight": 2,
+          "intelligence": 1
+        },
+        "flagsSet": [
+          "liberal_track"
+        ],
+        "outcomeText": "历史长河与哲学星空在你眼前铺开，你写得一手好文章。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_art_exam_choice",
+    "world": "mortal",
+    "title": "艺考还是普通高考",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      15,
+      17
+    ],
+    "weight": 7,
+    "conditions": {
+      "minAttrs": {
+        "insight": 3
+      }
+    },
+    "once": true,
+    "text": "美术老师看了你的速写本，建议你走艺考路线；父亲却觉得画画不能当饭吃，不赞成你走这条路。",
+    "options": [
+      {
+        "label": "执意背起画板去集训",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你在画室集训熬了半年，手上全是炭笔灰，专业联考成绩全省前两百！",
+            "effects": {
+              "looks": 1,
+              "insight": 3
+            },
+            "flagsSet": [
+              "art_exam_path",
+              "art_talent"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "集训开销不小，加上瓶颈期焦虑，你最终以刚过线的成绩结束了艺考。",
+            "effects": {
+              "insight": 2,
+              "family": -1
+            },
+            "flagsSet": [
+              "art_exam_path"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "把画画当爱好，专心文化课",
+        "effects": {
+          "intelligence": 2,
+          "family": 1
+        },
+        "outcomeText": "速写本被你塞进了抽屉最底层，但你没有放下画笔，只是换了种方式坚持。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_family_hardship",
+    "world": "mortal",
+    "title": "家里的顶梁柱病了",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      14,
+      18
+    ],
+    "weight": 7,
+    "conditions": {
+      "maxAttrs": {
+        "family": 4
+      }
+    },
+    "once": true,
+    "text": "父亲突然住院，家里的积蓄像流水一样花出去。母亲整夜整夜地失眠，鬓角一下子白了好多。",
+    "options": [
+      {
+        "label": "放学去医院送饭、陪护",
+        "effects": {
+          "family": -1,
+          "insight": 2,
+          "looks": 1
+        },
+        "flagsSet": [
+          "early_responsibility"
+        ],
+        "outcomeText": "你在病房的走廊里就着台灯写作业，来往的护士都夸你懂事得让人心疼。"
+      },
+      {
+        "label": "周末去发传单补贴家用",
+        "effects": {
+          "constitution": 1,
+          "family": 1,
+          "intelligence": -1
+        },
+        "flagsSet": [
+          "early_responsibility",
+          "self_made"
+        ],
+        "outcomeText": "一天站下来腿像灌了铅，但把皱巴巴的几十块钱交给母亲时，你第一次挺直了腰板。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_stargazing_camp",
+    "world": "mortal",
+    "title": "天文社的郊外露宿",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      13,
+      18
+    ],
+    "weight": 7,
+    "tags": [
+      "epiphany",
+      "curiosity"
+    ],
+    "once": true,
+    "text": "学校天文社组织去城郊水库观测流星雨。你裹着睡袋躺在防潮垫上，看着满天星斗压得很低很低。",
+    "outcomeText": "当第一颗流星划破天际时，你忽然觉得，人类那些天大的烦恼，在宇宙面前不过一粒微尘。",
+    "effects": {
+      "insight": 3,
+      "intelligence": 1
+    },
+    "flagsSet": [
+      "stargazer"
+    ]
+  },
+  {
+    "id": "m_c_cheating_temptation",
+    "world": "mortal",
+    "title": "考场上的纸条",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      12,
+      18
+    ],
+    "weight": 7,
+    "once": true,
+    "text": "期末考试最难的一道大题，旁边桌的同学趁老师转身，悄悄把一张写满答案的草稿纸踢到了你脚下。",
+    "options": [
+      {
+        "label": "踢回去，自己算",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你凭着思路解出了大半，虽然分数不是最高，但交卷时心里坦坦荡荡。",
+            "effects": {
+              "intelligence": 2,
+              "insight": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "那道题还是没算出来，但你觉得睡一觉比骗自己踏实。",
+            "effects": {
+              "constitution": 1,
+              "intelligence": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "悄悄捡起来抄",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "你这次考了高分，老师却没表扬你——他把你叫到办公室，只说了一句“这不是你该有的水平”。",
+            "effects": {
+              "intelligence": 1,
+              "luck": -2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "监考老师当场收走了纸条。成绩单背后那个鲜红的“作弊”批注，让你抬不起头。",
+            "effects": {
+              "looks": -2,
+              "intelligence": -1
+            },
+            "flagsSet": [
+              "caught_cheating"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_y_gaokao",
+    "world": "mortal",
+    "title": "六月七日，高考",
+    "type": "校园",
+    "rarity": "epic",
+    "ageRange": [
+      18,
+      18
+    ],
+    "weight": 100,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "study"
+    ],
+    "text": "六月的蝉鸣铺天盖地。考场外挤满了穿旗袍的家长，警察在路口拉起了警戒线。你握着准考证，走进了人生中第一场大考。",
+    "options": [
+      {
+        "label": "深呼吸，全力以赴",
+        "outcomes": [
+          {
+            "weight": 16,
+            "tone": "good",
+            "text": "放榜那天，你的名字出现在全省前五十名的红榜上——你考上了顶尖学府！",
+            "effects": {
+              "intelligence": 3,
+              "looks": 2,
+              "luck": 1
+            },
+            "flagsSet": [
+              "entered_university",
+              "top_school",
+              "top_high_school"
+            ]
+          },
+          {
+            "weight": 54,
+            "tone": "neutral",
+            "text": "成绩稳稳当当，你考入了一所不错的本科大学，收到了印着校徽的红色录取通知书。",
+            "effects": {
+              "intelligence": 2,
+              "luck": 1
+            },
+            "flagsSet": [
+              "entered_university"
+            ]
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "数学最后两道大题失手，分数线下来那天，家里安静得可怕。你在河边坐了一整夜。",
+            "effects": {
+              "intelligence": 1,
+              "insight": 2
+            },
+            "flagsSet": [
+              "exam_fail"
+            ]
+          }
+        ],
+        "conditions": {
+          "minAttrs": {
+            "intelligence": 3
+          }
+        }
+      },
+      {
+        "label": "超常发挥放手一搏",
+        "outcomes": [
+          {
+            "weight": 20,
+            "tone": "good",
+            "text": "你像打通了任督二脉，最后一道压轴题写得行云流水，一举考进顶尖名校！",
+            "effects": {
+              "intelligence": 4,
+              "luck": 2
+            },
+            "flagsSet": [
+              "entered_university",
+              "top_school"
+            ]
+          },
+          {
+            "weight": 50,
+            "tone": "neutral",
+            "text": "成绩比模拟考略好一点，你被一所省属重点大学录取。",
+            "effects": {
+              "intelligence": 2
+            },
+            "flagsSet": [
+              "entered_university"
+            ]
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "过度紧张让你在考场上大脑一片空白，成绩很不理想。",
+            "effects": {
+              "insight": 1
+            },
+            "flagsSet": [
+              "exam_fail"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凭直觉随缘作答",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "text": "蒙的选择题居然对了大半！你擦着线挤进了一所本科院校。",
+            "effects": {
+              "luck": 2
+            },
+            "flagsSet": [
+              "entered_university"
+            ]
+          },
+          {
+            "weight": 60,
+            "text": "分数离本科线差了一截。你没有哭，只是看着窗外，第一次认真思考未来。",
+            "effects": {
+              "insight": 2
+            },
+            "flagsSet": [
+              "exam_fail"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_y_repeat_year",
+    "world": "mortal",
+    "title": "重回高三教室",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      19
+    ],
+    "weight": 20,
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 2
+      }
+    },
+    "flagsRequired": [
+      "exam_fail"
+    ],
+    "flagsForbidden": [
+      "repeated_exam"
+    ],
+    "weightByFlag": {
+      "exam_fail": 5
+    },
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "study"
+    ],
+    "text": "高考落榜后，复读学校的招生简章就放在桌上。墙上的钟走到夜里十一点，你最终拿起了笔。",
+    "options": [
+      {
+        "label": "复读一年，背水一战",
+        "outcomes": [
+          {
+            "weight": 65,
+            "tone": "good",
+            "text": "三百多个日夜的蛰伏换来了爆发，你终于圆了名校梦，哭得像个孩子。",
+            "effects": {
+              "intelligence": 3,
+              "constitution": -1,
+              "luck": 1
+            },
+            "flagsSet": [
+              "repeated_exam",
+              "entered_university",
+              "top_school"
+            ]
+          },
+          {
+            "weight": 35,
+            "tone": "neutral",
+            "text": "第二年你考进了一所普通本科。虽然不是梦校，但你找回了对自己的信心。",
+            "effects": {
+              "intelligence": 2,
+              "constitution": -1
+            },
+            "flagsSet": [
+              "repeated_exam",
+              "entered_university"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "不复读，先去读大专学门手艺",
+        "effects": {
+          "intelligence": 1,
+          "constitution": 1,
+          "family": -1
+        },
+        "flagsSet": [
+          "vocational_college"
+        ],
+        "outcomeText": "你选了一所技术学院的机械/设计专业。路不止一条，你想早点靠自己站起来。"
+      },
+      {
+        "label": "直接步入社会闯荡",
+        "effects": {
+          "constitution": 1,
+          "insight": 2
+        },
+        "flagsSet": [
+          "work_early",
+          "self_made"
+        ],
+        "outcomeText": "你揣着几百块钱南下去了工厂/门店做学徒。社会的课本比学校厚重得多。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_campus_dorm",
+    "world": "mortal",
+    "title": "宿舍熄灯后的夜谈",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      22
+    ],
+    "weight": 14,
+    "tags": [
+      "social"
+    ],
+    "flagsRequired": [
+      "entered_university"
+    ],
+    "text": "大学宿舍熄灯后，四个天南海北的年轻人躺在床上聊天。从家乡的小吃聊到宇宙尽头，聊到隔壁班那个好看的姑娘。",
+    "effects": {
+      "looks": 2,
+      "intelligence": 1,
+      "family": 1
+    },
+    "outcomeText": "那些肆无忌惮的笑声和真心话，成了你往后很多年里最怀念的声音。"
+  },
+  {
+    "id": "m_y_library_4am",
+    "world": "mortal",
+    "title": "图书馆窗边的座位",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      24
+    ],
+    "weight": 12,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "entered_university"
+    ],
+    "once": true,
+    "text": "你养成了每天早上六点半去图书馆占靠窗位置的习惯。阳光一寸寸爬过桌面，你的专业书也被一页页啃透。",
+    "effects": {
+      "intelligence": 3
+    },
+    "flagsSet": [
+      "scholar_habit"
+    ],
+    "outcomeText": "大二那年，你轻松拿下一等奖学金，还收到了导师实验室的邀请。"
+  },
+  {
+    "id": "m_y_mentor_lab",
+    "world": "mortal",
+    "title": "导师的项目组",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [
+      19,
+      23
+    ],
+    "weight": 9,
+    "tags": [
+      "study",
+      "career"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 6
+      }
+    },
+    "flagsRequired": [
+      "entered_university"
+    ],
+    "once": true,
+    "text": "一位治学严谨的教授看了你的课程设计，拍着你肩膀问：“愿不愿意来我实验室打打下手？苦是苦了点。”",
+    "options": [
+      {
+        "label": "一头扎进实验室",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你跟着团队熬通宵调数据，最终以学生二作的身份在核心期刊上看到了自己的名字。",
+            "effects": {
+              "intelligence": 3,
+              "insight": 1
+            },
+            "flagsSet": [
+              "research_exp",
+              "sci_track"
+            ]
+          },
+          {
+            "weight": 30,
+            "text": "实验接连失败了十几次，你被枯燥的数据磨得没脾气，但学会了什么叫严谨。",
+            "effects": {
+              "intelligence": 2,
+              "insight": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "我更想去社团和企业实习",
+        "effects": {
+          "looks": 1,
+          "luck": 1
+        },
+        "outcomeText": "你在学生会外联部拉到了人生中第一笔五千块赞助，口才和脸皮都厚了不少。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_part_time_tutor",
+    "world": "mortal",
+    "title": "第一笔自己挣的钱",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      23
+    ],
+    "weight": 11,
+    "tags": [
+      "wealth",
+      "study"
+    ],
+    "flagsRequired": [
+      "entered_university"
+    ],
+    "text": "你找了份周末给初中生补课的家教兼职，坐地铁穿过半个城市。第一节试课你紧张得手心里全是汗。",
+    "outcomeText": "拿到八百块课时费那天，你请自己吃了一顿火锅，剩下的全寄回了家。",
+    "effects": {
+      "family": 1,
+      "intelligence": 1,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_y_campus_startup",
+    "world": "mortal",
+    "title": "创业大赛的奖金",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      19,
+      25
+    ],
+    "weight": 8,
+    "tags": [
+      "wealth",
+      "study"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 4,
+        "luck": 2
+      }
+    },
+    "once": true,
+    "text": "你和两个同学凑了一个校园二手交易平台项目，熬夜做出的路演 PPT 居然闯进了省赛决赛。",
+    "options": [
+      {
+        "label": "全身心投入路演和拉投资",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "text": "你们拿下了金奖和十万元孵化基金，还注册了自己人生中的第一家公司！",
+            "effects": {
+              "family": 3,
+              "intelligence": 1
+            },
+            "flagsSet": [
+              "entrepreneur",
+              "seed_funded"
+            ]
+          },
+          {
+            "weight": 60,
+            "text": "虽然只拿了优秀奖，但你在评委面前完全不怯场的表达给你赢得了一份不错的实习。",
+            "effects": {
+              "looks": 1,
+              "intelligence": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "把项目经验写进简历就好",
+        "effects": {
+          "intelligence": 2
+        },
+        "outcomeText": "你很清楚学生项目的短板，拿它当跳板而不是赌场。毕业时这份经历帮你进了大公司。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_graduation_choice",
+    "world": "mortal",
+    "title": "毕业分岔路",
+    "type": "校园",
+    "rarity": "epic",
+    "ageRange": [
+      22,
+      24
+    ],
+    "weight": 100,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "career"
+    ],
+    "flagsRequired": [
+      "entered_university"
+    ],
+    "flagsForbidden": [
+      "career_started"
+    ],
+    "text": "穿学士服拍毕业照那天，抛起的帽子落回掌心。宿舍渐渐搬空，你站在人生的十字路口：读研、工作、考公，还是去远方？",
+    "options": [
+      {
+        "label": "继续深造读研",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你顺利考取（或保研）了研究生，在实验室里继续打磨自己的专业锋芒。",
+            "effects": {
+              "intelligence": 4,
+              "family": -1
+            },
+            "flagsSet": [
+              "master_degree",
+              "career_started"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "一战差了几分，调剂到了一所普通院校，但也算是留在了学术道路上。",
+            "effects": {
+              "intelligence": 3,
+              "family": -1
+            },
+            "flagsSet": [
+              "master_degree",
+              "career_started"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "校招进入知名企业",
+        "conditions": {
+          "minAttrs": {
+            "intelligence": 4
+          }
+        },
+        "effects": {
+          "family": 3,
+          "looks": 1
+        },
+        "flagsSet": [
+          "elite_career",
+          "career_started"
+        ],
+        "outcomeText": "你凭借亮眼的履历拿到了大厂/行业头部企业的 offer，月薪过万，成为家里的骄傲。"
+      },
+      {
+        "label": "备考公务员/事业编",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "几百比一的报录比也没能拦住你，你成功上岸，端上了让人羡慕的“铁饭碗”。",
+            "effects": {
+              "family": 2,
+              "luck": 1
+            },
+            "flagsSet": [
+              "civil_servant",
+              "career_started"
+            ]
+          },
+          {
+            "weight": 50,
+            "text": "面试最后一轮被刷了下来，你收拾心情先找了份民企工作干着。",
+            "effects": {
+              "intelligence": 1,
+              "family": 1
+            },
+            "flagsSet": [
+              "work_early",
+              "career_started"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "背上行囊去间隔年旅行",
+        "effects": {
+          "insight": 3,
+          "constitution": 1,
+          "family": -1
+        },
+        "flagsSet": [
+          "wandering",
+          "career_started"
+        ],
+        "outcomeText": "你用半年时间在西部骑行、在海边民宿做义工，看见了山川湖海，也看清了自己想要什么。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_first_job_rent",
+    "world": "mortal",
+    "title": "城中村的第一间房",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      19,
+      28
+    ],
+    "weight": 12,
+    "flagsRequired": [
+      "career_started"
+    ],
+    "flagsForbidden": [
+      "rented_first"
+    ],
+    "once": true,
+    "text": "你在城市里租下了人生中第一间小单间，窗户对着隔壁楼的墙，押一付三掏空了你工作前的全部积蓄。",
+    "options": [
+      {
+        "label": "自己动手把小屋收拾温馨",
+        "effects": {
+          "insight": 2,
+          "looks": 1
+        },
+        "flagsSet": [
+          "rented_first"
+        ],
+        "outcomeText": "你铺上桌布、挂上暖色小灯串，十几平米的小屋也有了家的味道。"
+      },
+      {
+        "label": "粗茶淡饭攒钱要紧",
+        "effects": {
+          "family": 2
+        },
+        "flagsSet": [
+          "rented_first",
+          "frugal"
+        ],
+        "outcomeText": "你吃着十块钱的盒饭记账，看着银行卡余额一点点变多，心里很踏实。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_overtime_culture",
+    "world": "mortal",
+    "title": "凌晨两点的写字楼",
+    "type": "事业",
+    "rarity": "common",
+    "ageRange": [
+      22,
+      36
+    ],
+    "weight": 12,
+    "tags": [
+      "career"
+    ],
+    "flagsRequired": [
+      "career_started"
+    ],
+    "text": "项目上线前连轴转了一个月，晚上十一点的办公室里键盘声依然噼啪作响。领导在群里发消息：“辛苦大家再坚持一下。”",
+    "options": [
+      {
+        "label": "留下来拼命干，机会难得",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "项目大获成功，年终绩效拿了 S，老板在年会上点名表扬了你。",
+            "effects": {
+              "family": 3,
+              "intelligence": 1,
+              "constitution": -2
+            },
+            "flagsSet": [
+              "elite_career",
+              "burnout"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "项目黄了，功劳是领导的，黑眼圈和脱发是你自己的。",
+            "effects": {
+              "constitution": -3,
+              "looks": -1
+            },
+            "flagsSet": [
+              "burnout"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "到点下班，工作不是全部",
+        "effects": {
+          "constitution": 1,
+          "luck": 1,
+          "family": -1
+        },
+        "flagsSet": [
+          "work_life_balance"
+        ],
+        "outcomeText": "你准时关上电脑去夜跑，看见晚霞染红了半边天。生活还有别的部分。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_career_mentor",
+    "world": "mortal",
+    "title": "职场上的贵人",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      22,
+      35
+    ],
+    "weight": 7,
+    "tags": [
+      "career",
+      "fortune"
+    ],
+    "flagsRequired": [
+      "career_started"
+    ],
+    "once": true,
+    "conditions": {
+      "minAttrs": {
+        "luck": 3
+      }
+    },
+    "text": "部门里一位即将调任的老总监很欣赏你做事靠谱，临走前悄悄把你推荐给了核心业务线的新负责人。",
+    "effects": {
+      "family": 3,
+      "intelligence": 1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "elite_career",
+      "mentor_blessing"
+    ],
+    "outcomeText": "有人带路和没人带路，职场上完全是两种风景。你一年内连升两级。"
+  },
+  {
+    "id": "m_y_layoff_wave",
+    "world": "mortal",
+    "title": "行业寒冬裁员",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      24,
+      45
+    ],
+    "weight": 8,
+    "tags": [
+      "career",
+      "survival"
+    ],
+    "flagsRequired": [
+      "career_started"
+    ],
+    "flagsForbidden": [
+      "fired_once",
+      "civil_servant"
+    ],
+    "text": "公司年会的香槟味还没散，业务线裁撤的通知就贴了出来。会议室里，HR 把离职协议推到你面前。",
+    "options": [
+      {
+        "label": "拿赔偿金，立刻转型新赛道",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你拿着 N+1 赔偿休整了一个月，凭借攒下的经验转进了上升期的新行业，工资不降反升。",
+            "effects": {
+              "intelligence": 2,
+              "family": 1,
+              "insight": 2
+            },
+            "flagsSet": [
+              "fired_once",
+              "career_pivot"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "投了上百份简历大多石沉大海，你在出租屋里啃了三个月老本才找到新工作。",
+            "effects": {
+              "family": -2,
+              "constitution": -1,
+              "insight": 1
+            },
+            "flagsSet": [
+              "fired_once"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "回老家休整，陪陪父母",
+        "effects": {
+          "family": 1,
+          "constitution": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "fired_once",
+          "returned_hometown"
+        ],
+        "outcomeText": "老家院子里的饭菜香治愈了你的焦虑。你发现生活换个节奏，未必是坏事。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_ai_wave",
+    "world": "mortal",
+    "title": "人工智能的浪潮",
+    "type": "机缘",
+    "rarity": "common",
+    "ageRange": [
+      20,
+      42
+    ],
+    "weight": 9,
+    "tags": [
+      "study",
+      "career"
+    ],
+    "text": "这两年人工智能工具突然席卷所有行业。同事们人心惶惶怕被淘汰，你却盯着这些新工具看出了神。",
+    "options": [
+      {
+        "label": "拥抱变化，学会驾驭新工具",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "你把新工具玩得炉火纯青，一个人干出了过去三个人的效率，成了团队离不开的核心人物。",
+            "effects": {
+              "intelligence": 2,
+              "family": 2,
+              "insight": 1
+            }
+          },
+          {
+            "weight": 25,
+            "text": "你折腾了各种新软件，虽然效率没翻倍，但也避免了被时代甩下。",
+            "effects": {
+              "intelligence": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "深耕人的温度与手艺",
+        "effects": {
+          "insight": 2,
+          "looks": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "你坚信面对面的共情、手上的真功夫是机器替代不了的。你的老客户黏性越来越高。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_street_stall",
+    "world": "mortal",
+    "title": "夜市摆摊的第一桶金",
+    "type": "事业",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      35
+    ],
+    "weight": 10,
+    "tags": [
+      "wealth",
+      "self_made"
+    ],
+    "flagsForbidden": [
+      "wealthy",
+      "tycoon"
+    ],
+    "text": "晚风吹过夜市，你和朋友合伙支起一个卖手作柠檬茶/小饰品的小摊，摊位上的招牌是你自己画的。",
+    "options": [
+      {
+        "label": "吆喝生意，研究顾客喜好",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你的小摊成了夜市排队王，三个月净赚六万，还开了第一家实体小店！",
+            "effects": {
+              "family": 3,
+              "luck": 1
+            },
+            "flagsSet": [
+              "small_boss",
+              "self_made",
+              "wealthy_seed"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "城管来了要收摊，下雨天没人光顾，折腾半年最后把推车便宜转卖。",
+            "effects": {
+              "constitution": -1,
+              "intelligence": 1
+            },
+            "flagsSet": [
+              "self_made"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "拍短视频记录摆摊日常",
+        "effects": {
+          "looks": 1,
+          "intelligence": 1,
+          "luck": 1
+        },
+        "outcomeText": "你的摆摊 vlog 意外小火了一把，虽然钱没多赚多少，却认识了一帮天南海北的网友。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_invest_frenzy",
+    "world": "mortal",
+    "title": "暴涨的风口传说",
+    "type": "机缘",
+    "rarity": "common",
+    "ageRange": [
+      22,
+      50
+    ],
+    "weight": 8,
+    "tags": [
+      "gamble",
+      "wealth"
+    ],
+    "text": "饭局上，老友神秘兮兮地凑过来，说有个稳赚不赔的新风口项目，他已经投了两百万，邀请你一起发财。",
+    "options": [
+      {
+        "label": "压住贪念，不碰看不懂的东西",
+        "effects": {
+          "intelligence": 2,
+          "insight": 2,
+          "luck": 1
+        },
+        "outcomeText": "半年后那个平台暴雷跑路，老友血本无归。你在饭桌上听着唏嘘，悄悄把自家理财换成了稳健型。"
+      },
+      {
+        "label": "重仓押一把，赌一把富贵",
+        "outcomes": [
+          {
+            "weight": 25,
+            "tone": "good",
+            "text": "你竟然真的赶在崩盘前高位套现，账户里的数字翻了五倍，一夜之间跨入了富裕阶层！",
+            "effects": {
+              "family": 6,
+              "luck": -1
+            },
+            "flagsSet": [
+              "wealthy",
+              "windfall_rich"
+            ]
+          },
+          {
+            "weight": 75,
+            "tone": "bad",
+            "text": "平台跑路了，你不仅赔光了存款，还背上了信用卡欠款。那天下班你在天桥上站了很久。",
+            "effects": {
+              "family": -5,
+              "insight": 2
+            },
+            "flagsSet": [
+              "bankrupt"
+            ]
+          }
+        ],
+        "deathChance": 0.01
+      }
+    ],
+    "once": true,
+    "flagsForbidden": [
+      "bankrupt",
+      "windfall_rich"
+    ]
+  },
+  {
+    "id": "m_y_bankrupt_rebound",
+    "world": "mortal",
+    "title": "谷底重启",
+    "type": "成长",
+    "rarity": "epic",
+    "ageRange": [
+      24,
+      55
+    ],
+    "weight": 15,
+    "tags": [
+      "self_made"
+    ],
+    "flagsRequired": [
+      "bankrupt"
+    ],
+    "flagsForbidden": [
+      "rebound_done"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "背负债务的日子，连菜市场几毛钱的零钱你都要精打细算。某天清晨刷牙，你看着镜子里憔悴的自己，忽然不想认输了。",
+    "options": [
+      {
+        "label": "戒掉体面，从最苦最累的活干起",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你跑过运输、做过销售、睡过仓库。五年后你不仅还清了债，还攒下了重新出发的本钱！",
+            "effects": {
+              "constitution": 1,
+              "family": 4,
+              "intelligence": 1
+            },
+            "flagsSet": [
+              "rebound_done",
+              "self_made",
+              "legendary_life"
+            ]
+          },
+          {
+            "weight": 30,
+            "text": "日子依然紧巴，但你慢慢把欠款一笔笔还清，活得像根压不弯的竹子。",
+            "effects": {
+              "constitution": 1,
+              "insight": 2
+            },
+            "flagsSet": [
+              "rebound_done"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "向家人坦白，借助亲情慢慢上岸",
+        "effects": {
+          "family": 2,
+          "luck": 1,
+          "insight": 1
+        },
+        "flagsSet": [
+          "rebound_done",
+          "family_warm"
+        ],
+        "outcomeText": "家人没有一句责骂，凑钱帮你堵上了窟窿。你欠的不是钱，是一份要用余生好好珍惜的情。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_first_love_adult",
+    "world": "mortal",
+    "title": "城市里的怦然心动",
+    "type": "婚恋",
+    "rarity": "rare",
+    "ageRange": [
+      20,
+      32
+    ],
+    "weight": 24,
+    "tags": [
+      "romance"
+    ],
+    "flagsForbidden": [
+      "in_relationship",
+      "married"
+    ],
+    "text": "在一次朋友聚会/行业活动上，你注意到角落里的一个人。对方笑起来眼角弯弯的，你们聊到打烊才发现店都要关门了。",
+    "options": [
+      {
+        "label": "主动要了联系方式",
+        "outcomes": [
+          {
+            "weight": 65,
+            "tone": "good",
+            "text": "你们开始一起看电影、压马路、吃遍城市的小店。在这个偌大的城市里，你终于有了牵挂的人。",
+            "effects": {
+              "luck": 2,
+              "looks": 1,
+              "family": -1
+            },
+            "flagsSet": [
+              "in_relationship",
+              "first_love"
+            ]
+          },
+          {
+            "weight": 35,
+            "text": "你们试着约了两次，发现彼此节奏不太合拍，体地道别。虽然有些遗憾，也很感谢遇见。",
+            "effects": {
+              "insight": 2
+            },
+            "flagsSet": [
+              "first_love"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "有些缘分放在心里就好",
+        "effects": {
+          "insight": 2,
+          "intelligence": 1
+        },
+        "flagsSet": [
+          "quiet_heart"
+        ],
+        "outcomeText": "你在回去的地铁上笑了一下。有些美好，像夏夜的晚风，吹过就够了。"
+      }
+    ],
+    "once": false,
+    "maxTimes": 2
+  },
+  {
+    "id": "m_y_blind_date",
+    "world": "mortal",
+    "title": "相亲角的咖啡馆",
+    "type": "婚恋",
+    "rarity": "common",
+    "ageRange": [
+      26,
+      38
+    ],
+    "weight": 14,
+    "tags": [
+      "romance",
+      "social"
+    ],
+    "flagsForbidden": [
+      "in_relationship",
+      "married"
+    ],
+    "text": "经不住三姑六婆的热心介绍，你坐进一家咖啡馆相亲。对面的人开门见山问起房车收入，气氛一度像商务谈判。",
+    "options": [
+      {
+        "label": "坦诚聊聊，万一投缘呢",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "text": "聊到后半场你们卸下了条件清单，发现都爱看老电影、都养猫，意外地聊得极开心。",
+            "effects": {
+              "looks": 1,
+              "luck": 2
+            },
+            "flagsSet": [
+              "in_relationship"
+            ]
+          },
+          {
+            "weight": 60,
+            "text": "礼貌地喝完一杯美式，各自买单离开。你们给介绍人发了句“感觉不太合适”。",
+            "effects": {
+              "insight": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "中途借口有事溜走",
+        "effects": {
+          "luck": 1,
+          "family": -1
+        },
+        "outcomeText": "你被母亲念叨了一晚上“太不给人面子”，但呼吸到自由的空气，你觉得值。"
+      }
+    ],
+    "maxTimes": 2
+  },
+  {
+    "id": "m_y_propose_marry",
+    "world": "mortal",
+    "title": "一纸婚书，两心相许",
+    "type": "婚恋",
+    "rarity": "epic",
+    "ageRange": [
+      24,
+      40
+    ],
+    "weight": 24,
+    "tags": [
+      "romance"
+    ],
+    "flagsRequired": [
+      "in_relationship"
+    ],
+    "flagsForbidden": [
+      "married"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "你们一起走过了许多个平凡的日子，也在低谷里互相搀扶着没松开手。在某个黄昏的海边或家里的厨房，你决定给对方一个家。",
+    "options": [
+      {
+        "label": "办一场热闹温暖的婚礼",
+        "effects": {
+          "family": -2,
+          "luck": 2,
+          "looks": 1
+        },
+        "flagsSet": [
+          "married",
+          "family_warm"
+        ],
+        "outcomeText": "亲友坐满了厅堂，你们念着不算华丽却真诚的誓词。交换戒指时，你们的手都有点抖，但都笑得很甜。"
+      },
+      {
+        "label": "旅行结婚，把钱留给小日子",
+        "effects": {
+          "family": 1,
+          "luck": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "married",
+          "family_warm"
+        ],
+        "outcomeText": "只请了最亲近的几位亲人吃顿饭，你们拿着剩下的预算去了南疆看雪山。简单，但很踏实。"
+      },
+      {
+        "label": "坦诚告诉对方还没准备好，体面分开",
+        "effects": {
+          "insight": 2
+        },
+        "flagsRemove": [
+          "in_relationship"
+        ],
+        "flagsSet": [
+          "heartbroken_adult"
+        ],
+        "outcomeText": "你们认真谈了一整夜，承认彼此并不是非对方不可。分开的那天有些难过，但也松了口气。有些感情，止于此刻就是最好的结局。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_marriage_storm",
+    "world": "mortal",
+    "title": "婚姻里的暗礁",
+    "type": "婚恋",
+    "rarity": "common",
+    "ageRange": [
+      27,
+      50
+    ],
+    "weight": 10,
+    "tags": [
+      "romance"
+    ],
+    "flagsRequired": [
+      "married"
+    ],
+    "flagsForbidden": [
+      "divorced",
+      "marriage_crisis_passed"
+    ],
+    "once": true,
+    "text": "婚后的新鲜感褪去，柴米油盐、双方父母和钱的分歧像砂纸一样磨人。你们爆发了结婚以来最凶的一次争吵，开始冷战。",
+    "options": [
+      {
+        "label": "先低头，坐下来好好说话",
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "你们聊到半夜，把委屈和疲惫都摊开来讲。原来彼此都在咬牙硬撑。那天你们抱在一起哭了一场，心反而贴得更近了。",
+            "effects": {
+              "insight": 2,
+              "luck": 1
+            },
+            "flagsSet": [
+              "marriage_crisis_passed",
+              "family_warm"
+            ]
+          },
+          {
+            "weight": 20,
+            "text": "有些裂痕不是靠一次谈心就能弥补的，但你们决定再给彼此一点时间。",
+            "effects": {
+              "insight": 1
+            },
+            "flagsSet": [
+              "marriage_crisis_passed"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "谁也不肯让步，最终分开",
+        "effects": {
+          "family": -3,
+          "insight": 2,
+          "looks": -1
+        },
+        "flagsSet": [
+          "divorced"
+        ],
+        "outcomeText": "民政局出来那天阳光刺眼。你们平静地道了别。一段关系结束，人生却还要继续往前走。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_child_born",
+    "world": "mortal",
+    "title": "新生命的重量",
+    "type": "家庭",
+    "rarity": "epic",
+    "ageRange": [
+      25,
+      42
+    ],
+    "weight": 35,
+    "flagsRequired": [
+      "married"
+    ],
+    "flagsForbidden": [
+      "children",
+      "divorced"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "产房的门开了，护士把一团小小的、皱巴巴的婴儿抱给你。小家伙闭着眼睛握住你一根手指，你忽然觉得整个世界都安静了。",
+    "options": [
+      {
+        "label": "学着做一个温柔可靠的父母",
+        "effects": {
+          "family": -2,
+          "constitution": -1,
+          "insight": 2,
+          "luck": 1
+        },
+        "flagsSet": [
+          "children",
+          "family_warm"
+        ],
+        "outcomeText": "半夜三点喂奶换尿布的日子很辛苦，但听见第一声“爸爸/妈妈”时，所有的疲惫瞬间融化。"
+      },
+      {
+        "label": "努力赚钱给孩子更好的条件",
+        "effects": {
+          "family": 2,
+          "constitution": -2
+        },
+        "flagsSet": [
+          "children"
+        ],
+        "outcomeText": "你肩上的担子更重了，银行卡数字在涨，陪伴的时间却在挤。你总是对自己说“再拼几年就好”。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_first_car_house",
+    "world": "mortal",
+    "title": "属于自己的那串钥匙",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      26,
+      42
+    ],
+    "weight": 10,
+    "tags": [
+      "wealth"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 5
+      }
+    },
+    "flagsForbidden": [
+      "own_house"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "签完购房合同、拿到钥匙的那天，你在空荡荡的水泥毛坯房里站了很久。四面墙虽然不豪华，但从此以后都姓你的姓。",
+    "outcomeText": "你在这个城市真正扎下了根。",
+    "effects": {
+      "family": 1,
+      "looks": 1
+    },
+    "flagsSet": [
+      "own_house"
+    ]
+  },
+  {
+    "id": "m_y_health_check_nodule",
+    "world": "mortal",
+    "title": "体检报告上的小箭头",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      24,
+      45
+    ],
+    "weight": 9,
+    "tags": [
+      "illness"
+    ],
+    "once": true,
+    "text": "年度体检报告寄到手里，好几个项目旁边标着小箭头：结节、血脂偏高、轻度脂肪肝。医生叮嘱：“别老熬夜，少喝酒。”",
+    "options": [
+      {
+        "label": "立刻调整作息，开始健身",
+        "effects": {
+          "constitution": 3,
+          "looks": 1,
+          "intelligence": 1
+        },
+        "flagsSet": [
+          "fitness_habit"
+        ],
+        "outcomeText": "半年后复查，箭头少了一半。你发现二十岁的身体靠挥霍，三十岁的身体靠经营。"
+      },
+      {
+        "label": "工作太忙，先拖着再说",
+        "effects": {
+          "constitution": -2,
+          "family": 1
+        },
+        "flagsSet": [
+          "health_neglect"
+        ],
+        "outcomeText": "你把报告塞进抽屉最底层。身体像一台超载的机器，还在轰鸣着运转，只是隐患埋得更深了。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_marathon",
+    "world": "mortal",
+    "title": "城市马拉松",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [
+      20,
+      45
+    ],
+    "weight": 7,
+    "tags": [
+      "survival"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 4
+      }
+    },
+    "once": true,
+    "text": "你报名参加了城市马拉松。三十公里处“撞墙期”来临，双腿像灌了铅，路边志愿者喊哑了嗓子给你加油。",
+    "outcomeText": "冲过终点拱门的那一刻，你挂着沉甸甸的奖牌泪流满面。原来人的极限，真的可以被自己一次次往前推。",
+    "effects": {
+      "constitution": 3,
+      "luck": 1,
+      "insight": 1
+    },
+    "flagsSet": [
+      "marathon_finisher"
+    ]
+  },
+  {
+    "id": "m_y_travel_alone",
+    "world": "mortal",
+    "title": "一个人的远行",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      19,
+      38
+    ],
+    "weight": 9,
+    "tags": [
+      "curiosity"
+    ],
+    "once": true,
+    "text": "你买了张单程火车票去了一座完全陌生的城市。没有打卡清单，只是随意钻进巷子里的小店，和当地人聊天。",
+    "outcomeText": "离开熟悉的环境，你才发现世界这么大，自己的烦恼那么小。",
+    "effects": {
+      "insight": 2,
+      "luck": 1
+    },
+    "flagsSet": [
+      "moved_1"
+    ]
+  },
+  {
+    "id": "m_y_heroic_rescue",
+    "world": "mortal",
+    "title": "马路上的危急关头",
+    "type": "意外",
+    "rarity": "rare",
+    "ageRange": [
+      19,
+      45
+    ],
+    "weight": 4,
+    "tags": [
+      "survival"
+    ],
+    "once": true,
+    "text": "你路过十字路口时，一辆失控的电动车正朝一位推婴儿车的老人冲去。你的身体比大脑更快做出了反应。",
+    "options": [
+      {
+        "label": "冲上去推开他们",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "你把孩子和老人一把拽到安全地带，自己肩膀被车擦过重重摔倒，只是轻微挫伤。后来你收到了一面锦旗。",
+            "effects": {
+              "constitution": -1,
+              "luck": 3,
+              "looks": 3
+            },
+            "flagsSet": [
+              "heroic"
+            ]
+          },
+          {
+            "weight": 25,
+            "tone": "bad",
+            "text": "你被重重撞倒在地，头上缝了十几针，在医院躺了半个多月，庆幸救下了人。",
+            "effects": {
+              "constitution": -3,
+              "luck": 1,
+              "looks": 2
+            },
+            "flagsSet": [
+              "heroic"
+            ],
+            "deathChance": 0.06
+          }
+        ]
+      },
+      {
+        "label": "大声呼救，帮忙叫救护车",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "outcomeText": "你紧急拨打了急救电话，疏散了围观人群。虽然你没上前肉搏，但理性的呼救也帮了大忙。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_reunite_friend",
+    "world": "mortal",
+    "title": "十年后的老同学聚会",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      28,
+      38
+    ],
+    "weight": 9,
+    "tags": [
+      "social"
+    ],
+    "once": true,
+    "text": "毕业多年后，班长组织了一场同学聚会。当年的班花已经发福，曾经的刺头成了稳重的中学老师。你们笑着彼此打趣，眼圈却有些红。",
+    "outcomeText": "推杯换盏间聊起当年的糗事，仿佛一回头还能看见教室后排挂钟的指针。",
+    "effects": {
+      "insight": 2,
+      "looks": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_y_skill_certificate",
+    "world": "mortal",
+    "title": "深夜啃下的证书",
+    "type": "事业",
+    "rarity": "common",
+    "ageRange": [
+      22,
+      36
+    ],
+    "weight": 10,
+    "tags": [
+      "study",
+      "career"
+    ],
+    "once": true,
+    "text": "眼看身边同事一个个跳槽加薪，你不甘心原地踏步，咬牙报了一个含金量很高的职业资格考试。",
+    "options": [
+      {
+        "label": "每天下班雷打不动学三小时",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "你一次全科通过，新证书让你顺利跳槽涨薪，在行业里也有了硬通货。",
+            "effects": {
+              "intelligence": 2,
+              "family": 2
+            },
+            "flagsSet": [
+              "elite_career"
+            ]
+          },
+          {
+            "weight": 25,
+            "text": "差两分没过，但你把厚厚的教材啃透了，日常工作处理起来得心应手了许多。",
+            "effects": {
+              "intelligence": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "先睡饱觉，人生不卷这一阵",
+        "effects": {
+          "constitution": 2,
+          "looks": 1
+        },
+        "outcomeText": "你把报名退了，周末去公园搭帐篷晒太阳。你觉得自己还没准备好用健康换证书。"
+      }
+    ]
+  },
+  {
+    "id": "m_y_volunteer_rural",
+    "world": "mortal",
+    "title": "大山里的那间教室",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [
+      21,
+      38
+    ],
+    "weight": 6,
+    "tags": [
+      "social",
+      "curiosity"
+    ],
+    "once": true,
+    "text": "你报名参加了短期公益支教项目，在群山环抱的一所小学里教孩子们画画和普通话。黑板是手刷的黑漆，孩子们的课桌高低不齐。",
+    "outcomeText": "临走那天，孩子们把煮好的土鸡蛋和画满小人的纸片塞满你的口袋。你被需要的感觉，比任何 KPI 都真实。",
+    "effects": {
+      "insight": 3,
+      "luck": 2,
+      "constitution": -1
+    },
+    "flagsSet": [
+      "charity_soul",
+      "good_karma"
+    ]
+  },
+  {
+    "id": "m_m_promote_exec",
+    "world": "mortal",
+    "title": "升任事业部负责人",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      33,
+      50
+    ],
+    "weight": 10,
+    "tags": [
+      "career"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 5
+      }
+    },
+    "flagsRequired": [
+      "career_started"
+    ],
+    "flagsForbidden": [
+      "senior_exec"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "公司年度组织架构调整，你手里带的团队业绩突出。总部一纸任命下来，你成了最年轻的部门负责人之一。",
+    "options": [
+      {
+        "label": "挑起担子，打造自己的队伍",
+        "effects": {
+          "family": 3,
+          "intelligence": 1,
+          "constitution": -1
+        },
+        "flagsSet": [
+          "senior_exec",
+          "elite_career"
+        ],
+        "outcomeText": "你开始为几十号人的生计与成长负责。压力更大了，但视野也完全不同了。"
+      },
+      {
+        "label": "婉拒管理岗，转做专家顾问",
+        "effects": {
+          "constitution": 1,
+          "intelligence": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "senior_expert"
+        ],
+        "outcomeText": "你更喜欢钻研具体问题，而不是周旋于复杂的汇报和人事。每天准时下班的感觉真好。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_self_business",
+    "world": "mortal",
+    "title": "中年再创业",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      35,
+      52
+    ],
+    "weight": 3.5,
+    "tags": [
+      "wealth",
+      "self_made"
+    ],
+    "flagsForbidden": [
+      "tycoon"
+    ],
+    "once": true,
+    "text": "在行业里摸爬滚打了十几年，你手里有了客户、渠道和一点积蓄。几个朋友撺掇你出来单干，自己当老板。",
+    "options": [
+      {
+        "label": "押上积蓄放手一搏",
+        "outcomes": [
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "精准踩中细分市场痛点，公司三年做到了行业前列，你实现了财富自由。",
+            "effects": {
+              "family": 7,
+              "looks": 2
+            },
+            "flagsSet": [
+              "entrepreneur",
+              "wealthy",
+              "tycoon",
+              "great_fortune"
+            ]
+          },
+          {
+            "weight": 45,
+            "tone": "neutral",
+            "text": "公司不大，二三十人的规模，每年利润稳定，你过上了不算暴富但很体面的老板生活。",
+            "effects": {
+              "family": 4,
+              "constitution": -1
+            },
+            "flagsSet": [
+              "entrepreneur",
+              "small_boss"
+            ]
+          },
+          {
+            "weight": 25,
+            "tone": "bad",
+            "text": "回款账期拖垮现金流，你咬牙撑了两年，最终还是关掉了公司，把房子抵押款赔了进去大半。",
+            "effects": {
+              "family": -5,
+              "constitution": -2,
+              "insight": 2
+            },
+            "flagsSet": [
+              "bankrupt",
+              "self_made"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "稳扎稳打，守住现有盘子",
+        "effects": {
+          "family": 1,
+          "constitution": 1,
+          "luck": 1
+        },
+        "outcomeText": "你婉拒了合伙邀约。这个年纪，肩上扛着一家老小的安稳，稳字当头。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_tycoon_deal",
+    "world": "mortal",
+    "title": "资本市场的橄榄枝",
+    "type": "机缘",
+    "rarity": "legendary",
+    "ageRange": [
+      35,
+      55
+    ],
+    "weight": 0.6,
+    "tags": [
+      "wealth",
+      "fortune"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 7
+      }
+    },
+    "once": true,
+    "keyEvent": true,
+    "text": "一家嗅觉敏锐的头部基金看中了你的公司/投资项目，开出了一个让人心跳加速的估值，提出战略收购并邀你继续做掌舵人。",
+    "options": [
+      {
+        "label": "签下协议，兑现部分股权",
+        "effects": {
+          "family": 8,
+          "luck": 1
+        },
+        "flagsSet": [
+          "tycoon",
+          "wealthy",
+          "great_fortune"
+        ],
+        "outcomeText": "签字落笔那一刻，你的名字登上了财经杂志的内页。那些曾经不敢想的数字，如今成了报表上的现实。"
+      },
+      {
+        "label": "拒绝收购，按自己的节奏走",
+        "effects": {
+          "insight": 3,
+          "family": 2
+        },
+        "flagsSet": [
+          "independent_boss"
+        ],
+        "outcomeText": "你不想被资本对赌协议绑住手脚。慢一点没关系，东西是自己的。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_famous_work",
+    "world": "mortal",
+    "title": "一部作品横空出世",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      28,
+      58
+    ],
+    "weight": 5,
+    "tags": [
+      "epiphany",
+      "fortune"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "insight": 6
+      }
+    },
+    "once": true,
+    "keyEvent": true,
+    "text": "你业余坚持了多年的小说/画作/独立设计/纪录片，被一位资深策展人看中，推荐给了一家行业顶尖的出版社（机构）。",
+    "outcomeText": "作品正式出版/展出后口碑一路走高，你受邀参加颁奖典礼，聚光灯亮起时还有些恍惚。",
+    "effects": {
+      "looks": 3,
+      "family": 4,
+      "luck": 2
+    },
+    "flagsSet": [
+      "famous",
+      "artist"
+    ]
+  },
+  {
+    "id": "m_m_phd_or_research",
+    "world": "mortal",
+    "title": "攻克一道行业难题",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      27,
+      55
+    ],
+    "weight": 6,
+    "tags": [
+      "study",
+      "career"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 8
+      }
+    },
+    "once": true,
+    "keyEvent": true,
+    "text": "团队里卡了两年的核心技术瓶颈，在一个深夜加班的凌晨被你的一个新思路打通。你看着电脑屏幕上终于收敛的曲线，手都在抖。",
+    "outcomeText": "这项成果为行业带来了可观的突破，你被授予行业科技进步奖项，带队建立了新的研发标准。",
+    "effects": {
+      "intelligence": 3,
+      "family": 4,
+      "insight": 1
+    },
+    "flagsSet": [
+      "scientist",
+      "famous"
+    ]
+  },
+  {
+    "id": "m_m_doctor_heal",
+    "world": "mortal",
+    "title": "诊室里的千恩万谢",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      27,
+      60
+    ],
+    "weight": 6,
+    "tags": [
+      "career",
+      "social"
+    ],
+    "flagsRequired": [
+      "career_started"
+    ],
+    "once": true,
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 5,
+        "family": 2
+      }
+    },
+    "text": "你多年琢磨的一套调理与救治方案，让一位久病卧床的老人终于能下床走到院子里晒太阳了。家属拉着你的手，眼眶通红地说不出完整的话。",
+    "outcomeText": "病人家属送来的一面手绣锦旗挂在了科室墙上。那一刻你明白了“医者仁心”四个字的分量。",
+    "effects": {
+      "luck": 2,
+      "insight": 2,
+      "family": 1
+    },
+    "flagsSet": [
+      "doctor",
+      "good_karma"
+    ]
+  },
+  {
+    "id": "m_m_child_exam_pressure",
+    "world": "mortal",
+    "title": "孩子的中考倒计时",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      38,
+      52
+    ],
+    "weight": 11,
+    "tags": [
+      "social"
+    ],
+    "flagsRequired": [
+      "children"
+    ],
+    "once": true,
+    "text": "家里客厅挂着中考倒计时牌，孩子每天刷题到深夜，脾气越来越暴躁。饭桌上你刚问一句成绩，孩子“啪”地摔了筷子。",
+    "options": [
+      {
+        "label": "收起焦虑，先给孩子一个拥抱",
+        "effects": {
+          "family": 1,
+          "luck": 1,
+          "insight": 2
+        },
+        "flagsSet": [
+          "wise_parent",
+          "family_warm"
+        ],
+        "outcomeText": "那晚你没谈分数，只是切了一盘水果陪他/她看了十分钟窗外的月亮。周末回家，孩子悄悄塞给你一张写着“谢谢爸妈”的纸条。"
+      },
+      {
+        "label": "恨铁不成钢，严加管教",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "在高压监督下孩子成绩确实涨了一截，但回家后越来越沉默，房门总是紧紧关着。",
+            "effects": {
+              "intelligence": 1,
+              "family": -1
+            },
+            "flagsSet": [
+              "strict_parent"
+            ]
+          },
+          {
+            "weight": 50,
+            "text": "激烈争吵后孩子跟你大吵一架把自己锁在房间，你坐在沙发上懊悔地抽了半包烟（或干坐了半夜）。",
+            "effects": {
+              "constitution": -2,
+              "family": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_m_parents_aging",
+    "world": "mortal",
+    "title": "父亲母亲的背驼了",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      35,
+      58
+    ],
+    "weight": 13,
+    "tags": [
+      "social"
+    ],
+    "flagsForbidden": [
+      "parent_loss"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "过年回家，你突然发现父亲爬楼梯要歇两次，母亲炒菜时会忘记自己刚放过盐没有。他们在你眼里仿佛一夜之间老了。",
+    "options": [
+      {
+        "label": "把他们接到身边，或常回家看看",
+        "effects": {
+          "family": -1,
+          "luck": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "filial",
+          "family_warm"
+        ],
+        "outcomeText": "你帮父亲调好智能手机的大字体，陪母亲去公园慢慢走。能大声叫一声爸妈，原来是这世上最踏实的幸福。"
+      },
+      {
+        "label": "寄钱请保姆照料，工作实在走不开",
+        "effects": {
+          "intelligence": 1
+        },
+        "flagsSet": [
+          "caregiver"
+        ],
+        "outcomeText": "银行卡转账记录一次次增加，视频通话里的笑容却透着客气。你安慰自己忙过这阵就回去。"
+      }
+    ],
+    "flagsSet": [
+      "parent_loss_candidate"
+    ]
+  },
+  {
+    "id": "m_m_parent_funeral",
+    "world": "mortal",
+    "title": "一场漫长的告别",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [
+      45,
+      66
+    ],
+    "weight": 7,
+    "flagsRequired": [
+      "parent_loss_candidate"
+    ],
+    "once": true,
+    "text": "至亲病重住院的那段日子，你在医院走廊守了无数个夜晚。最后那个清晨，阳光照进病房，老人握了握你的手，安静地走了。",
+    "outcomeText": "葬礼结束宾客散尽后，你整理老人的遗物，发现一件缝补过多次的旧外套口袋里，还放着你小时候画的一张贺卡。",
+    "effects": {
+      "insight": 3,
+      "constitution": -2
+    },
+    "flagsSet": [
+      "parent_loss",
+      "bereaved"
+    ]
+  },
+  {
+    "id": "m_m_parent_sickbed",
+    "world": "mortal",
+    "title": "医院走廊的长椅",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      38,
+      65
+    ],
+    "weight": 10,
+    "tags": [
+      "illness"
+    ],
+    "flagsRequired": [
+      "parent_loss_candidate"
+    ],
+    "once": true,
+    "text": "父母身体抱恙住院，兄弟姐妹工作都忙，你主动承担起了跑医院、办手续、陪床的主力。",
+    "options": [
+      {
+        "label": "咬牙撑住，找最好的医生悉心照料",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "在你的精心照料和现代医学的治疗下，老人病情稳住顺利出院了。一家人在出院那天吃了一顿团圆饭。",
+            "effects": {
+              "family": -2,
+              "constitution": -1,
+              "luck": 2
+            },
+            "flagsSet": [
+              "filial",
+              "family_warm"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 25,
+            "text": "老人终究年岁大了没能挺过来，但你尽了全力，送别时没有留下遗憾。",
+            "effects": {
+              "insight": 2,
+              "family": -1
+            },
+            "flagsSet": [
+              "parent_loss",
+              "filial"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "与兄弟姐妹排班轮流分担",
+        "effects": {
+          "family": -1,
+          "luck": 1,
+          "insight": 1
+        },
+        "flagsSet": [
+          "caregiver",
+          "family_warm"
+        ],
+        "outcomeText": "一家人在患难时刻拧成了一股绳。你在轮班间隙趴在长椅上补觉，觉得身后还有兄弟姐妹靠着，真好。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_midlife_burnout",
+    "world": "mortal",
+    "title": "高架桥上的崩溃五分钟",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      35,
+      55
+    ],
+    "weight": 8,
+    "tags": [
+      "illness"
+    ],
+    "text": "那天加班到深夜，回家的高架桥堵得纹丝不动。电台放着一首二十年前的老歌，你握着方向盘，眼泪毫无预兆地掉了下来。",
+    "options": [
+      {
+        "label": "允许自己脆弱，放声哭一场",
+        "effects": {
+          "insight": 2,
+          "constitution": 1
+        },
+        "flagsSet": [
+          "self_heal"
+        ],
+        "outcomeText": "哭完你洗把脸回家，给自己煮了一碗热腾腾的面。成年人的英雄主义，就是允许自己崩溃，然后继续生活。"
+      },
+      {
+        "label": "喝顿大酒麻痹自己",
+        "effects": {
+          "constitution": -3,
+          "family": -1,
+          "luck": -1
+        },
+        "flagsSet": [
+          "alcohol_habit"
+        ],
+        "outcomeText": "第二天宿醉醒来，头痛欲裂，生活里那些难题一个也没少。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_major_surgery",
+    "world": "mortal",
+    "title": "一纸手术通知书",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [
+      35,
+      65
+    ],
+    "weight": 7,
+    "tags": [
+      "illness"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 5
+      }
+    },
+    "once": true,
+    "keyEvent": true,
+    "text": "持续数月的身体隐痛让你终于去做了全面检查。医生表情凝重地递来报告：需要尽快安排手术，存在一定风险。",
+    "options": [
+      {
+        "label": "相信医生，坦然上手术台",
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "无影灯下四个小时，手术非常成功！术后你在康复训练里重新学会了稳稳地走路，第一次觉得能自由呼吸真好。",
+            "effects": {
+              "constitution": 2,
+              "luck": 2,
+              "insight": 2
+            }
+          },
+          {
+            "weight": 22,
+            "tone": "bad",
+            "text": "术后出现了严重的感染并发症，你在 ICU 里与死神搏斗了数日，最终被医护人员硬生生抢救了回来。",
+            "effects": {
+              "constitution": -2,
+              "insight": 2
+            },
+            "flagsSet": [
+              "chronic"
+            ],
+            "deathChance": 0.14
+          }
+        ],
+        "deathChance": 0.08
+      },
+      {
+        "label": "害怕风险，选择保守治疗",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "靠长期服药控制住了指标，但身体底子大不如前，干点重活就喘。",
+            "effects": {
+              "constitution": -1
+            },
+            "flagsSet": [
+              "chronic"
+            ]
+          },
+          {
+            "weight": 50,
+            "text": "病灶继续恶化，半年后被迫紧急手术，遭了更大的罪。",
+            "effects": {
+              "constitution": -3
+            },
+            "flagsSet": [
+              "chronic"
+            ],
+            "deathChance": 0.18
+          }
+        ],
+        "deathChance": 0.06
+      }
+    ]
+  },
+  {
+    "id": "m_m_car_crash",
+    "world": "mortal",
+    "title": "雨夜的追尾事故",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      20,
+      65
+    ],
+    "weight": 5,
+    "tags": [
+      "accident"
+    ],
+    "text": "返程的高速上突降暴雨，路面湿滑反光，前方车流突然急刹——你的车狠狠撞了上去，安全气囊瞬间弹开。",
+    "options": [
+      {
+        "label": "竭力稳住方向盘，护住要害",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "巨响过后你发现自己只是擦破了点皮，吓得腿软坐在应急车道上，但人没事！车壳碎得不成样子也不心疼了。",
+            "effects": {
+              "luck": 1,
+              "constitution": -1
+            }
+          },
+          {
+            "weight": 25,
+            "text": "剧烈撞击造成了严重内伤，你被急救车呼啸着送往医院抢救。",
+            "effects": {
+              "constitution": -4
+            },
+            "deathChance": 0.22
+          }
+        ]
+      }
+    ],
+    "deathChance": 0.05
+  },
+  {
+    "id": "m_m_flood_escape",
+    "world": "mortal",
+    "title": "暴雨围城",
+    "type": "意外",
+    "rarity": "rare",
+    "ageRange": [
+      20,
+      65
+    ],
+    "weight": 4,
+    "tags": [
+      "accident",
+      "survival"
+    ],
+    "once": true,
+    "text": "极端暴雨连日不停，浑浊的积水一夜涨进了街道和地下车库。你眼睁睁看着水位往一楼窗台漫上来。",
+    "options": [
+      {
+        "label": "果断撤到高处等待救援",
+        "effects": {
+          "constitution": -1,
+          "luck": 1
+        },
+        "outcomeText": "你提前备好饮水干粮撤到了安置点，几天后洪水退去，家园虽一片狼藉，但人都平平安安。"
+      },
+      {
+        "label": "冒险涉水回车库抢贵重物品",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "水底下暗流汹涌还漂着杂物，你被绊倒呛了好几口水，好不容易狼狈爬上楼梯，车还是泡废了。",
+            "effects": {
+              "constitution": -2,
+              "family": -2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "地下室的配电箱漏电，你涉水的瞬间浑身剧烈抽搐，被路人紧急拉出来时已经意识模糊……",
+            "effects": {
+              "constitution": -5
+            },
+            "deathChance": 0.35
+          }
+        ]
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "m_m_return_hometown_teach",
+    "world": "mortal",
+    "title": "回到最初出发的地方",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      38,
+      62
+    ],
+    "weight": 9,
+    "tags": [
+      "epiphany"
+    ],
+    "once": true,
+    "text": "趁着一个长假期，你回到了阔别多年的故乡小镇。小学的红砖围墙被翻新了，校门口卖糖葫芦的大爷换成了他儿子。",
+    "outcomeText": "你站在老榕树下给母校捐了一批图书和电脑。看着孩子们陌生的脸，你好像看见了当年的自己。",
+    "effects": {
+      "insight": 2,
+      "luck": 2,
+      "family": -1
+    },
+    "flagsSet": [
+      "charity_soul",
+      "returned_hometown"
+    ]
+  },
+  {
+    "id": "m_m_charity_bridge",
+    "world": "mortal",
+    "title": "一座以善意命名的桥",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [
+      40,
+      70
+    ],
+    "weight": 5,
+    "tags": [
+      "wealth",
+      "social"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "once": true,
+    "text": "老家村里那条每逢雨季就冲毁的土路，让老人和孩子过河特别危险。村干部找到在外有所成的你，询问能否集资修座便民桥。",
+    "options": [
+      {
+        "label": "出资并亲自盯工程落地",
+        "effects": {
+          "family": -2,
+          "luck": 4,
+          "looks": 2,
+          "insight": 2
+        },
+        "flagsSet": [
+          "charity_soul",
+          "good_karma"
+        ],
+        "outcomeText": "新桥通车那天，全村老人孩子都来了。没有挂你的名字，但你站在桥头听着孩子们的笑声，心里比赚了一个亿还敞亮。"
+      },
+      {
+        "label": "介绍工程资源，不出大头",
+        "effects": {
+          "luck": 1
+        },
+        "outcomeText": "你帮忙联系了靠谱的施工队压低了报价，桥也顺利修了起来。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_pick_up_paintbrush",
+    "world": "mortal",
+    "title": "四十岁后重拾的画架",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      38,
+      62
+    ],
+    "weight": 10,
+    "tags": [
+      "epiphany"
+    ],
+    "once": true,
+    "text": "周末逛旧货市场，你看到一套落满灰的旧颜料和画架。鬼使神差地，你把它买回了家，支在了阳台上。",
+    "outcomeText": "虽然笔法生疏了，但当色彩在画布上晕开的那一刻，你心里那个追逐功利的成年人终于安静了下来。",
+    "effects": {
+      "insight": 3,
+      "constitution": 1,
+      "looks": 1
+    },
+    "flagsSet": [
+      "inner_peace",
+      "art_talent"
+    ]
+  },
+  {
+    "id": "m_m_football_reunion",
+    "world": "mortal",
+    "title": "中年球友们的绿茵场",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      33,
+      55
+    ],
+    "weight": 9,
+    "tags": [
+      "survival",
+      "social"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 3
+      }
+    },
+    "text": "当年的球友在群里喊了一嗓子：“周末老地方七人制，差一个门将！”你翻出一双鞋底快开胶的球鞋，笑着出了门。",
+    "outcomeText": "跑动没十分钟就喘得像风箱，但打进一个进球时，一群三十多岁的男人抱在一起喊得像二十岁的小伙子。",
+    "effects": {
+      "constitution": 2,
+      "looks": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_m_career_second_curve",
+    "world": "mortal",
+    "title": "第二曲线的启航",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      42,
+      58
+    ],
+    "weight": 3,
+    "tags": [
+      "career",
+      "epiphany"
+    ],
+    "once": true,
+    "text": "行业变化越来越快，你意识到靠过去的经验吃不了一辈子。你和一位老搭档决定做一件完全贴合时代的新事。",
+    "options": [
+      {
+        "label": "押注新赛道从零做起",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "凭借老道的行业资源和开放的学习能力，你们做出了受欢迎的新产品，迎来事业第二春。",
+            "effects": {
+              "family": 4,
+              "intelligence": 2
+            },
+            "flagsSet": [
+              "career_pivot"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "新项目没做起来，但你转型的胆识在圈子里赢得了口碑，被另一家公司高薪聘为顾问。",
+            "effects": {
+              "intelligence": 1,
+              "family": 1
+            },
+            "flagsSet": [
+              "senior_expert"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "开课带徒弟，把经验传下去",
+        "effects": {
+          "insight": 2,
+          "looks": 2,
+          "family": 1
+        },
+        "flagsSet": [
+          "teacher",
+          "mentor_others"
+        ],
+        "outcomeText": "看到台下年轻人像当年的自己一样眼睛里冒光，你觉得这份传承比升职加薪更有意义。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_midlife_romance_date",
+    "world": "mortal",
+    "title": "结婚纪念日的牛排馆",
+    "type": "婚恋",
+    "rarity": "common",
+    "ageRange": [
+      35,
+      60
+    ],
+    "weight": 9,
+    "tags": [
+      "romance"
+    ],
+    "flagsRequired": [
+      "married"
+    ],
+    "flagsForbidden": [
+      "divorced"
+    ],
+    "text": "结婚纪念日，你们难得把孩子交给老人，穿上正装去了家像模像样的西餐厅。灯光下，你发现对方笑起来还是当年的样子。",
+    "outcomeText": "你们聊起年轻时穷得只舍得点一份甜品的往事，相视一笑。烟火岁月把爱情熬成了亲情，但糖还在。",
+    "effects": {
+      "luck": 2,
+      "looks": 1,
+      "family": 1
+    },
+    "flagsSet": [
+      "family_warm"
+    ]
+  },
+  {
+    "id": "m_m_solo_living_rich",
+    "world": "mortal",
+    "title": "一个人的丰盈日子",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      40,
+      68
+    ],
+    "weight": 10,
+    "tags": [
+      "epiphany"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "insight": 4
+      }
+    },
+    "flagsForbidden": [
+      "married"
+    ],
+    "once": true,
+    "text": "身边的朋友都围着伴侣和孩子打转，你独自把家里养满了绿植，周末去听交响乐、逛博物馆、学做新菜。",
+    "outcomeText": "偶尔也有人替你惋惜“孤单”，但你心里很笃定：能把一个人的日子过成诗，本身就是一种了不起的能力。",
+    "effects": {
+      "insight": 3,
+      "luck": 1,
+      "constitution": 1
+    },
+    "flagsSet": [
+      "recluse",
+      "inner_peace"
+    ]
+  },
+  {
+    "id": "m_m_sibling_dispute",
+    "world": "mortal",
+    "title": "老宅翻新的分歧",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      38,
+      60
+    ],
+    "weight": 8,
+    "tags": [
+      "social"
+    ],
+    "once": true,
+    "text": "父母留下的老宅年久失修，兄弟姐妹聚在一起商量是卖掉分钱，还是凑钱翻新留个念想。饭桌上气氛有些微妙。",
+    "options": [
+      {
+        "label": "主动多出点钱，保住宅子",
+        "effects": {
+          "family": -1,
+          "luck": 2,
+          "insight": 2
+        },
+        "outcomeText": "你没有在钱上计较那几万块。逢年过节一大家子还能在老院子里坐齐，这份亲情值千金。",
+        "flagsSet": [
+          "family_warm"
+        ]
+      },
+      {
+        "label": "按份额公平处理，明算账",
+        "effects": {
+          "family": 2,
+          "intelligence": 1
+        },
+        "outcomeText": "白纸黑字把账算清楚，虽然少了几分热络，但避免了日后扯皮的麻烦。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_life_coach_read",
+    "world": "mortal",
+    "title": "床头的一本哲学书",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      40,
+      68
+    ],
+    "weight": 10,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "某个失眠的夜里，你没刷短视频，而是翻开一本买了多年没读完的书。作者关于苦难、自由与死亡的思考，像一道光照进来。",
+    "outcomeText": "你合上书本望向窗外的夜空，忽然原谅了很多过去耿耿于怀的人和事。",
+    "effects": {
+      "insight": 3,
+      "intelligence": 1
+    },
+    "flagsSet": [
+      "wisdom_bloom"
+    ]
+  },
+  {
+    "id": "m_m_mountaineering",
+    "world": "mortal",
+    "title": "雪山之巅的稀薄的空气",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      28,
+      58
+    ],
+    "weight": 5,
+    "tags": [
+      "survival",
+      "fortune"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 6,
+        "family": 3
+      }
+    },
+    "once": true,
+    "text": "你跟随专业登山队挑战一座五千米级的雪山。雪线之上狂风呼啸，每一步都要大口喘着粗气，风景却壮美得让人想哭。",
+    "options": [
+      {
+        "label": "登顶成功再下撤",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "当你站在山顶云海之上插下队旗时，一生的豪迈与渺小同时涌上心头。",
+            "effects": {
+              "insight": 3,
+              "constitution": 1,
+              "looks": 1
+            },
+            "flagsSet": [
+              "mountain_climber"
+            ]
+          },
+          {
+            "weight": 25,
+            "text": "下山途中突发小雪崩，你踩空滑落冰坡，幸亏绳索死死拉住了你，队友把你拖了上来，只是扭伤了腰。",
+            "effects": {
+              "constitution": -3
+            },
+            "deathChance": 0.12
+          }
+        ]
+      },
+      {
+        "label": "在营地欣赏风景，不拿命冒险",
+        "effects": {
+          "insight": 2,
+          "constitution": 1
+        },
+        "outcomeText": "你捧着保温杯喝热茶看日照金山。知道止步，也是一种智慧。"
+      }
+    ]
+  },
+  {
+    "id": "m_m_cooking_feast",
+    "world": "mortal",
+    "title": "周末的一桌家宴",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      30,
+      68
+    ],
+    "weight": 12,
+    "tags": [
+      "social"
+    ],
+    "text": "你系上围裙在厨房里忙活了整整一下午，红烧肉炖得软糯发亮，清蒸鱼淋上了滚烫的热油。朋友们带着好酒如约而至。",
+    "outcomeText": "杯盘狼藉的餐桌旁，大家聊到深夜不愿散去。人间最抚凡人心的，从来就是这一桌热气腾腾。",
+    "effects": {
+      "constitution": 1,
+      "luck": 2,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_m_invest_steady",
+    "world": "mortal",
+    "title": "时间的复利",
+    "type": "事业",
+    "rarity": "common",
+    "ageRange": [
+      30,
+      60
+    ],
+    "weight": 10,
+    "tags": [
+      "wealth"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 4,
+        "intelligence": 4
+      }
+    },
+    "once": true,
+    "text": "你坚持多年做稳健的指数定投与资产配置，不追妖股不碰杠杆。翻开账户时发现，那些年忍住没乱花的钱已经悄悄滚成了一笔可观的数字。",
+    "outcomeText": "慢就是快。你开始有了“随时可以对不喜欢的工作说不”的底气。",
+    "effects": {
+      "family": 4,
+      "insight": 1
+    },
+    "flagsSet": [
+      "financial_free"
+    ]
+  },
+  {
+    "id": "m_m_betrayal_partner",
+    "world": "mortal",
+    "title": "信任的裂缝",
+    "type": "意外",
+    "rarity": "rare",
+    "ageRange": [
+      28,
+      58
+    ],
+    "weight": 6,
+    "tags": [
+      "survival",
+      "social"
+    ],
+    "once": true,
+    "text": "你无意中发现合作多年的老搭档在账目上做了手脚，挪走了一笔属于公司的资金，还伪造了发票。",
+    "options": [
+      {
+        "label": "保留证据，果断走法律程序",
+        "effects": {
+          "family": 1,
+          "intelligence": 2,
+          "luck": -1,
+          "insight": 1
+        },
+        "outcomeText": "官司打了半年，钱追回来一部分，朋友是做不成了。你虽然赢了道理，却也看清了人性的幽微。"
+      },
+      {
+        "label": "给对方一次机会私下退赔",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "对方补齐了钱款但撤出了股份。此后你们再无交集，你也立下了绝不把账目假手于人的规矩。",
+            "effects": {
+              "family": -1,
+              "intelligence": 2
+            }
+          },
+          {
+            "weight": 45,
+            "text": "对方假意悔改，转头转移了剩余资产跑路，让你承担了更大的亏空。",
+            "effects": {
+              "family": -3
+            },
+            "flagsSet": [
+              "bankrupt"
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_e_retirement_ceremony",
+    "world": "mortal",
+    "title": "光荣退休",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      60,
+      65
+    ],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "flagsRequired": [
+      "career_started"
+    ],
+    "text": "单位人事部把一本红彤彤的退休证递到你手里，同事们凑钱送了你一块写着“光荣退休”的小奖牌，饭菜香里夹杂着声声祝福。",
+    "outcomeText": "走出大门时回头望了一眼奋斗了半辈子的办公楼，你长舒一口气：往后的日子，终于完全属于自己了。",
+    "effects": {
+      "constitution": 2,
+      "insight": 1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "retired"
+    ]
+  },
+  {
+    "id": "m_e_retired_self_made",
+    "world": "mortal",
+    "title": "卸下担子的这一天",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      60,
+      66
+    ],
+    "weight": 12,
+    "once": true,
+    "text": "忙了大半辈子的生计，终于在花甲之年慢了下来。你把铺子/摊子交给孩子或者盘了出去，拎着一个保温杯去公园散步。",
+    "outcomeText": "不用看表催命的日子，连树影晃动的速度都变得好看起来。",
+    "effects": {
+      "constitution": 2,
+      "insight": 1
+    }
+  },
+  {
+    "id": "m_e_grandkids",
+    "world": "mortal",
+    "title": "小家伙喊你爷爷奶奶",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      55,
+      75
+    ],
+    "weight": 12,
+    "tags": [
+      "social"
+    ],
+    "flagsRequired": [
+      "children"
+    ],
+    "flagsForbidden": [
+      "divorced_grand"
+    ],
+    "once": true,
+    "text": "子女把刚学会走路的小娃娃带到你跟前。小家伙摇摇晃晃扑进你怀里，奶声奶气地喊了一声，你的心瞬间化成了一汪春水。",
+    "outcomeText": "你翻出压箱底的零食和玩具，每天最盼望的就是听见楼道里那串细碎的小脚步声。",
+    "effects": {
+      "luck": 2,
+      "constitution": 1
+    },
+    "flagsSet": [
+      "grandparent"
+    ]
+  },
+  {
+    "id": "m_e_grandkids_tired",
+    "world": "mortal",
+    "title": "带孙辈的甜蜜负担",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      56,
+      72
+    ],
+    "weight": 9,
+    "tags": [
+      "survival"
+    ],
+    "flagsRequired": [
+      "grandparent"
+    ],
+    "text": "小孙子精力旺盛得像只永动机，追着他跑了一下午，你的老腰都快直不起来了。儿媳/女儿下班回来心疼地接过孩子，你嘴上说着不累，心里却甜滋滋的。",
+    "effects": {
+      "constitution": -1,
+      "luck": 2
+    },
+    "outcomeText": "累归累，但家里有了孩子的吵闹声，日子就有了热气。"
+  },
+  {
+    "id": "m_e_senior_university",
+    "world": "mortal",
+    "title": "老年大学的插班生",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      60,
+      80
+    ],
+    "weight": 11,
+    "tags": [
+      "study"
+    ],
+    "once": true,
+    "text": "你报名了社区老年大学的书法班和智能手机班。课堂上坐满了头发花白却眼神认真的老同学，大家用老花镜和平板电脑做笔记。",
+    "outcomeText": "结业展上你的行书作品《晚晴》挂在了第一排。你还学会了用视频软件剪片子，把自己的旅行做成了短片。",
+    "effects": {
+      "intelligence": 2,
+      "insight": 2,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_e_square_dance",
+    "world": "mortal",
+    "title": "傍晚广场上的旋律",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      58,
+      85
+    ],
+    "weight": 10,
+    "tags": [
+      "social",
+      "survival"
+    ],
+    "text": "小区空地上响起了熟悉的乐曲，领队大姐热情地拉你入队。一开始你手脚不协调，后来舞步越跳越轻快。",
+    "outcomeText": "每天傍晚和老伙计们跳上一小时，回家洗个热水澡，睡眠质量竟然出奇地好。",
+    "effects": {
+      "constitution": 2,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_e_golden_wedding",
+    "world": "mortal",
+    "title": "金婚纪念照",
+    "type": "婚恋",
+    "rarity": "epic",
+    "ageRange": [
+      72,
+      90
+    ],
+    "weight": 25,
+    "once": true,
+    "keyEvent": true,
+    "flagsRequired": [
+      "married"
+    ],
+    "flagsForbidden": [
+      "divorced"
+    ],
+    "text": "儿孙们瞒着你和老伴，订了一家老照相馆给你们补拍金婚纪念照。老伴穿上压箱底的红色唐装，悄悄在镜子前抿了抿头发。",
+    "outcomeText": "摄影师喊“靠近一点”的时候，你们布满皱纹的手自然而然地牵在了一起。五十年风雨，都写在这一张照片里了。",
+    "effects": {
+      "luck": 3,
+      "insight": 2
+    },
+    "flagsSet": [
+      "golden_marriage",
+      "family_warm"
+    ]
+  },
+  {
+    "id": "m_e_old_friends_depart",
+    "world": "mortal",
+    "title": "通讯录里灰色的名字",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      68,
+      92
+    ],
+    "weight": 10,
+    "tags": [
+      "epiphany"
+    ],
+    "once": true,
+    "text": "整理通讯录时，你发现有几个老同事、老朋友的名字已经很久没亮起来过了。托人一打听，才知道有的搬去了远方，有的已经先走了一步。",
+    "outcomeText": "你在那个午后沉默了很久，然后给剩下的几位老伙计逐个拨去电话：“没啥事，就是想听听你的声音。”",
+    "effects": {
+      "insight": 3,
+      "constitution": -1
+    }
+  },
+  {
+    "id": "m_e_memoir_writing",
+    "world": "mortal",
+    "title": "灯下写回忆录",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      68,
+      95
+    ],
+    "weight": 8,
+    "tags": [
+      "study",
+      "epiphany"
+    ],
+    "once": true,
+    "text": "你买了一本厚牛皮纸笔记本，决定把自己的一辈子写下来。写得很慢，有时候为了一个人的名字要想半宿，但每一笔都落得很重。",
+    "outcomeText": "写到最后一页时，你在结尾写下一句话：“我来过，爱过，也被人爱过，足矣。”",
+    "effects": {
+      "insight": 3,
+      "intelligence": 1
+    },
+    "flagsSet": [
+      "memoir_written"
+    ]
+  },
+  {
+    "id": "m_e_hometown_tree",
+    "world": "mortal",
+    "title": "亲手栽的桂花开了",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      70,
+      105
+    ],
+    "weight": 9,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "三十年前你在院子里随手栽下的一棵小树苗，如今已经高过了屋檐。秋风吹过，满树细碎的金黄花瓣落了一地，香气袭人。",
+    "outcomeText": "你捡了一把桂花收进小布袋里。岁月把种子变成了大树，也把青涩的你熬成了慈祥的模样。",
+    "effects": {
+      "insight": 2,
+      "constitution": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_e_donat_books",
+    "world": "mortal",
+    "title": "捐出满屋藏书",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [
+      65,
+      95
+    ],
+    "weight": 7,
+    "tags": [
+      "social"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "intelligence": 4
+      }
+    },
+    "once": true,
+    "text": "你看着家里堆到天花板的几千册书，和图书馆商量后，决定把珍藏的书籍分批捐给乡村学校和公益阅览室。",
+    "outcomeText": "几个月后，你收到一封歪歪扭扭的感谢信，是山区孩子集体写来的。你把信压在书桌玻璃板底下，每天都要看好几遍。",
+    "effects": {
+      "luck": 3,
+      "insight": 2
+    },
+    "flagsSet": [
+      "charity_soul",
+      "good_karma"
+    ]
+  },
+  {
+    "id": "m_e_seaside_move",
+    "world": "mortal",
+    "title": "搬到海边小城养老",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      62,
+      85
+    ],
+    "weight": 7,
+    "tags": [
+      "fortune"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 4
+      }
+    },
+    "once": true,
+    "text": "厌倦了城市冬天的雾霾和灰蒙蒙的天，你把市区的房子租出去，搬去了南方一座节奏很慢的海滨小城。",
+    "outcomeText": "推开窗就是带着咸味的风，傍晚去沙滩上走一圈，鞋底沾满细沙。你的哮喘和咳嗽都好了不少。",
+    "effects": {
+      "constitution": 3,
+      "insight": 1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "moved_2",
+      "seaside_life"
+    ]
+  },
+  {
+    "id": "m_e_wandering_old",
+    "world": "mortal",
+    "title": "银发背包客",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      60,
+      82
+    ],
+    "weight": 7,
+    "tags": [
+      "curiosity"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 5
+      }
+    },
+    "once": true,
+    "text": "你买了一张夕阳红专列的火车票，背起轻便的双肩包去看长城内外和江南烟雨。邻座年轻人惊叹你年纪这么大还一个人出来旅行。",
+    "outcomeText": "你笑着摆摆手说：“腿脚还能走，心就别先老。”一路山水让你整个人容光焕发。",
+    "effects": {
+      "insight": 3,
+      "constitution": 2,
+      "looks": 1
+    },
+    "flagsSet": [
+      "moved_3",
+      "wandering"
+    ]
+  },
+  {
+    "id": "m_e_heart_bypass",
+    "world": "mortal",
+    "title": "心脏支架大考验",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [
+      65,
+      92
+    ],
+    "weight": 8,
+    "tags": [
+      "illness"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 7
+      }
+    },
+    "text": "凌晨胸口一阵剧烈的闷痛把你疼醒，家人慌忙拨打急救电话。心电图提示急性心梗，医生快步走来让家属签手术同意书。",
+    "options": [
+      {
+        "label": "配合急救，把命交给医生",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "绿色通道直接推进导管室，支架顺利植入，堵塞的血管重新通开！你从鬼门关前稳稳走了回来。",
+            "effects": {
+              "constitution": 1,
+              "luck": 2,
+              "insight": 2
+            }
+          },
+          {
+            "weight": 25,
+            "text": "术中一度出现室颤，医生电击除颤数次才把你的心律拉回来。你住了一个月 ICU，劫后余生。",
+            "effects": {
+              "constitution": -2,
+              "luck": 1
+            },
+            "flagsSet": [
+              "chronic"
+            ],
+            "deathChance": 0.18
+          }
+        ],
+        "deathChance": 0.08
+      },
+      {
+        "label": "心口疼缓缓就好，不想折腾",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "硬扛了一夜，第二天虽然缓解，心脏却留下了不可逆的损伤，稍走快些就胸闷气短。",
+            "effects": {
+              "constitution": -4
+            },
+            "flagsSet": [
+              "chronic"
+            ]
+          },
+          {
+            "weight": 45,
+            "text": "凌晨三点，大面积心肌梗死再次发作，你在昏睡中再也没有醒来……",
+            "effects": {
+              "constitution": -10
+            },
+            "deathChance": 0.55
+          }
+        ],
+        "deathChance": 0.12
+      }
+    ]
+  },
+  {
+    "id": "m_e_fall_bone",
+    "world": "mortal",
+    "title": "浴室里的一次滑倒",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      70,
+      105
+    ],
+    "weight": 9,
+    "tags": [
+      "accident",
+      "illness"
+    ],
+    "text": "夜里起床去洗手间，地砖上残留的一点水渍让你脚下一滑，整个人重重摔在了地上。你想喊人，嗓子却像被堵住了。",
+    "options": [
+      {
+        "label": "冷静自救，摸到呼叫器/手机",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你咬牙挪到墙边按下了紧急呼叫铃，家人和救护车很快赶到，只是轻微骨裂，静养月余便恢复了。",
+            "effects": {
+              "constitution": -1,
+              "luck": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "髋部骨折让你在床上躺了大半年，虽然子女尽心伺候，但你的精气神一下子垮了下来。",
+            "effects": {
+              "constitution": -3
+            },
+            "flagsSet": [
+              "bedridden_risk"
+            ],
+            "deathChance": 0.08
+          }
+        ]
+      }
+    ],
+    "deathChance": 0.03
+  },
+  {
+    "id": "m_e_hundred_birthday",
+    "world": "mortal",
+    "title": "百岁寿宴",
+    "type": "家庭",
+    "rarity": "legendary",
+    "ageRange": [
+      100,
+      108
+    ],
+    "weight": 60,
+    "once": true,
+    "keyEvent": true,
+    "text": "今天是你的百岁寿辰！庭院里张灯结彩，子孙从五湖四海赶回来，最小的玄孙才刚刚学会叫“老祖宗”。五世同堂的笑声几乎掀翻屋顶。",
+    "outcomeText": "你戴着寿星帽，被众人簇拥着切下寿桃蛋糕。一百年的风风雨雨，都化作了此刻眼角慈祥的皱纹。",
+    "effects": {
+      "luck": 5,
+      "insight": 3,
+      "constitution": 1
+    },
+    "flagsSet": [
+      "centenarian",
+      "legendary_life",
+      "family_warm"
+    ]
+  },
+  {
+    "id": "m_e_mountain_sage_visit",
+    "world": "mortal",
+    "title": "深山里的采药老人",
+    "type": "机缘",
+    "rarity": "legendary",
+    "ageRange": [
+      68,
+      98
+    ],
+    "weight": 2,
+    "tags": [
+      "epiphany",
+      "curiosity"
+    ],
+    "once": true,
+    "conditions": {
+      "minAttrs": {
+        "insight": 6
+      }
+    },
+    "text": "你去山中古寺小住散心，一位须发皆白却步履如风的采药老人与你同桌喝茶。他看了你一眼，笑着说：“你这人，心里藏着不止一世的影子。”",
+    "options": [
+      {
+        "label": "虚心请教，听他讲山林四时之道",
+        "effects": {
+          "constitution": 3,
+          "insight": 3,
+          "luck": 2
+        },
+        "flagsSet": [
+          "mountain_sage",
+          "longevity_hint"
+        ],
+        "outcomeText": "老人教你一套吐纳调息的笨法子，嘱咐你“心不乱则气不散”。你照着练了半年，觉得精气神通畅了许多。"
+      },
+      {
+        "label": "笑一笑只当是句玩笑",
+        "effects": {
+          "insight": 1
+        },
+        "outcomeText": "下山后你回头看云雾缭绕的庙宇，那抹白胡子身影好像一下子就消失在竹林深处了。"
+      }
+    ]
+  },
+  {
+    "id": "m_e_teach_grandchild_chess",
+    "world": "mortal",
+    "title": "楚河汉界上的对手",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      98
+    ],
+    "weight": 10,
+    "tags": [
+      "study",
+      "social"
+    ],
+    "flagsRequired": [
+      "children"
+    ],
+    "text": "周末孙辈回来陪你下象棋。小家伙棋艺突飞猛进，学会了用“马后炮”算计你这个老棋王。你故意露出个破绽，让他高兴地蹦起来。",
+    "outcomeText": "让他赢了棋，可小家伙却转身从兜里掏出一颗草莓软糖塞给你：“爷爷你吃，这个最甜。”",
+    "effects": {
+      "intelligence": 1,
+      "insight": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_e_solo_garden",
+    "world": "mortal",
+    "title": "一亩小菜园的欢喜",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      60,
+      95
+    ],
+    "weight": 11,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "你在阳台泡沫箱或楼下小院里开垦了一块菜地，种上小番茄、青菜和葱蒜。每天清晨起来浇水捉虫，看着自己种的菜破土而出。",
+    "outcomeText": "自己种的小青菜清甜爽口，你摘了一篮子给左邻右舍分过去，收获了一片笑声。",
+    "effects": {
+      "constitution": 2,
+      "insight": 1
+    }
+  },
+  {
+    "id": "m_e_cataract_surgery",
+    "world": "mortal",
+    "title": "重新看清这个世界",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      72,
+      100
+    ],
+    "weight": 8,
+    "tags": [
+      "illness"
+    ],
+    "once": true,
+    "text": "这几年你看东西越来越模糊，像隔着一层毛玻璃。医生诊断是老年性白内障，安排做了个二十分钟的小手术。",
+    "outcomeText": "拆开纱布那一刻，病房窗户外的树叶脉络清晰可见。你眯着眼看了半天，忍不住感叹：“原来天这么蓝啊。”",
+    "effects": {
+      "constitution": 1,
+      "insight": 1
+    }
+  },
+  {
+    "id": "m_e_old_photo_album",
+    "world": "mortal",
+    "title": "相册里的旧时光",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      75,
+      108
+    ],
+    "weight": 10,
+    "tags": [
+      "memory"
+    ],
+    "text": "午后阳光正好，你戴上老花镜翻开发黄的老相册。黑白的、泛黄的、过塑的照片里，母亲还年轻，你穿着背带裤站在胡同口傻笑。",
+    "outcomeText": "你用手指轻轻摩挲过一张张面孔，那些以为早就忘记的名字，忽然一个一个全都回来了。",
+    "effects": {
+      "insight": 2,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_e_tea_with_neighborhood",
+    "world": "mortal",
+    "title": "巷子口的棋摊茶话会",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      62,
+      95
+    ],
+    "weight": 11,
+    "tags": [
+      "social"
+    ],
+    "text": "老小区的梧桐树下，几张小马扎围成一圈。老邻居们泡着浓茶争论国际局势和菜价，谁也没说服谁，笑声却传了半条街。",
+    "outcomeText": "在这种吵吵嚷嚷的热闹里，没人觉得自己是个没用的老头老太太。",
+    "effects": {
+      "constitution": 1,
+      "looks": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "an_box_flea_market",
+    "world": "mortal",
+    "title": "旧货市场的空盒",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      7,
+      70
+    ],
+    "weight": 10,
+    "once": true,
+    "anomalyTag": "box",
+    "unlockHint": "xiuxian",
+    "text": "你在旧货市场的角落蹲下来挑旧书，摊主忽然从破麻袋里摸出一个巴掌大的古铜盒。盒子样式说不上年代，锁扣早已锈蚀。摊主随口说：“喜欢就拿走，反正里面也是空的。”",
+    "options": [
+      {
+        "label": "接过盒子带回家",
+        "effects": {
+          "insight": 2
+        },
+        "flagsSet": [
+          "seen_box_glow",
+          "fate_clue_box"
+        ],
+        "outcomeText": "回到家你借着台灯又打开了一次。盒子里明明空无一物，但盒底内侧似乎映着一点极淡的、不属于灯泡的青色光晕。你揉了揉眼睛，再看时又什么都没有了。"
+      },
+      {
+        "label": "心里发毛，摇摇头走开",
+        "effects": {
+          "insight": 1
+        },
+        "flagsSet": [
+          "fate_clue_box"
+        ],
+        "outcomeText": "你走出很远，忍不住回头望了一眼。那个摊主正对着空盒子发呆，而巷子里的风吹得那张旧报纸哗啦啦响，像有人在很远处叹气。"
+      }
+    ]
+  },
+  {
+    "id": "an_box_dream_glow",
+    "world": "mortal",
+    "title": "梦里会发光的盒子",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      5,
+      85
+    ],
+    "weight": 10,
+    "once": true,
+    "anomalyTag": "box",
+    "unlockHint": "xiuxian",
+    "text": "昨夜你做了一个很长的梦。梦里四周一片浓雾，你走了很久很久，直到雾散开一条缝——地上端端正正放着一口方方正正的盒子，盒缝间透出温润的月光。",
+    "options": [
+      {
+        "label": "在梦里伸手去碰那条盒缝",
+        "effects": {
+          "insight": 3
+        },
+        "flagsSet": [
+          "dreamed_box",
+          "fate_clue_box"
+        ],
+        "outcomeText": "指尖还没碰到盒子，你就醒了。晨光已经洒满床头，枕头边的床单湿了一小块，而你右手食指上，残留着一丝若有若无的凉意。"
+      },
+      {
+        "label": "站在原地远远看着它发光",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "flagsSet": [
+          "dreamed_box"
+        ],
+        "outcomeText": "那团光很安静，不刺眼，像有人在盒子里替你留着一盏灯。醒来后你一整天心情都很平和，只是怎么也想不起自己为什么会做这个梦。"
+      }
+    ]
+  },
+  {
+    "id": "an_box_attic_carving",
+    "world": "mortal",
+    "title": "老柜夹层里的木纹",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      15,
+      80
+    ],
+    "weight": 7,
+    "once": true,
+    "anomalyTag": "box",
+    "unlockHint": "xiuxian",
+    "text": "大扫除时，你挪动家里那个用了几十年的老木柜。柜子背后的夹层里，卡着半块巴掌大的焦黑木板，上面刻着几道古怪的弧线，像云纹，又像某种星图的残角。",
+    "options": [
+      {
+        "label": "把木板收进抽屉最里层",
+        "effects": {
+          "insight": 2,
+          "luck": 1
+        },
+        "flagsSet": [
+          "box_wood_mark",
+          "fate_clue_box"
+        ],
+        "outcomeText": "你把木板和那道弧线描在纸上给老人看，老人皱着眉想了半天，只说了一句：“像是……放盒子的匣子底？”"
+      },
+      {
+        "label": "可能是老木匠随手刻的，扔了",
+        "effects": {
+          "family": 1
+        },
+        "flagsSet": [
+          "box_wood_mark"
+        ],
+        "outcomeText": "你把它扔进了垃圾袋。奇怪的是，晚上下楼倒垃圾时，你发现那个垃圾袋端端正正摆在原地，袋子最上面却干干净净，那块木板不见了。"
+      }
+    ]
+  },
+  {
+    "id": "an_coin_astrology",
+    "world": "mortal",
+    "title": "正面是朝代，背面是星图",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      6,
+      90
+    ],
+    "weight": 10,
+    "once": true,
+    "anomalyTag": "coin",
+    "unlockHint": "xiuxian",
+    "text": "你在公园长椅底下捡到一枚铜钱，边缘磨得很圆。你对着阳光翻过来一看：正面是个从未见过的古体字，背面没有年号，只有密密麻麻七个连成勺状的小点，像北斗，却比北斗多出一颗。",
+    "options": [
+      {
+        "label": "揣进兜里当护身符",
+        "effects": {
+          "luck": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "coin_starmap",
+          "fate_clue_coin"
+        ],
+        "outcomeText": "那天晚上你特意查了古钱币图谱，没有一个朝代铸过这样的钱。睡前你把它放在桌上，第二天早上却发现它端端正正摆回了你的枕头底下。"
+      },
+      {
+        "label": "交到失物招领处",
+        "effects": {
+          "looks": 1,
+          "insight": 1
+        },
+        "flagsSet": [
+          "coin_starmap"
+        ],
+        "outcomeText": "工作人员接过铜钱随手放进登记抽屉。三天后你去问有没有人认领，工作人员翻出登记本：“什么铜钱？这周没人交过这个啊。”"
+      }
+    ]
+  },
+  {
+    "id": "an_coin_vending_machine",
+    "world": "mortal",
+    "title": "自动贩卖机退出的怪钱",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      12,
+      80
+    ],
+    "weight": 8,
+    "once": true,
+    "anomalyTag": "coin",
+    "unlockHint": "xiuxian",
+    "text": "深夜你在自动贩卖机买水，硬币刚投进去就被“哐当”一声退了出来。你低头去捡，发现退币口里滚出来两枚——一枚是你投的硬币，另一枚则是冰凉的古铜钱。",
+    "options": [
+      {
+        "label": "把古铜钱留下来",
+        "effects": {
+          "luck": 3
+        },
+        "flagsSet": [
+          "coin_strange",
+          "fate_clue_coin"
+        ],
+        "outcomeText": "你转身对着贩卖机说了声“谢谢”。机器屏幕闪了一下，显示出一行乱码，随即恢复如常。"
+      },
+      {
+        "label": "有点诡异，放进捐献箱",
+        "effects": {
+          "insight": 2,
+          "luck": 1
+        },
+        "flagsSet": [
+          "coin_strange"
+        ],
+        "outcomeText": "你把铜钱塞进了旁边的爱心捐款箱。身后贩卖机忽然“叮”的一声轻响，掉出了一瓶你最常喝的饮料——你没有再按任何按钮。"
+      }
+    ]
+  },
+  {
+    "id": "an_coin_river_bottom",
+    "world": "mortal",
+    "title": "水底闪了一下光",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      8,
+      85
+    ],
+    "weight": 8,
+    "once": true,
+    "anomalyTag": "coin",
+    "unlockHint": "xiuxian",
+    "text": "你在江边/湖边散步，鞋底踢到一颗小石子，石子落水荡开一圈涟漪。就在涟漪散开的刹那，你看见清澈的水底有一枚铜钱翻了身，朝上的一面亮得像刚刚铸造出来。",
+    "options": [
+      {
+        "label": "记在心底，这一定不是幻觉",
+        "effects": {
+          "insight": 3
+        },
+        "flagsSet": [
+          "river_coin",
+          "fate_clue_coin"
+        ],
+        "outcomeText": "你趴在水边看了十分钟，水面再没有什么异样。后来每逢看到水面的光斑，你都会想起那一闪而过的圆光。"
+      },
+      {
+        "label": "告诉自己只是阳光折射",
+        "effects": {
+          "intelligence": 1
+        },
+        "flagsSet": [
+          "river_coin"
+        ],
+        "outcomeText": "你笑了下自己眼花，继续往前走。只是那天夜里，你耳边总回响着一声清脆的金属相击声，像两枚铜钱轻轻碰在了一起。"
+      }
+    ]
+  },
+  {
+    "id": "an_dream_unlearned_word",
+    "world": "mortal",
+    "title": "深夜有人念了一个陌生的字",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      10,
+      88
+    ],
+    "weight": 10,
+    "once": true,
+    "anomalyTag": "dream",
+    "text": "某个万籁俱寂的深夜，你睡得正沉，耳边忽然响起一个声音。不像隔着墙，就像贴着你的耳朵，轻轻念了一个你从没学过、甚至念不出音的字。",
+    "options": [
+      {
+        "label": "睁开眼坐起来，在黑暗里回想那个字",
+        "effects": {
+          "insight": 3,
+          "constitution": -1
+        },
+        "flagsSet": [
+          "heard_word",
+          "fate_clue_dream"
+        ],
+        "outcomeText": "房间里只有时钟滴答响。你试图在纸上描摹那个字的结构，笔尖落在纸上时却怎么也记不起它的笔画，只留下一个模糊的轮廓。"
+      },
+      {
+        "label": "翻个身继续睡，权当幻听",
+        "effects": {
+          "constitution": 1
+        },
+        "flagsSet": [
+          "heard_word"
+        ],
+        "outcomeText": "第二天你精神很好，甚至觉得耳聪目明。只是在某个毫无关联的瞬间，你差点脱口念出那个字。"
+      }
+    ]
+  },
+  {
+    "id": "an_dream_life_preview",
+    "world": "mortal",
+    "title": "旧梦里的另一条人生",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      12,
+      75
+    ],
+    "weight": 9,
+    "once": true,
+    "anomalyTag": "dream",
+    "unlockHint": "dream",
+    "text": "这几天你反复做着同一个梦。梦里你是另一个人，住在陌生的屋顶下，穿着从没见过的衣裳，喊着一个不属于你的父母的名字。梦里的一切清晰得可怕，连空气里的味道都能闻到。",
+    "options": [
+      {
+        "label": "在梦里努力记住每一个细节",
+        "effects": {
+          "insight": 3,
+          "intelligence": 1
+        },
+        "flagsSet": [
+          "another_life_dream",
+          "fate_clue_dream"
+        ],
+        "outcomeText": "梦醒后你抓起笔，在便签上写下梦里看到的街道名。上网一查，那座城市真实存在，那条街也在——只是你这辈子从未去过。"
+      },
+      {
+        "label": "越来越怕做梦，睡前开小夜灯",
+        "effects": {
+          "constitution": -1,
+          "luck": 1
+        },
+        "flagsSet": [
+          "another_life_dream"
+        ],
+        "outcomeText": "灯亮着的时候梦果然没再来。只是关掉台灯的一瞬，你好像听见很远的地方有人轻轻关上了一扇门。"
+      }
+    ]
+  },
+  {
+    "id": "an_dream_clock_pause",
+    "world": "mortal",
+    "title": "午睡醒来，时间停了一格",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      6,
+      80
+    ],
+    "weight": 7,
+    "once": true,
+    "anomalyTag": "dream",
+    "text": "你在沙发上打了个盹，迷迷糊糊做了个极长的梦，梦里走完了一辈子那么长。惊醒时你抓起手机看时间，却发现从闭眼到现在，分针连一格都没有往前走。",
+    "options": [
+      {
+        "label": "觉得荒诞，冲杯凉水洗脸",
+        "effects": {
+          "intelligence": 2,
+          "insight": 1
+        },
+        "flagsSet": [
+          "time_glitch",
+          "fate_clue_dream"
+        ],
+        "outcomeText": "凉水扑在脸上很清醒。你看了一眼墙上的挂钟，秒针“咔哒”一声跳了过去，一切如常。"
+      },
+      {
+        "label": "把梦里记得的事记在备忘录里",
+        "effects": {
+          "insight": 2,
+          "luck": 2
+        },
+        "flagsSet": [
+          "time_glitch",
+          "fate_clue_dream"
+        ],
+        "outcomeText": "你只记得梦里有一句反复响起的话：“别怕，这只是其中一次。”"
+      }
+    ]
+  },
+  {
+    "id": "an_mirror_half_second",
+    "world": "mortal",
+    "title": "镜子里慢了半秒的人",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      9,
+      90
+    ],
+    "weight": 10,
+    "once": true,
+    "anomalyTag": "mirror",
+    "text": "你在洗手间照镜子挤牙膏，忽然觉得哪里不对。你慢慢抬起手摸了摸脸，镜子里的人也确实抬手摸脸——只是你的手已经放下了，镜子里那只手慢了半秒才放下去。",
+    "options": [
+      {
+        "label": "对着镜子挥挥手，看它跟不跟",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "neutral",
+            "text": "你挥了三次手，镜子里的影像严丝合缝地跟着动。也许刚才真的太累了。你笑自己疑神疑鬼，可后背的汗毛却竖了很久。",
+            "effects": {
+              "insight": 2
+            }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "镜子里的人没有立刻挥手，而是对着你极轻地弯了一下嘴角——那个笑意，比你自己本来的表情温柔得多。下一秒，镜面恢复正常。",
+            "effects": {
+              "insight": 4,
+              "luck": 2
+            },
+            "flagsSet": [
+              "mirror_smile"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "关掉灯离开洗手间",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "flagsSet": [
+          "mirror_delayed"
+        ],
+        "outcomeText": "黑暗中关上门，你听见镜子那面传来极轻的一声“嗒”，像有人把指尖抵在了玻璃的另一侧。"
+      }
+    ],
+    "flagsSet": [
+      "fate_clue_mirror"
+    ]
+  },
+  {
+    "id": "an_mirror_frost_word",
+    "world": "mortal",
+    "title": "起雾镜面多出来的一笔",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      8,
+      80
+    ],
+    "weight": 8,
+    "once": true,
+    "anomalyTag": "mirror",
+    "text": "冬天洗完澡浴室里全是白雾，镜子上蒙着厚厚一层水汽。你在镜子上随手写了自己的名字，擦去雾气时却发现，你的名字旁边还有一个小小的、反过来的符号。",
+    "options": [
+      {
+        "label": "擦干镜子不去深究",
+        "effects": {
+          "constitution": 1,
+          "insight": 1
+        },
+        "flagsSet": [
+          "mirror_symbol",
+          "fate_clue_mirror"
+        ],
+        "outcomeText": "你用毛巾把镜子擦得锃亮。第二天清晨再看，镜子干净透亮，连一丝灰尘都没有。"
+      },
+      {
+        "label": "用手机拍下来放大看",
+        "effects": {
+          "intelligence": 1,
+          "insight": 2
+        },
+        "flagsSet": [
+          "mirror_symbol",
+          "fate_clue_mirror"
+        ],
+        "outcomeText": "照片拍得很清楚——除了你写的名字，旁边什么符号都没有。你盯着手机看了许久，后背一阵发凉。"
+      }
+    ]
+  },
+  {
+    "id": "an_door_stairwell_extra",
+    "world": "mortal",
+    "title": "楼梯转角多出来的一扇门",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      10,
+      85
+    ],
+    "weight": 8,
+    "once": true,
+    "anomalyTag": "door",
+    "text": "你在熟悉的楼道里上楼回家，爬到你住了多年的楼层时，却发现楼梯转角多出了一扇不该存在的旧木门。门虚掩着一条缝，门缝里没有灯光，只有一种不属于这个季节的风吹出来。",
+    "options": [
+      {
+        "label": "屏住呼吸，推开那扇门",
+        "effects": {
+          "insight": 4
+        },
+        "deathChance": 0.18,
+        "deathType": "anomaly",
+        "deathText": "你消失在门后那个没有回声的黄昏里，世上只留下一双停在门口的拖鞋。",
+        "flagsSet": [
+          "opened_anomaly_door",
+          "fate_unmoored"
+        ],
+        "outcomeText": "门后是一级向下的青石台阶，尽头隐约有月光。你在里面走了很久，重新推开门时，发现自己回到了自家熟悉的楼道里。墙上的电子钟只过去了三分钟，你的口袋里却多了一张皱巴巴的黄表纸。"
+      },
+      {
+        "label": "低头快步走回自己家",
+        "effects": {
+          "constitution": -1,
+          "insight": 2
+        },
+        "flagsSet": [
+          "saw_door_away",
+          "fate_clue_door"
+        ],
+        "outcomeText": "你反锁家门，把耳朵贴在门上听了很久。门外很安静，连楼道声控灯亮起又熄灭的声音都没有。"
+      }
+    ],
+    "flagsSet": [
+      "fate_clue_door"
+    ]
+  },
+  {
+    "id": "an_door_end_of_life_vision",
+    "world": "mortal",
+    "title": "濒死之际望见的那道门",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      50,
+      115
+    ],
+    "weight": 5,
+    "once": true,
+    "anomalyTag": "door",
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 4
+      }
+    },
+    "text": "大病/重伤让你一度陷入昏迷。在意识沉到最黑的地方之前，你看见前方立着一扇门。门后不是天堂，也不是地狱，而是另一段热气腾腾、正在徐徐展开的人生。",
+    "options": [
+      {
+        "label": "伸手推开那道门",
+        "deathChance": 0.85,
+        "deathType": "anomaly",
+        "deathText": "你死了，又好像只是被另一个世界借走了一段时间。",
+        "flagsSet": [
+          "fate_unmoored",
+          "crossed_threshold"
+        ],
+        "outcomeText": "门开了。"
+      },
+      {
+        "label": "最后回头看一眼病床边的灯光，转身醒来",
+        "effects": {
+          "constitution": 2,
+          "insight": 3,
+          "luck": 2
+        },
+        "deathChance": 0.1,
+        "deathType": "anomaly",
+        "deathText": "你的生命体征归零，但仪器上出现了一段不属于地球的波形。",
+        "flagsSet": [
+          "refused_door",
+          "second_wind_miracle"
+        ],
+        "outcomeText": "监护仪上刺耳的长鸣忽然断了，心跳曲线重新跳动起来！后来医生复盘病历，只说这是一个无法用常理解释的医学奇迹。"
+      }
+    ]
+  },
+  {
+    "id": "an_rain_disappear_box",
+    "world": "mortal",
+    "title": "雨夜里湿透的盒子",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      16,
+      90
+    ],
+    "weight": 3,
+    "once": true,
+    "anomalyTag": "box",
+    "text": "暴雨倾盆的深夜，你接到一个陌生号码的来电，对面没有人说话，只有潮水般的雨声。挂断后，你鬼使神差地下楼走到街角——积水里端端正正放着一口被淋透的古盒。",
+    "options": [
+      {
+        "label": "在雨里打开它",
+        "deathChance": 0.55,
+        "deathType": "anomaly",
+        "deathText": "你消失在雨夜里，只留下一个湿透的盒子。",
+        "flagsSet": [
+          "rain_box_opened",
+          "fate_unmoored",
+          "memory_wiped_echo"
+        ],
+        "outcomeText": "盒子里没有机关，只有一道比路灯亮百倍的月光。你伸手进去，指尖触到的是一只同样冰凉的手——像是你自己的手。雨停后，你站在原地，毫发无损，只是再也想不起过去的任何一件事情。",
+        "effects": {
+          "insight": 5
+        }
+      },
+      {
+        "label": "用伞柄把它推到一边，立刻回家",
+        "effects": {
+          "luck": -1,
+          "insight": 2
+        },
+        "flagsSet": [
+          "left_box_rain",
+          "fate_clue_box"
+        ],
+        "outcomeText": "你头也不回地跑回家。第二天清晨雨过天晴，邻居说昨晚街角监控突然坏了十分钟，地上干干净净，什么都没有。"
+      }
+    ]
+  },
+  {
+    "id": "an_heartbeat_wave",
+    "world": "mortal",
+    "title": "仪器上不属于地球的波形",
+    "type": "异常",
+    "rarity": "hidden",
+    "ageRange": [
+      20,
+      88
+    ],
+    "weight": 5,
+    "once": true,
+    "anomalyTag": "door",
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 3
+      }
+    },
+    "text": "你在医院做动态心电监测，盯着屏幕上跳动的绿色曲线。看着看着，那曲线的规律忽然变了，变成了一串整齐得可怕的脉冲节拍，像某种密码，又像遥远的深空在回话。",
+    "options": [
+      {
+        "label": "伸手拔掉电极片，关掉机器",
+        "deathChance": 0.42,
+        "deathType": "anomaly",
+        "deathText": "你的生命体征归零，但仪器上出现了一段不属于地球的波形。",
+        "flagsSet": [
+          "wave_signal",
+          "fate_unmoored"
+        ],
+        "outcomeText": "电流消失的瞬间，你觉得整个人轻飘飘地浮了起来。"
+      },
+      {
+        "label": "闭上眼睛，跟着那节拍深呼吸",
+        "effects": {
+          "constitution": 3,
+          "insight": 3
+        },
+        "flagsSet": [
+          "wave_synced",
+          "fate_clue_door"
+        ],
+        "outcomeText": "几分钟后节拍消失了，心电曲线恢复了正常跳动。你睁开眼，窗外的天空蓝得前所未有，仿佛刚被洗过一遍。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_bath_bubbles",
+    "world": "mortal",
+    "title": "洗澡盆里的泡泡",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      3
+    ],
+    "weight": 12,
+    "once": false,
+    "text": "你坐在小澡盆里，把香皂搓出的白泡泡抹得满头都是，对着水汽模糊的镜子咯咯直笑。",
+    "outcomeText": "裹着干浴巾被大人抱出来时，你暖烘烘地打了个奶香味的喷嚏。",
+    "effects": {
+      "constitution": 1
+    }
+  },
+  {
+    "id": "m_c_porridge_spill",
+    "world": "mortal",
+    "title": "打翻的那碗粥",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      3
+    ],
+    "weight": 11,
+    "once": false,
+    "text": "你自己抓着勺子学吃饭，结果手腕一抖，半勺热粥泼在了围兜和桌布上。",
+    "options": [
+      {
+        "label": "大人耐心教你一勺勺吃",
+        "effects": {
+          "intelligence": 1
+        },
+        "outcomeText": "虽然最后脸上沾了三粒米，但你终于学会了稳稳地把饭送进嘴里。"
+      },
+      {
+        "label": "乐得满手抓着吃",
+        "effects": {
+          "constitution": 1,
+          "insight": 1
+        },
+        "outcomeText": "吃得满脸都是，样子滑稽得让全家人笑出了声。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_bubble_gun",
+    "world": "mortal",
+    "title": "阳光下的泡泡机",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      5
+    ],
+    "weight": 11,
+    "once": false,
+    "text": "广场上有人吹起一大串五颜六色的肥皂泡，风一吹，漫天都是亮晶晶的小彩虹。你迈着小短腿追了过去。",
+    "outcomeText": "你伸手戳破一个又一个泡泡，笑声清脆得像风铃，跑了满头汗。",
+    "effects": {
+      "constitution": 1,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_c_peek_drawer",
+    "world": "mortal",
+    "title": "翻抽屉的小小探险家",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      5
+    ],
+    "weight": 10,
+    "once": false,
+    "text": "趁大人不注意，你把客厅抽屉拉开一条缝，把里面的旧电池、回形针和纽扣全掏出来摆成了一列火车。",
+    "options": [
+      {
+        "label": "被发现后挨了一顿训",
+        "effects": {
+          "intelligence": 1
+        },
+        "outcomeText": "你似懂非懂地点点头，心里却记住了哪些小玩意儿不能往嘴里塞。"
+      },
+      {
+        "label": "拉着大人一起玩火车",
+        "effects": {
+          "looks": 1,
+          "luck": 1
+        },
+        "outcomeText": "爸爸蹲下来陪你给“火车”配音，客厅地板成了你们的大铁路。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_umbrella_rain",
+    "world": "mortal",
+    "title": "雨靴踩水坑",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      5
+    ],
+    "weight": 10,
+    "once": false,
+    "text": "下完雨路面有一个亮晶晶的大水坑。你穿着黄色小雨靴，攒足力气“啪”地跳了进去，水花溅起半人高。",
+    "outcomeText": "裤脚全湿了，你笑得咯咯响。童年最简单的快乐，就是这么一洼雨水。",
+    "effects": {
+      "constitution": 1,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_c_hide_and_seek",
+    "world": "mortal",
+    "title": "捉迷藏躲进衣柜",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      6
+    ],
+    "weight": 11,
+    "once": false,
+    "text": "几个小朋友在家里玩捉迷藏，你钻进大人衣柜的衣服堆里，捂住嘴巴大气都不敢出，心里紧张又兴奋。",
+    "outcomeText": "听着外面翻箱倒柜找你的声音，你憋不住笑出了声，立刻暴露了自己。",
+    "effects": {
+      "looks": 1,
+      "intelligence": 1
+    }
+  },
+  {
+    "id": "m_c_doodle_wall",
+    "world": "mortal",
+    "title": "墙上的蜡笔画",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      5
+    ],
+    "weight": 10,
+    "once": false,
+    "text": "你觉得雪白的墙壁太单调，偷偷拿红色蜡笔在上面画了一个大大的太阳和一个火柴人。",
+    "outcomeText": "妈妈拿着抹布擦了半天只擦淡了一点。看着那个丑丑的红太阳，她最后竟没舍得把剩下的擦干净。",
+    "effects": {
+      "insight": 1,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_c_lullaby_sleep",
+    "world": "mortal",
+    "title": "摇篮曲里的好梦",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      4
+    ],
+    "weight": 12,
+    "once": false,
+    "text": "灯关掉了，你抱着自己的小被子有点怕黑。床边传来低低的哼唱声，温柔又安稳。",
+    "outcomeText": "你攥着那只熟悉的手沉沉睡去，一夜无梦到天亮。",
+    "effects": {
+      "constitution": 1,
+      "family": 1
+    }
+  },
+  {
+    "id": "m_c_broken_cup",
+    "world": "mortal",
+    "title": "摔碎的玻璃杯",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      5
+    ],
+    "weight": 9,
+    "once": false,
+    "text": "你想自己倒水喝，杯子太滑没拿稳，“啪嚓”一声碎了一地，大人闻声快步走了过来。",
+    "options": [
+      {
+        "label": "主动承认是自己弄的",
+        "effects": {
+          "insight": 1,
+          "looks": 1
+        },
+        "outcomeText": "妈妈先检查你有没有割伤手，然后夸你诚实，只提醒你下次要喊大人帮忙。"
+      },
+      {
+        "label": "指着旁边的小猫",
+        "effects": {
+          "luck": -1,
+          "intelligence": 1
+        },
+        "outcomeText": "家里根本就没养猫。谎言当场被拆穿，你红着脸被好好教育了一顿。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_kindergarten_lunch",
+    "world": "mortal",
+    "title": "幼儿园的红烧肉",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      6
+    ],
+    "weight": 10,
+    "once": false,
+    "text": "今天幼儿园午饭有软软糯糯的红烧肉。你把碗里的胡萝卜偷偷挑出来，只想吃肉。",
+    "options": [
+      {
+        "label": "挑食被阿姨温柔纠正",
+        "effects": {
+          "intelligence": 1,
+          "constitution": 1
+        },
+        "outcomeText": "阿姨哄着你把胡萝卜也吃完了：“多吃菜，才能长得高高壮壮。”"
+      },
+      {
+        "label": "把肉肉分给好朋友一半",
+        "effects": {
+          "looks": 2
+        },
+        "outcomeText": "好朋友把舍不得吃的水果糖回赠给你。你们吃得嘴角流油，成了铁杆饭友。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_kite_wind",
+    "world": "mortal",
+    "title": "放不起来的风筝",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      4,
+      7
+    ],
+    "weight": 10,
+    "once": false,
+    "text": "春游时爸爸给你买的风筝在草地上怎么跑都飞不起来，线轴还缠成了一团乱麻。",
+    "outcomeText": "在爸爸帮忙理顺风向和线团后，风筝终于摇摇晃晃地飞上了天。你仰着头跑得满头是汗，心里亮堂堂的。",
+    "effects": {
+      "constitution": 2,
+      "family": 1
+    }
+  },
+  {
+    "id": "m_c_vaccine_cry",
+    "world": "mortal",
+    "title": "卫生服务中心的针头",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      6
+    ],
+    "weight": 9,
+    "tags": [
+      "survival"
+    ],
+    "once": false,
+    "text": "又到了打预防针的日子。候诊室里此起彼伏的哭声让你心里发毛，还没进门就想往后缩。",
+    "options": [
+      {
+        "label": "咬牙闭眼挺过去",
+        "effects": {
+          "constitution": 2,
+          "insight": 1
+        },
+        "outcomeText": "针扎进去只疼了一秒钟！你强忍着没掉下眼泪，护士阿姨奖励了你一枚卡通贴纸。"
+      },
+      {
+        "label": "哇哇大哭不肯伸手",
+        "effects": {
+          "constitution": 1,
+          "looks": -1
+        },
+        "outcomeText": "最后还是两个护士合力才打完这一针。你哭得上气不接下气，直到吃上一根雪糕才止住。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_mud_snowman",
+    "world": "mortal",
+    "title": "第一场雪捏的小雪人",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      7
+    ],
+    "weight": 9,
+    "once": false,
+    "text": "早晨推开门，外面白茫茫一片！你戴着毛线手套冲下楼，和院里的小朋友一起堆了一个胡萝卜鼻子的小雪人。",
+    "outcomeText": "小手套湿了冻得通红也不在乎。回家的路上你舔着雪花，觉得冬天真好玩。",
+    "effects": {
+      "constitution": 2,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_c_toy_sharing",
+    "world": "mortal",
+    "title": "心爱的玩具被抢走了",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      6
+    ],
+    "weight": 9,
+    "tags": [
+      "social"
+    ],
+    "once": false,
+    "text": "你正玩得入迷的小汽车被一个比你还高半个头的小男孩一把抢走了。",
+    "options": [
+      {
+        "label": "大声制止并找老师评理",
+        "effects": {
+          "intelligence": 1,
+          "looks": 1
+        },
+        "outcomeText": "老师批评了抢玩具的孩子，把小车还给了你，还夸你敢维护自己的东西。"
+      },
+      {
+        "label": "提出和他交换玩具玩",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "outcomeText": "你指着他的遥控飞机说“我们换着玩吧”。最后你们居然合伙玩了一下午。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_moon_cakes",
+    "world": "mortal",
+    "title": "中秋掰月饼",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      7
+    ],
+    "weight": 9,
+    "once": false,
+    "text": "中秋夜，院子里摆着小桌子。你把一块圆圆的月饼掰成几瓣，学着大人的样子分给在座的每一个人。",
+    "outcomeText": "豆沙馅甜丝丝的，天上的月亮圆溜溜的。你觉得一家人坐在一起真暖和。",
+    "effects": {
+      "family": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_c_balance_bike",
+    "world": "mortal",
+    "title": "学骑自行车",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      4,
+      8
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "survival"
+    ],
+    "text": "辅助轮卸掉后，自行车像一匹不听话的小野马。父亲在后座扶着车座喊：“眼睛看前面，别怕！”",
+    "options": [
+      {
+        "label": "使劲蹬踏板往前冲",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "骑出十几米你回头一看，父亲还在原地朝你挥手！你居然自己学会了骑车，兴奋得大喊大叫。",
+            "effects": {
+              "constitution": 2,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "龙头一歪连人带车摔进了绿化带里，膝盖擦破点皮，你爬起来扶起车接着练。",
+            "effects": {
+              "constitution": 1,
+              "insight": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "有点怕，先在小区里慢慢推",
+        "effects": {
+          "constitution": 1,
+          "intelligence": 1
+        },
+        "outcomeText": "你推着车走了十圈找到平衡感，然后再跨上去时，心里一点也不慌了。"
+      }
+    ]
+  },
+  {
+    "id": "m_c_voice_read_aloud",
+    "world": "mortal",
+    "title": "睡前大声读绘本",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      3,
+      6
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "text": "你捧着花花绿绿的绘本，指着上面的字磕磕绊绊地往外念，有些字还不认识，就用拼音去猜。",
+    "outcomeText": "妈妈夸你念得比昨天流利多了。书本里的故事世界，向你打开了一扇小窗。",
+    "effects": {
+      "intelligence": 2
+    }
+  },
+  {
+    "id": "m_y17_bridge_exam",
+    "world": "mortal",
+    "title": "高三倒计时牌",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      18
+    ],
+    "weight": 16,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "text": "教室黑板右上角的倒计时牌撕到了“三百天”。晚自习的教室里只有翻书声和笔尖划过纸张的沙沙声。",
+    "options": [
+      {
+        "label": "制定严密复习计划刷真题",
+        "effects": {
+          "intelligence": 2,
+          "constitution": -1
+        },
+        "flagsSet": [
+          "good_student"
+        ],
+        "outcomeText": "你把错题本整理得密密麻麻，排名表上自己的名字往前挪了几十位。"
+      },
+      {
+        "label": "课间去操场透口气再学",
+        "effects": {
+          "constitution": 2,
+          "intelligence": 1
+        },
+        "outcomeText": "晚霞把跑道染得通红，和同学打了场球大汗淋漓，回来背书效率反而高了。"
+      }
+    ]
+  },
+  {
+    "id": "m_y17_bridge_friend",
+    "world": "mortal",
+    "title": "十七岁的兄弟/姐妹",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      19
+    ],
+    "weight": 12,
+    "once": false,
+    "tags": [
+      "social"
+    ],
+    "text": "下晚自习的路上，最好的朋友买了两根烤肠，递给你一根。你们踩着影子聊未来想去哪座城市、想过什么样的生活。",
+    "outcomeText": "路灯把影子拉得很长很长，少年人的友情干净得像头顶的月亮。",
+    "effects": {
+      "looks": 1,
+      "luck": 2
+    }
+  },
+  {
+    "id": "m_y17_mock_exam",
+    "world": "mortal",
+    "title": "全市第一次模拟考",
+    "type": "校园",
+    "rarity": "common",
+    "ageRange": [
+      17,
+      18
+    ],
+    "weight": 12,
+    "once": true,
+    "tags": [
+      "study"
+    ],
+    "text": "学校组织的全市统考一模成绩贴在了教学楼大厅。红榜前挤满了踮脚找名字的同学。",
+    "options": [
+      {
+        "label": "挤进人群看自己的排名",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "你的一模成绩相当不错，连班主任都笑着拍你肩膀说：“稳住，重点大学有戏！”",
+            "effects": {
+              "intelligence": 2,
+              "luck": 1
+            }
+          },
+          {
+            "weight": 50,
+            "text": "排名比预想的低了一大截。你站在红榜前发呆，回家后在台灯下写了一份详细的查漏清单。",
+            "effects": {
+              "intelligence": 1,
+              "insight": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_u_morning_commute",
+    "world": "mortal",
+    "title": "早高峰的地铁车厢",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      65
+    ],
+    "weight": 8,
+    "once": false,
+    "text": "早高峰的地铁像沙丁鱼罐头一样挤。你被人群裹挟着往前挪，耳机里放着熟悉的歌，看着车窗玻璃上自己的倒影。",
+    "options": [
+      {
+        "label": "利用碎片时间听一节知识课",
+        "effects": {
+          "intelligence": 1,
+          "insight": 1
+        },
+        "outcomeText": "别人刷短视频的二十分钟，你硬是听完了一个章节的商业/人文课程。"
+      },
+      {
+        "label": "闭目养神保存体力",
+        "effects": {
+          "constitution": 1
+        },
+        "outcomeText": "到站被人流推醒，虽然挤得后背发热，但精神头补回来一点。"
+      }
+    ]
+  },
+  {
+    "id": "m_u_weekend_hike",
+    "world": "mortal",
+    "title": "近郊山野吸氧",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      75
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "survival"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "连续忙了一阵子后，你终于在一个周末关掉手机，去近郊的山里走了十几公里绿道。",
+    "outcomeText": "山里的空气清甜，树叶间漏下的光斑落了一路。下山时腿有点酸，但心里的浊气全排空了。",
+    "effects": {
+      "constitution": 2,
+      "insight": 1,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_u_old_cinema",
+    "world": "mortal",
+    "title": "看了一场午夜老电影",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      80
+    ],
+    "weight": 7,
+    "once": false,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "影院重映了一部你年轻时只看了一半的老电影。坐在黑暗的影厅里，熟悉的配乐响起时，你忽然湿了眼眶。",
+    "outcomeText": "灯亮起散场，你随着人流慢慢往外走，感觉心里某块被生活磨硬的地方又软了一点。",
+    "effects": {
+      "insight": 2,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_u_lucky_commute_goodnews",
+    "world": "mortal",
+    "title": "转角遇到的小惊喜",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      15,
+      85
+    ],
+    "weight": 6,
+    "once": false,
+    "tags": [
+      "fortune",
+      "curiosity"
+    ],
+    "text": "你在街角新开的小店抽奖/扫码参加活动，本没抱什么希望，店员却笑着恭喜你说中了个不大不小的奖。",
+    "outcomeText": "东西不算贵，可能只是免单的一餐饭或一套小摆件，但那种被好运气砸中的感觉让你开心了一整天。",
+    "effects": {
+      "luck": 2,
+      "family": 1
+    }
+  },
+  {
+    "id": "m_crisis_chain_2",
+    "world": "mortal",
+    "title": "病魔再次叩门",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [
+      22,
+      85
+    ],
+    "weight": 1.8,
+    "tags": [
+      "illness"
+    ],
+    "flagsRequired": [
+      "crisis_1"
+    ],
+    "flagsForbidden": [
+      "crisis_2"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "你以为熬过一次生死劫就从此太平了，没料到两年后旧疾复发/并发症再次袭来，而且这次来势比上次更凶。你又被送进了抢救室。",
+    "options": [
+      {
+        "label": "积极治疗，无论如何要活下去",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "换了新的治疗方案，熬过十几天的危险期，指标终于一点点恢复正常。你已经学会了如何与病痛共处。",
+            "effects": {
+              "constitution": 1,
+              "insight": 2,
+              "luck": 2
+            },
+            "flagsSet": [
+              "crisis_2"
+            ]
+          },
+          {
+            "weight": 28,
+            "text": "这次虽然保住了性命，但身体元气大伤，需要长期服药调养。",
+            "effects": {
+              "constitution": -2,
+              "insight": 2
+            },
+            "flagsSet": [
+              "crisis_2",
+              "chronic"
+            ],
+            "deathChance": 0.12
+          }
+        ],
+        "deathChance": 0.1
+      },
+      {
+        "label": "身心俱疲，想放弃治疗",
+        "outcomes": [
+          {
+            "weight": 45,
+            "text": "看着家人在病床前红肿的眼睛，你最终还是舍不得走，答应医生再试一次方案。奇迹般地挺了过来。",
+            "effects": {
+              "insight": 2
+            },
+            "flagsSet": [
+              "crisis_2"
+            ]
+          },
+          {
+            "weight": 55,
+            "text": "延误了最佳治疗时机，病情急剧恶化，最终没能抢救回来。",
+            "effects": {
+              "constitution": -5
+            },
+            "deathChance": 0.38
+          }
+        ],
+        "deathChance": 0.2
+      }
+    ],
+    "deathChance": 0.08
+  },
+  {
+    "id": "m_crisis_chain_3",
+    "world": "mortal",
+    "title": "第三次与死神擦肩",
+    "type": "健康",
+    "rarity": "epic",
+    "ageRange": [
+      25,
+      95
+    ],
+    "weight": 1.2,
+    "tags": [
+      "illness",
+      "accident"
+    ],
+    "flagsRequired": [
+      "crisis_2"
+    ],
+    "flagsForbidden": [
+      "crisis_3"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "命运似乎执意要考验你的韧性——一场突如其来的严重意外/急性器官衰竭，让你第三次站到了生死的边缘。医生都摇了摇头，让家属做好心理准备。",
+    "options": [
+      {
+        "label": "把能用的意志全部用上",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你在昏迷中梦见无数人来拽你，最后硬生生从死亡线上挣了回来！连主治医生都感慨你的生命力简直像野草一样顽强。",
+            "effects": {
+              "constitution": 2,
+              "luck": 3,
+              "insight": 2
+            },
+            "flagsSet": [
+              "crisis_3"
+            ]
+          },
+          {
+            "weight": 32,
+            "text": "在 ICU 里抢救了七天七夜，你终于恢复了自主呼吸，只是这次醒来后身体再也回不到从前。",
+            "effects": {
+              "constitution": -2,
+              "insight": 2
+            },
+            "flagsSet": [
+              "crisis_3"
+            ],
+            "deathChance": 0.2
+          }
+        ],
+        "deathChance": 0.16
+      }
+    ],
+    "deathChance": 0.14
+  },
+  {
+    "id": "m_crisis_first_acute",
+    "world": "mortal",
+    "title": "深夜急诊抢救室",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [
+      16,
+      70
+    ],
+    "weight": 0.8,
+    "tags": [
+      "illness"
+    ],
+    "flagsForbidden": [
+      "crisis_1"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "毫无征兆的急性脏器绞痛/高烧昏厥，你被救护车鸣笛着拉进了医院。医生下了病危通知书，你被推进了灯火通明的抢救室。",
+    "options": [
+      {
+        "label": "全力配合急救",
+        "outcomes": [
+          {
+            "weight": 76,
+            "tone": "good",
+            "text": "在医生全力施救下，你的生命体征终于平稳下来。推回病房看到亲人憔悴的脸，你第一次真切地觉得自己是从鬼门关被拉回来的。",
+            "effects": {
+              "constitution": 1,
+              "insight": 2
+            },
+            "flagsSet": [
+              "crisis_1"
+            ]
+          },
+          {
+            "weight": 24,
+            "text": "抢救持续了六个小时才稳住病情，但留下了需要长期调理的底子。",
+            "effects": {
+              "constitution": -2,
+              "insight": 1
+            },
+            "flagsSet": [
+              "crisis_1",
+              "chronic"
+            ],
+            "deathChance": 0.15
+          }
+        ],
+        "deathChance": 0.09
+      }
+    ],
+    "deathChance": 0.08
+  },
+  {
+    "id": "m_e_sunrise_taichi",
+    "world": "mortal",
+    "title": "清晨公园里的太极",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      112
+    ],
+    "weight": 10,
+    "once": false,
+    "tags": [
+      "survival"
+    ],
+    "text": "天刚蒙蒙亮，公园里鸟鸣清脆。你穿着宽松的练功服，跟着节拍慢慢推手、云手，一招一式不急不缓。",
+    "outcomeText": "一套拳打下来，手心微微发热，浑身气血畅通，连呼吸都绵长了许多。",
+    "effects": {
+      "constitution": 2,
+      "insight": 1
+    }
+  },
+  {
+    "id": "m_e_calligraphy_copy",
+    "world": "mortal",
+    "title": "墨香里的静气",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      112
+    ],
+    "weight": 10,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "text": "午后研一池浓墨，铺开毛边纸，你一笔一画临摹颜真卿的《多宝塔碑》。横平竖直间，浮躁的心慢慢沉了下来。",
+    "outcomeText": "写完最后一笔“静”字，你搁下笔自己端详了半天，颇有几分自得。",
+    "effects": {
+      "intelligence": 1,
+      "insight": 2
+    }
+  },
+  {
+    "id": "m_e_congee_breakfast",
+    "world": "mortal",
+    "title": "清晨的一碗小米粥",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      112
+    ],
+    "weight": 10,
+    "once": false,
+    "text": "砂锅熬了两个钟头的小米粥，米油厚厚的一层，配上一碟酱黄瓜和刚蒸好的小馒头。你坐在晨光里慢慢吃完了一整碗。",
+    "outcomeText": "胃里暖乎乎的，浑身都舒坦。人老了，肠胃舒坦就是天大的福气。",
+    "effects": {
+      "constitution": 2,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_e_birds_cage_walk",
+    "world": "mortal",
+    "title": "提着鸟笼遛弯的老友",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      110
+    ],
+    "weight": 10,
+    "once": false,
+    "tags": [
+      "social"
+    ],
+    "text": "巷口老槐树下，几位老邻居提着鸟笼遛弯，画眉鸟叫得清脆。你凑过去跟他们逗逗鸟、聊聊天，顺便买两根刚炸好的油条。",
+    "outcomeText": "家长里短、鸡毛蒜皮，聊了一上午谁也不觉得腻。",
+    "effects": {
+      "looks": 1,
+      "constitution": 1,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_e_pipa_erhu_park",
+    "world": "mortal",
+    "title": "凉亭里的二胡声",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      110
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "social",
+      "epiphany"
+    ],
+    "text": "公园凉亭里有个拉二胡的老票友，一曲《二泉映月》拉得如泣如诉。你坐在石凳上静静听完，给他鼓了最响的一阵掌。",
+    "outcomeText": "老票友抬头冲你笑了笑，接着换了一首欢快的《赛马》，把你也听得跟着节拍点起头来。",
+    "effects": {
+      "insight": 2,
+      "luck": 1
+    }
+  },
+  {
+    "id": "m_e_cat_in_sun",
+    "world": "mortal",
+    "title": "趴在膝盖上打盹的猫",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      112
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "你搬了把躺椅在院里晒太阳，不知谁家的橘猫翻过你家的矮墙，熟门熟路地跳上你的膝盖，打着呼噜蜷成一团。",
+    "outcomeText": "你不敢动，怕惊扰了它，就那么一动不动坐了半个下午。阳光暖洋洋地晒在背上，你也跟着眯了一觉。",
+    "effects": {
+      "insight": 2,
+      "constitution": 1
+    }
+  },
+  {
+    "id": "m_e_checkup_green",
+    "world": "mortal",
+    "title": "复查单上的绿灯",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      70,
+      112
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "illness"
+    ],
+    "text": "子女陪你去医院做季度例行体检，各项慢病指标都在正常范围内，连医生都说：“控制得很不错，继续保持啊。”",
+    "outcomeText": "走出医院大门，你觉得连台阶都比来时好走，顺手去老字号买了半斤爱吃的点心。",
+    "effects": {
+      "constitution": 2,
+      "luck": 2
+    }
+  },
+  {
+    "id": "m_e_old_vineyard_wine",
+    "world": "mortal",
+    "title": "自酿的一小坛梅子酒",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      108
+    ],
+    "weight": 8,
+    "once": false,
+    "text": "入夏时你学着自己泡了一小坛青梅酒。这天打开泥封尝了一小杯，酸酸甜甜，果香浓郁。",
+    "outcomeText": "你只倒了一小盅慢慢品，绝不多喝，剩下的装进小瓶里分给前来串门的老友。",
+    "effects": {
+      "luck": 2,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_e_kite_grandkids_park",
+    "world": "mortal",
+    "title": "带重孙辈逛公园",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [
+      72,
+      108
+    ],
+    "weight": 8,
+    "once": false,
+    "flagsRequired": [
+      "children"
+    ],
+    "text": "家里的晚辈搀着你去公园看菊花展，小辈推着婴儿车问你：“太爷爷/太奶奶，这个菊花像不像绣球？”",
+    "outcomeText": "你眯着眼笑着摸了摸小娃娃的头，岁月在这一刻温柔得没有一丝棱角。",
+    "effects": {
+      "insight": 2,
+      "luck": 2
+    }
+  },
+  {
+    "id": "m_e_quiet_afternoon_read",
+    "world": "mortal",
+    "title": "摇椅上的半卷闲书",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      80,
+      112
+    ],
+    "weight": 9,
+    "once": false,
+    "text": "你靠在阳台的摇椅里读一本旧诗集，阳光透过窗棂在书页上投下斑驳的影子。读着读着眼皮发沉，书滑落在腿上，你打了个惬意的盹。",
+    "outcomeText": "醒来时暮色四合，屋里很静，你觉得心里从未这样安宁过。",
+    "effects": {
+      "insight": 2,
+      "constitution": 1
+    }
+  },
+  {
+    "id": "m_e_hand_knit_scarf",
+    "world": "mortal",
+    "title": "毛线针起针",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      65,
+      108
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "text": "翻出一团没用完的羊绒线，你戴起老花镜，慢慢织了一条针脚有些不齐的围巾。",
+    "outcomeText": "天冷了拿出来围上，毛茸茸的暖意贴着脖子，心里也跟着暖了起来。",
+    "effects": {
+      "intelligence": 1,
+      "constitution": 1,
+      "looks": 1
+    }
+  },
+  {
+    "id": "m_y_kindred_spirit",
+    "world": "mortal",
+    "title": "灵魂同频的相遇",
+    "type": "婚恋",
+    "rarity": "common",
+    "ageRange": [
+      21,
+      36
+    ],
+    "weight": 22,
+    "once": false,
+    "tags": [
+      "romance",
+      "social"
+    ],
+    "flagsForbidden": [
+      "in_relationship",
+      "married"
+    ],
+    "text": "你在书店/徒步社群/朋友的婚礼上认识了一位新朋友。你们对很多看似平常的话题都有惊人一致的见解，聊起天来毫不费力。",
+    "options": [
+      {
+        "label": "约对方下周一起去看展/爬山",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "几次相处下来，你们自然而然地走近了。你们给对方发消息时，嘴角总是忍不住上扬。",
+            "effects": {
+              "luck": 2,
+              "looks": 1
+            },
+            "flagsSet": [
+              "in_relationship"
+            ]
+          },
+          {
+            "weight": 30,
+            "text": "很聊得来，但彼此都更想做好朋友。多了一位知己也是人生幸事。",
+            "effects": {
+              "looks": 1,
+              "luck": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "随缘相处，顺其自然",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "outcomeText": "你们保持着舒服的距离来往。有些缘分急不得，让时间去回答。"
+      }
+    ],
+    "maxTimes": 2
+  },
+  {
+    "id": "m_u_second_chapter_love",
+    "world": "mortal",
+    "title": "人生下半场的同行者",
+    "type": "婚恋",
+    "rarity": "common",
+    "ageRange": [
+      32,
+      52
+    ],
+    "weight": 20,
+    "once": false,
+    "tags": [
+      "romance",
+      "social"
+    ],
+    "flagsForbidden": [
+      "in_relationship",
+      "married"
+    ],
+    "text": "走过半生风雨，你比年轻时更清楚自己想要怎样的陪伴。在社区活动/兴趣班里，你遇见了一位同样经历过生活打磨、性情温和的人。",
+    "options": [
+      {
+        "label": "坦诚过往，认真试着相处",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你们没有年轻时的轰轰烈烈，却有着“懂你冷暖、知你悲欢”的默契。你们决定重新开始一段稳定的感情。",
+            "effects": {
+              "luck": 2,
+              "constitution": 1,
+              "insight": 1
+            },
+            "flagsSet": [
+              "in_relationship"
+            ]
+          },
+          {
+            "weight": 28,
+            "text": "相处几次后觉得还是各自生活更自在，彼此祝福后退回朋友位置。",
+            "effects": {
+              "insight": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "珍惜当下的独身自在",
+        "effects": {
+          "insight": 2,
+          "constitution": 1
+        },
+        "flagsSet": [
+          "recluse"
+        ],
+        "outcomeText": "你很喜欢现在的生活秩序，不愿轻易打破。独处不等于孤独。"
+      }
+    ],
+    "maxTimes": 2
+  },
+  {
+    "id": "m_u_midlife_propose",
+    "world": "mortal",
+    "title": "迟来的港湾",
+    "type": "婚恋",
+    "rarity": "rare",
+    "ageRange": [
+      36,
+      60
+    ],
+    "weight": 26,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "romance"
+    ],
+    "flagsRequired": [
+      "in_relationship"
+    ],
+    "flagsForbidden": [
+      "married"
+    ],
+    "text": "你们一起经历过几次生活的风浪，发现对方就是那个能在医院走廊陪你熬夜、在厨房陪你洗碗的人。你们决定组建家庭。",
+    "effects": {
+      "luck": 3,
+      "family": 1
+    },
+    "flagsSet": [
+      "family_warm"
+    ],
+    "outcomeText": "没有繁复的仪式，只是一顿两家人的家宴和一本红红的结婚证。往后的路，有人与你并肩走了。",
+    "options": [
+      {
+        "label": "坦诚告诉对方还没准备好，体面分开",
+        "effects": {
+          "insight": 2
+        },
+        "flagsRemove": [
+          "in_relationship"
+        ],
+        "flagsSet": [
+          "heartbroken_adult"
+        ],
+        "outcomeText": "你们认真谈了一整夜，承认彼此并不是非对方不可。分开的那天有些难过，但也松了口气。有些感情，止于此刻就是最好的结局。"
+      }
+    ]
+  }
+]

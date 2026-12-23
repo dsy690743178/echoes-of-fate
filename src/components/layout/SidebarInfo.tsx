@@ -6,14 +6,16 @@ import MoonlightBoxCard from '../box/MoonlightBoxCard';
 
 export default function SidebarInfo() {
   const meta = useGameStore((s) => s.meta);
+  const recentLives = useGameStore((s) => s.recentLives);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
   const applySeed = useGameStore((s) => s.applySeed);
   const showToast = useGameStore((s) => s.showToast);
 
-  const previewUnlocked = ACHIEVEMENTS.filter((a) => a.previewUnlocked).length;
+  const unlockedCount = meta.achievements.length;
   const totalAch = ACHIEVEMENTS.length;
   const dailySeed = getDailySeedCode();
   const todayLabel = getTodayKey().replace(/-/g, '.');
+  const lives = recentLives.length > 0 ? recentLives.slice(0, 2) : RECENT_LIVES_MOCK;
 
   return (
     <aside className="space-y-4">
@@ -53,7 +55,9 @@ export default function SidebarInfo() {
           ))}
         </div>
         <p className="mt-2.5 text-[11px] leading-relaxed text-slate-500">
-          每一世落幕皆可凝为因果，于来生换得非凡命格与星盒之秘。
+          {meta.livesLived && meta.livesLived > 0
+            ? `已历经 ${meta.livesLived} 世 · 因果不息，可唤醒隐藏天赋与仙途。`
+            : '每一世落幕皆可凝为因果，于来生换得非凡命格与星盒之秘。'}
         </p>
       </section>
 
@@ -72,13 +76,13 @@ export default function SidebarInfo() {
             <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">成就图鉴</h3>
           </div>
           <span className="font-mono text-xs text-gold-light">
-            {previewUnlocked} / {totalAch}
+            {unlockedCount} / {totalAch}
           </span>
         </div>
         <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
           <div
-            className="h-full rounded-full bg-gradient-to-r from-gold-dim to-gold-light"
-            style={{ width: `${(previewUnlocked / totalAch) * 100}%` }}
+            className="h-full rounded-full bg-gradient-to-r from-gold-dim to-gold-light transition-all duration-500"
+            style={{ width: `${Math.max(unlockedCount === 0 ? 0 : 6, (unlockedCount / totalAch) * 100)}%` }}
           />
         </div>
         <p className="mt-2 text-[11px] text-slate-400">图鉴深处，还藏着三枚未曾命名的星印。</p>
@@ -91,11 +95,11 @@ export default function SidebarInfo() {
             <History className="h-4 w-4 text-gold" />
             <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">最近人生</h3>
           </div>
-          <span className="text-[10px] text-slate-500">残卷示例</span>
+          <span className="text-[10px] text-slate-500">{recentLives.length > 0 ? '前尘实录' : '残卷示例'}</span>
         </div>
 
         <div className="mt-3 space-y-2.5">
-          {RECENT_LIVES_MOCK.map((life) => (
+          {lives.map((life) => (
             <div
               key={life.id}
               className={`rounded-xl border p-3 transition ${
@@ -113,7 +117,7 @@ export default function SidebarInfo() {
               <p className={`mt-1 text-[11px] font-medium ${life.anomaly ? 'text-purple-300' : 'text-gold-light'}`}>
                 {life.evaluation}
               </p>
-              <p className="mt-1 text-[11px] leading-relaxed text-slate-400">{life.ending}</p>
+              <p className="mt-1 line-clamp-2 text-[11px] leading-relaxed text-slate-400">{life.ending}</p>
               {life.anomaly && (
                 <span className="mt-1.5 inline-block rounded border border-purple-400/30 bg-purple-500/10 px-1.5 py-0.5 text-[10px] text-purple-200">
                   命途异常，因果未散
@@ -141,7 +145,7 @@ export default function SidebarInfo() {
               applySeed(dailySeed);
               showToast('今日命途签已落定，与千万人共此一天命起点', 'spirit');
             }}
-            className="flex items-center gap-1 rounded-lg border border-spirit/35 bg-spirit/15 px-2.5 py-1.5 text-xs text-spirit transition hover:bg-spirit/25"
+            className="flex items-center gap-1 rounded-lg border border-spirit/35 bg-spirit/15 px-2.5 py-1.5 text-xs text-spirit transition hover:bg-spirit/20"
           >
             <Sparkles className="h-3 w-3" />
             共赴

@@ -2,9 +2,9 @@ import type { AchievementDef, RecentLifeMock } from '../types';
 
 // 注意：所有成就名称与描述均为原创；previewUnlocked 仅用于 M1 视觉演示，M3 接入真实解锁逻辑。
 export const ACHIEVEMENTS: AchievementDef[] = [
-  { id: 'a_age_80', title: '岁月悠长', category: 'mortal', hint: '在一世人间走到耄耋之年。', previewUnlocked: true },
-  { id: 'a_top_school', title: '蟾宫折桂', category: 'mortal', hint: '少年笔下的锋芒，终被最高学府看见。', previewUnlocked: true },
-  { id: 'a_wealth', title: '堆金积玉', category: 'mortal', hint: '把世俗意义上的财富积攒到极致。', previewUnlocked: true },
+  { id: 'a_age_80', title: '岁月悠长', category: 'mortal', hint: '在一世人间走到耄耋之年。' },
+  { id: 'a_top_school', title: '蟾宫折桂', category: 'mortal', hint: '少年笔下的锋芒，终被最高学府看见。' },
+  { id: 'a_wealth', title: '堆金积玉', category: 'mortal', hint: '把世俗意义上的财富积攒到极致。' },
   { id: 'a_solitude', title: '空谷幽兰', category: 'mortal', hint: '不曾依附谁，独自把日子过成风景。' },
   { id: 'a_survive_three', title: '百炼不折', category: 'mortal', hint: '三次与死神擦肩，仍能从病榻上站起。' },
   { id: 'a_nomad', title: '四海为家', category: 'mortal', hint: '脚步不停，把异乡走成故乡。' },

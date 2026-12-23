@@ -17,8 +17,9 @@ const LOCKED_SLOTS: { numeral: string; motif: MotifKind }[] = [
 export default function MoonlightBoxModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const meta = useGameStore((s) => s.meta);
   const showToast = useGameStore((s) => s.showToast);
+  const startSimulation = useGameStore((s) => s.startSimulation);
 
-  const canOpenXiuxian = meta.causality >= BOX_REQUIRED_CAUSALITY && meta.reincarnationMarks >= BOX_REQUIRED_MARKS;
+  const canOpenXiuxian = meta.unlockedWorlds.includes('xiuxian');
 
   return (
     <Modal
@@ -79,7 +80,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
         >
           <div className="flex items-center justify-between">
             <span className="rounded-full border border-spirit/40 bg-spirit/15 px-2.5 py-0.5 text-[11px] font-medium text-spirit">
-              已点亮 · 第一卷
+              {canOpenXiuxian ? '仙缘已启 · 第一卷' : '已点亮 · 第一卷'}
             </span>
             <Sparkles className="h-4 w-4 text-gold-light" />
           </div>
@@ -119,19 +120,20 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
             </div>
             <button
               type="button"
-              onClick={() =>
-                showToast(
-                  canOpenXiuxian ? '仙缘已至，残卷微光为你而明' : '星位微光尚弱：需集满轮回印记与因果方可入卷',
-                  'spirit',
-                )
-              }
+              onClick={() => {
+                if (canOpenXiuxian) {
+                  startSimulation('xiuxian');
+                } else {
+                  showToast('完成凡尘人生凝练轮回印记与因果，即可推开仙途之门', 'spirit');
+                }
+              }}
               className={`mt-3 w-full rounded-xl py-2.5 text-xs font-semibold tracking-[0.2em] transition ${
                 canOpenXiuxian
                   ? 'btn-gold'
                   : 'border border-spirit/35 bg-spirit/10 text-spirit hover:bg-spirit/20'
               }`}
             >
-              凝神感应
+              {canOpenXiuxian ? '踏入仙途' : '凝神感应'}
             </button>
           </div>
         </motion.div>

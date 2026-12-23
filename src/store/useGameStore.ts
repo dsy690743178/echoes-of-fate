@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
-import type { AttributeKey, Attributes, MetaState, TalentDef } from '../types';
+import type { AttributeKey, Attributes, MetaState } from '../types';
 import {
   FREE_SINGLE_CAP,
   FREE_TOTAL,
@@ -9,11 +9,27 @@ import {
   sumAttributes,
 } from '../engine/attributes';
 import { createRng, randomSeedCode } from '../engine/rng';
-import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, TALENTS } from '../data/talents';
+import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, TALENT_MAP, TALENTS } from '../data/talents';
 import { playChime, playClick, playDraw } from '../utils/sound';
+import '../data/pools';
+import type { RecentLifeRecord, SimRunState, WorldId } from '../types';
+import { computeFinalAttributes } from '../engine/attributes';
+import {
+  autoStep,
+  continueSim,
+  createSimRun,
+  resolveActiveChoice,
+  simulateFullLife,
+} from '../engine/simEngine';
+import { computeLifeVerdict, type LifeVerdict } from '../engine/verdict';
+import { evaluateRunAchievements, evaluateTalentUnlocks } from '../engine/achievements';
 
 export type DrawMode = 'ten' | 'three';
 export type ModalKind = 'achievements' | 'talents' | 'box' | 'launch' | null;
+export type PageView = 'home' | 'sim' | 'summary';
+
+export const XIUXIAN_BOX_CAUSALITY = 120;
+export const XIUXIAN_BOX_MARKS = 3;
 
 interface GameStore {
   seed: string;
@@ -27,7 +43,30 @@ interface GameStore {
   meta: MetaState;
   activeModal: ModalKind;
   toast: { id: number; text: string; tone: 'gold' | 'spirit' | 'violet' } | null;
+  view: PageView;
+  sim: SimRunState | null;
+  recentLives: RecentLifeRecord[];
+  lastVerdict: LifeVerdict | null;
+  newlyAchievements: string[];
+  newlyTalents: string[];
+  worldJustUnlocked: WorldId | null;
+  lastRunStart: {
+    seed: string;
+    world: WorldId;
+    talentIds: string[];
+    startAttributes: Record<string, number>;
+    startAge?: number;
+    extraFlags?: string[];
+  } | null;
 
+  setView: (v: PageView) => void;
+  startSimulation: (world?: WorldId) => void;
+  replaySameSeed: () => void;
+  simChoose: (optionIndex: number) => void;
+  simContinue: () => void;
+  simAutoStep: () => void;
+  simFastForward: () => void;
+  settleCurrentLife: () => void;
   setActiveModal: (m: ModalKind) => void;
   showToast: (text: string, tone?: 'gold' | 'spirit' | 'violet') => void;
   toggleSound: () => void;
@@ -42,7 +81,7 @@ interface GameStore {
   clearTalents: () => void;
 }
 
-export const TALENT_MAP: Record<string, TalentDef> = Object.fromEntries(TALENTS.map((t) => [t.id, t]));
+export { TALENT_MAP };
 
 function rollTalentCards(seed: string, drawCount: number, count: number, unlockedHidden: string[]): string[] {
   const rand = createRng(`${seed}:talent:${drawCount}`);
@@ -96,9 +135,188 @@ export const useGameStore = create<GameStore>()(
         lockedWorldHints: ['xiuxian', 'yaoxiu', 'cyber', 'mystery', 'dream'],
         unlockedTalents: [],
         achievements: [],
+        totalDeaths: 0,
+        livesLived: 0,
+        clueFlags: [],
       },
       activeModal: null,
       toast: null,
+      view: 'home',
+      sim: null,
+      recentLives: [],
+      lastVerdict: null,
+      newlyAchievements: [],
+      newlyTalents: [],
+      worldJustUnlocked: null,
+      lastRunStart: null,
+
+      setView: (v) => set({ view: v }),
+
+      startSimulation: (world = 'mortal') => {
+        const s = get();
+        const chosen = s.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
+        const isXiuxian = world === 'xiuxian';
+        const targetWorld: WorldId = isXiuxian ? 'xiuxian' : 'mortal';
+        if (isXiuxian && !s.meta.unlockedWorlds.includes('xiuxian')) {
+          s.showToast('此世尚未照见', 'violet');
+          return;
+        }
+        if (!isXiuxian && chosen.length !== 3) {
+          s.showToast('请先择定三枚携带天赋，方可入凡', 'gold');
+          return;
+        }
+
+        let startAttributes: Record<string, number>;
+        let startAge = 0;
+        const extraFlags: string[] = [];
+
+        if (isXiuxian) {
+          startAge = 16;
+          const finalMortal = computeFinalAttributes(s.innate, s.bonus, chosen);
+          const rootRand = createRng(`${s.seed}:xiuxian:root`)();
+          const spiritRoot = rootRand < 0.25 ? 2 : rootRand < 0.75 ? 4 : rootRand < 0.95 ? 6 : 8;
+          const rootTier = spiritRoot <= 2 ? '凡灵根' : spiritRoot <= 4 ? '真灵根' : spiritRoot <= 6 ? '地灵根' : '天灵根';
+          startAttributes = {
+            spiritRoot,
+            comprehension: Math.max(2, Math.min(12, Math.round(2 + finalMortal.insight * 0.6))),
+            daoHeart: Math.max(2, Math.min(10, Math.round(3 + finalMortal.constitution * 0.4))),
+            serendipity: Math.max(2, Math.min(10, Math.round(2 + finalMortal.luck * 0.5))),
+            karma: 2,
+          };
+          extraFlags.push(`root_tier_${spiritTierCode(spiritRoot)}`);
+          extraFlags.push(`spirit_root_label_${rootTier}`);
+          extraFlags.push('unlocked_tiandao');
+        } else {
+          startAttributes = computeFinalAttributes(s.innate, s.bonus, chosen);
+        }
+
+        const startCfg = {
+          seed: isXiuxian ? `X_${s.seed}_${(s.meta.livesLived ?? 0) + 1}` : s.seed,
+          world: targetWorld,
+          talentIds: s.selectedTalents.length === 3 ? s.selectedTalents : ['t_eaves_wind', 't_glean_gold', 't_palm_callus'],
+          startAttributes,
+          startAge,
+          extraFlags,
+        };
+        const sim = createSimRun(startCfg);
+
+        set({
+          sim,
+          lastRunStart: startCfg,
+          view: 'sim',
+          activeModal: null,
+          lastVerdict: null,
+          newlyAchievements: [],
+          newlyTalents: [],
+          worldJustUnlocked: null,
+        });
+        playChime(s.soundEnabled);
+      },
+
+      replaySameSeed: () => {
+        const s = get();
+        if (!s.lastRunStart) return;
+        const sim = createSimRun(s.lastRunStart);
+        set({
+          sim,
+          view: 'sim',
+          lastVerdict: null,
+          newlyAchievements: [],
+          newlyTalents: [],
+          worldJustUnlocked: null,
+          activeModal: null,
+        });
+        playChime(s.soundEnabled);
+      },
+
+      simChoose: (optionIndex) => {
+        const { sim, soundEnabled } = get();
+        if (!sim) return;
+        const next = resolveActiveChoice(sim, optionIndex);
+        const rec = next.activeCard?.record;
+        if (rec?.died) playDraw(soundEnabled);
+        else playClick(soundEnabled);
+        set({ sim: next });
+      },
+
+      simContinue: () => {
+        const { sim, soundEnabled } = get();
+        if (!sim || !sim.alive) return;
+        if (sim.activeCard && !sim.activeCard.record) return;
+        const next = continueSim(sim);
+        playClick(soundEnabled);
+        set({ sim: next });
+      },
+
+      simAutoStep: () => {
+        const { sim } = get();
+        if (!sim || !sim.alive) return;
+        const next = autoStep(sim);
+        set({ sim: next });
+      },
+
+      simFastForward: () => {
+        const { sim } = get();
+        if (!sim || !sim.alive) return;
+        const next = simulateFullLife(sim, 4000);
+        set({ sim: next });
+      },
+
+      settleCurrentLife: () => {
+        const s = get();
+        const sim = s.sim;
+        if (!sim || s.lastVerdict) return;
+        const verdict = computeLifeVerdict(sim);
+        const prevMeta = s.meta;
+
+        const newCausality = prevMeta.causality + verdict.causalityGain;
+        const newMarks = prevMeta.reincarnationMarks + verdict.markGain;
+        const unlockXiuxian =
+          !prevMeta.unlockedWorlds.includes('xiuxian') &&
+          newCausality >= XIUXIAN_BOX_CAUSALITY &&
+          newMarks >= XIUXIAN_BOX_MARKS;
+
+        const updatedMeta: MetaState = {
+          ...prevMeta,
+          causality: newCausality,
+          reincarnationMarks: newMarks,
+          fragments: {
+            boxFragment: prevMeta.fragments.boxFragment + verdict.fragmentGains.boxFragment,
+            oldCoin: prevMeta.fragments.oldCoin + verdict.fragmentGains.oldCoin,
+            dreamEcho: prevMeta.fragments.dreamEcho + verdict.fragmentGains.dreamEcho,
+          },
+          totalDeaths: (prevMeta.totalDeaths ?? 0) + (sim.deathText ? 1 : 0),
+          livesLived: (prevMeta.livesLived ?? 0) + 1,
+          unlockedWorlds: unlockXiuxian ? [...prevMeta.unlockedWorlds, 'xiuxian'] : prevMeta.unlockedWorlds,
+          lockedWorldHints: unlockXiuxian ? prevMeta.lockedWorldHints.filter((w) => w !== 'xiuxian') : prevMeta.lockedWorldHints,
+          achievements: [...new Set([...prevMeta.achievements, ...evaluateRunAchievements(sim, prevMeta)])],
+        };
+        const newAchievements = updatedMeta.achievements.filter((id) => !prevMeta.achievements.includes(id));
+        const newTalents = evaluateTalentUnlocks(updatedMeta, sim);
+        updatedMeta.unlockedTalents = [...prevMeta.unlockedTalents, ...newTalents];
+
+        const recent: RecentLifeRecord = {
+          id: `${sim.seed}_${Date.now()}`,
+          title: verdict.title,
+          age: sim.age,
+          evaluation: verdict.evaluation,
+          ending: sim.deathText ?? verdict.epitaph.slice(0, 46),
+          tags: [sim.world === 'xiuxian' ? '修仙残卷' : '凡尘人间', ...(verdict.anomalyEnding ? ['命途异常，因果未散'] : [])],
+          anomaly: verdict.anomalyEnding,
+        };
+
+        set({
+          meta: updatedMeta,
+          recentLives: [recent, ...s.recentLives].slice(0, 8),
+          lastVerdict: verdict,
+          newlyAchievements: newAchievements,
+          newlyTalents: newTalents,
+          worldJustUnlocked: unlockXiuxian ? 'xiuxian' : null,
+          view: 'summary',
+          activeModal: null,
+        });
+        playChime(s.soundEnabled);
+      },
 
       setActiveModal: (m) => set({ activeModal: m }),
 
@@ -229,8 +447,37 @@ export const useGameStore = create<GameStore>()(
     }),
     {
       name: 'echoes-of-fate-storage-v1',
-      partialize: (state) => ({ meta: state.meta, soundEnabled: state.soundEnabled }),
+      version: 2,
+      partialize: (state) => ({ meta: state.meta, soundEnabled: state.soundEnabled, recentLives: state.recentLives }),
+      migrate: (persisted: unknown) => {
+        const obj = (persisted ?? {}) as Partial<Pick<GameStore, 'meta' | 'soundEnabled' | 'recentLives'>>;
+        const defaults = {
+          causality: 0,
+          reincarnationMarks: 0,
+          fragments: { boxFragment: 0, oldCoin: 0, dreamEcho: 0 },
+          unlockedWorlds: ['mortal'] as WorldId[],
+          lockedWorldHints: ['xiuxian', 'yaoxiu', 'cyber', 'mystery', 'dream'] as WorldId[],
+          unlockedTalents: [] as string[],
+          achievements: [] as string[],
+          totalDeaths: 0,
+          livesLived: 0,
+          clueFlags: [] as string[],
+        };
+        return {
+          ...obj,
+          meta: { ...defaults, ...(obj.meta ?? {}), fragments: { ...defaults.fragments, ...(obj.meta?.fragments ?? {}) } },
+          recentLives: obj.recentLives ?? [],
+          soundEnabled: obj.soundEnabled ?? true,
+        } as GameStore;
+      },
     },
   ),
 );
+
+function spiritTierCode(root: number): string {
+  if (root <= 2) return 'fan';
+  if (root <= 4) return 'zhen';
+  if (root <= 6) return 'di';
+  return 'tian';
+}
 

@@ -458,3 +458,5 @@ export const TALENTS: TalentDef[] = [
 ];
 
 export const DRAWABLE_TALENTS = TALENTS.filter((t) => t.rarity !== 'hidden');
+
+export const TALENT_MAP: Record<string, TalentDef> = Object.fromEntries(TALENTS.map((t) => [t.id, t]));

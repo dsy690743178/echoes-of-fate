@@ -1,0 +1,337 @@
+import { motion } from 'framer-motion';
+import { Award, Copy, MoonStar, RotateCcw, Sparkles, Swords } from 'lucide-react';
+import AstrolabeRadar from '../components/attributes/AstrolabeRadar';
+import { ACHIEVEMENTS } from '../data/achievements';
+import { RARITY_META } from '../data/talents';
+import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
+import { createRng } from '../engine/rng';
+import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
+import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
+
+const TAO_NAMES = ['照夜', '守拙', '青梧', '听澜', '抱朴', '观微', '玄都', '止渊', '栖云', '忘机', '渡雪', '枕星'];
+const TAO_SUFFIX = ['真人', '道君', '散人', '剑主', '上人'];
+
+export function computeDaoName(seed: string): string {
+  const r1 = Math.floor(createRng(`${seed}:dao1`)() * TAO_NAMES.length);
+  const r2 = Math.floor(createRng(`${seed}:dao2`)() * TAO_SUFFIX.length);
+  return `${TAO_NAMES[r1]}${TAO_SUFFIX[r2]}`;
+}
+
+export default function SummaryPage() {
+  const sim = useGameStore((s) => s.sim);
+  const verdict = useGameStore((s) => s.lastVerdict);
+  const meta = useGameStore((s) => s.meta);
+  const newlyAchievements = useGameStore((s) => s.newlyAchievements);
+  const newlyTalents = useGameStore((s) => s.newlyTalents);
+  const worldJustUnlocked = useGameStore((s) => s.worldJustUnlocked);
+  const startSimulation = useGameStore((s) => s.startSimulation);
+  const replaySameSeed = useGameStore((s) => s.replaySameSeed);
+  const rerollInnate = useGameStore((s) => s.rerollInnate);
+  const setView = useGameStore((s) => s.setView);
+  const showToast = useGameStore((s) => s.showToast);
+
+  if (!sim || !verdict) {
+    return (
+      <div className="relative z-10 flex min-h-screen items-center justify-center">
+        <button type="button" onClick={() => setView('home')} className="btn-gold rounded-xl px-6 py-3 text-sm">
+          返回命盘
+        </button>
+      </div>
+    );
+  }
+
+  const isXiuxian = sim.world === 'xiuxian';
+  const xiuxianUnlocked = meta.unlockedWorlds.includes('xiuxian');
+  const keys = isXiuxian ? ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'] : ATTRIBUTE_ORDER;
+  const labels: Record<string, string> = isXiuxian
+    ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘', karma: '业力' }
+    : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
+  const bestRealmFlag = sim.flags.reduce((best, f) => {
+    if (!f.startsWith('realm_')) return best;
+    return (REALM_POWER[f] ?? 0) > (REALM_POWER[best] ?? 0) ? f : best;
+  }, 'realm_mortal');
+
+  const daoName = computeDaoName(sim.seed);
+
+  const copySummary = async () => {
+    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${isXiuxian ? `道号 ${daoName} · 终境 ${REALM_LABELS[bestRealmFlag]}` : `享年 ${sim.age} 岁`}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('此生判词已复制，可分享给你的同路人', 'gold');
+    } catch {
+      showToast('浏览器限制了复制权限，请截图分享此生卷宗', 'gold');
+    }
+  };
+
+  const goNextMortalLife = () => {
+    rerollInnate();
+    setView('home');
+  };
+
+  return (
+    <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pb-14 pt-6 sm:px-6">
+      {/* 顶部卷首与命格印章 */}
+      <motion.section
+        initial={{ opacity: 0, y: 20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5 }}
+        className={`glass-panel relative overflow-hidden p-6 sm:p-10 ${
+          verdict.anomalyEnding
+            ? 'border-purple-400/40 bg-gradient-to-br from-purple-950/30 via-slate-950/80 to-slate-950/90'
+            : ''
+        }`}
+      >
+        <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gold/[0.08] blur-3xl" />
+        <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
+          <div className="flex-1">
+            <p className="font-mono text-xs tracking-[0.3em] text-spirit">
+              {isXiuxian ? '修仙残卷 · 仙途结算' : '凡尘人间 · 此生结算'} <span className="ml-2 text-slate-500">命签 #{sim.seed}</span>
+            </p>
+            <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
+              <h1 className="font-serif text-4xl font-bold tracking-[0.2em] gold-text sm:text-6xl">{verdict.evaluation}</h1>
+              <span className="font-serif text-xl text-slate-200 sm:text-2xl">《{verdict.title}》</span>
+            </div>
+            <p className="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-300">
+              {isXiuxian ? (
+                <>
+                  <span className="text-spirit">道号 · {daoName}</span>
+                  <span className="text-slate-600">|</span>
+                  <span>终境 · {REALM_LABELS[bestRealmFlag]}</span>
+                  <span className="text-slate-600">|</span>
+                  <span>仙寿 {sim.age} 载</span>
+                </>
+              ) : (
+                <>
+                  <span>享年 {sim.age} 岁</span>
+                  <span className="text-slate-600">|</span>
+                  <span>人生评分 {verdict.score}</span>
+                </>
+              )}
+            </p>
+            <p className="mt-5 max-w-3xl font-serif text-base leading-[2] text-slate-100 sm:text-lg">{verdict.epitaph}</p>
+
+            {verdict.anomalyEnding && (
+              <div className="mt-5 inline-flex flex-col gap-1 rounded-xl border border-purple-400/35 bg-purple-500/10 px-4 py-3">
+                <span className="flex items-center gap-2 font-serif text-sm font-semibold tracking-[0.25em] text-purple-200">
+                  <MoonStar className="h-4 w-4" />
+                  命途异常，因果未散
+                </span>
+                {verdict.clues.slice(0, 2).map((c, i) => (
+                  <span key={i} className="text-xs text-purple-200/70">
+                    {c}
+                  </span>
+                ))}
+              </div>
+            )}
+          </div>
+
+          <div className="flex flex-row items-center gap-4 md:flex-col">
+            <div className="seal-stamp flex h-24 w-24 shrink-0 -rotate-6 items-center justify-center rounded-xl sm:h-28 sm:w-28">
+              <span className="text-center font-serif text-xl font-bold leading-snug text-amber-50 sm:text-2xl">
+                {verdict.evaluation.slice(0, 2)}
+                <br />
+                之印
+              </span>
+            </div>
+            <button
+              type="button"
+              onClick={() => void copySummary()}
+              className="flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs text-gold-light transition hover:bg-gold/20"
+            >
+              <Copy className="h-3.5 w-3.5" />
+              复制判词
+            </button>
+          </div>
+        </div>
+      </motion.section>
+
+      {/* 月光宝盒首卷刚开启庆典 */}
+      {worldJustUnlocked === 'xiuxian' && (
+        <motion.section
+          initial={{ opacity: 0, scale: 0.96 }}
+          animate={{ opacity: 1, scale: 1 }}
+          className="mt-6 rounded-3xl border border-spirit/60 bg-gradient-to-r from-spirit/[0.16] via-slate-900/80 to-gold/[0.12] p-6 shadow-[0_0_40px_-12px_rgba(62,198,192,0.5)] sm:p-8"
+        >
+          <div className="flex flex-col items-start justify-between gap-5 lg:flex-row lg:items-center">
+            <div>
+              <div className="flex items-center gap-2 text-xs font-semibold tracking-[0.3em] text-spirit">
+                <Sparkles className="h-4 w-4" />
+                月光宝盒共鸣 · 星位洞开
+              </div>
+              <h2 className="mt-2 font-serif text-2xl font-bold tracking-widest gold-text sm:text-3xl">第一卷「修仙残卷」已开启</h2>
+              <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
+                经数世因果积攒，你终于照亮了宝盒深处的第一个星位。踏入其中，六维散去，取而代之的是
+                <span className="text-spirit"> 灵根、悟性、道心、机缘、业力 </span>
+                ；你将面对拜师、炼丹、心魔、宗门大比与九天雷劫，探索凡尘之外的生死规则。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => startSimulation('xiuxian')}
+              className="btn-gold flex shrink-0 items-center gap-2 rounded-2xl px-7 py-4 font-serif text-base font-bold tracking-widest"
+            >
+              <Swords className="h-5 w-5" />
+              即刻踏入仙途
+            </button>
+          </div>
+        </motion.section>
+      )}
+
+      {/* 因果结算与跨周目奖励 */}
+      <section className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
+        <div className="glass-panel p-5 lg:col-span-5">
+          <h3 className="font-serif text-base font-semibold tracking-widest text-gold-light">此生因果结算</h3>
+          <div className="mt-3 grid grid-cols-2 gap-3">
+            <div className="rounded-xl border border-gold/25 bg-gold/[0.06] p-3.5">
+              <p className="text-xs text-slate-400">获得因果点</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-gold-light">+{verdict.causalityGain}</p>
+              <p className="mt-1 text-[11px] text-slate-500">账户总计 {meta.causality}</p>
+            </div>
+            <div className="rounded-xl border border-purple-400/25 bg-purple-500/[0.06] p-3.5">
+              <p className="text-xs text-slate-400">轮回印记</p>
+              <p className="mt-1 font-mono text-3xl font-bold text-purple-200">+{verdict.markGain}</p>
+              <p className="mt-1 text-[11px] text-slate-500">账户总计 {meta.reincarnationMarks}</p>
+            </div>
+          </div>
+
+          {(verdict.fragmentGains.boxFragment > 0 || verdict.fragmentGains.oldCoin > 0 || verdict.fragmentGains.dreamEcho > 0) && (
+            <div className="mt-3 flex flex-wrap gap-2 text-xs text-purple-200">
+              {verdict.fragmentGains.boxFragment > 0 && <span className="rounded bg-purple-500/10 px-2 py-1">盒之残片 +{verdict.fragmentGains.boxFragment}</span>}
+              {verdict.fragmentGains.oldCoin > 0 && <span className="rounded bg-purple-500/10 px-2 py-1">旧铜钱 +{verdict.fragmentGains.oldCoin}</span>}
+              {verdict.fragmentGains.dreamEcho > 0 && <span className="rounded bg-purple-500/10 px-2 py-1">梦余响 +{verdict.fragmentGains.dreamEcho}</span>}
+            </div>
+          )}
+
+          {!xiuxianUnlocked ? (
+            <div className="mt-4 rounded-xl border border-spirit/20 bg-spirit/[0.04] p-3.5">
+              <div className="flex items-center justify-between text-xs text-slate-300">
+                <span className="flex items-center gap-1.5">
+                  <MoonStar className="h-3.5 w-3.5 text-spirit" />
+                  月光宝盒 · 首卷「修仙残卷」
+                </span>
+                <span className="text-spirit">凝聚中</span>
+              </div>
+              <div className="mt-2 space-y-1.5 text-[11px] text-slate-400">
+                <div className="flex justify-between">
+                  <span>轮回印记 {meta.reincarnationMarks} / {XIUXIAN_BOX_MARKS}</span>
+                  <span>因果点 {meta.causality} / {XIUXIAN_BOX_CAUSALITY}</span>
+                </div>
+              </div>
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">继续入凡经历不同人生，因果与印记积满之日，宝盒自启。</p>
+            </div>
+          ) : (
+            sim.world !== 'xiuxian' && (
+              <button
+                type="button"
+                onClick={() => startSimulation('xiuxian')}
+                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-spirit/40 bg-spirit/10 py-3 text-xs font-semibold text-spirit transition hover:bg-spirit/20"
+              >
+                <Swords className="h-4 w-4" />
+                进入已开启的「修仙残卷」
+              </button>
+            )
+          )}
+        </div>
+
+        <div className="glass-panel p-5 lg:col-span-7">
+          <h3 className="font-serif text-base font-semibold tracking-widest text-gold-light">图鉴与隐藏命格回响</h3>
+          {newlyAchievements.length > 0 || newlyTalents.length > 0 ? (
+            <div className="mt-3 space-y-2.5">
+              {newlyAchievements.map((id) => {
+                const ach = ACHIEVEMENTS.find((a) => a.id === id);
+                return (
+                  <div key={id} className="flex items-center gap-3 rounded-xl border border-gold/35 bg-gold/[0.07] px-3.5 py-2.5">
+                    <Award className="h-5 w-5 shrink-0 text-gold-light" />
+                    <div>
+                      <p className="text-sm font-semibold text-gold-light">成就点亮 · {ach?.title ?? id}</p>
+                      <p className="text-xs text-slate-400">{ach?.hint}</p>
+                    </div>
+                  </div>
+                );
+              })}
+              {newlyTalents.map((id) => {
+                const t = TALENT_MAP[id];
+                return (
+                  <div key={id} className="rounded-xl border border-purple-400/40 bg-purple-500/[0.1] px-3.5 py-2.5">
+                    <p className="text-sm font-semibold text-purple-200">隐藏天赋觉醒入池 · {t?.name ?? id}</p>
+                    <p className="mt-0.5 text-xs text-slate-300">{t?.description}（后续开局抽卡与图鉴已解锁）</p>
+                  </div>
+                );
+              })}
+            </div>
+          ) : (
+            <p className="mt-3 text-xs leading-relaxed text-slate-400">
+              本世暂无新图鉴点亮，但你积累的因果点与轮回印记已永久写入命途。图鉴已点亮 {meta.achievements.length} / {ACHIEVEMENTS.length}。
+            </p>
+          )}
+        </div>
+      </section>
+
+      {/* 雷达与关键事件回顾 */}
+      <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
+        <div className="glass-panel p-5 lg:col-span-4">
+          <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">终局命盘</h3>
+          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} />
+          <div className="mt-3 space-y-2">
+            <p className="text-xs text-slate-400">此生携带天赋</p>
+            <div className="flex flex-wrap gap-1.5">
+              {sim.talentIds.map((id) => {
+                const t = TALENT_MAP[id];
+                return t ? (
+                  <span key={id} className={`rounded-md border px-2 py-1 text-xs ${RARITY_META[t.rarity].badgeClass}`}>
+                    {t.name}
+                  </span>
+                ) : null;
+              })}
+            </div>
+          </div>
+        </div>
+
+        <div className="glass-panel p-5 lg:col-span-8">
+          <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">此生关键节点</h3>
+          <div className="mt-4 max-h-[360px] space-y-3 overflow-y-auto pr-1">
+            {verdict.keyEvents.map((ev) => (
+              <div key={ev.order} className="flex gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
+                <span className="shrink-0 font-mono text-sm font-bold text-gold-light">{ev.age}岁</span>
+                <div className="min-w-0">
+                  <p className={`text-sm font-medium ${ev.anomalyTag ? 'text-purple-200' : 'text-slate-100'}`}>
+                    {ev.title}
+                    {ev.chosenOption && <span className="ml-2 text-xs text-gold-light/80">· 择「{ev.chosenOption}」</span>}
+                  </p>
+                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{ev.died ? ev.deathText : ev.outcomeText || ev.text}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* 行动按钮 */}
+      <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
+        <button
+          type="button"
+          onClick={goNextMortalLife}
+          className="btn-gold flex items-center gap-2 rounded-2xl px-8 py-4 font-serif text-base font-bold tracking-widest"
+        >
+          <RotateCcw className="h-4 w-4" />
+          再入轮回 · 新命签
+        </button>
+        <button
+          type="button"
+          onClick={replaySameSeed}
+          title="以完全相同的命签、属性与天赋重开此局，换一套抉择看看命运如何改变"
+          className="rounded-2xl border border-gold/40 bg-gold/10 px-6 py-4 text-sm font-medium text-gold-light transition hover:bg-gold/20"
+        >
+          同命签重活一次
+        </button>
+        <button
+          type="button"
+          onClick={() => setView('home')}
+          className="rounded-2xl border border-slate-700 px-6 py-4 text-sm text-slate-300 transition hover:text-white"
+        >
+          返回主命盘
+        </button>
+      </div>
+    </div>
+  );
+}

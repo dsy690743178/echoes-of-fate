@@ -25,6 +25,7 @@ export default function AchievementModal({ open, onClose }: { open: boolean; onC
   const realAchievements = useGameStore((s) => s.meta.achievements);
 
   const list = ACHIEVEMENTS.filter((a) => (filter === 'all' ? true : a.category === filter));
+  const unlockedCount = ACHIEVEMENTS.filter((a) => realAchievements.includes(a.id)).length;
 
   return (
     <Modal
@@ -51,12 +52,14 @@ export default function AchievementModal({ open, onClose }: { open: boolean; onC
             </button>
           ))}
         </div>
-        <span className="text-xs text-slate-500">实记已达成 {realAchievements.length} 枚 · 含演示点亮卷宗</span>
+        <span className="text-xs text-slate-400">
+          已点亮 <span className="font-mono font-bold text-gold-light">{unlockedCount}</span> / {ACHIEVEMENTS.length} 枚星印
+        </span>
       </div>
 
       <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-4">
         {list.map((a) => {
-          const unlocked = a.previewUnlocked || realAchievements.includes(a.id);
+          const unlocked = realAchievements.includes(a.id);
           const secretLocked = a.secret && !unlocked;
           return (
             <div

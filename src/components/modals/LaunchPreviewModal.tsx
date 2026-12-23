@@ -24,6 +24,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
   const seed = useGameStore((s) => s.seed);
   const selected = useGameStore((s) => s.selectedTalents);
   const showToast = useGameStore((s) => s.showToast);
+  const startSimulation = useGameStore((s) => s.startSimulation);
 
   const talents = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
   const prologue = PROLOGUES[Math.floor(createRng(`${seed}:prologue`)() * PROLOGUES.length)];
@@ -103,19 +104,30 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-1.5 text-xs text-slate-400">
           <ScrollText className="h-3.5 w-3.5 text-gold/70" />
-          命卷已封存 · 凡尘演绎引擎正在下一程展开
+          同命签与同样抉择，命轨分毫不差
         </p>
-        <div className="flex gap-2.5">
+        <div className="flex flex-wrap gap-2.5">
           <button
             type="button"
             onClick={() => void copyFateCard()}
             className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
           >
             <Copy className="h-3.5 w-3.5" />
-            复制命签分享文
+            复制命签
           </button>
-          <button type="button" onClick={onClose} className="btn-gold rounded-xl px-5 py-2.5 text-xs font-semibold">
-            再斟酌命盘
+          <button
+            type="button"
+            onClick={onClose}
+            className="rounded-xl border border-slate-700 px-4 py-2.5 text-xs text-slate-300 transition hover:text-white"
+          >
+            再斟酌
+          </button>
+          <button
+            type="button"
+            onClick={() => startSimulation('mortal')}
+            className="btn-gold rounded-xl px-6 py-2.5 text-sm font-bold tracking-widest"
+          >
+            启卷入凡 · 开始推演
           </button>
         </div>
       </div>
