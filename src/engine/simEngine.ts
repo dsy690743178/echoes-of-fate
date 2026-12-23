@@ -919,6 +919,28 @@ export function simulateFullLife(run: SimRunState, maxSteps = 4000): SimRunState
   return cur;
 }
 
+export function hasPendingChoice(run: SimRunState | null | undefined): boolean {
+  if (!run || !run.alive || !run.activeCard || run.activeCard.record) return false;
+  return getVisibleOptions(run.activeCard.event, run).length > 0;
+}
+
+// 非自动决策：不替玩家选选项，遇到抉择点或异常事件即停
+export function manualStep(runIn: SimRunState): SimRunState {
+  if (!runIn.alive || hasPendingChoice(runIn)) return runIn;
+  if (runIn.activeCard && !runIn.activeCard.record && runIn.activeCard.event.anomalyTag) return runIn;
+  return continueSim(runIn);
+}
+
+export function fastForwardManual(runIn: SimRunState, maxSteps = 30000): SimRunState {
+  let cur = runIn;
+  for (let i = 0; i < maxSteps && cur.alive; i++) {
+    if (hasPendingChoice(cur)) return cur;
+    if (cur.activeCard && !cur.activeCard.record && cur.activeCard.event.anomalyTag) return cur;
+    cur = continueSim(cur);
+  }
+  return cur;
+}
+
 export const ATTRIBUTE_LABEL_FALLBACK: Record<string, string> = {
   spiritRoot: '灵根',
   comprehension: '悟性',

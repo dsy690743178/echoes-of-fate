@@ -11,11 +11,10 @@ import {
   Volume2,
   VolumeX,
 } from 'lucide-react';
-import AstrolabeRadar from '../components/attributes/AstrolabeRadar';
 import TimelinePanel from '../components/sim/TimelinePanel';
 import EventCard from '../components/sim/EventCard';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
-import { getAttrLabel, getCurrentXiuxianLifespan, getVisibleOptions } from '../engine/simEngine';
+import { getAttrLabel, getCurrentXiuxianLifespan, getVisibleOptions, hasPendingChoice } from '../engine/simEngine';
 import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
@@ -72,8 +71,11 @@ export default function SimPage() {
   const simFastForward = useGameStore((s) => s.simFastForward);
   const simRetreat = useGameStore((s) => s.simRetreat);
   const settleCurrentLife = useGameStore((s) => s.settleCurrentLife);
+  const autoDecide = useGameStore((s) => s.autoDecide);
+  const setAutoDecide = useGameStore((s) => s.setAutoDecide);
 
   const [autoPlay, setAutoPlay] = useState(false);
+  const [resumeAfterChoice, setResumeAfterChoice] = useState<'auto' | 'fast' | null>(null);
   const [speed, setSpeed] = useState(1);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [flash, setFlash] = useState<Record<string, { delta: number; ts: number }>>({});
@@ -121,12 +123,31 @@ export default function SimPage() {
     }
     const ms = speed === 1 ? 1450 : speed === 2 ? 720 : 300;
     const id = window.setInterval(() => {
-      const s = useGameStore.getState().sim;
+      const state = useGameStore.getState();
+      const s = state.sim;
       if (!s || !s.alive) {
         setAutoPlay(false);
+        setResumeAfterChoice(null);
         return;
       }
+      if (!state.autoDecide) {
+        if (hasPendingChoice(s)) {
+          setAutoPlay(false);
+          setResumeAfterChoice('auto');
+          return;
+        }
+        if (s.activeCard?.event.anomalyTag && !s.activeCard.record) {
+          setAutoPlay(false);
+          setResumeAfterChoice(null);
+          return;
+        }
+      }
       simAutoStep();
+      const after = useGameStore.getState();
+      if (!after.autoDecide && after.sim?.alive && hasPendingChoice(after.sim)) {
+        setAutoPlay(false);
+        setResumeAfterChoice('auto');
+      }
     }, ms);
     return () => window.clearInterval(id);
   }, [autoPlay, speed, sim?.alive, simAutoStep]);
@@ -135,11 +156,25 @@ export default function SimPage() {
   useEffect(() => {
     if (sim?.activeCard?.event.anomalyTag && autoPlay) {
       setAutoPlay(false);
+      setResumeAfterChoice(null);
     }
   }, [sim?.activeCard?.event.id, sim?.activeCard?.event.anomalyTag, autoPlay]);
 
   const activeCard = sim?.activeCard;
   const isChoicePending = Boolean(activeCard && !activeCard.record && sim?.alive);
+
+  // 未勾选自动决策时：玩家在抉择点选完后，自动接着上次的推演方式继续跑
+  useEffect(() => {
+    if (!resumeAfterChoice || !sim?.alive || isChoicePending) return;
+    if (resumeAfterChoice === 'auto') {
+      setResumeAfterChoice(null);
+      setAutoPlay(true);
+      return;
+    }
+    simFastForward();
+    const cur = useGameStore.getState().sim;
+    setResumeAfterChoice(cur?.alive && hasPendingChoice(cur) ? 'fast' : null);
+  }, [resumeAfterChoice, isChoicePending, sim?.alive, simFastForward]);
 
   // 键盘快捷键：1/2/3 抉择，Space 继续
   useEffect(() => {
@@ -185,9 +220,9 @@ export default function SimPage() {
   const rootTier = rootLabelFlag ? rootLabelFlag.replace('spirit_root_label_', '') : null;
 
   return (
-    <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-4 pb-28 pt-4 sm:px-6">
+    <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-3 pb-4 pt-3 sm:px-6 sm:pt-4">
       {/* 顶部栏：年龄、命签、入口 */}
-      <header className="glass-panel flex flex-wrap items-center justify-between gap-4 px-4 py-3 sm:px-6">
+      <header className="glass-panel flex flex-wrap items-center justify-between gap-3 px-3 py-2.5 sm:px-6 sm:py-3">
         <div className="flex flex-wrap items-center gap-4">
           <button
             type="button"
@@ -251,19 +286,19 @@ export default function SimPage() {
       </header>
 
       {/* 实时属性数值条（带增减飘标） */}
-      <div className="mt-3 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+      <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5">
         {keys.map((k) => {
           const val = sim.attributes[k] ?? 0;
           const f = flash[k];
           const showFlash = f && Date.now() - f.ts < 1100;
           return (
-            <div key={k} className="glass-panel relative flex items-center justify-between px-3.5 py-2.5">
-              <div className="flex items-center gap-1.5 text-xs text-slate-300">
-                <span className="h-2 w-2 rounded-full" style={{ backgroundColor: colors[k] }} />
+            <div key={k} className="glass-panel relative flex items-center justify-between px-2.5 py-2 sm:px-3.5 sm:py-2.5">
+              <div className="flex items-center gap-1 text-xs text-slate-300 sm:gap-1.5">
+                <span className="h-2 w-2 shrink-0 rounded-full" style={{ backgroundColor: colors[k] }} />
                 {labels[k] ?? getAttrLabel(k)}
               </div>
-              <div className="flex items-center gap-1.5">
-                <span className={`font-mono text-lg font-bold ${val >= 8 ? 'text-gold-light' : 'text-slate-50'}`}>{val}</span>
+              <div className="flex items-center gap-1">
+                <span className={`font-mono text-base font-bold sm:text-lg ${val >= 8 ? 'text-gold-light' : 'text-slate-50'}`}>{val}</span>
                 <AnimatePresence>
                   {showFlash && (
                     <motion.span
@@ -287,21 +322,12 @@ export default function SimPage() {
         <div className="order-2 space-y-4 lg:order-1 lg:col-span-3">
           <section className="glass-panel p-4">
             <div className="flex items-center justify-between text-xs">
-              <span className="font-serif tracking-widest text-slate-300">{isXiuxian ? '仙途五维' : '命盘六维'}</span>
+              <span className="font-serif tracking-widest text-slate-300">命格与天赋</span>
               {sim.anomalies.length > 0 && (
                 <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-2 py-0.5 text-[10px] text-purple-300">
                   命途微澜 ×{sim.anomalies.length}
                 </span>
               )}
-            </div>
-            <div className="mx-auto mt-1 max-w-[220px]">
-              <AstrolabeRadar
-                attributes={sim.attributes}
-                keys={keys}
-                labels={labels}
-                colors={colors}
-                scaleMax={isXiuxian ? 22 : 12}
-              />
             </div>
 
             {isXiuxian && (
@@ -385,121 +411,170 @@ export default function SimPage() {
         </div>
       </main>
 
-      {/* 底部控制栏 */}
-      <div className="fixed inset-x-0 bottom-0 z-30 border-t border-gold/15 bg-[#0b0f1e]/92 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1440px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6">
-          <div className="flex flex-wrap items-center gap-2">
+      {/* 底部控制栏：吸底不遮挡内容，移动端全按钮可见 */}
+      <div className="sticky bottom-0 z-30 mt-4 rounded-2xl border border-gold/20 bg-[#0b0f1e]/95 px-3 py-2.5 shadow-[0_-10px_32px_rgba(0,0,0,0.5)] backdrop-blur-md sm:px-4 sm:py-3">
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            disabled={!sim.alive || isChoicePending}
+            onClick={() => {
+              setAutoPlay(false);
+              setResumeAfterChoice(null);
+              simContinue();
+            }}
+            className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold tracking-wider transition sm:gap-2 sm:px-6 sm:py-3 sm:text-sm sm:tracking-widest ${
+              sim.alive && !isChoicePending
+                ? 'btn-gold'
+                : 'cursor-not-allowed border border-slate-800 bg-slate-900/60 text-slate-500'
+            }`}
+          >
+            {sim.alive ? (
+              <>
+                <span className="hidden sm:inline">{isChoicePending ? '请先择一抉择' : '继续推演'}</span>
+                <span className="sm:hidden">{isChoicePending ? '请先抉择' : '继续推演'}</span>
+                <ArrowRight className="h-3.5 w-3.5 sm:h-4 sm:w-4" />
+              </>
+            ) : (
+              '此生已至终章'
+            )}
+          </button>
+
+          {!sim.alive && (
             <button
               type="button"
-              disabled={!sim.alive || isChoicePending}
               onClick={() => {
                 setAutoPlay(false);
-                simContinue();
+                setResumeAfterChoice(null);
+                settleCurrentLife();
               }}
-              className={`flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold tracking-widest transition ${
-                sim.alive && !isChoicePending
-                  ? 'btn-gold'
-                  : 'cursor-not-allowed border border-slate-800 bg-slate-900/60 text-slate-500'
-              }`}
+              className="btn-gold flex flex-1 animate-pulse items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-widest sm:flex-none sm:px-7 sm:py-3 sm:text-sm"
             >
-              {sim.alive ? (
-                <>
-                  {isChoicePending ? '请先在上方择一抉择' : '继续推演'}
-                  <ArrowRight className="h-4 w-4" />
-                </>
-              ) : (
-                '此生已至终章'
-              )}
+              {sim.flags.includes('ascended') ? '白日飞升 · 登仙结算' : '命途结算 · 凝练因果'}
+              <ArrowRight className="h-4 w-4" />
             </button>
+          )}
 
-            {!sim.alive && (
+          {sim.alive && (
+            <>
+              {isXiuxian && (
+                <>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoPlay(false);
+                      setResumeAfterChoice(null);
+                      simRetreat(10);
+                    }}
+                    className="rounded-xl border border-spirit/40 bg-spirit/10 px-2.5 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+                  >
+                    闭关十载
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setAutoPlay(false);
+                      setResumeAfterChoice(null);
+                      simRetreat(60);
+                    }}
+                    className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-2.5 py-2.5 text-xs text-spirit/90 transition hover:bg-spirit/15"
+                  >
+                    闭关一甲子
+                  </button>
+                </>
+              )}
+              <button
+                type="button"
+                onClick={() => {
+                  if (autoPlay) {
+                    setAutoPlay(false);
+                    setResumeAfterChoice(null);
+                  } else {
+                    setResumeAfterChoice(null);
+                    setAutoPlay(true);
+                  }
+                }}
+                className={`flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition sm:px-4 ${
+                  autoPlay
+                    ? 'border-gold/50 bg-gold/15 text-gold-light'
+                    : 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-gold/30'
+                }`}
+              >
+                {autoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                {autoPlay ? '暂停推演' : '自动推演'}
+              </button>
+
+              <div className="flex rounded-xl border border-slate-700/80 bg-slate-950/60 p-0.5 sm:p-1">
+                {[1, 2, 4].map((s) => (
+                  <button
+                    key={s}
+                    type="button"
+                    onClick={() => setSpeed(s)}
+                    className={`rounded-lg px-2 py-1 font-mono text-[11px] transition sm:px-2.5 sm:py-1.5 sm:text-xs ${
+                      speed === s ? 'bg-gold/20 text-gold-light' : 'text-slate-400 hover:text-slate-200'
+                    }`}
+                  >
+                    {s}x
+                  </button>
+                ))}
+              </div>
+
               <button
                 type="button"
                 onClick={() => {
                   setAutoPlay(false);
-                  settleCurrentLife();
+                  simFastForward();
+                  const cur = useGameStore.getState().sim;
+                  setResumeAfterChoice(cur?.alive && !useGameStore.getState().autoDecide && hasPendingChoice(cur) ? 'fast' : null);
                 }}
-                className="btn-gold flex animate-pulse items-center gap-2 rounded-xl px-7 py-3 text-sm font-bold tracking-widest"
+                title={autoDecide ? '以你的命格自动抉择，直接推演至此生终点' : '快速推演至下一处抉择点暂停，选完后自动继续速览'}
+                className="flex items-center gap-1 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-2.5 text-xs text-spirit transition hover:bg-spirit/20 sm:gap-1.5 sm:px-3.5"
               >
-                {sim.flags.includes('ascended') ? '白日飞升 · 登仙结算' : '命途结算 · 凝练因果'}
-                <ArrowRight className="h-4 w-4" />
+                <SkipForward className="h-3.5 w-3.5" />
+                速览此生
               </button>
-            )}
 
-            {sim.alive && (
-              <>
-                {isXiuxian && (
-                  <>
-                    <button
-                      type="button"
-                      onClick={() => {
+              <label
+                title="勾选后，自动推演与速览此生都会替你选择选项；取消勾选则遇到抉择点暂停，由你亲自定夺"
+                className={`flex cursor-pointer select-none items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs transition ${
+                  autoDecide
+                    ? 'border-gold/35 bg-gold/[0.08] text-gold-light'
+                    : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-gold/30'
+                }`}
+              >
+                <input
+                  type="checkbox"
+                  checked={autoDecide}
+                  onChange={(e) => {
+                    const checked = e.target.checked;
+                    setAutoDecide(checked);
+                    if (!checked && autoPlay) {
+                      const cur = useGameStore.getState().sim;
+                      if (cur && hasPendingChoice(cur)) {
                         setAutoPlay(false);
-                        simRetreat(10);
-                      }}
-                      className="rounded-xl border border-spirit/40 bg-spirit/10 px-3.5 py-3 text-xs font-medium text-spirit transition hover:bg-spirit/20"
-                    >
-                      闭关十载
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setAutoPlay(false);
-                        simRetreat(60);
-                      }}
-                      className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-3 py-3 text-xs text-spirit/90 transition hover:bg-spirit/15"
-                    >
-                      闭关一甲子
-                    </button>
-                  </>
-                )}
-                <button
-                  type="button"
-                  onClick={() => setAutoPlay((a) => !a)}
-                  className={`flex items-center gap-1.5 rounded-xl border px-4 py-3 text-xs font-medium transition ${
-                    autoPlay
-                      ? 'border-gold/50 bg-gold/15 text-gold-light'
-                      : 'border-slate-700 bg-slate-900/70 text-slate-200 hover:border-gold/30'
-                  }`}
-                >
-                  {autoPlay ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  {autoPlay ? '暂停推演' : '自动推演'}
-                </button>
-
-                <div className="flex rounded-xl border border-slate-700/80 bg-slate-950/60 p-1">
-                  {[1, 2, 4].map((s) => (
-                    <button
-                      key={s}
-                      type="button"
-                      onClick={() => setSpeed(s)}
-                      className={`rounded-lg px-2.5 py-1.5 font-mono text-xs transition ${
-                        speed === s ? 'bg-gold/20 text-gold-light' : 'text-slate-400 hover:text-slate-200'
-                      }`}
-                    >
-                      {s}x
-                    </button>
-                  ))}
-                </div>
-
-                <button
-                  type="button"
-                  onClick={() => {
-                    setAutoPlay(false);
-                    simFastForward();
+                        setResumeAfterChoice('auto');
+                      }
+                    }
                   }}
-                  title="以你的命格自动抉择，直接推演至此生终点"
-                  className="hidden items-center gap-1.5 rounded-xl border border-spirit/30 bg-spirit/10 px-3.5 py-3 text-xs text-spirit transition hover:bg-spirit/20 sm:flex"
-                >
-                  <SkipForward className="h-3.5 w-3.5" />
-                  速览此生
-                </button>
-              </>
-            )}
-          </div>
+                  className="h-3.5 w-3.5 accent-amber-400 [color-scheme:dark]"
+                />
+                自动决策
+              </label>
+            </>
+          )}
+        </div>
 
-          <div className="hidden items-center gap-2 text-xs text-slate-400 md:flex">
-            <FastForward className="h-3.5 w-3.5 text-gold/50" />
-            <span>{autoPlay ? `自动推演中 · ${speed} 倍速` : '空格键继续 · 数字键择选'}</span>
-          </div>
+        <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+          <span className="flex items-center gap-1.5">
+            <FastForward className="h-3 w-3 shrink-0 text-gold/60" />
+            {autoPlay
+              ? `自动推演中 · ${speed} 倍速${autoDecide ? ' · 自动抉择' : ' · 遇抉择即停'}`
+              : resumeAfterChoice === 'fast' && isChoicePending
+                ? '已停在抉择点 · 选好后将自动继续速览此生'
+                : isChoicePending
+                  ? '请定夺上方选项 · 每个抉择都会写入此生因果'
+                  : `自动决策已${autoDecide ? '开启' : '关闭（抉择由你定）'}`}
+          </span>
+          <span className="hidden text-slate-500 sm:inline">空格键继续 · 数字键择选</span>
         </div>
       </div>
     </div>

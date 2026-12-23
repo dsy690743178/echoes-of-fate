@@ -1,6 +1,22 @@
-import { useEffect, useRef, useState } from 'react';
-import { motion } from 'framer-motion';
-import { Award, Copy, Download, MoonStar, RotateCcw, Sparkles, Swords, Wand2 } from 'lucide-react';
+import { useEffect, useMemo, useRef, useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import QRCode from 'qrcode';
+import {
+  Award,
+  Check,
+  Copy,
+  Download,
+  Link2,
+  MessageCircle,
+  MoonStar,
+  QrCode,
+  RotateCcw,
+  Share2,
+  Sparkles,
+  Swords,
+  Wand2,
+  X,
+} from 'lucide-react';
 import AstrolabeRadar from '../components/attributes/AstrolabeRadar';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { RARITY_META } from '../data/talents';
@@ -31,8 +47,18 @@ export default function SummaryPage() {
   const [aiBusy, setAiBusy] = useState(false);
   const [aiVariant, setAiVariant] = useState(0);
   const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const [qrDataUrl, setQrDataUrl] = useState<string | null>(null);
+  const [sharePanelOpen, setSharePanelOpen] = useState(false);
+  const [linkCopied, setLinkCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const lastRequestRef = useRef(0);
+
+  const shareLink = useMemo(() => {
+    if (!sim || typeof window === 'undefined') return '';
+    return `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(sim.seed)}`;
+  }, [sim]);
+
+  const isWeChat = typeof navigator !== 'undefined' && /MicroMessenger/i.test(navigator.userAgent);
 
   const runAiEpitaph = (variant: number, manual = false) => {
     if (!sim || !verdict) return;
@@ -127,6 +153,82 @@ export default function SummaryPage() {
       showToast('此生判词已复制，可分享给你的同路人', 'gold');
     } catch {
       showToast('浏览器限制了复制权限，请下载分享卡或截图', 'gold');
+    }
+  };
+
+  useEffect(() => {
+    if (!shareLink) return;
+    let cancelled = false;
+    QRCode.toDataURL(shareLink, {
+      width: 320,
+      margin: 1,
+      color: { dark: '#151a30', light: '#f5ecd7' },
+    })
+      .then((url) => {
+        if (!cancelled) setQrDataUrl(url);
+      })
+      .catch(() => {
+        if (!cancelled) setQrDataUrl(null);
+      });
+    return () => {
+      cancelled = true;
+    };
+  }, [shareLink]);
+
+  const shareTextShort = useMemo(() => {
+    if (!sim || !verdict) return '';
+    return `【命途回响：月光宝盒】我这一世获评「${verdict.evaluation}」《${verdict.title}》，${sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : `享年 ${sim.age} 岁`}（命签 #${sim.seed}）。换你来活这一世，会比我的命途更好吗？`;
+  }, [sim, verdict]);
+
+  const copyShareLink = async () => {
+    if (!shareLink || !verdict) return;
+    const full = `${shareTextShort}\n点这里开启同命签人生：${shareLink}`;
+    try {
+      await navigator.clipboard.writeText(full);
+      setLinkCopied(true);
+      window.setTimeout(() => setLinkCopied(false), 2200);
+      showToast('链接与判词已复制，粘贴到微信聊天或朋友圈即可扩散', 'gold');
+    } catch {
+      showToast('浏览器限制了复制权限，请手动长按链接复制', 'gold');
+    }
+  };
+
+  const handleNativeShare = async () => {
+    if (!sim || !verdict || !shareLink) return;
+    if (typeof navigator === 'undefined' || typeof navigator.share !== 'function') {
+      setSharePanelOpen(true);
+      return;
+    }
+
+    try {
+      const canvas = canvasRef.current;
+      if (canvas && typeof navigator.canShare === 'function') {
+        const blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, 'image/png'));
+        if (blob) {
+          const file = new File([blob], `命途回响-${verdict.evaluation}-${sim.seed}.png`, { type: 'image/png' });
+          if (navigator.canShare({ files: [file] })) {
+            try {
+              await navigator.share({
+                title: '命途回响 · 此生结算',
+                text: `${shareTextShort}\n同签挑战：${shareLink}`,
+                files: [file],
+              });
+              showToast('已唤起系统分享，可将分享卡与链接一同发给好友', 'gold');
+              return;
+            } catch (err) {
+              if ((err as Error)?.name === 'AbortError') return;
+            }
+          }
+        }
+      }
+      await navigator.share({
+        title: `命途回响 · ${verdict.evaluation}`,
+        text: shareTextShort,
+        url: shareLink,
+      });
+    } catch (err) {
+      if ((err as Error)?.name === 'AbortError') return;
+      setSharePanelOpen(true);
     }
   };
 
@@ -445,27 +547,123 @@ export default function SummaryPage() {
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
               卡片由本地 Canvas 实时绘制：包含命格评价、命签编号、六维/五维星盘、携带天赋、人生判词与高光节点。不含任何个人隐私信息，适合直接晒给好友发起「同命签挑战」。
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+            <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:gap-3 md:justify-start">
               <button
                 type="button"
-                onClick={downloadShareCard}
-                className="btn-gold flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold tracking-wider"
+                onClick={() => void handleNativeShare()}
+                className="btn-gold flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold tracking-wider sm:px-6"
               >
-                <Download className="h-4 w-4" />
-                导出高清分享卡 PNG
+                <Share2 className="h-4 w-4" />
+                一键分享（图 + 链接）
               </button>
               <button
                 type="button"
-                onClick={() => void copySummary()}
-                className="flex items-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-5 py-3 text-sm text-gold-light transition hover:bg-gold/20"
+                onClick={() => setSharePanelOpen(true)}
+                className="flex items-center gap-2 rounded-xl border border-spirit/40 bg-spirit/10 px-4 py-3 text-sm text-spirit transition hover:bg-spirit/20 sm:px-5"
               >
-                <Copy className="h-4 w-4" />
-                复制判词文字
+                <MessageCircle className="h-4 w-4" />
+                微信 / 二维码分享
+              </button>
+              <button
+                type="button"
+                onClick={() => void copyShareLink()}
+                className="flex items-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-4 py-3 text-sm text-gold-light transition hover:bg-gold/20"
+              >
+                {linkCopied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+                {linkCopied ? '已复制链接' : '复制挑战链接'}
+              </button>
+            </div>
+            <div className="mt-3 flex flex-wrap justify-center gap-4 text-xs text-slate-400 md:justify-start">
+              <button type="button" onClick={downloadShareCard} className="flex items-center gap-1.5 transition hover:text-gold-light">
+                <Download className="h-3.5 w-3.5" />
+                单独保存高清分享卡 PNG
+              </button>
+              <button type="button" onClick={() => void copySummary()} className="flex items-center gap-1.5 transition hover:text-gold-light">
+                <Copy className="h-3.5 w-3.5" />
+                复制纯判词文字
               </button>
             </div>
           </div>
         </div>
       </section>
+
+      <AnimatePresence>
+        {sharePanelOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            onClick={() => setSharePanelOpen(false)}
+          >
+            <motion.div
+              initial={{ scale: 0.94, y: 12 }}
+              animate={{ scale: 1, y: 0 }}
+              exit={{ scale: 0.96, opacity: 0 }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-panel relative w-full max-w-md border-gold/30 p-6 sm:p-7"
+            >
+              <button
+                type="button"
+                onClick={() => setSharePanelOpen(false)}
+                aria-label="关闭分享面板"
+                className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-white/5 hover:text-white"
+              >
+                <X className="h-4 w-4" />
+              </button>
+
+              <p className="text-xs tracking-[0.3em] text-spirit">扩散命途 · 邀友同签</p>
+              <h3 className="mt-1.5 flex items-center gap-2 font-serif text-xl font-semibold tracking-widest gold-text">
+                <QrCode className="h-5 w-5" />
+                分享给好友或朋友圈
+              </h3>
+
+              {isWeChat && (
+                <div className="mt-4 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-3 text-xs leading-relaxed text-emerald-100">
+                  检测到你在微信内打开：直接点击右上角「···」选择「发送给朋友」或「分享到朋友圈」，好友点开即为你此生同命签起点。
+                </div>
+              )}
+
+              <div className="mt-5 flex flex-col items-center">
+                {qrDataUrl ? (
+                  <div className="rounded-2xl border border-gold/35 bg-[#f5ecd7] p-2.5 shadow-lg">
+                    <img src={qrDataUrl} alt="此生同命签二维码" className="h-44 w-44 rounded-lg sm:h-48 sm:w-48" />
+                  </div>
+                ) : (
+                  <div className="flex h-48 w-48 items-center justify-center rounded-2xl border border-gold/20 text-xs text-slate-400">二维码生成中…</div>
+                )}
+                <p className="mt-2.5 text-xs text-slate-400">好友用微信「扫一扫」，即可承接命签 #{sim.seed}</p>
+              </div>
+
+              <div className="mt-4 break-all rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2.5 font-mono text-xs text-slate-300">
+                {shareLink}
+              </div>
+
+              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
+                <button
+                  type="button"
+                  onClick={() => void copyShareLink()}
+                  className="btn-gold flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold tracking-wider"
+                >
+                  <Link2 className="h-4 w-4" />
+                  复制链接与文案
+                </button>
+                <button
+                  type="button"
+                  onClick={downloadShareCard}
+                  className="flex items-center justify-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-4 py-3 text-xs font-medium text-gold-light transition hover:bg-gold/20"
+                >
+                  <Download className="h-4 w-4" />
+                  保存分享卡发圈
+                </button>
+              </div>
+              <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
+                发微信好友：复制链接后直接粘贴发送；发朋友圈：保存分享卡图片 + 粘贴文案，好友扫码或点链接都能同签开局。
+              </p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <button

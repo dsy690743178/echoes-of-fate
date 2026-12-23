@@ -1,4 +1,4 @@
-import { useMemo } from 'react';
+import { useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
 import SidebarInfo from '../components/layout/SidebarInfo';
 import LaunchBanner from '../components/layout/LaunchBanner';
@@ -13,7 +13,11 @@ export default function HomePage() {
   const bonus = useGameStore((s) => s.bonus);
   const selectedIds = useGameStore((s) => s.selectedTalents);
   const sim = useGameStore((s) => s.sim);
+  const lastVerdict = useGameStore((s) => s.lastVerdict);
   const setView = useGameStore((s) => s.setView);
+  const abandonCurrentLife = useGameStore((s) => s.abandonCurrentLife);
+  const showToast = useGameStore((s) => s.showToast);
+  const [confirmDiscard, setConfirmDiscard] = useState(false);
 
   const selectedTalents = useMemo(
     () => selectedIds.map((id) => TALENT_MAP[id]).filter(Boolean),
@@ -28,36 +32,62 @@ export default function HomePage() {
     [innate, finalAttributes, selectedTalents],
   );
 
+  const hasUnfinished = Boolean(sim && (sim.alive || !lastVerdict));
+
   return (
-    <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-4 py-5 sm:px-6">
-      {/* 未走完人生继续提示 */}
-      {sim?.alive && sim.history.length > 0 && (
-        <div className="glass-panel mb-5 flex flex-wrap items-center justify-between gap-3 border-spirit/35 px-5 py-3">
-          <p className="text-xs text-slate-200">
-            有一段未走完的<span className={sim.world === 'xiuxian' ? 'text-spirit' : 'text-gold-light'}>「{sim.world === 'xiuxian' ? '修仙残卷' : '凡尘人间'}」</span>
-            人生正停在 <span className="font-mono font-bold text-gold-light">{sim.age}</span> 岁。
+    <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-3 py-4 sm:px-6 sm:py-5">
+      {sim && hasUnfinished && (
+        <div className="glass-panel mb-4 flex flex-col justify-between gap-3 border-spirit/40 bg-spirit/[0.04] px-4 py-3.5 sm:mb-5 sm:flex-row sm:items-center sm:px-5">
+          <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">
+            {sim.alive ? (
+              <>
+                你有一段未走完的
+                <span className={sim.world === 'xiuxian' ? 'text-spirit' : 'text-gold-light'}>
+                  「{sim.world === 'xiuxian' ? '修仙残卷' : '凡尘人间'}」
+                </span>
+                人生停在 <span className="font-mono text-base font-bold text-gold-light">{sim.age}</span> 岁，进度已为你保留。
+              </>
+            ) : (
+              <>你有一段人生已至终章（{sim.age} 岁），尚未凝练因果结算。</>
+            )}
           </p>
-          <button
-            type="button"
-            onClick={() => setView('sim')}
-            className="flex items-center gap-1.5 rounded-lg bg-spirit/20 px-3 py-1.5 text-xs font-medium text-spirit transition hover:bg-spirit/30"
-          >
-            <Play className="h-3.5 w-3.5" />
-            继续这段人生
-          </button>
+          <div className="flex flex-wrap items-center gap-2">
+            <button
+              type="button"
+              onClick={() => setView('sim')}
+              className="flex items-center gap-1.5 rounded-xl bg-spirit/20 px-4 py-2 text-xs font-medium text-spirit transition hover:bg-spirit/30"
+            >
+              <Play className="h-3.5 w-3.5" />
+              {sim.alive ? '继续这段人生' : '返回此生结算'}
+            </button>
+            <button
+              type="button"
+              onClick={() => {
+                if (!confirmDiscard) {
+                  setConfirmDiscard(true);
+                  window.setTimeout(() => setConfirmDiscard(false), 3500);
+                  return;
+                }
+                abandonCurrentLife();
+                setConfirmDiscard(false);
+                showToast('已放下前尘旧卷，可重新择天赋开启新局', 'gold');
+              }}
+              className={`rounded-xl border px-3 py-2 text-xs transition ${
+                confirmDiscard
+                  ? 'border-rose-400/60 bg-rose-500/15 text-rose-200'
+                  : 'border-slate-700/80 text-slate-400 hover:text-slate-200'
+              }`}
+            >
+              {confirmDiscard ? '再点一次确认放下此生' : '放下此生 · 另起新局'}
+            </button>
+          </div>
         </div>
       )}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="order-1 space-y-5 lg:order-2 lg:col-span-9">
-          <div className="grid grid-cols-1 gap-5 xl:grid-cols-12">
-            <div className="xl:col-span-5">
-              <AstrolabePanel finalAttributes={finalAttributes} profile={profile} />
-            </div>
-            <div className="xl:col-span-7">
-              <AttributePanel finalAttributes={finalAttributes} />
-            </div>
-          </div>
+        <div className="order-1 space-y-4 sm:space-y-5 lg:order-2 lg:col-span-9">
+          <AstrolabePanel finalAttributes={finalAttributes} profile={profile} />
+          <AttributePanel finalAttributes={finalAttributes} />
 
           <div id="talent-section">
             <TalentSection />

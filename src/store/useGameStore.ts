@@ -18,6 +18,8 @@ import {
   autoStep,
   continueSim,
   createSimRun,
+  fastForwardManual,
+  manualStep,
   retreatSim,
   resolveActiveChoice,
   simulateFullLife,
@@ -41,6 +43,7 @@ interface GameStore {
   drawnTalents: string[];
   selectedTalents: string[];
   soundEnabled: boolean;
+  autoDecide: boolean;
   meta: MetaState;
   activeModal: ModalKind;
   toast: { id: number; text: string; tone: 'gold' | 'spirit' | 'violet' } | null;
@@ -61,7 +64,9 @@ interface GameStore {
   } | null;
 
   setView: (v: PageView) => void;
-  startSimulation: (world?: WorldId) => void;
+  setAutoDecide: (v: boolean) => void;
+  abandonCurrentLife: () => void;
+  startSimulation: (world?: WorldId, force?: boolean) => void;
   replaySameSeed: () => void;
   simChoose: (optionIndex: number) => void;
   simContinue: () => void;
@@ -129,6 +134,7 @@ export const useGameStore = create<GameStore>()(
       drawnTalents: rollTalentCards(INITIAL_SEED, 1, 10, []),
       selectedTalents: [],
       soundEnabled: true,
+      autoDecide: true,
       meta: {
         causality: 0,
         reincarnationMarks: 0,
@@ -154,8 +160,19 @@ export const useGameStore = create<GameStore>()(
 
       setView: (v) => set({ view: v }),
 
-      startSimulation: (world = 'mortal') => {
+      setAutoDecide: (v) => set({ autoDecide: v }),
+
+      abandonCurrentLife: () => {
+        set({ sim: null, lastVerdict: null });
+      },
+
+      startSimulation: (world = 'mortal', force = false) => {
         const s = get();
+        if (!force && s.sim && s.sim.alive) {
+          set({ view: 'sim', activeModal: null });
+          s.showToast('已为你带回未走完的人生，不会清空进度', 'spirit');
+          return;
+        }
         const chosen = s.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
         const isXiuxian = world === 'xiuxian';
         const targetWorld: WorldId = isXiuxian ? 'xiuxian' : 'mortal';
@@ -251,16 +268,16 @@ export const useGameStore = create<GameStore>()(
       },
 
       simAutoStep: () => {
-        const { sim } = get();
+        const { sim, autoDecide } = get();
         if (!sim || !sim.alive) return;
-        const next = autoStep(sim);
+        const next = autoDecide ? autoStep(sim) : manualStep(sim);
         set({ sim: next });
       },
 
       simFastForward: () => {
-        const { sim } = get();
+        const { sim, autoDecide } = get();
         if (!sim || !sim.alive) return;
-        const next = simulateFullLife(sim, 30000);
+        const next = autoDecide ? simulateFullLife(sim, 30000) : fastForwardManual(sim, 30000);
         set({ sim: next });
       },
 
@@ -465,7 +482,14 @@ export const useGameStore = create<GameStore>()(
     {
       name: 'echoes-of-fate-storage-v1',
       version: 2,
-      partialize: (state) => ({ meta: state.meta, soundEnabled: state.soundEnabled, recentLives: state.recentLives }),
+      partialize: (state) => ({
+        meta: state.meta,
+        soundEnabled: state.soundEnabled,
+        autoDecide: state.autoDecide,
+        recentLives: state.recentLives,
+        sim: state.sim,
+        lastRunStart: state.lastRunStart,
+      }),
       migrate: (persisted: unknown) => {
         const obj = (persisted ?? {}) as Partial<Pick<GameStore, 'meta' | 'soundEnabled' | 'recentLives'>>;
         const defaults = {

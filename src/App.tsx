@@ -1,3 +1,4 @@
+import { useEffect } from 'react';
 import StarfieldCanvas from './components/background/StarfieldCanvas';
 import ToastHost from './components/layout/ToastHost';
 import TopBar from './components/layout/TopBar';
@@ -18,6 +19,19 @@ export default function App() {
   const selectedIds = useGameStore((s) => s.selectedTalents);
   const activeModal = useGameStore((s) => s.activeModal);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
+
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const rawSeed = params.get('seed');
+    if (!rawSeed) return;
+    const clean = rawSeed.trim().toUpperCase().slice(0, 20);
+    window.history.replaceState({}, '', window.location.pathname);
+    if (!clean) return;
+    const state = useGameStore.getState();
+    state.applySeed(clean);
+    state.setView('home');
+    state.showToast(`已承接友人命签 #${clean}，择定三枚天赋即可开启同签人生`, 'gold');
+  }, []);
 
   const closeModal = () => setActiveModal(null);
 

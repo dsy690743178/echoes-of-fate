@@ -16,7 +16,7 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
   const rerollInnate = useGameStore((s) => s.rerollInnate);
 
   return (
-    <section className="glass-panel flex h-full flex-col p-5">
+    <section className="glass-panel flex flex-col p-5 sm:p-6">
       <div className="flex items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Orbit className="h-4 w-4 text-gold" />
@@ -27,14 +27,13 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
         </span>
       </div>
 
-      <div className="mt-0 flex justify-center">
-        <div className="w-full max-w-[272px]">
+      <div className="mt-1 grid grid-cols-1 items-center gap-4 sm:grid-cols-12 sm:gap-6">
+        <div className="mx-auto w-full max-w-[310px] sm:col-span-6 lg:col-span-5 lg:col-start-2">
           <AstrolabeRadar attributes={finalAttributes} bonus={bonus} />
         </div>
-      </div>
-
-      <div className="mt-2 flex-1">
-        <DestinyProfileCard profile={profile} />
+        <div className="sm:col-span-6 lg:col-span-5">
+          <DestinyProfileCard profile={profile} />
+        </div>
       </div>
 
       <div className="mt-4 flex items-center justify-between gap-3">

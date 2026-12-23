@@ -1,4 +1,5 @@
-import { Copy, ScrollText } from 'lucide-react';
+import { useEffect, useState } from 'react';
+import { Copy, Play, ScrollText } from 'lucide-react';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER, sumAttributes, type DestinyProfile } from '../../engine/attributes';
 import { createRng } from '../../engine/rng';
 import { RARITY_META } from '../../data/talents';
@@ -25,13 +26,23 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
   const selected = useGameStore((s) => s.selectedTalents);
   const showToast = useGameStore((s) => s.showToast);
   const startSimulation = useGameStore((s) => s.startSimulation);
+  const sim = useGameStore((s) => s.sim);
+  const setView = useGameStore((s) => s.setView);
+  const [confirmOverwrite, setConfirmOverwrite] = useState(false);
+
+  const hasOngoing = Boolean(sim?.alive);
+
+  useEffect(() => {
+    if (!open) setConfirmOverwrite(false);
+  }, [open]);
 
   const talents = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
   const prologue = PROLOGUES[Math.floor(createRng(`${seed}:prologue`)() * PROLOGUES.length)];
 
   const copyFateCard = async () => {
     const attrText = ATTRIBUTE_ORDER.map((k) => `${ATTRIBUTE_META[k].label}${finalAttributes[k]}`).join(' ');
-    const text = `【命途回响：月光宝盒】命签 #${seed}\n命格：${profile.name}\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n——一掷因果，照见命途。`;
+    const link = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(seed)}`;
+    const text = `【命途回响：月光宝盒】命签 #${seed}\n命格：${profile.name}\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n同签挑战：${link}\n——一掷因果，照见命途。`;
     try {
       await navigator.clipboard.writeText(text);
       showToast('命签卷文已复制，可与同签之人比试命途', 'gold');
@@ -101,6 +112,25 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
         </div>
       </div>
 
+      {hasOngoing && sim && (
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-spirit/35 bg-spirit/[0.06] px-4 py-3 text-xs text-slate-200">
+          <span>
+            你仍有一段停在 <span className="font-mono font-bold text-gold-light">{sim.age}</span> 岁的未走完人生，可直接续玩，不必重开。
+          </span>
+          <button
+            type="button"
+            onClick={() => {
+              onClose();
+              setView('sim');
+            }}
+            className="flex items-center gap-1.5 rounded-lg bg-spirit/20 px-3 py-1.5 font-medium text-spirit transition hover:bg-spirit/30"
+          >
+            <Play className="h-3.5 w-3.5" />
+            返回未走完的人生
+          </button>
+        </div>
+      )}
+
       <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
         <p className="flex items-center gap-1.5 text-xs text-slate-400">
           <ScrollText className="h-3.5 w-3.5 text-gold/70" />
@@ -124,10 +154,24 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           </button>
           <button
             type="button"
-            onClick={() => startSimulation('mortal')}
-            className="btn-gold rounded-xl px-6 py-2.5 text-sm font-bold tracking-widest"
+            onClick={() => {
+              if (hasOngoing && !confirmOverwrite) {
+                setConfirmOverwrite(true);
+                return;
+              }
+              startSimulation('mortal', true);
+            }}
+            className={`rounded-xl px-6 py-2.5 text-sm font-bold tracking-widest ${
+              hasOngoing && confirmOverwrite
+                ? 'border border-rose-400/60 bg-rose-500/20 text-rose-100'
+                : 'btn-gold'
+            }`}
           >
-            启卷入凡 · 开始推演
+            {hasOngoing
+              ? confirmOverwrite
+                ? '再点一次 · 放下旧世重新启卷'
+                : '放下旧世 · 重新推演'
+              : '启卷入凡 · 开始推演'}
           </button>
         </div>
       </div>

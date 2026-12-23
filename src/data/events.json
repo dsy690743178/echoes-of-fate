@@ -6859,5 +6859,554 @@
         "outcomeText": "你们认真谈了一整夜，承认彼此并不是非对方不可。分开的那天有些难过，但也松了口气。有些感情，止于此刻就是最好的结局。"
       }
     ]
+  },
+  {
+    "id": "m_dmg_acne_scar",
+    "world": "mortal",
+    "title": "镜中青痘痕",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      12,
+      21
+    ],
+    "weight": 7,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "青春期那场来势汹汹的痤疮总算退了，可双颊却留下了几处浅浅的凹痕。你对着镜子凑得很近，指尖摸上去有些不平。",
+    "outcomeText": "年少时最在意的那张脸，添了几笔不肯褪去的注脚。",
+    "effects": {
+      "looks": -2,
+      "insight": -1
+    }
+  },
+  {
+    "id": "m_dmg_scald_wrist",
+    "world": "mortal",
+    "title": "灶前滚汤溅",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      4,
+      14
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "accident"
+    ],
+    "text": "踮脚去够灶台上的汤碗时，碗沿一滑，半勺滚汤泼在了手腕上。燎泡破了又长，结痂脱落那天，腕内侧留下了一小片浅色的疤。",
+    "outcomeText": "那道浅浅的印子跟着你长大，每到换季便微微发痒。",
+    "effects": {
+      "looks": -1,
+      "constitution": -1
+    }
+  },
+  {
+    "id": "m_dmg_cold_dish_poison",
+    "world": "mortal",
+    "title": "隔夜冷肴祸",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      5,
+      78
+    ],
+    "weight": 7,
+    "once": false,
+    "maxTimes": 2,
+    "tags": [
+      "illness"
+    ],
+    "text": "舍不得倒掉的一盘隔夜卤味没有热透，半夜你的肠胃便翻江倒海起来。挂了三天水才止住上吐下泻，整个人瘦了一圈。",
+    "outcomeText": "病后一连半月闻见荤腥都没胃口，底子明显虚了。",
+    "effects": {
+      "constitution": -2
+    }
+  },
+  {
+    "id": "m_dmg_hairline_retreat",
+    "world": "mortal",
+    "title": "枕上青丝落",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      22,
+      50
+    ],
+    "weight": 7,
+    "once": false,
+    "maxTimes": 2,
+    "tags": [
+      "setback"
+    ],
+    "text": "接连几个月熬夜赶工、应酬不断，某天清晨你梳头发觉梳齿间缠满了落发。镜中的发际线，似乎比去春又往后挪了半寸。",
+    "outcomeText": "洗发水换了三种也不见起色，气色也跟着憔悴下去。",
+    "effects": {
+      "looks": -1,
+      "constitution": -1
+    }
+  },
+  {
+    "id": "m_dmg_savings_scam",
+    "world": "mortal",
+    "title": "高息泡影散",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      22,
+      62
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "一位相熟多年的老友拍胸脯保证的「内部高息项目」，利息只发了三个月便断了。再去那间写字楼时，大门早已贴上封条。",
+    "outcomeText": "攒了半辈子的养老钱折损大半，你夜夜翻来覆去睡不着。",
+    "effects": {
+      "family": -3,
+      "luck": -2,
+      "constitution": -1
+    }
+  },
+  {
+    "id": "m_dmg_old_house_fire",
+    "world": "mortal",
+    "title": "寒夜老宅烟",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      65
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "accident"
+    ],
+    "text": "寒潮夜里取暖的老旧插线板冒出火星，火势顺着堆在墙角的旧棉被窜起来。人侥幸逃了出来，屋里的家当却烧去小半。",
+    "outcomeText": "站在满地焦黑的瓦砾间，你重新置办家什掏空了积蓄，连呼吸都带着烟味。",
+    "effects": {
+      "family": -3,
+      "constitution": -1,
+      "luck": -1
+    }
+  },
+  {
+    "id": "m_dmg_kin_medical_debt",
+    "world": "mortal",
+    "title": "药石流水账",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [
+      25,
+      60
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "家中长辈忽然病倒住院，手术费、进口药与护工费像流水一样淌出去。缴费单一张张叠高，家里的存折一页页见底。",
+    "outcomeText": "钱能续命，却续得你心头沉甸甸的，许久没睡过一个整觉。",
+    "effects": {
+      "family": -3,
+      "constitution": -1,
+      "insight": -1
+    }
+  },
+  {
+    "id": "m_dmg_guarantee_debt",
+    "world": "mortal",
+    "title": "纸上连坐押",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [
+      28,
+      58
+    ],
+    "weight": 4,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "相交十余年的兄弟生意周转不开，求你做个借款担保。你念及旧情签了字，谁知半年后他血本无归、人去楼空，催款单寄到了你家。",
+    "outcomeText": "人情二字重千钧，压下来时却是实打实的真金白银。",
+    "effects": {
+      "family": -3,
+      "luck": -2,
+      "insight": -1
+    }
+  },
+  {
+    "id": "m_dmg_concussion_memory",
+    "world": "mortal",
+    "title": "雨阶磕青痕",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      10,
+      58
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "accident"
+    ],
+    "text": "一场冷雨把青石台阶浇得溜滑，你脚下一空仰面摔下，后脑重重磕在阶沿上。醒来后医生叮嘱静养，可那之后你常觉得忘性大、注意力涣散。",
+    "outcomeText": "从前过目不忘的书页，如今要反复读上两遍才能记住。",
+    "effects": {
+      "intelligence": -2,
+      "constitution": -1
+    }
+  },
+  {
+    "id": "m_dmg_childhood_fever",
+    "world": "mortal",
+    "title": "高热三日灼",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      9
+    ],
+    "weight": 4,
+    "once": true,
+    "tags": [
+      "illness"
+    ],
+    "text": "一场凶急的小儿肺炎来得毫无征兆，体温在四十度上下烧了三天三夜。爹娘守在床边眼睛熬得通红，你的烧总算退了，身子骨却弱了许多。",
+    "outcomeText": "别的孩子在外头疯跑时，你吹点风就容易咳上两声。",
+    "effects": {
+      "constitution": -2,
+      "intelligence": -1
+    }
+  },
+  {
+    "id": "m_dmg_rumor_wounds",
+    "world": "mortal",
+    "title": "舌底是非风",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      58
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "不知从谁嘴里传出的半截闲话，添油加醋后在亲友邻里间传了一圈。你站出来解释，听的人却只笑笑，眼神比从前疏远了几分。",
+    "outcomeText": "众口铄金的日子最熬人，连眉宇间的神采都黯淡了。",
+    "effects": {
+      "luck": -2,
+      "looks": -1,
+      "insight": -1
+    }
+  },
+  {
+    "id": "m_dmg_obsession_cocoon",
+    "world": "mortal",
+    "title": "执念结枯茧",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      68
+    ],
+    "weight": 5,
+    "once": false,
+    "maxTimes": 2,
+    "tags": [
+      "setback"
+    ],
+    "text": "一件求而不得、或早已无法挽回的旧事，在你心里绕成了一个死结。无数个深夜你反复咀嚼同一个「如果当初」，白天看什么都提不起兴致。",
+    "outcomeText": "茧缚住的不是别人，是自己的灵台清明。",
+    "effects": {
+      "insight": -2,
+      "luck": -1
+    }
+  },
+  {
+    "id": "m_dmg_fragments_focus",
+    "world": "mortal",
+    "title": "指间流光碎",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      13,
+      46
+    ],
+    "weight": 6,
+    "once": false,
+    "maxTimes": 2,
+    "tags": [
+      "setback"
+    ],
+    "text": "指尖划过的短视频一条接一条，夜色就在十几秒一次的笑声里滑到了凌晨三点。第二天捧起书本，你竟连一页都静不下心读完。",
+    "outcomeText": "专注像沙漏里的细沙，不知不觉漏掉了一大半。",
+    "effects": {
+      "intelligence": -1,
+      "insight": -2
+    }
+  },
+  {
+    "id": "m_dmg_dusty_lungs",
+    "world": "mortal",
+    "title": "微尘蚀肺腑",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      24,
+      68
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "illness"
+    ],
+    "text": "长年累月在粉尘弥漫的车间与工地上讨生活，口罩挡不住无孔不入的细尘。每回换季咳嗽就断不了根，爬三层楼梯也开始喘粗气。",
+    "outcomeText": "听诊器贴上胸口时，医生眉头皱了起来。",
+    "effects": {
+      "constitution": -3
+    }
+  },
+  {
+    "id": "m_dmg_ebb_luck",
+    "world": "mortal",
+    "title": "流年偏背时",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      15,
+      80
+    ],
+    "weight": 5,
+    "once": false,
+    "maxTimes": 2,
+    "tags": [
+      "setback"
+    ],
+    "text": "这段时间像是撞上了看不见的霉头：出门必忘带伞、一忘带伞就暴雨；谈妥的合作临签字对方反悔；连排了半小时的队也在轮到你时卖完最后一份。",
+    "outcomeText": "倒不是什么泼天大祸，却桩桩件件磨得人心气不顺。",
+    "effects": {
+      "luck": -3
+    }
+  },
+  {
+    "id": "m_dmg_national_road_crash",
+    "world": "mortal",
+    "title": "国道夜灯寒",
+    "type": "意外",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      64
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "accident"
+    ],
+    "text": "长途夜归行至国道弯道，对向一辆满载货车突然越线冲来。刺眼的车灯闪过之后，你只听见金属撕裂的巨响，再醒来时人已在急诊病房。",
+    "deathChance": 0.04,
+    "deathType": "accident",
+    "deathText": "国道弯道的远光灯成了你此生看见的最后一束光。",
+    "options": [
+      {
+        "label": "遵医嘱卧床静养半年",
+        "effects": {
+          "constitution": -3,
+          "family": -2
+        },
+        "outcomeText": "骨头总算接稳了，可阴雨天旧伤处的酸痛再也不肯走，家里的积蓄也薄了一层。"
+      },
+      {
+        "label": "用进口钢钉与最好的康复团队",
+        "conditions": {
+          "minAttrs": {
+            "family": 4
+          }
+        },
+        "effects": {
+          "constitution": -1,
+          "family": -4
+        },
+        "outcomeText": "重金砸下去换来了体面的康复，虽留下阴雨天微痛的病根，走路已看不大出异样。"
+      },
+      {
+        "label": "伤没好利索就咬牙去复工",
+        "effects": {
+          "constitution": -5,
+          "family": -1
+        },
+        "outcomeText": "你不肯丢了饭碗硬撑着上了工，结果旧伤落下病根，稍一劳累便疼得直不起腰。"
+      }
+    ]
+  },
+  {
+    "id": "m_dmg_leverage_burst",
+    "world": "mortal",
+    "title": "杠杆雪崩夜",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      24,
+      58
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "听信了酒桌上的「内幕消息」，你抵押了流动资金又加上杠杆重仓杀入。谁知风向一夜之间骤变，强平短信在凌晨三点亮起，刺得眼睛生疼。",
+    "options": [
+      {
+        "label": "认赔离场，从此不碰投机",
+        "effects": {
+          "family": -3,
+          "insight": -1
+        },
+        "outcomeText": "割肉疼彻心扉，好歹保住了栖身的屋檐，也看清了贪字的写法。"
+      },
+      {
+        "label": "借最后一笔钱摊平成本赌反弹",
+        "outcomes": [
+          {
+            "weight": 28,
+            "tone": "good",
+            "text": "置之死地竟逢生，一周后一波超跌反弹让你回本大半，只是惊出一身冷汗。",
+            "effects": {
+              "family": 1,
+              "constitution": -1
+            }
+          },
+          {
+            "weight": 72,
+            "tone": "bad",
+            "text": "反弹没有等来，等来了更深的深渊。旧债未清新债又起，家底彻底亏穿。",
+            "effects": {
+              "family": -6,
+              "luck": -2,
+              "constitution": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "放下脸面求家族长辈兜底",
+        "conditions": {
+          "minAttrs": {
+            "family": 3
+          }
+        },
+        "effects": {
+          "family": -2,
+          "luck": -1,
+          "insight": -1
+        },
+        "outcomeText": "长辈替你填上了窟窿，饭桌上那句恨铁不成钢的叹息，比亏钱更让你脸热。"
+      }
+    ]
+  },
+  {
+    "id": "m_dmg_midlife_oar_break",
+    "world": "mortal",
+    "title": "中流断双桨",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [
+      28,
+      55
+    ],
+    "weight": 5,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "公司业务收缩，人事部约谈时语气客气得像一杯温水，递过来的却是一纸解除劳动合同书。投出去的上百份简历，大多连回音都没有。",
+    "options": [
+      {
+        "label": "先放下身段做份零工糊口",
+        "effects": {
+          "family": -2,
+          "looks": -1,
+          "constitution": -1
+        },
+        "outcomeText": "收入缩了大半，风吹日晒的零工磨人得很，可好歹现金流没断。"
+      },
+      {
+        "label": "在家闭门苦熬，死撑体面",
+        "effects": {
+          "family": -3,
+          "constitution": -2,
+          "insight": -1
+        },
+        "outcomeText": "不敢告诉亲友，每天照常拎公文包出门却在公园坐一天，焦虑把你熬得两鬓斑白。"
+      },
+      {
+        "label": "拿剩余积蓄盘一间小店搏出路",
+        "outcomes": [
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "小店位置虽偏，胜在干净实在，竟慢慢攒下了回头客，日子重新有了奔头。",
+            "effects": {
+              "family": 1,
+              "intelligence": 1
+            }
+          },
+          {
+            "weight": 70,
+            "tone": "bad",
+            "text": "房租水电压得小店喘不过气，撑了八个月最终贴出转让告示，连转让费都打了水漂。",
+            "effects": {
+              "family": -4,
+              "looks": -1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_dmg_white_candle_rain",
+    "world": "mortal",
+    "title": "白烛泣夜雨",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      78
+    ],
+    "weight": 4,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "text": "至亲之人猝然离世，连一句好好道别都没来得及留下。灵堂的白烛燃了一夜又一夜，屋外细雨绵绵，你觉得心里有一块地方随着那场雨一起塌了。",
+    "options": [
+      {
+        "label": "强撑着把后事办得体面周全",
+        "effects": {
+          "constitution": -2,
+          "insight": -2,
+          "family": -1
+        },
+        "outcomeText": "亲戚都夸你坚强懂事，只有你自己知道，夜里枕头湿了又干是多么煎熬。"
+      },
+      {
+        "label": "不必撑着，痛痛快快哭一场",
+        "effects": {
+          "constitution": -1,
+          "luck": -1
+        },
+        "outcomeText": "悲伤没有立刻走，但哭尽之后胸口那块大石头总算松了些。往后的路，得替他们多看几年人间。"
+      }
+    ]
   }
 ]
