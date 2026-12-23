@@ -12,8 +12,9 @@
 | 项目 | 地址 / 说明 |
 |---|---|
 | 正式体验链接（推荐） | https://moonlight.englisstudy.us.ci （Cloudflare Pages + 自定义域名 + HTTPS + 同源 Workers Functions） |
-| 备用体验链接 | https://echoes-of-fate-b1m.pages.dev |
-| 源码仓库 | https://github.com/dsy690743178/echoes-of-fate （赛事期间私有托管，提交时可一键转为公开或添加评委为协作者：`gh repo edit dsy690743178/echoes-of-fate --visibility public`） |
+| 备用体验链接（GitHub Pages） | https://dsy690743178.github.io/echoes-of-fate/ （`gh-pages` 静态分支镜像） |
+| 备用体验链接（Pages 原域） | https://echoes-of-fate-b1m.pages.dev |
+| 源码仓库（已公开） | https://github.com/dsy690743178/echoes-of-fate |
 | 本地运行 | `npm install` → `npm run dev`（Node 20/22/24/26 均已验证） |
 | 一键部署 | `npm run deploy`（构建并上传静态资源 + Pages Functions 至 Cloudflare Pages） |
 

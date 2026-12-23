@@ -7,7 +7,8 @@
 > 本小节为最终交付导览；下方「一～九节」完整保留立项时的原始设计总纲（v1.1），作为从 0 到 1 的设计演进存档。
 
 - **在线体验（推荐）**：https://moonlight.englisstudy.us.ci （自定义域名 + HTTPS + 同源 AI 接口）
-- **备用链接**：https://echoes-of-fate-b1m.pages.dev
+- **备用链接（GitHub Pages）**：https://dsy690743178.github.io/echoes-of-fate/ （静态镜像，不含 Cloudflare AI 云端接口时自动回退本地判词模板）
+- **备用链接（Pages 原域）**：https://echoes-of-fate-b1m.pages.dev
 - **GitHub 源码仓库**：https://github.com/dsy690743178/echoes-of-fate
 - **参赛提交说明 / 30–60 秒录屏分镜脚本 / 答辩扩展路线**：见 [SUBMISSION.md](SUBMISSION.md)
 - **事件/天赋/成就原创说明与创作过程记录**：见 [docs/ORIGINALITY.md](docs/ORIGINALITY.md)
