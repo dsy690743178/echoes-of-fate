@@ -13,3 +13,7 @@ Thumbs.db
 !.vscode/extensions.json
 
 .trae-html-share-packages/
+
+.secrets/
+.cf-*
+.dev.vars*
