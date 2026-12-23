@@ -10,7 +10,7 @@ import {
 } from '../engine/attributes';
 import { createRng, randomSeedCode } from '../engine/rng';
 import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, TALENT_MAP, TALENTS } from '../data/talents';
-import { playChime, playClick, playDraw } from '../utils/sound';
+import { playChime, playClick, playDraw, playRareChime } from '../utils/sound';
 import '../data/pools';
 import type { RecentLifeRecord, SimRunState, WorldId } from '../types';
 import { computeFinalAttributes } from '../engine/attributes';
@@ -420,7 +420,8 @@ export const useGameStore = create<GameStore>()(
           if (remainSlots <= 0) return;
           set({ drawCount: nextCount, drawnTalents: base });
         }
-        playDraw(soundEnabled);
+        if (base.some((id) => TALENT_MAP[id]?.rarity === 'legendary')) playRareChime(soundEnabled);
+        else playDraw(soundEnabled);
       },
 
       toggleTalent: (id) => {

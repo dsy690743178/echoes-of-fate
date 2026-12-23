@@ -1,21 +1,17 @@
+import { useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { Award, Copy, MoonStar, RotateCcw, Sparkles, Swords } from 'lucide-react';
+import { Award, Copy, Download, MoonStar, RotateCcw, Sparkles, Swords, Wand2 } from 'lucide-react';
 import AstrolabeRadar from '../components/attributes/AstrolabeRadar';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { RARITY_META } from '../data/talents';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
-import { createRng } from '../engine/rng';
 import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
+import { renderShareCardCanvas } from '../utils/shareCard';
+import { computeDaoName } from '../utils/daoNameHelper';
+import { fetchAiEnhance } from '../utils/aiNarrative';
 
-const TAO_NAMES = ['照夜', '守拙', '青梧', '听澜', '抱朴', '观微', '玄都', '止渊', '栖云', '忘机', '渡雪', '枕星'];
-const TAO_SUFFIX = ['真人', '道君', '散人', '剑主', '上人'];
-
-export function computeDaoName(seed: string): string {
-  const r1 = Math.floor(createRng(`${seed}:dao1`)() * TAO_NAMES.length);
-  const r2 = Math.floor(createRng(`${seed}:dao2`)() * TAO_SUFFIX.length);
-  return `${TAO_NAMES[r1]}${TAO_SUFFIX[r2]}`;
-}
+export { computeDaoName };
 
 export default function SummaryPage() {
   const sim = useGameStore((s) => s.sim);
@@ -29,6 +25,73 @@ export default function SummaryPage() {
   const rerollInnate = useGameStore((s) => s.rerollInnate);
   const setView = useGameStore((s) => s.setView);
   const showToast = useGameStore((s) => s.showToast);
+
+  const [aiEpitaph, setAiEpitaph] = useState<string | null>(null);
+  const [aiDaoName, setAiDaoName] = useState<string | null>(null);
+  const [aiBusy, setAiBusy] = useState(false);
+  const [aiVariant, setAiVariant] = useState(0);
+  const [shareUrl, setShareUrl] = useState<string | null>(null);
+  const canvasRef = useRef<HTMLCanvasElement | null>(null);
+  const lastRequestRef = useRef(0);
+
+  const runAiEpitaph = (variant: number, manual = false) => {
+    if (!sim || !verdict) return;
+    const now = Date.now();
+    if (manual && now - lastRequestRef.current < 4500) {
+      showToast('天机酝酿中，请稍候片刻再求一版', 'gold');
+      return;
+    }
+    lastRequestRef.current = now;
+    setAiBusy(true);
+    const topFlags = sim.flags.slice(-12);
+    void fetchAiEnhance(
+      'epitaph',
+      {
+        world: sim.world,
+        evaluation: verdict.evaluation,
+        title: verdict.title,
+        age: sim.age,
+        epitaphLocal: verdict.epitaph,
+        talents: sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id),
+        highlights: verdict.keyEvents.slice(0, 5).map((h) => `${h.age}岁${h.title}`),
+        anomaly: verdict.anomalyEnding,
+        flagsHint: topFlags,
+      },
+      variant,
+    ).then((res) => {
+      setAiBusy(false);
+      if (res) setAiEpitaph(res);
+      else if (manual) showToast('天机暂隐，已为你保留本地命途判词', 'spirit');
+    });
+  };
+
+  useEffect(() => {
+    setAiEpitaph(null);
+    setAiDaoName(null);
+    setAiVariant(0);
+    runAiEpitaph(0, false);
+    if (sim?.world === 'xiuxian') {
+      void fetchAiEnhance('daoName', { realm: sim.flags.filter((f) => f.startsWith('realm_')).slice(-1)[0] ?? '', age: sim.age }, 0).then(
+        (res) => {
+          if (res) setAiDaoName(res);
+        },
+      );
+    }
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [sim?.seed, sim?.world]);
+
+  useEffect(() => {
+    let cancelled = false;
+    if (!sim || !verdict) return;
+    void renderShareCardCanvas(sim, verdict).then((canvas) => {
+      if (cancelled) return;
+      canvasRef.current = canvas;
+      setShareUrl(canvas.toDataURL('image/png'));
+    });
+    return () => {
+      cancelled = true;
+    };
+  }, [sim, verdict]);
 
   if (!sim || !verdict) {
     return (
@@ -51,16 +114,31 @@ export default function SummaryPage() {
     return (REALM_POWER[f] ?? 0) > (REALM_POWER[best] ?? 0) ? f : best;
   }, 'realm_mortal');
 
-  const daoName = computeDaoName(sim.seed);
+  const daoName = aiDaoName ?? computeDaoName(sim.seed);
 
   const copySummary = async () => {
-    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${isXiuxian ? `道号 ${daoName} · 终境 ${REALM_LABELS[bestRealmFlag]}` : `享年 ${sim.age} 岁`}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
+    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${isXiuxian ? `道号 ${daoName} · 终境 ${REALM_LABELS[bestRealmFlag]}` : `享年 ${sim.age} 岁`}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${aiEpitaph ?? verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
     try {
       await navigator.clipboard.writeText(text);
       showToast('此生判词已复制，可分享给你的同路人', 'gold');
     } catch {
-      showToast('浏览器限制了复制权限，请截图分享此生卷宗', 'gold');
+      showToast('浏览器限制了复制权限，请下载分享卡或截图', 'gold');
     }
+  };
+
+  const downloadShareCard = () => {
+    const canvas = canvasRef.current;
+    if (!canvas) {
+      showToast('分享卡正在绘制，请稍候一瞬', 'spirit');
+      return;
+    }
+    const a = document.createElement('a');
+    a.href = canvas.toDataURL('image/png');
+    a.download = `命途回响-${verdict.evaluation}-${sim.seed}.png`;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    showToast('分享卡已导出为高清 PNG', 'gold');
   };
 
   const goNextMortalLife = () => {
@@ -70,7 +148,6 @@ export default function SummaryPage() {
 
   return (
     <div className="relative z-10 mx-auto w-full max-w-[1280px] px-4 pb-14 pt-6 sm:px-6">
-      {/* 顶部卷首与命格印章 */}
       <motion.section
         initial={{ opacity: 0, y: 20 }}
         animate={{ opacity: 1, y: 0 }}
@@ -94,7 +171,10 @@ export default function SummaryPage() {
             <p className="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-300">
               {isXiuxian ? (
                 <>
-                  <span className="text-spirit">道号 · {daoName}</span>
+                  <span className="flex items-center gap-1 text-spirit">
+                    道号 · {daoName}
+                    {aiDaoName && <Sparkles className="h-3 w-3 text-gold-light" />}
+                  </span>
                   <span className="text-slate-600">|</span>
                   <span>终境 · {REALM_LABELS[bestRealmFlag]}</span>
                   <span className="text-slate-600">|</span>
@@ -108,7 +188,47 @@ export default function SummaryPage() {
                 </>
               )}
             </p>
-            <p className="mt-5 max-w-3xl font-serif text-base leading-[2] text-slate-100 sm:text-lg">{verdict.epitaph}</p>
+            <p className="mt-5 max-w-3xl font-serif text-base leading-[2] text-slate-200 sm:text-lg">{verdict.epitaph}</p>
+
+            {aiEpitaph && (
+              <motion.div
+                initial={{ opacity: 0, y: 8 }}
+                animate={{ opacity: 1, y: 0 }}
+                className="mt-4 max-w-3xl rounded-xl border border-gold/35 bg-gradient-to-r from-gold/[0.08] via-slate-950/50 to-spirit/[0.05] p-4"
+              >
+                <div className="mb-1.5 flex items-center justify-between text-xs">
+                  <span className="flex items-center gap-1.5 font-medium text-gold-light">
+                    <Wand2 className="h-3.5 w-3.5" />
+                    灵笔天机 · AI 此生判词
+                  </span>
+                  <button
+                    type="button"
+                    disabled={aiBusy}
+                    onClick={() => {
+                      const nextV = aiVariant + 1;
+                      setAiVariant(nextV);
+                      runAiEpitaph(nextV, true);
+                    }}
+                    className="text-gold-light/80 underline decoration-gold/30 underline-offset-4 transition hover:text-gold-light disabled:opacity-40"
+                  >
+                    {aiBusy ? '天机落笔中…' : '再请一版'}
+                  </button>
+                </div>
+                <p className="font-serif text-[15px] leading-[1.95] text-amber-50/95 sm:text-base">{aiEpitaph}</p>
+              </motion.div>
+            )}
+
+            {!aiEpitaph && (
+              <button
+                type="button"
+                disabled={aiBusy}
+                onClick={() => runAiEpitaph(aiVariant, true)}
+                className="mt-4 flex items-center gap-1.5 rounded-lg border border-gold/20 bg-gold/[0.05] px-3 py-1.5 text-xs text-gold-light/85 transition hover:bg-gold/10 disabled:opacity-50"
+              >
+                <Wand2 className="h-3.5 w-3.5" />
+                {aiBusy ? '灵笔酝酿中（本地判词照常可用）…' : '✦ 请 AI 灵笔题写此生判词'}
+              </button>
+            )}
 
             {verdict.anomalyEnding && (
               <div className="mt-5 inline-flex flex-col gap-1 rounded-xl border border-purple-400/35 bg-purple-500/10 px-4 py-3">
@@ -145,7 +265,6 @@ export default function SummaryPage() {
         </div>
       </motion.section>
 
-      {/* 月光宝盒首卷刚开启庆典 */}
       {worldJustUnlocked === 'xiuxian' && (
         <motion.section
           initial={{ opacity: 0, scale: 0.96 }}
@@ -177,7 +296,6 @@ export default function SummaryPage() {
         </motion.section>
       )}
 
-      {/* 因果结算与跨周目奖励 */}
       <section className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
         <div className="glass-panel p-5 lg:col-span-5">
           <h3 className="font-serif text-base font-semibold tracking-widest text-gold-light">此生因果结算</h3>
@@ -267,7 +385,6 @@ export default function SummaryPage() {
         </div>
       </section>
 
-      {/* 雷达与关键事件回顾 */}
       <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="glass-panel p-5 lg:col-span-4">
           <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">终局命盘</h3>
@@ -306,7 +423,46 @@ export default function SummaryPage() {
         </div>
       </section>
 
-      {/* 行动按钮 */}
+      {/* 分享卡预览与导出 */}
+      <section className="glass-panel mt-6 overflow-hidden p-5 sm:p-7">
+        <div className="flex flex-col items-center gap-7 md:flex-row md:items-center">
+          <div className="w-full max-w-[310px] shrink-0">
+            <div className="overflow-hidden rounded-2xl border border-gold/35 bg-slate-950 shadow-2xl">
+              {shareUrl ? (
+                <img src={shareUrl} alt="命途回响分享卡预览" className="block h-auto w-full" />
+              ) : (
+                <div className="flex h-[420px] items-center justify-center text-xs text-slate-500">星盘绘制中…</div>
+              )}
+            </div>
+          </div>
+          <div className="flex-1 text-center md:text-left">
+            <p className="text-xs tracking-[0.3em] text-spirit">命途定格 · 一卡传世</p>
+            <h3 className="mt-2 font-serif text-2xl font-semibold tracking-widest gold-text">你的专属人生分享卡</h3>
+            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
+              卡片由本地 Canvas 实时绘制：包含命格评价、命签编号、六维/五维星盘、携带天赋、人生判词与高光节点。不含任何个人隐私信息，适合直接晒给好友发起「同命签挑战」。
+            </p>
+            <div className="mt-5 flex flex-wrap justify-center gap-3 md:justify-start">
+              <button
+                type="button"
+                onClick={downloadShareCard}
+                className="btn-gold flex items-center gap-2 rounded-xl px-6 py-3 text-sm font-bold tracking-wider"
+              >
+                <Download className="h-4 w-4" />
+                导出高清分享卡 PNG
+              </button>
+              <button
+                type="button"
+                onClick={() => void copySummary()}
+                className="flex items-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-5 py-3 text-sm text-gold-light transition hover:bg-gold/20"
+              >
+                <Copy className="h-4 w-4" />
+                复制判词文字
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <div className="mt-8 flex flex-wrap items-center justify-center gap-4">
         <button
           type="button"

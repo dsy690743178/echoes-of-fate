@@ -1,3 +1,4 @@
+import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MoonStar, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ActiveSimCard, SimRunState } from '../../types';
@@ -5,6 +6,9 @@ import { RARITY_META } from '../../data/talents';
 import { getAttrLabel, getVisibleOptions } from '../../engine/simEngine';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useGameStore } from '../../store/useGameStore';
+import ParticleBurst from '../effects/ParticleBurst';
+import { playAnomalyWhisper, playBreakthrough, playDeathSound } from '../../utils/sound';
+import { fetchAiEnhance } from '../../utils/aiNarrative';
 
 interface EventCardProps {
   card: ActiveSimCard;
@@ -16,6 +20,7 @@ const OPTION_NUMERALS = ['壹', '贰', '叁', '肆'];
 
 export default function EventCard({ card, sim, speed }: EventCardProps) {
   const simChoose = useGameStore((s) => s.simChoose);
+  const soundEnabled = useGameStore((s) => s.soundEnabled);
 
   const ev = card.event;
   const record = card.record;
@@ -23,6 +28,31 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
   const isAnomaly = Boolean(ev.anomalyTag);
   const cps = speed >= 4 ? 600 : speed >= 2 ? 220 : 75;
   const { display, done, skip } = useTypewriter(ev.text, cps);
+
+  const [aiPolished, setAiPolished] = useState<string | null>(null);
+  const canPolish =
+    !isAnomaly && (ev.rarity === 'epic' || ev.rarity === 'legendary' || (Boolean(ev.keyEvent) && ev.rarity === 'rare')) && ev.text.length <= 160;
+
+  useEffect(() => {
+    setAiPolished(null);
+    if (!canPolish) return;
+    let cancelled = false;
+    void fetchAiEnhance('polish', { title: ev.title, text: ev.text, type: ev.type }).then((res) => {
+      if (!cancelled && res) setAiPolished(res);
+    });
+    return () => {
+      cancelled = true;
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ev.id, ev.text, canPolish]);
+
+  useEffect(() => {
+    if (record?.ascended) playBreakthrough(soundEnabled);
+    else if (record?.died) playDeathSound(soundEnabled);
+    else if (record && record.flagsAdded.some((f) => f.startsWith('realm_'))) playBreakthrough(soundEnabled);
+    else if (isAnomaly) playAnomalyWhisper(soundEnabled);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ev.id, record?.order]);
 
   const options = getVisibleOptions(ev, sim);
   const rm = RARITY_META[ev.rarity] ?? RARITY_META.common;
@@ -113,9 +143,23 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
         {ev.title}
       </h3>
 
-      <div className="relative mt-4 min-h-[72px] whitespace-pre-line font-serif text-[15px] leading-[1.95] text-slate-100 sm:text-base">
-        {display}
-        {!done && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-gold/70 align-middle" />}
+      {(record?.died || record?.ascended) && (
+        <ParticleBurst key={`burst-${record.order}`} tone={record.ascended ? 'ascension' : isAnomaly ? 'anomaly' : 'gold'} />
+      )}
+
+      {aiPolished && (
+        <motion.div
+          initial={{ opacity: 0, x: -4 }}
+          animate={{ opacity: 1, x: 0 }}
+          className="relative mt-3 inline-flex items-center gap-1 rounded-md border border-gold/25 bg-gold/[0.06] px-2 py-0.5 text-[10px] text-gold-light/90"
+        >
+          <Sparkles className="h-2.5 w-2.5" />
+          灵笔润色
+        </motion.div>
+      )}
+      <div className="relative mt-2 min-h-[72px] whitespace-pre-line font-serif text-[15px] leading-[1.95] text-slate-100 sm:text-base">
+        {aiPolished ?? display}
+        {!done && !aiPolished && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-gold/70 align-middle" />}
       </div>
 
       {/* 选项区 */}

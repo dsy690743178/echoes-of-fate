@@ -1,5 +1,4 @@
 import type { SimEventRecord, SimRunState } from '../types';
-import { sumAttributes } from './attributes';
 
 function pickDistinctKeyEvents(history: SimEventRecord[]): SimEventRecord[] {
   const seenIds = new Set<string>();
@@ -127,8 +126,7 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   const markGain =
     1 + (anomalyDied ? 1 : 0) + (run.flags.includes('saw_deja_vu') ? 1 : 0) + (run.anomalies.length >= 2 ? 1 : 0);
 
-  const keyEvents = run.history.filter((h) => h.key).slice(-10);
-  void sumAttributes;
+  const keyEvents = pickDistinctKeyEvents(run.history);
 
   return {
     evaluation,

@@ -1,7 +1,9 @@
+import { useEffect, useState } from 'react';
 import { Award, CalendarClock, Coins, History, Sparkles } from 'lucide-react';
 import { ACHIEVEMENTS, RECENT_LIVES_MOCK } from '../../data/achievements';
 import { getDailySeedCode, getTodayKey } from '../../engine/rng';
 import { useGameStore } from '../../store/useGameStore';
+import { fetchDailySeedFromApi } from '../../utils/aiNarrative';
 import MoonlightBoxCard from '../box/MoonlightBoxCard';
 
 export default function SidebarInfo() {
@@ -13,8 +15,19 @@ export default function SidebarInfo() {
 
   const unlockedCount = meta.achievements.length;
   const totalAch = ACHIEVEMENTS.length;
-  const dailySeed = getDailySeedCode();
-  const todayLabel = getTodayKey().replace(/-/g, '.');
+  const [cloudDaily, setCloudDaily] = useState<{ date: string; seed: string } | null>(null);
+  useEffect(() => {
+    let alive = true;
+    void fetchDailySeedFromApi().then((d) => {
+      if (alive && d) setCloudDaily(d);
+    });
+    return () => {
+      alive = false;
+    };
+  }, []);
+
+  const dailySeed = cloudDaily?.seed ?? getDailySeedCode();
+  const todayLabel = (cloudDaily?.date ?? getTodayKey()).replace(/-/g, '.');
   const lives = recentLives.length > 0 ? recentLives.slice(0, 2) : RECENT_LIVES_MOCK;
 
   return (
