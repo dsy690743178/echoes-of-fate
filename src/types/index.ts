@@ -29,6 +29,12 @@ export interface TalentDef {
   effects: TalentEffect;
   crossWorldKey?: CrossWorldKey | null;
   unlockHint?: string;
+  curse?: boolean;
+}
+
+export interface DraftRoundState {
+  candidates: string[];
+  rerolled: boolean;
 }
 
 export interface EventCondition {

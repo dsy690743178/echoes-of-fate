@@ -7408,5 +7408,308 @@
         "outcomeText": "悲伤没有立刻走，但哭尽之后胸口那块大石头总算松了些。往后的路，得替他们多看几年人间。"
       }
     ]
+  },
+  {
+    "id": "m_infant_sids_night",
+    "world": "mortal",
+    "title": "摇篮夜寂",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [
+      0,
+      1
+    ],
+    "weight": 1.8,
+    "once": true,
+    "tags": [
+      "illness"
+    ],
+    "text": "今夜你睡得比往日沉得多，连饿了该吃的奶都没有哭闹着要吃。母亲半夜醒来伸手探你的鼻息，指尖猛地僵在了半空。",
+    "deathChance": 0.32,
+    "deathType": "illness",
+    "deathText": "摇篮里安静得可怕。那个只在人间待了短短几个月的小生命，在睡梦中悄无声息地停止了呼吸，床头的小虎头鞋还没下过地。",
+    "outcomeText": "指尖触到一缕虽弱却匀净的气息——你命大，翻了翻身又睡熟了。母亲把你搂进怀里，睁眼坐到了天亮。",
+    "effects": {
+      "constitution": -1
+    }
+  },
+  {
+    "id": "m_infant_parents_frost",
+    "world": "mortal",
+    "title": "米缸见底雪夜寒",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [
+      0,
+      2
+    ],
+    "weight": 4,
+    "once": true,
+    "tags": [
+      "setback"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "灾年连着薄收，家里的米缸终于见了底，偏偏襁褓里的你又发起低烧。爹娘守着一盏将熄的油灯坐了一夜：留下来大家都要饿死，送你走兴许还有条活路。",
+    "options": [
+      {
+        "label": "冒雪进城求药铺东家赊药",
+        "effects": {
+          "family": -2,
+          "constitution": -1
+        },
+        "outcomeText": "父亲在药铺门口磕了三个响头，掌柜的叹口气包了两服退烧药。烧退了，家里的最后两件值钱嫁妆也进了当铺。"
+      },
+      {
+        "label": "把你托付给山门外无子的香火客",
+        "effects": {
+          "luck": -1,
+          "insight": 1
+        },
+        "flagsSet": [
+          "adopted_in_infancy"
+        ],
+        "outcomeText": "一对成婚多年无子的中年夫妇抱走了你。临走时你娘追出三里地，塞来一只缝着红绳的旧荷包，从此你换了姓氏活了下来。"
+      },
+      {
+        "label": "留在家里，生死各安天命",
+        "outcomes": [
+          {
+            "weight": 55,
+            "tone": "good",
+            "text": "你把米汤一口口咽了下去，竟凭着一股硬气熬过了这场饥荒与低热，小脸重新有了血色。",
+            "effects": {
+              "constitution": -2
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 45,
+            "tone": "bad",
+            "text": "家里实在揭不开锅，爹娘含泪把你放在了邻县一座育婴堂的木盆里。可连日风雪交加，路途寒彻，襁褓里的气息越来越弱……",
+            "effects": {
+              "constitution": -2
+            },
+            "deathChance": 0.92
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_child_dog_chase",
+    "world": "mortal",
+    "title": "村巷恶犬逐童",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      2,
+      7
+    ],
+    "weight": 5.5,
+    "once": false,
+    "maxTimes": 2,
+    "tags": [
+      "accident"
+    ],
+    "text": "午后你正在巷口追着一只蝴蝶跑，转角一条没拴绳的大黑狗忽然龇起牙，喉咙里滚着低吼朝你猛扑过来！四周一个人影也没有。",
+    "options": [
+      {
+        "label": "撒腿往家里狂奔",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "你连滚带爬冲进院子撞上门板，恶狗被门槛一挡嚎叫着退开，大人闻声拎着扁担冲出来赶跑了它。",
+            "effects": {
+              "constitution": -1
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 38,
+            "tone": "bad",
+            "text": "你人小腿短，慌乱中狠狠摔在青石巷面上，大狗借势扑咬上来，直到邻居抡着铁锹赶来才松口……",
+            "effects": {
+              "constitution": -3,
+              "looks": -1
+            },
+            "deathChance": 0.16
+          }
+        ]
+      },
+      {
+        "label": "捡起土块石头壮胆吓它",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你憋红了脸大吼一声扬手砸过去，石块擦着狗鼻子飞过，恶犬愣了一下竟掉头夹着尾巴跑了。",
+            "effects": {
+              "intelligence": 1
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 28,
+            "tone": "bad",
+            "text": "土块没砸中反倒激怒了它，恶犬猛地跃起将你扑倒在地，虽然路人及时救下，腿上和背上却落下几道深深的疤。",
+            "effects": {
+              "constitution": -3,
+              "looks": -2
+            },
+            "deathChance": 0.09
+          }
+        ]
+      },
+      {
+        "label": "吓得腿软坐地大哭",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "哭声惊动了正在晒谷的隔壁婶娘，她冲出来张开双臂挡在你身前，连骂带轰把恶犬赶回了主人家。",
+            "effects": {
+              "luck": 1
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 32,
+            "tone": "bad",
+            "text": "恶犬毫不留情地扑咬下来，等大人闻声赶到时你已经满身是血，小小的身子软软地垂着……",
+            "effects": {
+              "constitution": -4
+            },
+            "deathChance": 0.2
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_child_fever_folk",
+    "world": "mortal",
+    "title": "偏方与汤药",
+    "type": "健康",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      4
+    ],
+    "weight": 4.5,
+    "once": true,
+    "tags": [
+      "illness"
+    ],
+    "text": "你连着两日高烧不退，小脸烧得通红，人已经有些迷糊。家里围了一屋子人，奶奶说村里神婆的符水最灵，爹却想套车送你去镇上卫生院。",
+    "options": [
+      {
+        "label": "听爹的，借钱套车去卫生院",
+        "effects": {
+          "family": -2,
+          "constitution": -1
+        },
+        "outcomeText": "一路颠簸赶到卫生院，医生打了退烧针又守了一夜，天亮时热度终于退了，你捡回一条命。"
+      },
+      {
+        "label": "听奶奶的，灌一碗香灰符水",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "good",
+            "text": "也是命不该绝，或许是那碗温水起了点作用，又或许是烧到了头，半夜你出了一身透汗，竟慢慢退热了。",
+            "effects": {
+              "constitution": -1
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 34,
+            "tone": "bad",
+            "text": "黑乎乎的符水下肚，你呛咳得喘不上气，随即抽搐不止。等家人慌了神再去找大夫，已经回天乏术……",
+            "effects": {
+              "constitution": -3
+            },
+            "deathChance": 0.55
+          }
+        ]
+      },
+      {
+        "label": "哪也不去，捂汗硬扛",
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "厚棉被捂了整整一夜，清晨时分烧势竟自行退了下来，只是整个人瘦脱了形。",
+            "effects": {
+              "constitution": -2
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 22,
+            "tone": "bad",
+            "text": "高烧在厚厚的棉被下越烧越凶，孩子渐渐连抽搐都没了力气，呼吸一点点微弱下去。",
+            "effects": {
+              "constitution": -3
+            },
+            "deathChance": 0.5
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "m_child_pond_splash",
+    "world": "mortal",
+    "title": "野塘浮萍绿",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      6
+    ],
+    "weight": 3.2,
+    "once": true,
+    "tags": [
+      "accident"
+    ],
+    "text": "村口野塘里漂满了绿油油的浮萍，看着像一大片软草地。你跟在后头的小伙伴喊了你一声，你回头一笑，往后退了半步——脚后跟踩空了塘沿。",
+    "deathChance": 0.09,
+    "deathType": "accident",
+    "deathText": "水底的淤泥没过了头顶，浮萍很快又合拢成一整片碧绿。那个爱在塘边追蜻蜓的小身影，停在了开满槐花的春天。",
+    "outcomeText": "路过挑水的货郎眼疾手快把你从水里薅了出来。灌了几口脏水呛咳半天，你哇地一声哭出来，大人们悬着的心才落回肚里。",
+    "effects": {
+      "constitution": -2
+    }
+  },
+  {
+    "id": "m_child_kettle_scald",
+    "world": "mortal",
+    "title": "灶边铜壶翻",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      1,
+      5
+    ],
+    "weight": 3,
+    "once": true,
+    "tags": [
+      "accident"
+    ],
+    "text": "灶台上刚烧滚的一大铜壶开水正冒着白汽，你扶着灶台边沿去够一颗滚落的糖块，小手一推，铜壶重心一晃直朝你倾倒过来——",
+    "deathChance": 0.07,
+    "deathType": "accident",
+    "deathText": "一壶滚水兜头浇下，稚嫩的肌肤哪里经得住这样的滚烫。那声撕心裂肺的啼哭只响了一声便哑了下去。",
+    "outcomeText": "壶身斜擦着肩头砸在地上，沸水烫出一大片燎泡。大人吓得魂飞魄散抱去诊所敷药，命保住了，身上却留下了大片的疤痕。",
+    "effects": {
+      "constitution": -2,
+      "looks": -2
+    }
   }
 ]

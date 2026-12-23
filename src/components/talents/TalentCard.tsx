@@ -35,6 +35,10 @@ export default function TalentCard({
   const r = RARITY_META[talent.rarity];
   const attrEntries = Object.entries(talent.effects.attributes ?? {}) as [AttributeKey, number][];
   const waiver = talent.effects.tags?.includes('death_waiver') || talent.effects.tags?.includes('soul_echo');
+  const curse = Boolean(talent.curse);
+  const stillbirth = Boolean(talent.effects.tags?.includes('stillbirth'));
+  const borderColor = selected ? r.accent : stillbirth ? 'rgba(192,132,252,0.7)' : curse ? 'rgba(244,63,94,0.5)' : r.border;
+  const glowColor = stillbirth ? 'rgba(192,132,252,0.5)' : curse ? 'rgba(244,63,94,0.38)' : r.glow;
 
   return (
     <motion.button
@@ -48,10 +52,10 @@ export default function TalentCard({
       disabled={!selectable}
       style={{
         transformPerspective: 900,
-        borderColor: selected ? r.accent : r.border,
+        borderColor,
         boxShadow: selected
-          ? `0 0 26px -4px ${r.glow}, inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px ${r.accent}`
-          : `0 0 20px -8px ${r.glow}, inset 0 1px 0 rgba(255,255,255,0.06)`,
+          ? `0 0 26px -4px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px ${r.accent}`
+          : `0 0 20px -8px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.06)`,
       }}
       className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-slate-900/90 via-slate-950/90 to-slate-950/95 p-3 sm:p-3.5 text-left transition-opacity ${
         compact ? 'min-h-[166px]' : 'min-h-[192px]'
@@ -60,11 +64,28 @@ export default function TalentCard({
       {/* 顶部稀有度光晕 */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-16 opacity-40"
-        style={{ background: `radial-gradient(ellipse at 50% 0%, ${r.glow}, transparent 70%)` }}
+        style={{
+          background: `radial-gradient(ellipse at 50% 0%, ${curse ? glowColor : r.glow}, transparent 70%)`,
+        }}
       />
 
-      <div className="relative flex items-center justify-between">
-        <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${r.badgeClass}`}>{r.label}</span>
+      <div className="relative flex items-center justify-between gap-1.5">
+        {curse ? (
+          <span className="flex items-center gap-1.5">
+            <span
+              className={`rounded-full border px-2 py-0.5 text-[10px] font-semibold ${
+                stillbirth
+                  ? 'border-purple-400/60 bg-purple-950/80 text-purple-200'
+                  : 'border-rose-400/50 bg-rose-950/70 text-rose-300'
+              }`}
+            >
+              {stillbirth ? '劫命 · 早夭' : '凶签'}
+            </span>
+            <span className="text-[10px] text-slate-500">{r.label}</span>
+          </span>
+        ) : (
+          <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${r.badgeClass}`}>{r.label}</span>
+        )}
         {selected ? (
           <span className="flex h-5 w-5 items-center justify-center rounded-full bg-gold text-slate-950 shadow">
             <Check className="h-3.5 w-3.5" strokeWidth={3} />

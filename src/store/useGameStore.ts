@@ -9,10 +9,10 @@ import {
   sumAttributes,
 } from '../engine/attributes';
 import { createRng, randomSeedCode } from '../engine/rng';
-import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, TALENT_MAP, TALENTS } from '../data/talents';
+import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, STILLBIRTH_TALENT_ID, TALENT_MAP, TALENTS } from '../data/talents';
 import { playChime, playClick, playDraw, playRareChime } from '../utils/sound';
 import '../data/pools';
-import type { RecentLifeRecord, SimRunState, WorldId } from '../types';
+import type { DraftRoundState, RecentLifeRecord, SimRunState, WorldId } from '../types';
 import { computeFinalAttributes } from '../engine/attributes';
 import {
   autoStep,
@@ -84,8 +84,13 @@ interface GameStore {
   setMode: (mode: DrawMode) => void;
   drawTalents: () => void;
   toggleTalent: (id: string) => void;
-  pickThreeCard: (id: string) => void;
+  draftPick: (id: string) => void;
+  draftReroll: () => void;
+  draftUndo: () => void;
   clearTalents: () => void;
+  draftCurrent: DraftRoundState;
+  draftHistory: { picked: string; candidates: string[]; rerolled: boolean }[];
+  draftResetCount: number;
 }
 
 export { TALENT_MAP };
@@ -120,6 +125,87 @@ function rollTalentCards(seed: string, drawCount: number, count: number, unlocke
   return picked;
 }
 
+// 三选一专属候选池：约 24% 普通/高级凶签 + 约 6% 劫命签「命灯如豆」+ 约 70% 常规天赋
+function rollDraftThree(
+  seed: string,
+  roundIdx: number,
+  rerollIdx: number,
+  salt: number,
+  excludeIds: string[],
+  unlockedHidden: string[],
+  avoidIds: string[] = [],
+): string[] {
+  const rand = createRng(`${seed}:draft3:${roundIdx}:${rerollIdx}:${salt}:${excludeIds.join(',')}:${avoidIds.join(',')}`);
+  const positivePool = [
+    ...DRAWABLE_TALENTS,
+    ...TALENTS.filter((t) => t.rarity === 'hidden' && unlockedHidden.includes(t.id)),
+  ];
+  const otherCurses = TALENTS.filter((t) => t.curse && t.id !== STILLBIRTH_TALENT_ID);
+  const stillbirthTalent = TALENT_MAP[STILLBIRTH_TALENT_ID];
+  const rarityWeight: Record<string, number> = { ...DRAW_POOL_WEIGHTS, hidden: 2 };
+  const curseRarityWeight: Record<string, number> = { common: 44, rare: 34, epic: 22 };
+  const picked: string[] = [];
+  const used = new Set(excludeIds);
+
+  for (let slot = 0; slot < 3; slot++) {
+    const availPositive = positivePool.filter((t) => !used.has(t.id));
+    const availCurses = otherCurses.filter((t) => !used.has(t.id));
+    const canStill = Boolean(stillbirthTalent && !used.has(stillbirthTalent.id));
+
+    let posPool = availPositive.filter((t) => !avoidIds.includes(t.id));
+    if (posPool.length < 2) posPool = availPositive;
+    let cursePool = availCurses.filter((t) => !avoidIds.includes(t.id));
+    if (cursePool.length < 2) cursePool = availCurses;
+
+    const wPos = posPool.length > 0 ? 70 : 0;
+    const wCurse = cursePool.length > 0 ? 24 : 0;
+    const wStill = canStill && !avoidIds.includes(STILLBIRTH_TALENT_ID) ? 6 : 0;
+    const total = wPos + wCurse + wStill || 1;
+    const roll = rand() * total;
+    let chosenId = '';
+
+    if (wStill > 0 && roll < wStill) {
+      chosenId = STILLBIRTH_TALENT_ID;
+    } else if (wCurse > 0 && roll < wStill + wCurse && cursePool.length > 0) {
+      const cw = cursePool.reduce((s, t) => s + (curseRarityWeight[t.rarity] ?? 20), 0);
+      let cr = rand() * cw;
+      chosenId = cursePool[cursePool.length - 1].id;
+      for (const t of cursePool) {
+        cr -= curseRarityWeight[t.rarity] ?? 20;
+        if (cr <= 0) {
+          chosenId = t.id;
+          break;
+        }
+      }
+    } else if (posPool.length > 0) {
+      const availRarities = Object.keys(rarityWeight).filter((r) => posPool.some((t) => t.rarity === r));
+      const rwTotal = availRarities.reduce((s, r) => s + rarityWeight[r], 0);
+      let rr = rand() * (rwTotal || 1);
+      let chosenRarity = availRarities[0];
+      for (const r of availRarities) {
+        rr -= rarityWeight[r];
+        if (rr <= 0) {
+          chosenRarity = r;
+          break;
+        }
+      }
+      const cand = posPool.filter((t) => t.rarity === chosenRarity);
+      const pick = cand[Math.floor(rand() * cand.length)] ?? posPool[0];
+      chosenId = pick.id;
+    }
+
+    if (chosenId && !used.has(chosenId)) {
+      picked.push(chosenId);
+      used.add(chosenId);
+    }
+  }
+  return picked;
+}
+
+function freshDraftState(seed: string, unlockedHidden: string[], salt = 0): DraftRoundState {
+  return { candidates: rollDraftThree(seed, 0, 0, salt, [], unlockedHidden), rerolled: false };
+}
+
 const INITIAL_SEED = 'Q9W2E7';
 const INITIAL_INNATE = rollInnateAttributes(createRng(`${INITIAL_SEED}:innate:0`));
 
@@ -130,9 +216,12 @@ export const useGameStore = create<GameStore>()(
       drawCount: 1,
       innate: INITIAL_INNATE,
       bonus: createZeroAttributes(),
-      mode: 'ten',
+      mode: 'three',
       drawnTalents: rollTalentCards(INITIAL_SEED, 1, 10, []),
       selectedTalents: [],
+      draftCurrent: freshDraftState(INITIAL_SEED, []),
+      draftHistory: [],
+      draftResetCount: 0,
       soundEnabled: true,
       autoDecide: true,
       meta: {
@@ -368,10 +457,19 @@ export const useGameStore = create<GameStore>()(
       },
 
       rerollInnate: () => {
-        const { soundEnabled } = get();
+        const { soundEnabled, meta } = get();
         const nextSeed = randomSeedCode();
         const innate = rollInnateAttributes(createRng(`${nextSeed}:innate:0`));
-        set({ seed: nextSeed, innate, drawCount: 1, drawnTalents: rollTalentCards(nextSeed, 1, 10, get().meta.unlockedTalents), selectedTalents: [] });
+        set({
+          seed: nextSeed,
+          innate,
+          drawCount: 1,
+          drawnTalents: rollTalentCards(nextSeed, 1, 10, meta.unlockedTalents),
+          selectedTalents: [],
+          draftHistory: [],
+          draftResetCount: 0,
+          draftCurrent: freshDraftState(nextSeed, meta.unlockedTalents),
+        });
         playClick(soundEnabled);
       },
 
@@ -379,13 +477,17 @@ export const useGameStore = create<GameStore>()(
         const clean = rawSeed.trim().toUpperCase();
         if (!clean) return;
         const innate = rollInnateAttributes(createRng(`${clean}:innate:0`));
+        const { meta } = get();
         set({
           seed: clean,
           drawCount: 1,
           innate,
           bonus: createZeroAttributes(),
-          drawnTalents: rollTalentCards(clean, 1, 10, get().meta.unlockedTalents),
+          drawnTalents: rollTalentCards(clean, 1, 10, meta.unlockedTalents),
           selectedTalents: [],
+          draftHistory: [],
+          draftResetCount: 0,
+          draftCurrent: freshDraftState(clean, meta.unlockedTalents),
         });
         playChime(get().soundEnabled);
       },
@@ -421,22 +523,19 @@ export const useGameStore = create<GameStore>()(
           drawnTalents: mode === 'ten' ? rollTalentCards(seed, 1, 10, meta.unlockedTalents) : [],
           selectedTalents: [],
           drawCount: 1,
+          draftHistory: [],
+          draftResetCount: 0,
+          draftCurrent: freshDraftState(seed, meta.unlockedTalents),
         });
         playClick(get().soundEnabled);
       },
 
       drawTalents: () => {
-        const { mode, seed, drawCount, selectedTalents, meta, soundEnabled } = get();
+        const { mode, seed, drawCount, meta, soundEnabled } = get();
+        if (mode !== 'ten') return;
         const nextCount = drawCount + 1;
-        const baseCount = mode === 'ten' ? 10 : 3;
-        const base = rollTalentCards(seed, nextCount, baseCount, meta.unlockedTalents);
-        if (mode === 'ten') {
-          set({ drawCount: nextCount, drawnTalents: base, selectedTalents: [] });
-        } else {
-          const remainSlots = 3 - selectedTalents.length;
-          if (remainSlots <= 0) return;
-          set({ drawCount: nextCount, drawnTalents: base });
-        }
+        const base = rollTalentCards(seed, nextCount, 10, meta.unlockedTalents);
+        set({ drawCount: nextCount, drawnTalents: base, selectedTalents: [] });
         if (base.some((id) => TALENT_MAP[id]?.rarity === 'legendary')) playRareChime(soundEnabled);
         else playDraw(soundEnabled);
       },
@@ -457,25 +556,61 @@ export const useGameStore = create<GameStore>()(
         playChime(soundEnabled);
       },
 
-      pickThreeCard: (id) => {
-        const { mode, selectedTalents, seed, drawCount, meta, soundEnabled } = get();
-        if (mode !== 'three' || selectedTalents.includes(id) || selectedTalents.length >= 3) return;
+      draftPick: (id) => {
+        const { mode, selectedTalents, draftCurrent, draftHistory, seed, draftResetCount, meta, soundEnabled } = get();
+        if (mode !== 'three' || selectedTalents.length >= 3 || !draftCurrent.candidates.includes(id)) return;
         const nextSelected = [...selectedTalents, id];
-        if (nextSelected.length >= 3) {
-          set({ selectedTalents: nextSelected, drawnTalents: [] });
-        } else {
-          const nextCount = drawCount + 1;
-          set({
-            selectedTalents: nextSelected,
-            drawCount: nextCount,
-            drawnTalents: rollTalentCards(seed, nextCount, 3, meta.unlockedTalents),
-          });
-        }
-        playChime(soundEnabled);
+        const nextHistory = [...draftHistory, { picked: id, candidates: draftCurrent.candidates, rerolled: draftCurrent.rerolled }];
+        const nextDraft =
+          nextSelected.length < 3
+            ? {
+                candidates: rollDraftThree(seed, nextSelected.length, 0, draftResetCount, nextSelected, meta.unlockedTalents),
+                rerolled: false,
+              }
+            : draftCurrent;
+        set({ selectedTalents: nextSelected, draftHistory: nextHistory, draftCurrent: nextDraft });
+        if (TALENT_MAP[id]?.effects.tags?.includes('stillbirth')) playRareChime(soundEnabled);
+        else playChime(soundEnabled);
+      },
+
+      draftReroll: () => {
+        const { mode, selectedTalents, draftCurrent, draftResetCount, seed, meta, soundEnabled } = get();
+        if (mode !== 'three' || selectedTalents.length >= 3 || draftCurrent.rerolled) return;
+        const nextCandidates = rollDraftThree(
+          seed,
+          selectedTalents.length,
+          1,
+          draftResetCount,
+          selectedTalents,
+          meta.unlockedTalents,
+          draftCurrent.candidates,
+        );
+        set({ draftCurrent: { candidates: nextCandidates, rerolled: true } });
+        playDraw(soundEnabled);
+      },
+
+      draftUndo: () => {
+        const { mode, selectedTalents, draftHistory, soundEnabled } = get();
+        if (mode !== 'three' || draftHistory.length === 0) return;
+        const prev = draftHistory[draftHistory.length - 1];
+        set({
+          selectedTalents: selectedTalents.slice(0, -1),
+          draftHistory: draftHistory.slice(0, -1),
+          draftCurrent: { candidates: prev.candidates, rerolled: prev.rerolled },
+        });
+        playClick(soundEnabled);
       },
 
       clearTalents: () => {
-        set({ selectedTalents: [], drawnTalents: [] });
+        const { mode, seed, meta, draftResetCount } = get();
+        const nextSalt = draftResetCount + 1;
+        set({
+          selectedTalents: [],
+          drawnTalents: mode === 'ten' ? rollTalentCards(seed, 1, 10, meta.unlockedTalents) : [],
+          draftHistory: [],
+          draftResetCount: nextSalt,
+          draftCurrent: freshDraftState(seed, meta.unlockedTalents, nextSalt),
+        });
         playClick(get().soundEnabled);
       },
     }),
@@ -489,6 +624,10 @@ export const useGameStore = create<GameStore>()(
         recentLives: state.recentLives,
         sim: state.sim,
         lastRunStart: state.lastRunStart,
+        mode: state.mode,
+        draftCurrent: state.draftCurrent,
+        draftHistory: state.draftHistory,
+        draftResetCount: state.draftResetCount,
       }),
       migrate: (persisted: unknown) => {
         const obj = (persisted ?? {}) as Partial<Pick<GameStore, 'meta' | 'soundEnabled' | 'recentLives'>>;

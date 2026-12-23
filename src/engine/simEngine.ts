@@ -582,9 +582,74 @@ function xiuxianLifespanEvent(run: SimRunState, age: number): EventDef | null {
   };
 }
 
+function infantMortalityCheck(run: SimRunState, age: number): EventDef | null {
+  const con = run.attributes.constitution ?? 5;
+  const stillbirth = hasTalentTag(run, 'stillbirth');
+  const longevity = hasTalentTag(run, 'longevity');
+  let p: number;
+  if (age === 0) {
+    p = stillbirth ? 0.88 : Math.max(0.003, 0.006 + (5 - con) * 0.001);
+  } else if (age === 1) {
+    p = Math.max(0.001, 0.0032 + (5 - con) * 0.0005);
+  } else if (age === 2) {
+    p = Math.max(0.0008, 0.002 + (5 - con) * 0.0003);
+  } else {
+    p = Math.max(0.0005, 0.0012 + (5 - con) * 0.0002);
+  }
+  if (longevity && !stillbirth) p *= 0.4;
+  if (nextRandom(run) >= p) return null;
+
+  let title = '朝露易晞';
+  let text = '你才来到人间不久，身子骨像初春刚冒尖的嫩芽。一场来势汹汹的弱症突然缠上来，你的小脸憋得青紫，哭声微弱得几乎听不见。';
+  let deathText = '襁褓中的啼哭在黎明前停住了。你像一滴朝露，还未来得及映见人间天光便消散在了风里。';
+  let deathType: EventDef['deathType'] = 'illness';
+
+  if (age >= 3) {
+    const variant = Math.floor(nextRandom(run) * 3);
+    if (variant === 0) {
+      title = '戏溪无归';
+      text = '午后趁大人不在，你跟着村里的顽童溜到溪边摸螺蛳。青石板上长满青苔，你脚下一滑，整个人栽进了深水里。';
+      deathText = '等大人顺着哭喊声跑到溪边，水面只剩一圈圈散开的涟漪。那年溪水看着不深，却把你的童声永远留在了水下。';
+      deathType = 'accident';
+    } else if (variant === 1) {
+      title = '檐下塌木';
+      text = '你在院角玩捉迷藏，钻进堆了多年的旧柴垛。连日阴雨泡松了横木，头顶一声闷响，狭小的天地骤然塌了下来。';
+      deathText = '邻人扒开湿沉的柴木时，你的手心里还攥着半截当宝贝玩的竹哨。家里满院的欢笑在这一天全白了。';
+      deathType = 'accident';
+    } else {
+      title = '急症抽风';
+      text = '午后不过贪凉多吃了两块冷瓜果，傍晚便发起急热，继而四肢抽搐、牙关紧咬，郎中被差人冒雨去请，却怎么也赶不及了。';
+      deathText = '你小小的手在大人掌心里一点点凉下去。窗外的雨敲了一夜瓦檐，像谁压低了的哭声。';
+      deathType = 'illness';
+    }
+  } else if (age >= 1) {
+    title = '惊风夜急';
+    text = '入夜后你忽然啼哭不止，继而高热惊风、浑身抽搐，额头烫得灼手。父母抱着你一路小跑往医馆赶，夜色深得不见尽头。';
+    deathText = '医馆的灯笼刚在前头亮起，怀里的哭声却已经停了。那年你刚学会扶着桌角走路，蹒跚的几步成了留在人间的全部足迹。';
+  }
+
+  return {
+    id: `infant_fate_${age}`,
+    world: 'mortal',
+    title,
+    type: deathType === 'illness' ? '健康' : '意外',
+    rarity: 'rare',
+    ageRange: [age, age],
+    weight: 1,
+    text,
+    deathChance: 1,
+    deathType,
+    deathText,
+    keyEvent: true,
+  };
+}
+
 function naturalDeathCheck(run: SimRunState, age: number): EventDef | null {
   if (run.world === 'xiuxian') return xiuxianLifespanEvent(run, age);
-  if (run.world !== 'mortal' || age < 68) return null;
+  if (run.world !== 'mortal') return null;
+  if (age < 68) {
+    return age <= 5 ? infantMortalityCheck(run, age) : null;
+  }
   const con = run.attributes.constitution;
   const longevity = hasTalentTag(run, 'longevity');
   const effAge = longevity ? age - 8 : age;

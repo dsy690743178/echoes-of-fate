@@ -7,7 +7,6 @@ import {
   Copy,
   Download,
   Link2,
-  MessageCircle,
   MoonStar,
   QrCode,
   RotateCcw,
@@ -529,60 +528,40 @@ export default function SummaryPage() {
         </div>
       </section>
 
-      {/* 分享卡预览与导出 */}
-      <section className="glass-panel mt-6 overflow-hidden p-5 sm:p-7">
-        <div className="flex flex-col items-center gap-7 md:flex-row md:items-center">
-          <div className="w-full max-w-[310px] shrink-0">
-            <div className="overflow-hidden rounded-2xl border border-gold/35 bg-slate-950 shadow-2xl">
-              {shareUrl ? (
-                <img src={shareUrl} alt="命途回响分享卡预览" className="block h-auto w-full" />
-              ) : (
-                <div className="flex h-[420px] items-center justify-center text-xs text-slate-500">星盘绘制中…</div>
-              )}
-            </div>
-          </div>
-          <div className="flex-1 text-center md:text-left">
-            <p className="text-xs tracking-[0.3em] text-spirit">命途定格 · 一卡传世</p>
-            <h3 className="mt-2 font-serif text-2xl font-semibold tracking-widest gold-text">你的专属人生分享卡</h3>
-            <p className="mt-3 max-w-xl text-sm leading-relaxed text-slate-300">
-              卡片由本地 Canvas 实时绘制：包含命格评价、命签编号、六维/五维星盘、携带天赋、人生判词与高光节点。不含任何个人隐私信息，适合直接晒给好友发起「同命签挑战」。
+      {/* 分享入口：页面不占位展示分享大图，点开分享时再呈现 */}
+      <section className="glass-panel mt-6 p-5 sm:p-6">
+        <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
+          <div>
+            <p className="text-xs tracking-[0.3em] text-spirit">命途定格 · 邀友同签</p>
+            <h3 className="mt-1.5 font-serif text-xl font-semibold tracking-widest gold-text sm:text-2xl">分享这一世</h3>
+            <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+              专属分享卡已在后台绘好，点击分享即可查看卡片大图、微信扫码或复制链接，不占用结算页版面。
             </p>
-            <div className="mt-5 flex flex-wrap justify-center gap-2.5 sm:gap-3 md:justify-start">
-              <button
-                type="button"
-                onClick={() => void handleNativeShare()}
-                className="btn-gold flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold tracking-wider sm:px-6"
-              >
-                <Share2 className="h-4 w-4" />
-                一键分享（图 + 链接）
-              </button>
-              <button
-                type="button"
-                onClick={() => setSharePanelOpen(true)}
-                className="flex items-center gap-2 rounded-xl border border-spirit/40 bg-spirit/10 px-4 py-3 text-sm text-spirit transition hover:bg-spirit/20 sm:px-5"
-              >
-                <MessageCircle className="h-4 w-4" />
-                微信 / 二维码分享
-              </button>
-              <button
-                type="button"
-                onClick={() => void copyShareLink()}
-                className="flex items-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-4 py-3 text-sm text-gold-light transition hover:bg-gold/20"
-              >
-                {linkCopied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
-                {linkCopied ? '已复制链接' : '复制挑战链接'}
-              </button>
-            </div>
-            <div className="mt-3 flex flex-wrap justify-center gap-4 text-xs text-slate-400 md:justify-start">
-              <button type="button" onClick={downloadShareCard} className="flex items-center gap-1.5 transition hover:text-gold-light">
-                <Download className="h-3.5 w-3.5" />
-                单独保存高清分享卡 PNG
-              </button>
-              <button type="button" onClick={() => void copySummary()} className="flex items-center gap-1.5 transition hover:text-gold-light">
-                <Copy className="h-3.5 w-3.5" />
-                复制纯判词文字
-              </button>
-            </div>
+          </div>
+          <div className="flex flex-wrap items-center gap-2.5">
+            <button
+              type="button"
+              onClick={() => setSharePanelOpen(true)}
+              className="btn-gold flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold tracking-wider"
+            >
+              <Share2 className="h-4 w-4" />
+              打开分享（图片 / 链接 / 二维码）
+            </button>
+            <button
+              type="button"
+              onClick={() => void copyShareLink()}
+              className="flex items-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-4 py-3 text-xs text-gold-light transition hover:bg-gold/20 sm:text-sm"
+            >
+              {linkCopied ? <Check className="h-4 w-4" /> : <Link2 className="h-4 w-4" />}
+              {linkCopied ? '已复制链接' : '复制挑战链接'}
+            </button>
+            <button
+              type="button"
+              onClick={() => void copySummary()}
+              className="rounded-xl border border-slate-700/80 px-3 py-3 text-xs text-slate-300 transition hover:text-gold-light sm:text-sm"
+            >
+              复制判词
+            </button>
           </div>
         </div>
       </section>
@@ -593,7 +572,7 @@ export default function SummaryPage() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-black/75 p-4 backdrop-blur-sm"
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-3 backdrop-blur-sm sm:p-4"
             onClick={() => setSharePanelOpen(false)}
           >
             <motion.div
@@ -601,65 +580,92 @@ export default function SummaryPage() {
               animate={{ scale: 1, y: 0 }}
               exit={{ scale: 0.96, opacity: 0 }}
               onClick={(e) => e.stopPropagation()}
-              className="glass-panel relative w-full max-w-md border-gold/30 p-6 sm:p-7"
+              className="glass-panel relative my-auto max-h-[94vh] w-full max-w-3xl overflow-y-auto border-gold/30 p-4 sm:p-6"
             >
               <button
                 type="button"
                 onClick={() => setSharePanelOpen(false)}
                 aria-label="关闭分享面板"
-                className="absolute right-4 top-4 rounded-lg p-1.5 text-slate-400 transition hover:bg-white/5 hover:text-white"
+                className="absolute right-3.5 top-3.5 z-10 rounded-lg bg-slate-950/70 p-1.5 text-slate-400 transition hover:text-white"
               >
                 <X className="h-4 w-4" />
               </button>
 
-              <p className="text-xs tracking-[0.3em] text-spirit">扩散命途 · 邀友同签</p>
-              <h3 className="mt-1.5 flex items-center gap-2 font-serif text-xl font-semibold tracking-widest gold-text">
+              <p className="text-xs tracking-[0.3em] text-spirit">命途定格 · 一卡传世</p>
+              <h3 className="mt-1 flex items-center gap-2 font-serif text-lg font-semibold tracking-widest gold-text sm:text-xl">
                 <QrCode className="h-5 w-5" />
-                分享给好友或朋友圈
+                分享卡与扩散方式
               </h3>
 
               {isWeChat && (
-                <div className="mt-4 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-3 text-xs leading-relaxed text-emerald-100">
-                  检测到你在微信内打开：直接点击右上角「···」选择「发送给朋友」或「分享到朋友圈」，好友点开即为你此生同命签起点。
+                <div className="mt-3 rounded-xl border border-emerald-400/35 bg-emerald-500/10 px-3.5 py-2.5 text-xs leading-relaxed text-emerald-100">
+                  你正在微信内浏览：点击右上角「···」可直接「发送给朋友」或「分享到朋友圈」；也可保存左侧卡片图配文案发圈。
                 </div>
               )}
 
-              <div className="mt-5 flex flex-col items-center">
-                {qrDataUrl ? (
-                  <div className="rounded-2xl border border-gold/35 bg-[#f5ecd7] p-2.5 shadow-lg">
-                    <img src={qrDataUrl} alt="此生同命签二维码" className="h-44 w-44 rounded-lg sm:h-48 sm:w-48" />
+              <div className="mt-4 flex flex-col gap-5 sm:flex-row sm:items-start">
+                <div className="mx-auto w-full max-w-[230px] shrink-0 sm:mx-0 sm:w-[210px]">
+                  <div className="overflow-hidden rounded-xl border border-gold/35 bg-slate-950 shadow-xl">
+                    {shareUrl ? (
+                      <img src={shareUrl} alt="命途回响分享卡大图" className="block h-auto w-full" />
+                    ) : (
+                      <div className="flex h-[290px] items-center justify-center text-xs text-slate-500">分享卡绘制中…</div>
+                    )}
                   </div>
-                ) : (
-                  <div className="flex h-48 w-48 items-center justify-center rounded-2xl border border-gold/20 text-xs text-slate-400">二维码生成中…</div>
-                )}
-                <p className="mt-2.5 text-xs text-slate-400">好友用微信「扫一扫」，即可承接命签 #{sim.seed}</p>
-              </div>
+                  <button
+                    type="button"
+                    onClick={downloadShareCard}
+                    className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl border border-gold/35 bg-gold/10 px-3 py-2 text-xs text-gold-light transition hover:bg-gold/20"
+                  >
+                    <Download className="h-3.5 w-3.5" />
+                    保存高清分享图 PNG
+                  </button>
+                </div>
 
-              <div className="mt-4 break-all rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2.5 font-mono text-xs text-slate-300">
-                {shareLink}
-              </div>
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-3.5 rounded-2xl border border-white/[0.07] bg-slate-950/50 p-3">
+                    {qrDataUrl ? (
+                      <img
+                        src={qrDataUrl}
+                        alt="此生同命签二维码"
+                        className="h-24 w-24 shrink-0 rounded-lg border border-gold/30 bg-[#f5ecd7] p-1 sm:h-28 sm:w-28"
+                      />
+                    ) : (
+                      <div className="flex h-24 w-24 shrink-0 items-center justify-center text-[10px] text-slate-500 sm:h-28 sm:w-28">二维码生成中</div>
+                    )}
+                    <div className="min-w-0 text-xs leading-relaxed text-slate-300">
+                      <p className="font-medium text-gold-light">微信「扫一扫」承接命签</p>
+                      <p className="mt-1 text-slate-400">命签 #{sim.seed} · 好友扫码自动带入此命签起点</p>
+                    </div>
+                  </div>
 
-              <div className="mt-4 grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-                <button
-                  type="button"
-                  onClick={() => void copyShareLink()}
-                  className="btn-gold flex items-center justify-center gap-2 rounded-xl px-4 py-3 text-xs font-bold tracking-wider"
-                >
-                  <Link2 className="h-4 w-4" />
-                  复制链接与文案
-                </button>
-                <button
-                  type="button"
-                  onClick={downloadShareCard}
-                  className="flex items-center justify-center gap-2 rounded-xl border border-gold/35 bg-gold/10 px-4 py-3 text-xs font-medium text-gold-light transition hover:bg-gold/20"
-                >
-                  <Download className="h-4 w-4" />
-                  保存分享卡发圈
-                </button>
+                  <div className="mt-3 break-all rounded-xl border border-white/10 bg-slate-950/70 px-3 py-2 font-mono text-[11px] text-slate-300">
+                    {shareLink}
+                  </div>
+
+                  <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2">
+                    <button
+                      type="button"
+                      onClick={() => void handleNativeShare()}
+                      className="btn-gold flex items-center justify-center gap-1.5 rounded-xl px-3 py-2.5 text-xs font-bold tracking-wider"
+                    >
+                      <Share2 className="h-3.5 w-3.5" />
+                      系统分享（图 + 文案 + 链）
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => void copyShareLink()}
+                      className="flex items-center justify-center gap-1.5 rounded-xl border border-gold/35 bg-gold/10 px-3 py-2.5 text-xs text-gold-light transition hover:bg-gold/20"
+                    >
+                      {linkCopied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
+                      {linkCopied ? '已复制链接与文案' : '复制链接与文案'}
+                    </button>
+                  </div>
+                  <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+                    发微信好友：复制链接粘贴发送；发朋友圈：保存分享图 + 复制文案，好友扫码或点链接都能同签开局。
+                  </p>
+                </div>
               </div>
-              <p className="mt-3 text-center text-[11px] leading-relaxed text-slate-500">
-                发微信好友：复制链接后直接粘贴发送；发朋友圈：保存分享卡图片 + 粘贴文案，好友扫码或点链接都能同签开局。
-              </p>
             </motion.div>
           </motion.div>
         )}

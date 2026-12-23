@@ -74,6 +74,8 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
     lines.push(`人生过半载有余，你在 ${run.age} 岁停下了脚步，留下的脚印深浅不一，却都真切。`);
   } else if (run.age >= 20) {
     lines.push(`命运在 ${run.age} 岁合上了书页，有些章节尚未来得及展开，墨香却已经干透。`);
+  } else if (run.age < 1) {
+    lines.push('你只来得及发出人间第一声啼哭，像一滴朝露还未来得及映见太阳，便消散在了清晨的风里。');
   } else {
     lines.push(`短短 ${run.age} 年的光阴，像一颗过早坠落的流星，照亮过某个人的眼眸便归于沉寂。`);
   }
@@ -90,7 +92,8 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
     lines.push(highlights.slice(0, 2).join('；') + '。');
   } else {
     const peak = Math.max(looks, int, con, fam, luck, ins);
-    if (peak >= 8) lines.push('虽未尽如人意，但你骨子里那份难得的禀赋，曾在岁月里发过光。');
+    if (run.age < 3) lines.push('人间这一趟虽短，却被亲人的手暖过，也被离去的人用余下的半生记挂。');
+    else if (peak >= 8) lines.push('虽未尽如人意，但你骨子里那份难得的禀赋，曾在岁月里发过光。');
     else lines.push('没有惊天动地的传奇，只有一日三餐、四季晨昏，和认真活过的证据。');
   }
 
