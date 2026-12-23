@@ -11,3 +11,5 @@ dev.vars
 Thumbs.db
 .vscode/*
 !.vscode/extensions.json
+
+.trae-html-share-packages/
