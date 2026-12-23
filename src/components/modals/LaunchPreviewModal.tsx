@@ -1,0 +1,124 @@
+import { Copy, ScrollText } from 'lucide-react';
+import { ATTRIBUTE_META, ATTRIBUTE_ORDER, sumAttributes, type DestinyProfile } from '../../engine/attributes';
+import { createRng } from '../../engine/rng';
+import { RARITY_META } from '../../data/talents';
+import type { Attributes } from '../../types';
+import { TALENT_MAP, useGameStore } from '../../store/useGameStore';
+import Modal from './Modal';
+
+const PROLOGUES = [
+  '人间的第一缕风拂过窗棂时，你还不知这一世会写下怎样的名字。',
+  '晨光穿过旧巷的青瓦落在你掌心，命运的薄雾在这一刻悄然散开。',
+  '你攥紧稚嫩的拳头来到世上，前尘旧事如烟，唯有天赋的微光留在血脉里。',
+  '星轨在无人得见的高处轻轻一转，一段崭新的人间岁月就此开篇。',
+];
+
+interface LaunchPreviewModalProps {
+  open: boolean;
+  onClose: () => void;
+  finalAttributes: Attributes;
+  profile: DestinyProfile;
+}
+
+export default function LaunchPreviewModal({ open, onClose, finalAttributes, profile }: LaunchPreviewModalProps) {
+  const seed = useGameStore((s) => s.seed);
+  const selected = useGameStore((s) => s.selectedTalents);
+  const showToast = useGameStore((s) => s.showToast);
+
+  const talents = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
+  const prologue = PROLOGUES[Math.floor(createRng(`${seed}:prologue`)() * PROLOGUES.length)];
+
+  const copyFateCard = async () => {
+    const attrText = ATTRIBUTE_ORDER.map((k) => `${ATTRIBUTE_META[k].label}${finalAttributes[k]}`).join(' ');
+    const text = `【命途回响：月光宝盒】命签 #${seed}\n命格：${profile.name}\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n——一掷因果，照见命途。`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('命签卷文已复制，可与同签之人比试命途', 'gold');
+    } catch {
+      showToast('当前环境不支持自动复制，请手动记录命签编号', 'gold');
+    }
+  };
+
+  return (
+    <Modal
+      open={open}
+      onClose={onClose}
+      title="命盘已定 · 因果将启"
+      subtitle={`命签编号 #${seed} · 携带三枚天赋入凡`}
+      maxWidth="max-w-2xl"
+    >
+      <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-b from-gold/[0.08] via-slate-950/70 to-spirit/[0.06] p-5 sm:p-6">
+        <div className="flex items-start justify-between gap-4">
+          <div>
+            <p className="text-xs tracking-[0.3em] text-spirit">此生判词</p>
+            <h3 className="mt-1.5 font-serif text-3xl font-bold tracking-[0.25em] gold-text">{profile.name}</h3>
+            <p className="mt-2 text-xs text-slate-300">{profile.lines.join(' ')}</p>
+          </div>
+          <div className="seal-stamp flex h-16 w-16 shrink-0 -rotate-6 items-center justify-center rounded-lg">
+            <span className="px-1 text-center font-serif text-xs font-bold leading-tight text-amber-50">
+              {profile.name.slice(0, 2)}
+              <br />
+              之命
+            </span>
+          </div>
+        </div>
+
+        <p className="mt-4 rounded-xl border-l-2 border-gold/50 bg-slate-950/40 px-3.5 py-2.5 font-serif text-sm leading-relaxed text-slate-200">
+          {prologue}
+        </p>
+
+        <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+          {ATTRIBUTE_ORDER.map((k) => (
+            <div key={k} className="rounded-xl border border-white/[0.07] bg-slate-950/50 py-2.5 text-center">
+              <p className="text-[11px] text-slate-400">{ATTRIBUTE_META[k].label}</p>
+              <p className="mt-0.5 font-mono text-lg font-bold text-slate-100">{finalAttributes[k]}</p>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-5 space-y-2">
+          {talents.map((t) => (
+            <div
+              key={t.id}
+              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5"
+              style={{ borderColor: RARITY_META[t.rarity].border, backgroundColor: 'rgba(9,11,20,0.55)' }}
+            >
+              <div className="flex items-center gap-2.5">
+                <span className={`font-serif text-sm font-semibold ${RARITY_META[t.rarity].textClass}`}>{t.name}</span>
+                <span className="text-xs text-slate-400">{t.description}</span>
+              </div>
+              <span className={`rounded px-1.5 py-0.5 text-[10px] ${RARITY_META[t.rarity].badgeClass}`}>
+                {RARITY_META[t.rarity].label}
+              </span>
+            </div>
+          ))}
+        </div>
+
+        <div className="mt-4 flex items-center justify-between text-xs text-slate-400">
+          <span>六维总评 {sumAttributes(finalAttributes)}</span>
+          <span>同命签、同天赋选择，命轨起点分毫不差</span>
+        </div>
+      </div>
+
+      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
+        <p className="flex items-center gap-1.5 text-xs text-slate-400">
+          <ScrollText className="h-3.5 w-3.5 text-gold/70" />
+          命卷已封存 · 凡尘演绎引擎正在下一程展开
+        </p>
+        <div className="flex gap-2.5">
+          <button
+            type="button"
+            onClick={() => void copyFateCard()}
+            className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+          >
+            <Copy className="h-3.5 w-3.5" />
+            复制命签分享文
+          </button>
+          <button type="button" onClick={onClose} className="btn-gold rounded-xl px-5 py-2.5 text-xs font-semibold">
+            再斟酌命盘
+          </button>
+        </div>
+      </div>
+    </Modal>
+  );
+}
