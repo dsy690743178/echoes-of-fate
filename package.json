@@ -8,7 +8,7 @@
     "build": "tsc --noEmit && vite build",
     "preview": "vite preview",
     "typecheck": "tsc --noEmit",
-    "deploy": "npm run build && wrangler pages deploy dist --project-name echoes-of-fate"
+    "deploy": "npm run build && wrangler pages deploy dist --project-name echoes-of-fate --branch main"
   },
   "dependencies": {
     "framer-motion": "^11.18.2",
