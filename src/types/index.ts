@@ -35,6 +35,9 @@ export interface EventCondition {
   minAttrs?: Partial<SimAttributes>;
   maxAttrs?: Partial<SimAttributes>;
   talents?: string[];
+  flags?: string[];
+  flagsAny?: string[];
+  notFlags?: string[];
 }
 
 export interface EventOutcomeBranch {
@@ -45,6 +48,7 @@ export interface EventOutcomeBranch {
   flagsSet?: string[];
   flagsRemove?: string[];
   deathChance?: number;
+  deathText?: string;
 }
 
 export interface EventOption {
@@ -56,6 +60,7 @@ export interface EventOption {
   talentTags?: string[]; // 持有带对应标签的天赋时出现隐藏选项
   outcomeText?: string;
   deathChance?: number;
+  deathText?: string;
   outcomes?: EventOutcomeBranch[];
 }
 
@@ -84,7 +89,7 @@ export interface EventDef {
   options?: EventOption[];
   outcomeText?: string;
   deathChance?: number;
-  deathType?: 'illness' | 'accident' | 'natural' | 'calamity' | 'anomaly';
+  deathType?: 'illness' | 'accident' | 'natural' | 'calamity' | 'anomaly' | 'tribulation';
   deathText?: string;
 }
 
@@ -102,6 +107,7 @@ export interface SimEventRecord {
   flagsAdded: string[];
   anomalyTag?: AnomalyTag | null;
   died: boolean;
+  ascended?: boolean;
   deathText?: string;
   waiverText?: string;
   key: boolean;
@@ -117,10 +123,12 @@ export interface SimRunState {
   seed: string;
   world: WorldId;
   age: number;
+  realmYears: number;
   attributes: SimAttributes;
   talentIds: string[];
   flags: string[];
   seenEventIds: string[];
+  totalEvents: number;
   lastSeenAge: Record<string, number>;
   history: SimEventRecord[];
   tempEvents: EventDef[];

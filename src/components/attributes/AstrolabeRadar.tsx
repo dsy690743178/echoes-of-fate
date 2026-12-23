@@ -8,11 +8,10 @@ interface AstrolabeRadarProps {
   keys?: string[];
   labels?: Record<string, string>;
   colors?: Record<string, string>;
+  scaleMax?: number;
 }
 
-const SCALE_MAX = 12;
-
-export default function AstrolabeRadar({ attributes, bonus = {}, keys, labels, colors }: AstrolabeRadarProps) {
+export default function AstrolabeRadar({ attributes, bonus = {}, keys, labels, colors, scaleMax = 12 }: AstrolabeRadarProps) {
   const axisKeys = keys ?? ATTRIBUTE_ORDER;
   const n = axisKeys.length;
   const targets = axisKeys.map((k) => attributes[k] ?? 0);
@@ -25,7 +24,7 @@ export default function AstrolabeRadar({ attributes, bonus = {}, keys, labels, c
 
   const pointAt = (i: number, value: number, maxR = radius) => {
     const a = angleFor(i);
-    const r = (Math.min(value, SCALE_MAX) / SCALE_MAX) * maxR;
+    const r = (Math.min(value, scaleMax) / scaleMax) * maxR;
     return { x: cx + Math.cos(a) * r, y: cy + Math.sin(a) * r };
   };
 
@@ -106,7 +105,7 @@ export default function AstrolabeRadar({ attributes, bonus = {}, keys, labels, c
 
         {axisKeys.map((k, i) => {
           const a = angleFor(i);
-          const end = pointAt(i, SCALE_MAX);
+          const end = pointAt(i, scaleMax);
           const lx = cx + Math.cos(a) * (radius + 40);
           const ly = cy + Math.sin(a) * (radius + 38);
           const total = attributes[k] ?? 0;

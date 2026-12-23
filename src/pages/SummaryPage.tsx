@@ -271,7 +271,7 @@ export default function SummaryPage() {
       <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="glass-panel p-5 lg:col-span-4">
           <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">终局命盘</h3>
-          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} />
+          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} scaleMax={isXiuxian ? 22 : 12} />
           <div className="mt-3 space-y-2">
             <p className="text-xs text-slate-400">此生携带天赋</p>
             <div className="flex flex-wrap gap-1.5">

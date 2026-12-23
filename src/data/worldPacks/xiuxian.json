@@ -1,0 +1,3100 @@
+[
+  {
+    "id": "xx_opening_path",
+    "world": "xiuxian",
+    "title": "残卷照命，仙门初开",
+    "type": "机缘",
+    "rarity": "epic",
+    "ageRange": [
+      16,
+      16
+    ],
+    "weight": 200,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "mystery"
+    ],
+    "flagsSet": [
+      "xiuxian_awakened"
+    ],
+    "text": "十六岁那年，你在一次大醉或长梦后醒来，枕边多了一角泛着青光的残破帛书——上面只画着一只半开的古盒。恰逢苍梧宗十年一度开山收徒，山下仙舟已至渡口。你捏着帛书，知道凡尘从此要留在身后了。",
+    "options": [
+      {
+        "label": "登上仙舟，拜入苍梧宗求正统仙法",
+        "outcomes": [
+          {
+            "weight": 85,
+            "tone": "good",
+            "text": "测灵碑前光华亮起，你顺利通过登仙梯试炼，拜入苍梧宗外门，于青玉殿上正式引气入体。",
+            "effects": {
+              "spiritRoot": 1,
+              "daoHeart": 1
+            },
+            "flagsSet": [
+              "realm_qi",
+              "sect_cangwu"
+            ]
+          },
+          {
+            "weight": 15,
+            "tone": "bad",
+            "text": "登仙梯第六百级，威压如泰山压顶，你力竭跌回云雾中。虽未入门，却在石阶上悟出了一丝吐纳雏形。",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 2
+            },
+            "flagsSet": [
+              "sect_rejected"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "不入宗门，循着残卷指引去寻山野古洞",
+        "outcomes": [
+          {
+            "weight": 55,
+            "tone": "good",
+            "text": "循残卷微光，你在绝壁后寻到一处前人坐化洞府，得半部无名吐纳诀，就地引天地灵气入体。",
+            "effects": {
+              "spiritRoot": 1,
+              "comprehension": 2,
+              "serendipity": 2
+            },
+            "flagsSet": [
+              "realm_qi",
+              "loose_cultivator",
+              "tome_page_hint"
+            ]
+          },
+          {
+            "weight": 45,
+            "text": "你在荒山野岭跋涉了半年，古洞没找到，倒是在山泉边领悟了静息之法。仙缘未到，道心却沉了下来。",
+            "effects": {
+              "daoHeart": 3
+            },
+            "flagsSet": [
+              "loose_cultivator"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "留在红尘历练三年，磨砺道心再求仙缘",
+        "effects": {
+          "daoHeart": 4,
+          "comprehension": 2
+        },
+        "outcomeText": "你没有急着上山，而是在人间看过生死聚散、医者仁心与市井冷暖。三年后心有定见，道心澄澈如洗。",
+        "flagsSet": [
+          "mortal_polish"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_qi_sense_retry",
+    "world": "xiuxian",
+    "title": "引气入体，叩开仙门",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      17,
+      72
+    ],
+    "weight": 18,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "夜深人静，你盘膝坐于蒲团，五心朝天，默念残卷旁那几句粗浅引气口诀。天地灵气如薄雾浮动，只差临门一脚。",
+    "options": [
+      {
+        "label": "凝神静气，冲击炼气第一层",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "一缕温热的气机终于顺着经脉游走周天，归入丹田！你正式踏入炼气期，脱胎换骨。",
+            "effects": {
+              "spiritRoot": 1
+            },
+            "flagsSet": [
+              "realm_qi"
+            ]
+          },
+          {
+            "weight": 38,
+            "text": "气机在经脉口打了个旋便散去了，你长舒一口气，知道急不得，明日再试。",
+            "effects": {
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "去市井药铺寻洗髓草药辅助",
+        "effects": {
+          "daoHeart": 1,
+          "serendipity": 1
+        },
+        "outcomeText": "几副苦汤下肚，身体轻快了些，你离那层窗户纸又近了一步。"
+      }
+    ]
+  },
+  {
+    "id": "xx_sect_register_late",
+    "world": "xiuxian",
+    "title": "再叩山门",
+    "type": "修仙",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      65
+    ],
+    "weight": 8,
+    "once": true,
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "sect_cangwu",
+      "sect_tingxue",
+      "sect_taiwei"
+    ],
+    "text": "你已自行引气入体，算是半个散修。某路过一位苍梧宗执事见你根骨不俗，递来一枚外门荐引玉牌。",
+    "options": [
+      {
+        "label": "接过玉牌，入宗寻求庇护与典籍",
+        "effects": {
+          "daoHeart": 1,
+          "spiritRoot": 1
+        },
+        "flagsSet": [
+          "sect_cangwu"
+        ],
+        "outcomeText": "凭借炼气修为，你免去杂役考核直接录入外门弟子名册，有了自己的一方小院洞府。"
+      },
+      {
+        "label": "谢绝好意，自由散修更自在",
+        "effects": {
+          "serendipity": 2,
+          "comprehension": 1
+        },
+        "flagsSet": [
+          "free_spirit"
+        ],
+        "outcomeText": "天地之大何处不可去？你拜别执事，一人一舟顺流而下。"
+      }
+    ]
+  },
+  {
+    "id": "xx_qi_breath_1",
+    "world": "xiuxian",
+    "title": "小周天初通",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      100
+    ],
+    "weight": 16,
+    "once": true,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "qi_step_1"
+    ],
+    "text": "炼气初期的经脉尚显狭窄，灵气运转一个周天总要磕磕绊绊。你日日打坐吐纳，不敢有丝毫懈怠。",
+    "options": [
+      {
+        "label": "勤勉苦修，水磨工夫",
+        "effects": {
+          "comprehension": 1,
+          "spiritRoot": 1
+        },
+        "flagsSet": [
+          "qi_step_1"
+        ],
+        "outcomeText": "某夜灵气自行贯通小周天，丹田气旋稳固了几分。你已经摸到炼气三层的门槛。"
+      },
+      {
+        "label": "炼丹房领月例丹药辅助",
+        "effects": {
+          "spiritRoot": 1,
+          "daoHeart": 1
+        },
+        "flagsSet": [
+          "qi_step_1"
+        ],
+        "outcomeText": "服下宗门配给的聚灵散，药效化开时浑身暖洋洋的，吐纳顺畅了许多。"
+      }
+    ]
+  },
+  {
+    "id": "xx_qi_breath_2",
+    "world": "xiuxian",
+    "title": "大周天运转",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      110
+    ],
+    "weight": 16,
+    "once": true,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "qi_step_1"
+    ],
+    "flagsForbidden": [
+      "qi_step_2"
+    ],
+    "text": "引气小成之后，任督二脉的关隘横在眼前。冲关时气血翻腾，稍有不慎便会岔气受伤。",
+    "options": [
+      {
+        "label": "一鼓作气冲开任督",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "一声轻响在识海响起，任督贯通，周身三百六十窍穴齐齐一震！大周天循环自成。",
+            "effects": {
+              "comprehension": 2,
+              "spiritRoot": 1
+            },
+            "flagsSet": [
+              "qi_step_2"
+            ]
+          },
+          {
+            "weight": 25,
+            "text": "气息一滞逆行半寸，你喷出一口浊血及时收功，虽未冲破，但道心更加沉稳。",
+            "effects": {
+              "daoHeart": 2,
+              "comprehension": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "请来相熟师兄护法再冲",
+        "effects": {
+          "comprehension": 2,
+          "serendipity": 1
+        },
+        "flagsSet": [
+          "qi_step_2"
+        ],
+        "outcomeText": "有前辈真气相引，关隘应声而开。你欠下一份人情，也结下一份善缘。"
+      }
+    ]
+  },
+  {
+    "id": "xx_qi_perfect_event",
+    "world": "xiuxian",
+    "title": "炼气大圆满",
+    "type": "修仙",
+    "rarity": "rare",
+    "ageRange": [
+      17,
+      120
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "qi_step_2"
+    ],
+    "flagsForbidden": [
+      "qi_perfect",
+      "realm_foundation"
+    ],
+    "keyEvent": true,
+    "text": "丹田内的气旋压缩到了极致，灵液隐隐有了凝结成露的迹象。炼气期最后一层壁垒，已在眼前。",
+    "effects": {
+      "daoHeart": 2,
+      "comprehension": 2
+    },
+    "outcomeText": "你将灵力反复淬炼了七七四十九遍，丹田饱满欲滴——炼气圆满！只待择一良辰，冲击筑基大道。",
+    "flagsSet": [
+      "qi_perfect"
+    ]
+  },
+  {
+    "id": "xx_bt_foundation",
+    "world": "xiuxian",
+    "title": "筑基天关",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      16,
+      240
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "qi_perfect",
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "realm_foundation"
+    ],
+    "text": "气海化液，铸就道台。这是修仙路上第一道真正的分水岭——筑基一成，寿元倍增，从此真正超凡脱俗；筑基不成，轻则修为倒退，重则道基受损。",
+    "options": [
+      {
+        "label": "引动天地灵气，正面冲击道台",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "丹田气旋轰然坍塌又飞速重组，凝成一方白玉道台！你周身污秽尽去，正式踏入筑基期。",
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 2
+            },
+            "flagsSet": [
+              "realm_foundation"
+            ],
+            "flagsRemove": [
+              "qi_perfect"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 38,
+            "tone": "bad",
+            "text": "最后一缕灵气没能凝住，气海溃散！你强撑着护住心脉才没走火入魔，只待伤势养好再图来年。",
+            "effects": {
+              "daoHeart": 1
+            },
+            "flagsSet": [
+              "foundation_setback"
+            ],
+            "flagsRemove": [
+              "qi_perfect"
+            ],
+            "deathChance": 0.25,
+            "deathText": "冲击天关失败，灵力逆冲丹田。你在剧烈的反噬中道基崩碎，肉身与元神一同归于寂灭。"
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "服下早先炼好的灵丹药力冲关（消耗丹药）",
+        "conditions": {
+          "flags": [
+            "has_foundation_pill"
+          ]
+        },
+        "outcomes": [
+          {
+            "weight": 88,
+            "tone": "good",
+            "text": "丹药化作暖流护住心脉气海，天地灵气倒灌而入，道台稳稳落成！你顺顺当当踏入了筑基期。",
+            "flagsSet": [
+              "realm_foundation"
+            ],
+            "flagsRemove": [
+              "qi_perfect",
+              "has_foundation_pill"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 12,
+            "tone": "bad",
+            "text": "丹药药性霸道，冲得经脉隐隐作痛，所幸最终仍将道台夯实。",
+            "flagsSet": [
+              "realm_foundation"
+            ],
+            "flagsRemove": [
+              "qi_perfect",
+              "has_foundation_pill"
+            ],
+            "effects": {
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "道基尚未磨到极致，再缓一年",
+        "effects": {
+          "daoHeart": 2
+        },
+        "outcomeText": "你不愿拿道途前程去赌一时意气。回洞府重新打坐打磨灵力，待道心圆融再破此关。",
+        "flagsSet": [
+          "qi_perfect"
+        ]
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_foundation_perfect",
+    "world": "xiuxian",
+    "title": "道台生莲",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      20,
+      260
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_foundation"
+    ],
+    "flagsForbidden": [
+      "ready_core",
+      "realm_core"
+    ],
+    "text": "筑基道台之上，灵力日夜冲刷，渐渐开出七彩灵纹，宛如莲台初生。你知道，凝丹的契机到了。",
+    "options": [
+      {
+        "label": "闭关参悟金丹大道",
+        "effects": {
+          "comprehension": 3,
+          "daoHeart": 2
+        },
+        "flagsSet": [
+          "ready_core"
+        ],
+        "outcomeText": "道台灵纹合拢成一枚虚丹雏形，丹道门户已然向你敞开。"
+      },
+      {
+        "label": "外出历练寻找结丹灵物",
+        "effects": {
+          "serendipity": 2,
+          "daoHeart": 1
+        },
+        "flagsSet": [
+          "ready_core"
+        ],
+        "outcomeText": "途中偶得灵泉洗练道台，灵力精纯更胜从前，结丹之资已备。"
+      }
+    ]
+  },
+  {
+    "id": "xx_alchemy_apprentice",
+    "world": "xiuxian",
+    "title": "丹霞峰炼药童子",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      90
+    ],
+    "weight": 10,
+    "once": true,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "alchemy_learned"
+    ],
+    "text": "宗门丹霞峰招募帮厨与看火弟子。你想着多学一门炼丹手艺，往后修行丹药也能自给自足，便报了名。",
+    "options": [
+      {
+        "label": "从控火与辨药从头苦学",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "三年看火熬坏了三件蒲团，你终于独自开炉炼出一炉成色上乘的聚灵丹！长老赞你有丹道天赋。",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            },
+            "flagsSet": [
+              "alchemy_learned",
+              "has_foundation_pill"
+            ],
+            "outcomeText": ""
+          },
+          {
+            "weight": 30,
+            "text": "炼丹炸了三座丹炉，你被熏得满脸乌黑赶出了丹房，倒把药理辨得门儿清。",
+            "effects": {
+              "comprehension": 2
+            },
+            "flagsSet": [
+              "alchemy_learned"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "替丹房修剪灵草，赚些灵石零花钱",
+        "effects": {
+          "serendipity": 1,
+          "daoHeart": 1
+        },
+        "outcomeText": "你没碰丹炉，但侍弄灵草时熟悉了百草习性，心境平和。"
+      }
+    ]
+  },
+  {
+    "id": "xx_pill_stored_choice",
+    "world": "xiuxian",
+    "title": "灵丹护道",
+    "type": "修仙",
+    "rarity": "rare",
+    "ageRange": [
+      16,
+      200
+    ],
+    "weight": 4,
+    "once": true,
+    "tags": [
+      "fortune"
+    ],
+    "flagsRequired": [
+      "has_foundation_pill"
+    ],
+    "flagsForbidden": [
+      "pill_stored_used"
+    ],
+    "text": "你早年炼成的那炉上品灵丹一直封在玉瓶里。如今面对修行关隘，是提前服下夯实根基，还是留作日后冲关保命？",
+    "options": [
+      {
+        "label": "现在就服下，固本培元",
+        "effects": {
+          "spiritRoot": 2,
+          "daoHeart": 2
+        },
+        "flagsRemove": [
+          "has_foundation_pill"
+        ],
+        "flagsSet": [
+          "pill_stored_used"
+        ],
+        "outcomeText": "丹香入腹，药力温和地渗进四肢百骸，你的道基比旁人浑厚了三分。"
+      },
+      {
+        "label": "继续封存，留作危急关头的底牌",
+        "outcomeText": "你将玉瓶贴身收好。这枚丹药或许会在将来的某场大劫里救你一命。",
+        "flagsSet": [
+          "has_foundation_pill"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_forge_artifact",
+    "world": "xiuxian",
+    "title": "百炼本命法器",
+    "type": "修仙",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      260
+    ],
+    "weight": 9,
+    "once": true,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "life_artifact"
+    ],
+    "text": "地火殿的老师傅见你常年旁听炼器，允你借地火一炉，自锻一件护命法器。成败在此一举。",
+    "options": [
+      {
+        "label": "倾尽心血锻造护心古镜",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "地火纯青之时，一面刻满云雷纹的青铜护心镜出炉，镜背隐隐有月轮流转！危急时刻它或可挡下一次重创。",
+            "effects": {
+              "comprehension": 2
+            },
+            "flagsSet": [
+              "life_artifact"
+            ]
+          },
+          {
+            "weight": 30,
+            "text": "最后一锤失了火候，胚胎裂成两半。师傅安慰你手艺还在，留些材料下回再炼。",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "求购一柄趁手飞剑",
+        "effects": {
+          "spiritRoot": 1,
+          "serendipity": 1
+        },
+        "flagsSet": [
+          "flying_sword"
+        ],
+        "outcomeText": "你挑了一柄寒铁长剑，剑鸣清越，御剑破空的感觉让心胸豁然开朗。"
+      }
+    ]
+  },
+  {
+    "id": "xx_sect_contest_qi",
+    "world": "xiuxian",
+    "title": "苍梧宗年度大比",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      17,
+      90
+    ],
+    "weight": 10,
+    "once": true,
+    "tags": [
+      "social",
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "qi_contest_done"
+    ],
+    "text": "一年一度的外门大比在论剑台拉开帷幕。胜者可入藏经阁二层任选功法一部，并得长老亲自指点。",
+    "options": [
+      {
+        "label": "登台亮剑，争一个名次",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "text": "你连克七名好手杀入前三！大长老亲自收你入藏经阁二层挑中了一卷上乘心法。",
+            "effects": {
+              "spiritRoot": 1,
+              "comprehension": 3,
+              "serendipity": 1
+            },
+            "flagsSet": [
+              "qi_contest_done",
+              "sect_star"
+            ]
+          },
+          {
+            "weight": 55,
+            "text": "八进四的比试中你棋差一着惜败下台，但酣畅淋漓一战让你对招式的领悟深了一层。",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            },
+            "flagsSet": [
+              "qi_contest_done"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "在台下观摩记录招式心得",
+        "effects": {
+          "comprehension": 2
+        },
+        "flagsSet": [
+          "qi_contest_done"
+        ],
+        "outcomeText": "你把每场精妙对决都画成了剑谱图谱，旁观者清，收获未必比场上小。"
+      }
+    ]
+  },
+  {
+    "id": "xx_demon_hunt_mountain",
+    "world": "xiuxian",
+    "title": "下山除妖历练",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      18,
+      220
+    ],
+    "weight": 10,
+    "tags": [
+      "survival",
+      "fortune"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "山下青溪村频有精怪作祟，吞食灵畜、惊扰百姓。宗门悬赏除妖，你接下任务赶到了黑风岭。",
+    "options": [
+      {
+        "label": "全力斩杀妖物，护一方平安",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "一番激战后你斩下作恶的赤瞳狼妖，将缴获的妖丹兑换成了修炼资源，村民自发为你立了长生牌位。",
+            "effects": {
+              "daoHeart": 2,
+              "serendipity": 2,
+              "karma": -2
+            },
+            "flagsSet": [
+              "good_karma_deed"
+            ]
+          },
+          {
+            "weight": 25,
+            "tone": "bad",
+            "text": "这狼妖竟还有妖术伤人的本事，你肩头被抓出三道深可见骨的血痕，狼狈回山养伤。",
+            "effects": {
+              "daoHeart": 1
+            },
+            "deathChance": 0.04
+          }
+        ]
+      },
+      {
+        "label": "驱虎吞狼，趁两妖争斗时坐收渔利",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "你躲在暗处引得狼妖与蛇妖互斗，待两败俱伤时出手得利，神不知鬼不觉卷走了两枚妖丹。只是夜里耳畔似总有低泣声。",
+            "effects": {
+              "serendipity": 3,
+              "karma": 3
+            }
+          },
+          {
+            "weight": 35,
+            "text": "螳螂捕蝉黄雀在后，一位魔修半路截杀，你拼死逃回一条命，储物袋却被抢了个干净。",
+            "effects": {
+              "daoHeart": -1,
+              "karma": 1
+            },
+            "deathChance": 0.08
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_inner_demon_seed",
+    "world": "xiuxian",
+    "title": "心魔初萌",
+    "type": "修仙",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      400
+    ],
+    "weight": 7,
+    "tags": [
+      "inner_demon",
+      "mystery"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "heart_demon_face_1"
+    ],
+    "once": true,
+    "text": "闭关至深夜，你心底忽然生出一个声音：\"修仙遥遥无期，不若寻个僻静山村娶妻生子，平安一世。\"那声音温柔得像母亲的摇篮曲。",
+    "options": [
+      {
+        "label": "正坐观心，看破这是心生幻象",
+        "effects": {
+          "daoHeart": 4,
+          "comprehension": 2,
+          "karma": -1
+        },
+        "outcomeText": "你默念清心诀，任由那声音说尽人间温柔，心湖却不生一丝波澜。半晌，幻境如烟散去，道心愈发通透。",
+        "flagsSet": [
+          "heart_demon_face_1"
+        ]
+      },
+      {
+        "label": "心动片刻，沉浸其中片刻温柔",
+        "effects": {
+          "daoHeart": -2,
+          "karma": 2,
+          "comprehension": 1
+        },
+        "outcomeText": "你在幻梦里与故人重逢、白发偕老，直到梦碎惊醒。枕上泪痕未干，你花了整整三个月才重拾道心。",
+        "flagsSet": [
+          "heart_demon_face_1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_tome_fragment_1",
+    "world": "xiuxian",
+    "title": "残卷第一页：月照古涧",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      17,
+      300
+    ],
+    "weight": 8,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "mystery",
+      "epiphany"
+    ],
+    "flagsForbidden": [
+      "tome_page_1"
+    ],
+    "text": "雨夜路过一处无名古涧，你怀中的那角青光帛书忽然微微发烫。涧底寒潭中央，有一片一模一样的残页正静静地漂在水面上，周围三尺之内雨水不能沾身。",
+    "options": [
+      {
+        "label": "涉水入涧，伸手捞起残页",
+        "effects": {
+          "comprehension": 3,
+          "serendipity": 2
+        },
+        "flagsSet": [
+          "tome_page_1"
+        ],
+        "outcomeText": "两页残卷相触的瞬间迸出柔和月光，在你掌心融为一体。原本空白的背面浮现出一行小字：\"照见前尘，方知命非天定。\""
+      },
+      {
+        "label": "古潭有守护灵兽，先观察再取",
+        "effects": {
+          "comprehension": 2,
+          "serendipity": 1
+        },
+        "outcomeText": "你投了几枚灵果引开潭底盲鱼妖，巧妙取回残页。虽未冒险，也学了一课审时度势。",
+        "flagsSet": [
+          "tome_page_1"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_fangshi_stone_gamble",
+    "world": "xiuxian",
+    "title": "坊市赌石",
+    "type": "机缘",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      300
+    ],
+    "weight": 7,
+    "tags": [
+      "gamble",
+      "fortune"
+    ],
+    "text": "修仙坊市的奇石街人声鼎沸，一块黑黢黢的原石标价三十块下品灵石，摊主拍着胸脯说里面可能有上古灵髓。",
+    "options": [
+      {
+        "label": "凭借直觉买下来切一刀",
+        "outcomes": [
+          {
+            "weight": 22,
+            "tone": "good",
+            "text": "石皮裂开，里面竟是一整块罕见的月光暖玉！当场被一位内门长老高价买走，你一夜暴富。",
+            "effects": {
+              "serendipity": 4,
+              "spiritRoot": 1
+            }
+          },
+          {
+            "weight": 78,
+            "text": "一刀切到底，全是废石渣。摊主同情地送你两颗凡俗水果，你拍拍袖子权当交学费。",
+            "effects": {
+              "comprehension": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "只看热闹不掏钱",
+        "effects": {
+          "daoHeart": 1
+        },
+        "outcomeText": "你逛了一圈坊市小吃摊，花两枚铜钱吃了碗灵米甜粥，心里舒坦。"
+      }
+    ]
+  },
+  {
+    "id": "xx_spirit_spring",
+    "world": "xiuxian",
+    "title": "秘境灵泉洗礼",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      16,
+      400
+    ],
+    "weight": 7,
+    "once": true,
+    "tags": [
+      "fortune"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "serendipity": 3
+      }
+    },
+    "text": "追杀一头灵兔误入山谷，你发现藤蔓后藏着一口冒着氤氲白汽的千年灵泉，泉水深处沉着几块五彩晶石。",
+    "effects": {
+      "spiritRoot": 2,
+      "comprehension": 2,
+      "daoHeart": 1
+    },
+    "outcomeText": "你在泉中浸泡了七日七夜，排出的杂质在泉面结成一层黑垢。起身后只觉身轻如燕，灵根资质竟洗练得更纯净了。",
+    "flagsSet": [
+      "spring_blessed"
+    ]
+  },
+  {
+    "id": "xx_fellow_dao_friend",
+    "world": "xiuxian",
+    "title": "松风亭论道",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      500
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "social",
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "dao_friend_found"
+    ],
+    "text": "松风亭下，一位背琴的青衣修士邀你煮茶论道。你们从\"大道是否无情\"辩到\"人间一碗阳春面是否值得留恋\"，不觉天色已白。",
+    "outcomeText": "临别时你们互赠传讯玉符，结为同道挚友。在这漫漫仙途上，你不再只是孤身一人。",
+    "effects": {
+      "comprehension": 2,
+      "daoHeart": 2
+    },
+    "flagsSet": [
+      "dao_friend_found"
+    ]
+  },
+  {
+    "id": "xx_bt_core",
+    "world": "xiuxian",
+    "title": "金丹大道劫",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      20,
+      560
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "ready_core",
+      "realm_foundation"
+    ],
+    "flagsForbidden": [
+      "realm_core"
+    ],
+    "text": "结丹之日，洞府上空灵气汇聚成数里方圆的旋涡。丹田道台开始剧烈震颤，成败一瞬——凝成金丹则寿元五百、神通自成；丹碎则气海重创。",
+    "options": [
+      {
+        "label": "抱元守一，全力凝丹",
+        "outcomes": [
+          {
+            "weight": 56,
+            "tone": "good",
+            "text": "九次雷劫余波散去（或灵气潮汐平复），一颗璀璨如星辰的金丹在丹田稳稳旋转。你已是金丹真人！",
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 3
+            },
+            "flagsSet": [
+              "realm_core"
+            ],
+            "flagsRemove": [
+              "ready_core",
+              "realm_foundation"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 44,
+            "tone": "bad",
+            "text": "丹成前夕最后一缕杂质未能炼尽，假丹崩裂！你在洞府吐血昏厥，道台遍布裂纹。",
+            "effects": {
+              "daoHeart": -2
+            },
+            "flagsRemove": [
+              "ready_core"
+            ],
+            "deathChance": 0.32,
+            "deathText": "冲击天关失败，灵力逆冲丹田。你在剧烈的反噬中道基崩碎，肉身与元神一同归于寂灭。"
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "请宗门长老布下聚灵护法大阵相助",
+        "conditions": {
+          "minAttrs": {
+            "daoHeart": 4
+          }
+        },
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "三十六杆阵旗锁住地脉灵气，长老在阵外亲自为你护法。金丹凝成那日，霞光直冲云霄，你结成了上品金丹！",
+            "effects": {
+              "spiritRoot": 3,
+              "daoHeart": 2
+            },
+            "flagsSet": [
+              "realm_core",
+              "upper_core"
+            ],
+            "flagsRemove": [
+              "ready_core",
+              "realm_foundation"
+            ]
+          },
+          {
+            "weight": 20,
+            "text": "丹成虽成，却因底蕴稍欠只结了中品金丹。虽未圆满，根基依然扎实。",
+            "effects": {
+              "daoHeart": 2
+            },
+            "flagsSet": [
+              "realm_core"
+            ],
+            "flagsRemove": [
+              "ready_core",
+              "realm_foundation"
+            ]
+          }
+        ],
+        "deathChance": 0.02
+      },
+      {
+        "label": "继续温养道台，不急于一时",
+        "effects": {
+          "daoHeart": 2,
+          "comprehension": 1
+        },
+        "flagsSet": [
+          "ready_core"
+        ],
+        "outcomeText": "你压下躁动的心念，继续在道台刻下静心道纹。厚积薄发，方是金丹正道。"
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_core_alchemy_gold",
+    "world": "xiuxian",
+    "title": "九转金丹残方",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      25,
+      600
+    ],
+    "weight": 8,
+    "once": true,
+    "tags": [
+      "study",
+      "fortune"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "flagsForbidden": [
+      "has_golden_pill",
+      "gold_pill_refused"
+    ],
+    "text": "你在整理一位坐化长老留下的玉简时，发现了一张残缺的古丹丹方——据说可炼出护住元婴神魂的九转金丹。集齐七味灵药谈何容易，但你恰好已有其中五味。",
+    "options": [
+      {
+        "label": "走遍名山大川寻剩下两味主药",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "历经十载跋涉与一场坊市豪赌，你凑齐药材开炉九日九夜，终于炼成一枚霞光四溢的护魂金丹！",
+            "effects": {
+              "comprehension": 3,
+              "serendipity": 2
+            },
+            "flagsSet": [
+              "has_golden_pill"
+            ]
+          },
+          {
+            "weight": 40,
+            "text": "最后一味千年灵参始终寻不到，你花了大量灵石只换来替代药材，成丹品质稍次，但依然能壮大道基。",
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 1
+            },
+            "flagsSet": [
+              "pill_body_strong"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "将丹方献给宗门换取顶级功法",
+        "effects": {
+          "comprehension": 4,
+          "daoHeart": 1
+        },
+        "flagsSet": [
+          "gold_pill_refused"
+        ],
+        "outcomeText": "掌门亲见你献上方子，赐下一门上古真解剑诀。顶级功法锤炼道心，裨益终生。"
+      }
+    ]
+  },
+  {
+    "id": "xx_core_inner_demon_love",
+    "world": "xiuxian",
+    "title": "心魔幻境：巷口故人",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      30,
+      900
+    ],
+    "weight": 9,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "inner_demon",
+      "mystery"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "flagsForbidden": [
+      "demon_love_passed"
+    ],
+    "text": "冲击元婴前夕，你的心湖毫无征兆地泛起涟漪。恍惚间你站在一条落满梧桐叶的旧巷口，一位满头银发的老人提着竹篮朝你招手，笑着喊你的乳名——那是你凡尘一世里至亲的背影，无比真实，连风里的饭菜香都一模一样。",
+    "options": [
+      {
+        "label": "含泪叩拜，斩断幻象大步离去",
+        "effects": {
+          "daoHeart": 6,
+          "comprehension": 3,
+          "karma": -3
+        },
+        "outcomeText": "你对着那个背影深深一拜，轻声道了句“多谢”，转身时泪落如雨。走出十步再回头，旧巷化作漫天白雾，你的道心却澄澈如琉璃，再无一粒尘埃。",
+        "flagsSet": [
+          "demon_love_passed",
+          "heart_pure"
+        ]
+      },
+      {
+        "label": "明知是幻，也想奔过去再抱一抱",
+        "effects": {
+          "daoHeart": -4,
+          "karma": 4
+        },
+        "deathChance": 0.14,
+        "deathType": "tribulation",
+        "deathText": "心魔反噬，神魂沉沦。你对着空无一人的幻境伸出手，灵力失控冲垮了金丹，一缕孤魂消散在洞府的晨光里。",
+        "outcomeText": "你扑进那个温暖的怀抱里不肯松手，幻境随之无限放大，将你一寸寸包裹吞噬……危急关头，丹田金丹传来一阵刺痛将你惊醒，可你的道心已然裂了一道缝。",
+        "flagsSet": [
+          "demon_love_passed",
+          "heart_crack"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_core_sect_war",
+    "world": "xiuxian",
+    "title": "正魔两道灵脉之战",
+    "type": "意外",
+    "rarity": "rare",
+    "ageRange": [
+      25,
+      800
+    ],
+    "weight": 8,
+    "tags": [
+      "survival",
+      "fortune"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "text": "边陲灵脉大派联手挑起争夺，烽火连天。宗门征召令传至你的洞府：或随主力镇守护山大阵，或领一队修士执行奇袭任务。",
+    "options": [
+      {
+        "label": "领命镇守护山大阵，护住后方道统",
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "数月血战，你坐镇阵眼击退三次魔修强攻，战后论功行赏被授予真传玉简与灵田百亩，声名鹊起。",
+            "effects": {
+              "daoHeart": 3,
+              "serendipity": 2,
+              "karma": -2
+            },
+            "flagsSet": [
+              "sect_guardian"
+            ]
+          },
+          {
+            "weight": 20,
+            "text": "大阵一角被敌方元婴老怪强行撕开，你率众死战堵口，重伤昏迷了三个月，醒来时战事已平息。",
+            "effects": {
+              "daoHeart": 2
+            },
+            "deathChance": 0.1
+          }
+        ]
+      },
+      {
+        "label": "领奇袭队深入敌后夺宝",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "奇袭成功！你们端掉了敌方两座灵石仓库，你在混乱中私藏了一株千年灵芝，修为猛涨但身上魔气也重了几分。",
+            "effects": {
+              "spiritRoot": 3,
+              "serendipity": 3,
+              "karma": 5
+            },
+            "flagsSet": [
+              "war_lord"
+            ]
+          },
+          {
+            "weight": 50,
+            "text": "中了埋伏，队里折损过半。你拼着重创突围逃回，道心蒙上一层戾气。",
+            "effects": {
+              "daoHeart": -2,
+              "karma": 3
+            },
+            "deathChance": 0.16
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_bt_nascent",
+    "world": "xiuxian",
+    "title": "碎丹成婴",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      30,
+      1200
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "ready_nascent",
+      "realm_core"
+    ],
+    "flagsForbidden": [
+      "realm_nascent"
+    ],
+    "text": "金丹九转，紫府门开。碎丹成婴是逆天改命的一关——金丹寸寸碎裂之际，若元神撑不起这片天地，便会魂飞魄散；若能凝出元婴，从此第二条性命系于己身！",
+    "options": [
+      {
+        "label": "凝练元神，冲击碎丹成婴",
+        "outcomes": [
+          {
+            "weight": 52,
+            "tone": "good",
+            "text": "金光万丈冲破洞府穹顶，一个眉心带月牙印记的小小元婴在你紫府中睁开了眼！恭喜道友，晋阶元婴真君！",
+            "effects": {
+              "spiritRoot": 3,
+              "daoHeart": 3,
+              "comprehension": 2
+            },
+            "flagsSet": [
+              "realm_nascent"
+            ],
+            "flagsRemove": [
+              "ready_nascent",
+              "realm_core"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 48,
+            "tone": "bad",
+            "text": "金丹碎而未凝，元神险些散逸！你强行聚拢残存灵力护住丹田，跌回金丹后期，元气大伤。",
+            "effects": {
+              "daoHeart": -2
+            },
+            "flagsRemove": [
+              "ready_nascent"
+            ],
+            "deathChance": 0.38,
+            "deathText": "冲击天关失败，灵力逆冲丹田。你在剧烈的反噬中道基崩碎，肉身与元神一同归于寂灭。"
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "祭出珍藏的九转金丹护住元神（消耗金丹）",
+        "conditions": {
+          "flags": [
+            "has_golden_pill"
+          ]
+        },
+        "outcomes": [
+          {
+            "weight": 85,
+            "tone": "good",
+            "text": "温养神魂的灵力如春雨绵绵滋润紫府，碎裂金丹重新凝聚成一个粉雕玉琢的元婴，雷劫云都未成形便消散无形！",
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 3
+            },
+            "flagsSet": [
+              "realm_nascent"
+            ],
+            "flagsRemove": [
+              "ready_nascent",
+              "realm_core",
+              "has_golden_pill"
+            ]
+          },
+          {
+            "weight": 15,
+            "text": "虽有灵力护持，元神凝聚仍差最后一线，只得散功重聚，道心反倒沉稳了许多。",
+            "effects": {
+              "daoHeart": 2
+            },
+            "flagsRemove": [
+              "ready_nascent",
+              "has_golden_pill"
+            ]
+          }
+        ],
+        "deathChance": 0.02
+      },
+      {
+        "label": "暂缓碎丹，继续打磨元神强度",
+        "effects": {
+          "daoHeart": 2
+        },
+        "flagsSet": [
+          "ready_nascent"
+        ],
+        "outcomeText": "你将神识一遍遍锤炼，让它更加凝实坚韧。元婴之路，不容半分侥幸。"
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_nascent_ready_event",
+    "world": "xiuxian",
+    "title": "金丹九转，紫府蕴灵",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      24,
+      1100
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "flagsForbidden": [
+      "ready_nascent",
+      "realm_nascent"
+    ],
+    "text": "金丹在丹田中缓缓自转，表面浮现出细密的星辰纹。每多一条道纹，便离那至高无上的元婴大道更近一步。",
+    "effects": {
+      "comprehension": 3,
+      "daoHeart": 3
+    },
+    "flagsSet": [
+      "ready_nascent"
+    ],
+    "outcomeText": "第 九 道金丹道纹圆满亮起的那一刻，你听见了自己的心跳与天地灵气的脉动重合了。"
+  },
+  {
+    "id": "xx_soul_ready_event",
+    "world": "xiuxian",
+    "title": "元神出窍，日游千里",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      35,
+      2000
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study",
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "realm_nascent"
+    ],
+    "flagsForbidden": [
+      "ready_soul",
+      "realm_soul"
+    ],
+    "text": "元婴修士已可元神离体。这一夜你元神出窍立于云端，俯瞰下方万里河山与点点灯火，一股浩渺苍茫的大道感悟涌上心头。",
+    "effects": {
+      "comprehension": 4,
+      "daoHeart": 3
+    },
+    "flagsSet": [
+      "ready_soul"
+    ],
+    "outcomeText": "元神归体，你对“自我”与“天地”的界限豁然开朗——化神之障，已不再是障碍。"
+  },
+  {
+    "id": "xx_bt_soul",
+    "world": "xiuxian",
+    "title": "炼神化虚",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      35,
+      2000
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "ready_soul",
+      "realm_nascent"
+    ],
+    "flagsForbidden": [
+      "realm_soul"
+    ],
+    "text": "元婴化神，讲究神与道合。你需将毕生修为、记忆与道念熔于一炉，在天地法则的洪流中找准自己那一缕真意。走错一步，便是永不超生的神魂溃散。",
+    "options": [
+      {
+        "label": "守住真我道念，熔炼神魂",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "天地法则的洪流退去，你的元婴褪去稚气，化作顶天立地的法相虚影端坐眉心！化神尊者的威压一念间令满山灵禽俯首。",
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 4,
+              "comprehension": 3
+            },
+            "flagsSet": [
+              "realm_soul"
+            ],
+            "flagsRemove": [
+              "ready_soul",
+              "realm_nascent"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 50,
+            "text": "法则洪流中的“我”几乎被冲散，你在最后关头咬破舌尖逼自己清醒，狼狈退出参悟，只留一身冷汗。",
+            "effects": {
+              "daoHeart": -1,
+              "comprehension": 2
+            },
+            "flagsRemove": [
+              "ready_soul"
+            ],
+            "deathChance": 0
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "借护心古镜/宗门底蕴定住心神",
+        "conditions": {
+          "minAttrs": {
+            "daoHeart": 5
+          }
+        },
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "一道清光护住泥丸宫，任外界法则轰鸣，你自岿然不动。神魂蜕变完成，顺利踏入化神期！",
+            "effects": {
+              "comprehension": 4,
+              "daoHeart": 3
+            },
+            "flagsSet": [
+              "realm_soul"
+            ],
+            "flagsRemove": [
+              "ready_soul",
+              "realm_nascent"
+            ]
+          },
+          {
+            "weight": 22,
+            "text": "神魂有惊无险退回体内，闭关静养数年即可再次尝试。",
+            "effects": {
+              "daoHeart": 1
+            }
+          }
+        ],
+        "deathChance": 0.03
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_tome_fragment_2",
+    "world": "xiuxian",
+    "title": "残卷第二页：镜中前尘",
+    "type": "机缘",
+    "rarity": "epic",
+    "ageRange": [
+      25,
+      600
+    ],
+    "weight": 8,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "mystery",
+      "epiphany"
+    ],
+    "flagsForbidden": [
+      "tome_page_2"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "comprehension": 4
+      }
+    },
+    "text": "你在一处荒废的上古遗迹中推开一面落地青铜古镜。镜中没有映出你的脸，而是映出你与一位白衣修士对坐饮茶——那白衣人的眉眼，与你有七分相似。镜框背面，嵌着一页你熟悉的青色帛书。",
+    "options": [
+      {
+        "label": "叩响镜面，取下那页残卷",
+        "effects": {
+          "comprehension": 5,
+          "serendipity": 3
+        },
+        "flagsSet": [
+          "tome_page_2"
+        ],
+        "outcomeText": "古镜嗡鸣一声，镜中白衣人对你遥遥一笑便化作泡影。残卷入手温热，两段文字相接，一句古老的口诀在你识海中响起。"
+      },
+      {
+        "label": "古镜诡异，你只刮下镜框背面的残页",
+        "effects": {
+          "comprehension": 3,
+          "daoHeart": 2
+        },
+        "flagsSet": [
+          "tome_page_2"
+        ],
+        "outcomeText": "你没有去碰那面古镜，只用剑气小心剥离残页。转身离开洞府时，背后镜子里仿佛传来一声轻叹。"
+      }
+    ]
+  },
+  {
+    "id": "xx_ancient_ruins_explore",
+    "world": "xiuxian",
+    "title": "古修士洞府探秘",
+    "type": "机缘",
+    "rarity": "common",
+    "ageRange": [
+      20,
+      600
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "fortune",
+      "curiosity"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "serendipity": 4
+      }
+    },
+    "text": "一队修士在一座无名荒山中发现了塌陷的古修士洞府入口，正广发请帖招募破阵人手，承诺按功分宝。",
+    "options": [
+      {
+        "label": "参与破阵，各凭本事取宝",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你破解了洞府门口以奇门遁甲布置的禁制，被众人推为头功，分得一瓶极品灵丹和几块天外陨铁。",
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 2,
+              "serendipity": 2
+            }
+          },
+          {
+            "weight": 40,
+            "text": "洞府深处禁制反噬，同行两名修士当场化作飞灰，你靠着遁术精妙狼狈逃出，只抢到一枚灵果。",
+            "effects": {
+              "daoHeart": 2
+            },
+            "deathChance": 0.1
+          }
+        ]
+      },
+      {
+        "label": "洞府凶险，把消息卖给大派换灵石",
+        "effects": {
+          "serendipity": 2,
+          "daoHeart": 1
+        },
+        "outcomeText": "你不贪心，转手把坐标卖给了大宗门的外事堂，稳稳落袋一笔灵石用于日常修炼。"
+      }
+    ]
+  },
+  {
+    "id": "xx_taiwei_sword_comprehension",
+    "world": "xiuxian",
+    "title": "观沧海悟剑意",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      18,
+      900
+    ],
+    "weight": 8,
+    "once": true,
+    "tags": [
+      "epiphany",
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_foundation"
+    ],
+    "flagsForbidden": [
+      "sword_intent_awake"
+    ],
+    "text": "你独自在东海绝壁静坐观潮三月。看巨浪撞碎在万仞礁石上粉身碎骨，下一刻却又积蓄起更澎湃的力量重来。",
+    "effects": {
+      "comprehension": 4,
+      "daoHeart": 3
+    },
+    "flagsSet": [
+      "sword_intent_awake"
+    ],
+    "outcomeText": "第三个月的月圆之夜，你随手折下一段枯枝向前挥出——百丈外的礁石无声裂为两半。你悟到了属于自己的剑意。"
+  },
+  {
+    "id": "xx_demonic_cultivator_offer",
+    "world": "xiuxian",
+    "title": "魔头传功的诱惑",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      20,
+      700
+    ],
+    "weight": 6,
+    "tags": [
+      "mystery"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "once": true,
+    "text": "一位被正邪两道追杀的重伤魔修逃入你的洞府。他看出你修为精纯，提出交易：传你一门三月暴涨十载功力的血煞秘术，换你一枚疗伤灵丹并放他一条生路。",
+    "options": [
+      {
+        "label": "严词拒绝，放他离去但不染邪功",
+        "effects": {
+          "daoHeart": 5,
+          "karma": -3
+        },
+        "outcomeText": "你给了他一瓶寻常金疮药，没有学那邪法。三月后听闻他被仇家伏诛，你暗自庆幸守住了道心底线。"
+      },
+      {
+        "label": "收下秘术，辅以自身真元化解暴戾",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "你的悟性惊人，竟硬生生将血煞秘术中的暴戾之气炼化成了精纯灵力！修为突飞猛进，但眉宇间总透着一丝生人勿近的冷意。",
+            "effects": {
+              "spiritRoot": 5,
+              "comprehension": 2,
+              "karma": 6
+            }
+          },
+          {
+            "weight": 50,
+            "text": "血煞之气侵蚀经脉，你修炼走火险些自绝经脉，费了好大功夫才压下体内反噬。",
+            "effects": {
+              "daoHeart": -3,
+              "karma": 4
+            },
+            "deathChance": 0.12
+          }
+        ],
+        "flagsSet": [
+          "dark_art_practiced"
+        ]
+      },
+      {
+        "label": "通知宗门执事前来擒拿魔修",
+        "effects": {
+          "karma": -2,
+          "daoHeart": 1
+        },
+        "outcomeText": "执法堂长老及时赶到封住了魔修经脉。长老多看了你一眼：“在滔天诱惑前守得住心，才是好苗子。”宗门记了你一笔大功。",
+        "flagsSet": [
+          "sect_merit"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_inner_demon_soul_realm",
+    "world": "xiuxian",
+    "title": "心魔大劫：万世尊荣",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      40,
+      1800
+    ],
+    "weight": 7,
+    "tags": [
+      "inner_demon"
+    ],
+    "flagsRequired": [
+      "realm_nascent"
+    ],
+    "once": true,
+    "keyEvent": true,
+    "text": "化神前的问心关上，心魔化作你心目中最渴望的模样：万仙朝拜、号令一方，没有生老病死，没有爱别离求不得，所有人看着你都在笑——包括那些你早已失去的故人。",
+    "options": [
+      {
+        "label": "太上忘情非无情，勘破繁华皆梦幻",
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "你轻声说：“假的终究是假的，真正的她不会永远顺着我笑。”一语既出，万千幻象如雪崩般崩塌，道心凝若金刚。",
+            "effects": {
+              "daoHeart": 8,
+              "comprehension": 4
+            },
+            "flagsSet": [
+              "demon_king_defeated"
+            ]
+          },
+          {
+            "weight": 20,
+            "text": "幻象崩塌前那片刻温暖依然震动了你的道心，虽未沉沦，却也耗费了三年静修才恢复清明。",
+            "effects": {
+              "daoHeart": 3
+            }
+          }
+        ]
+      },
+      {
+        "label": "留在幻境中做一瞬的世间主宰",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "幻境百年，外头不过一瞬。当幻境终于耗尽灵力消散时，你的道心已经变得陌生而冷漠。",
+            "effects": {
+              "daoHeart": -6,
+              "karma": 6
+            }
+          },
+          {
+            "weight": 40,
+            "text": "你彻底沉迷于权势幻梦不肯醒来，神魂与肉身灵力剧烈冲突，走火入魔！",
+            "effects": {
+              "daoHeart": -10
+            },
+            "deathChance": 0.4
+          }
+        ],
+        "deathType": "tribulation",
+        "deathChance": 0.2
+      }
+    ],
+    "deathText": "心魔反噬，神魂俱灭。你死在自己的欲望织成的温柔乡里，道基寸寸崩解。"
+  },
+  {
+    "id": "xx_fusion_ready_event",
+    "world": "xiuxian",
+    "title": "炼虚合道，体悟空间",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      45,
+      3200
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study",
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "realm_soul"
+    ],
+    "flagsForbidden": [
+      "ready_fusion",
+      "realm_fusion"
+    ],
+    "text": "化神之后，你开始触摸天地间最本源的规则之一——空间。指尖轻点虚空，空气像水面一样泛起层层涟漪。",
+    "effects": {
+      "comprehension": 5,
+      "daoHeart": 4
+    },
+    "flagsSet": [
+      "ready_fusion"
+    ],
+    "outcomeText": "百尺虚空在掌中折叠又舒展，你对天地的认知彻底脱胎换骨，炼虚大道向你敞开了门扉。"
+  },
+  {
+    "id": "xx_bt_fusion",
+    "world": "xiuxian",
+    "title": "虚空淬体劫",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      45,
+      3400
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "ready_fusion",
+      "realm_soul"
+    ],
+    "flagsForbidden": [
+      "realm_fusion"
+    ],
+    "text": "炼虚之劫，是以破碎虚空之力洗练肉身与法相。洞府外的天空裂开一道漆黑的时空缝隙，狂风与法则乱流呼啸着倒灌而入。",
+    "options": [
+      {
+        "label": "引虚空之力入体，重铸仙躯",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "肉身崩解又重组！当最后一片肌肤在虚空中重新凝成时，你周身绽放出不朽仙光，正式踏入炼虚期！",
+            "effects": {
+              "spiritRoot": 4,
+              "daoHeart": 4,
+              "comprehension": 3
+            },
+            "flagsSet": [
+              "realm_fusion"
+            ],
+            "flagsRemove": [
+              "ready_fusion",
+              "realm_soul"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 50,
+            "text": "虚空法则过于狂暴，你仓促斩断与裂缝的联系退回洞府，法相受创，不得不闭关静养。",
+            "effects": {
+              "daoHeart": -1
+            },
+            "flagsRemove": [
+              "ready_fusion"
+            ],
+            "deathChance": 0
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "稳守肉身根本，徐徐化解虚空乱流",
+        "conditions": {
+          "minAttrs": {
+            "spiritRoot": 8
+          }
+        },
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "浑厚灵根底蕴发挥了奇效，你将冲入体内的乱流一丝丝梳理驯服，过程虽慢，却稳稳跨入了炼虚境界。",
+            "effects": {
+              "spiritRoot": 3,
+              "daoHeart": 4
+            },
+            "flagsSet": [
+              "realm_fusion"
+            ],
+            "flagsRemove": [
+              "ready_fusion",
+              "realm_soul"
+            ]
+          },
+          {
+            "weight": 22,
+            "text": "炼化过半时灵力不济，只得中断，闭关补足元气再说。",
+            "effects": {
+              "daoHeart": 2
+            }
+          }
+        ],
+        "deathChance": 0.04
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_void_ready_event",
+    "world": "xiuxian",
+    "title": "炼虚圆满，神合虚空",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      60,
+      5000
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_fusion"
+    ],
+    "flagsForbidden": [
+      "ready_void",
+      "realm_void"
+    ],
+    "text": "你已能撕碎虚空瞬息千里，人间王朝更迭在你眼中不过白驹过隙。旧友已成黄土，你独自立于山巅看了三日云海，道心愈发通透。",
+    "effects": {
+      "comprehension": 5,
+      "daoHeart": 5
+    },
+    "flagsSet": [
+      "ready_void"
+    ],
+    "outcomeText": "百载孤寂磨平了最后一丝浮躁。你忽然明白，合体不是与外力相合，而是与本真自我彻底合一。"
+  },
+  {
+    "id": "xx_bt_void",
+    "world": "xiuxian",
+    "title": "天人合一，合道天关",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      60,
+      5200
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "ready_void",
+      "realm_fusion"
+    ],
+    "flagsForbidden": [
+      "realm_void"
+    ],
+    "text": "炼虚合体，是将元神、法相、肉身与所悟法则完全融为一体的大关。这一步踏出，便是一方巨擘、陆地真仙的雏形；踏错一步，便是道消身死。",
+    "options": [
+      {
+        "label": "以身合道，放手一搏",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "天地万籁在这一刻为你寂静。你的气息与整片山脉融为一体，又瞬间归于一念——合体期大成！",
+            "effects": {
+              "spiritRoot": 4,
+              "daoHeart": 5,
+              "comprehension": 4
+            },
+            "flagsSet": [
+              "realm_void"
+            ],
+            "flagsRemove": [
+              "ready_void",
+              "realm_fusion"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 50,
+            "text": "合道过程中神念险些被天地意识同化消散，你靠着一段最深刻的执念硬生生拽回自我，跌坐蒲团大口喘息。",
+            "effects": {
+              "daoHeart": 2
+            },
+            "flagsRemove": [
+              "ready_void"
+            ],
+            "deathChance": 0
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "以浑厚悟性梳理乱流，徐徐合道",
+        "conditions": {
+          "minAttrs": {
+            "comprehension": 8
+          }
+        },
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "怀中的青色残卷散出柔和微光，为你护住最后一丝清明。你顺利越过合道天关，晋入合体期！",
+            "effects": {
+              "spiritRoot": 4,
+              "comprehension": 3,
+              "daoHeart": 4
+            },
+            "flagsSet": [
+              "realm_void"
+            ],
+            "flagsRemove": [
+              "ready_void",
+              "realm_fusion"
+            ]
+          },
+          {
+            "weight": 20,
+            "text": "灵力接续稍差一线，只能先行退守，改日再来。",
+            "effects": {
+              "daoHeart": 2
+            }
+          }
+        ],
+        "deathChance": 0.05
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_mahayana_ready_event",
+    "world": "xiuxian",
+    "title": "合体圆满，万法归宗",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      80,
+      8000
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_void"
+    ],
+    "flagsForbidden": [
+      "ready_mahayana",
+      "realm_mahayana"
+    ],
+    "text": "你所修功法、神通与法则体悟在心中熔为一炉。诸般变化，最后都化作简简单单的一掌一剑。",
+    "effects": {
+      "comprehension": 6,
+      "daoHeart": 6
+    },
+    "flagsSet": [
+      "ready_mahayana"
+    ],
+    "outcomeText": "返璞归真，万法归宗。大乘期的门槛已悄然为你洞开。"
+  },
+  {
+    "id": "xx_bt_mahayana",
+    "world": "xiuxian",
+    "title": "大乘天关",
+    "type": "修仙",
+    "rarity": "epic",
+    "ageRange": [
+      80,
+      8500
+    ],
+    "weight": 45,
+    "once": false,
+    "keyEvent": true,
+    "flagsRequired": [
+      "ready_mahayana",
+      "realm_void"
+    ],
+    "flagsForbidden": [
+      "realm_mahayana"
+    ],
+    "text": "合体入大乘，需得承受天道法则的正式洗礼。头顶劫云无声汇聚，没有轰隆雷声，只有一股横压万古的大道意志降临头顶——它在审视你是否有资格继续存在。",
+    "options": [
+      {
+        "label": "道心映照苍天，承受法则洗礼",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "text": "你的道心与天道法则遥遥共鸣，劫云化作漫天金雨洒落。大乘之躯成，举手投足皆有天地之力相随！",
+            "effects": {
+              "spiritRoot": 4,
+              "daoHeart": 6,
+              "comprehension": 5
+            },
+            "flagsSet": [
+              "realm_mahayana"
+            ],
+            "flagsRemove": [
+              "ready_mahayana",
+              "realm_void"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 50,
+            "text": "法则反压令你双膝陷入山石三尺，你在最后关头逆转气血护住道基，被迫退出洗礼。",
+            "effects": {
+              "daoHeart": 2
+            },
+            "flagsRemove": [
+              "ready_mahayana"
+            ],
+            "deathChance": 0
+          }
+        ],
+        "deathChance": 0
+      },
+      {
+        "label": "以深厚积累化解法则重压",
+        "conditions": {
+          "minAttrs": {
+            "comprehension": 10
+          }
+        },
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "你对法则的理解早已超乎同阶，天道意志扫过之处如清风拂柳，洗礼化作淬炼，你轻盈跨过天关！",
+            "effects": {
+              "comprehension": 6,
+              "daoHeart": 5
+            },
+            "flagsSet": [
+              "realm_mahayana"
+            ],
+            "flagsRemove": [
+              "ready_mahayana",
+              "realm_void"
+            ]
+          },
+          {
+            "weight": 20,
+            "text": "尚差一丝火候，你主动收束气息退出洗礼范围，来日再试。",
+            "effects": {
+              "comprehension": 2
+            }
+          }
+        ],
+        "deathChance": 0.05
+      }
+    ],
+    "deathChance": 0
+  },
+  {
+    "id": "xx_tribulation_ready",
+    "world": "xiuxian",
+    "title": "大乘圆满，引动仙劫",
+    "type": "修仙",
+    "rarity": "legendary",
+    "ageRange": [
+      100,
+      9000
+    ],
+    "weight": 11,
+    "once": false,
+    "keyEvent": true,
+    "tags": [
+      "mystery"
+    ],
+    "flagsRequired": [
+      "realm_mahayana"
+    ],
+    "flagsForbidden": [
+      "ready_ascension",
+      "realm_tribulation"
+    ],
+    "text": "当你在大乘之境走到绝巅，高空之上的云层忽然变成了淡淡的金色。你手中的青色残卷剧烈震颤起来，发出从未有过的清鸣。天地间仿佛有一个宏大的声音在问你：准备好了么？",
+    "effects": {
+      "daoHeart": 5,
+      "comprehension": 4
+    },
+    "flagsSet": [
+      "ready_ascension",
+      "realm_tribulation"
+    ],
+    "flagsRemove": [
+      "realm_mahayana"
+    ],
+    "outcomeText": "九霄云外，仙门隐隐现出一道光梯的轮廓。你已经站在大乘之巅、渡劫之前——只差最后一场九天飞升大劫。"
+  },
+  {
+    "id": "xx_tome_fragment_3",
+    "world": "xiuxian",
+    "title": "残卷第三页：归一盒中",
+    "type": "机缘",
+    "rarity": "legendary",
+    "ageRange": [
+      30,
+      5000
+    ],
+    "weight": 9,
+    "once": true,
+    "keyEvent": true,
+    "tags": [
+      "mystery",
+      "epiphany"
+    ],
+    "flagsForbidden": [
+      "tome_page_3"
+    ],
+    "flagsRequired": [
+      "tome_page_2"
+    ],
+    "text": "在你历劫后偶然坠落的星陨深坑里，没有灵石，没有法宝，只有一口半人高的半透明古盒。古盒的样式，与你十六岁梦中见到的那只一模一样。盒面上静静躺着最后一页残卷。",
+    "options": [
+      {
+        "label": "取走残页，合上古盒并深鞠一躬",
+        "effects": {
+          "comprehension": 8,
+          "serendipity": 5,
+          "daoHeart": 4,
+          "karma": -5
+        },
+        "flagsSet": [
+          "tome_page_3"
+        ],
+        "outcomeText": "第三页残卷融入你怀中的前两页，刹那间华光大作——残卷合一了！上面密密麻麻写满了字，最后一行却是空白，仿佛留给你的名字。你回头再看深坑，那口古盒已化作点点星光消散不见。"
+      },
+      {
+        "label": "连古盒一起收进储物戒带走",
+        "effects": {
+          "serendipity": 4,
+          "karma": 3
+        },
+        "flagsSet": [
+          "tome_page_3",
+          "carried_strange_box"
+        ],
+        "outcomeText": "残卷合一的同时，那口古盒在你储物戒里微微震颤了一下，随即归于沉寂。你心里总有一种被什么注视着的感觉，却说不出缘由。"
+      }
+    ]
+  },
+  {
+    "id": "xx_fated_reunion_ascension",
+    "world": "xiuxian",
+    "title": "道友的千年之约",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [
+      60,
+      6000
+    ],
+    "weight": 7,
+    "once": true,
+    "tags": [
+      "social",
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "dao_friend_found"
+    ],
+    "text": "传讯玉符亮了。千年前松风亭下与你煮茶论道的故人，如今已是一方仙门太上长老。他邀你重返当年的松风亭，共饮一壶埋了千年的松针酒。",
+    "outcomeText": "故人鬓角也有了风霜，相顾一笑，都还是当年的脾气。你们聊了一夜千年前的可笑执着，心中最后一点修道的孤寂也随之散去。",
+    "effects": {
+      "daoHeart": 6,
+      "comprehension": 4
+    },
+    "flagsSet": [
+      "friend_reunion_done"
+    ]
+  },
+  {
+    "id": "xx_ascension_tribulation_final",
+    "world": "xiuxian",
+    "title": "九天飞升大劫",
+    "type": "修仙",
+    "rarity": "legendary",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 120,
+    "once": false,
+    "keyEvent": true,
+    "tags": [
+      "tribulation"
+    ],
+    "flagsRequired": [
+      "ready_ascension"
+    ],
+    "flagsForbidden": [
+      "ascended"
+    ],
+    "text": "这一日，天地变色，方圆万里的生灵皆感受到来自苍穹的威压。九重紫霄雷云在你头顶层层堆叠，每一道雷光都足以劈碎山岳。你立于渡劫台中央，白发或青丝在雷风中猎猎飞扬——渡过去，白日飞升；渡不过，魂归天地。",
+    "options": [
+      {
+        "label": "祭出本命法器与护身灵物，正面破劫",
+        "outcomes": [
+          {
+            "weight": 13,
+            "tone": "good",
+            "text": "护心古镜在雷光中寸寸碎裂，九转灵力燃成漫天金焰——但你借着最后一点星光冲天而起！天门洞开，仙音遍奏，你白日飞升！",
+            "flagsSet": [
+              "ascended"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 47,
+            "tone": "neutral",
+            "text": "第八道神雷劈碎了护道屏障，你在第九道雷落下前险之又险地撑开护心镜遁入地脉，侥幸保住一命。法宝尽碎，道基受损，只得重修再来！",
+            "effects": {
+              "daoHeart": -2,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "life_artifact",
+              "has_golden_pill"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 40,
+            "tone": "bad",
+            "text": "护道灵物在第八道雷后尽数化作飞灰，第九道紫霄神雷毫无遮拦地贯穿了你的身躯……",
+            "deathChance": 1,
+            "deathText": "渡劫失败，雷海焚身。所有护道法宝化作齑粉，你的神魂在紫霄神雷中化作漫天光尘。"
+          }
+        ],
+        "deathChance": 0,
+        "conditions": {
+          "flagsAny": [
+            "life_artifact",
+            "has_golden_pill"
+          ]
+        }
+      },
+      {
+        "label": "不借外物，以无上道心硬撼九重雷海",
+        "outcomes": [
+          {
+            "weight": 3,
+            "tone": "good",
+            "text": "你不借外物，以一腔浩然道意直抗九天！当最后一道金色仙雷落入眉心时，霞光万道，接引天梯自云端垂落——你登仙了！",
+            "flagsSet": [
+              "ascended"
+            ],
+            "deathChance": 0
+          },
+          {
+            "weight": 50,
+            "tone": "neutral",
+            "text": "雷劫之威超乎想象，你在前五道雷霆落下时便借土遁撕裂虚空遁出百里，躲过了后四道杀劫。虽然道基受损，好歹命还在。",
+            "effects": {
+              "daoHeart": -2,
+              "spiritRoot": -1
+            },
+            "deathChance": 0
+          },
+          {
+            "weight": 47,
+            "tone": "bad",
+            "text": "九重紫霄神雷汇聚成一条雷龙，你连遁出雷云范围的机会都没有，便被雷龙一口吞噬……",
+            "deathChance": 1,
+            "deathText": "渡劫失败，雷海焚身。你的身躯与神魂在最后一道紫霄神雷中化作漫天光尘，天地间只余一声悠远的叹息。"
+          }
+        ],
+        "deathChance": 0
+      }
+    ],
+    "deathType": "tribulation",
+    "deathText": "渡劫失败，雷海焚身。你的身躯与神魂在最后一道紫霄神雷中化作漫天光尘，天地间只余一声悠远的叹息。",
+    "deathChance": 0
+  },
+  {
+    "id": "xx_gen_breath_focus",
+    "world": "xiuxian",
+    "title": "蒲团上的枯坐",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 14,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "山中无甲子，洞府外花开花落。你摒弃杂念盘膝而坐，任由天地灵气顺着经脉一遍遍冲刷道基。",
+    "effects": {
+      "daoHeart": 1,
+      "spiritRoot": 1
+    },
+    "outcomeText": "枯燥的吐纳中，你对灵力运转的理解又精进了些许。"
+  },
+  {
+    "id": "xx_gen_dao_comprehension",
+    "world": "xiuxian",
+    "title": "观日月参玄机",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 12,
+    "once": false,
+    "tags": [
+      "study",
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "你独坐崖边，从日落看到月升，又从星稀等到破晓。残卷上的某几句晦涩箴言，似乎在星轨移动间隐隐有了新的含义。",
+    "options": [
+      {
+        "label": "顺着灵光一悟到底",
+        "effects": {
+          "comprehension": 2
+        },
+        "outcomeText": "一丝明悟划过识海，原本晦涩的修行关窍豁然贯通。"
+      },
+      {
+        "label": "将感悟刻进玉简慢慢体会",
+        "effects": {
+          "daoHeart": 2
+        },
+        "outcomeText": "你把这些年的心得一笔一画刻进玉简。温故而知新，道基愈发牢固。"
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_sect_duty",
+    "world": "xiuxian",
+    "title": "镇守灵田与讲道堂",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 10,
+    "once": false,
+    "tags": [
+      "social"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "free_spirit"
+    ],
+    "text": "宗门派下弟子轮值任务。你可以去后山灵田照看灵药，或是去讲道堂为新入门的孩童讲一堂基础引气课。",
+    "options": [
+      {
+        "label": "去灵田打理灵药",
+        "effects": {
+          "serendipity": 1,
+          "daoHeart": 1
+        },
+        "outcomeText": "侍弄灵草极磨耐心，收工时管事长老多赏了你两株年份不错的灵参。"
+      },
+      {
+        "label": "去讲道堂指点新弟子",
+        "effects": {
+          "comprehension": 2,
+          "karma": -1
+        },
+        "outcomeText": "孩子们一双双清澈求知的眼睛看着你。把大道理讲浅，原来自己也能再悟一遍。"
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_alchemy_brew",
+    "world": "xiuxian",
+    "title": "开炉炼丹",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 11,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "丹炉底下地火正旺。你投入几味精选的灵药，屏息凝神控制火候，试图炼出一炉精进修为的丹药。",
+    "options": [
+      {
+        "label": "精准控火，炼一炉精品",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "good",
+            "text": "开炉时丹香扑鼻，整整十二枚圆润饱满的灵丹！你留下自用的一枚服下，余下的收进玉瓶备用。",
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 42,
+            "text": "火势忽然一乱，丹液焦糊了一小半。炼出三枚废丹，虽然苦涩难咽，倒也没浪费药性。",
+            "effects": {
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "大胆尝试古方新配比",
+        "outcomes": [
+          {
+            "weight": 35,
+            "tone": "good",
+            "text": "你改了两味辅药的配比，竟误打误撞炼出了药性更烈的上古灵丹雏形，吞服后灵力暴涨！",
+            "effects": {
+              "spiritRoot": 3,
+              "comprehension": 2
+            }
+          },
+          {
+            "weight": 65,
+            "text": "药性相冲，“砰”的一声丹炉盖飞上了房梁。你灰头土脸地爬起来，把炉灰扫干净。",
+            "effects": {
+              "daoHeart": 1,
+              "comprehension": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_talisman_draw",
+    "world": "xiuxian",
+    "title": "朱砂符箓",
+    "type": "修仙",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "study"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "你铺开一张特制黄符纸，提起蘸满朱砂的灵毫笔，屏息勾勒符纹。符箓之道，讲究一笔落成，灵气不断。",
+    "outcomeText": "收笔一刻符纸无风自燃，化为一缕青烟护在你身周——虽然只是一个简单的护身小符，聚灵的效果却很实在。",
+    "effects": {
+      "comprehension": 1,
+      "daoHeart": 1
+    }
+  },
+  {
+    "id": "xx_gen_cloud_travel",
+    "world": "xiuxian",
+    "title": "御风云游四海",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 10,
+    "once": false,
+    "tags": [
+      "curiosity",
+      "fortune"
+    ],
+    "text": "闭关太久容易让道心生尘。你离开洞府，化作一道流光云游四方，去看东海的日出和西漠的孤烟。",
+    "outcomeText": "山河辽阔，俗世变迁。旅途中偶遇的几桩小事让你心胸开阔，对天地多了几分敬畏。",
+    "effects": {
+      "serendipity": 2,
+      "daoHeart": 1
+    }
+  },
+  {
+    "id": "xx_gen_sect_trade_fair",
+    "world": "xiuxian",
+    "title": "万宝楼易物会",
+    "type": "机缘",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 9,
+    "once": false,
+    "tags": [
+      "fortune",
+      "wealth"
+    ],
+    "text": "各大坊市联合举办的易物大会上，珍宝琳琅满目。你在一个不起眼的散修摊位前，看中了一块刻着古怪纹路的残铁片。",
+    "options": [
+      {
+        "label": "花灵石买下这块残铁片",
+        "outcomes": [
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "回去以灵力一激，铁片上的锈迹剥落，竟显露出半页失传的高深炼器图谱！机缘往往藏在不起眼处。",
+            "effects": {
+              "comprehension": 3,
+              "serendipity": 3
+            }
+          },
+          {
+            "weight": 70,
+            "text": "买回去研究了半天就是块凡铁，你笑着把它垫了桌脚。好在你灵石多得是，不心疼这点开销。",
+            "effects": {
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "去正规商铺换些灵药符篆",
+        "effects": {
+          "serendipity": 1,
+          "spiritRoot": 1
+        },
+        "outcomeText": "在老字号商铺里买到了品质上乘的丹药，修行路上有保障。"
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_dao_debate",
+    "world": "xiuxian",
+    "title": "仙山论道大会",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [
+      20,
+      12000
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "social",
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "realm_foundation"
+    ],
+    "text": "数座仙山联袂举办论道大会，各派俊彦齐聚一堂，茶席之间唇枪舌剑，比拼的不是法宝飞剑，而是对天地大道的理解。",
+    "options": [
+      {
+        "label": "登台阐述自己的道",
+        "effects": {
+          "comprehension": 3,
+          "daoHeart": 2
+        },
+        "outcomeText": "你的一番见解引发满座喝彩，也有几位老前辈频频点头，主动邀你私下品茗再谈。"
+      },
+      {
+        "label": "坐在末席倾听百家之言",
+        "effects": {
+          "comprehension": 2,
+          "serendipity": 1
+        },
+        "outcomeText": "兼听则明。别人的某一句无心之言，恰好点醒了你卡了许久的修行瓶颈。"
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_bandit_ambush",
+    "world": "xiuxian",
+    "title": "荒野劫修拦路",
+    "type": "意外",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 7,
+    "tags": [
+      "survival",
+      "accident"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "御空飞行至一片荒岭上空时，下方忽然升起三道黑光拦住去路。几个蒙面劫修祭出飞剑，恶声恶气地让你留下储物袋。",
+    "options": [
+      {
+        "label": "拔剑迎战，手下不留情",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "几招剑光过后，劫修便横尸荒野。你搜走他们劫来的灵石扬长而去，虽解了气，手上却也沾了因果。",
+            "effects": {
+              "spiritRoot": 1,
+              "serendipity": 2,
+              "karma": 3
+            }
+          },
+          {
+            "weight": 28,
+            "text": "对方竟还埋伏了一位修为高出你一截的帮手！你拼死突出重围，道袍被削去半截，狼狈逃回洞府。",
+            "effects": {
+              "daoHeart": 1
+            },
+            "deathChance": 0.08
+          }
+        ]
+      },
+      {
+        "label": "丢下部分灵石买路，破财免灾",
+        "effects": {
+          "serendipity": -1,
+          "karma": -1,
+          "daoHeart": 1
+        },
+        "outcomeText": "劫修掂了掂灵石袋放开了路。仙途漫漫，没必要为一时意气把命搭上。"
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_karma_backlash",
+    "world": "xiuxian",
+    "title": "业力缠身夜难寐",
+    "type": "修仙",
+    "rarity": "rare",
+    "ageRange": [
+      20,
+      12000
+    ],
+    "weight": 8,
+    "tags": [
+      "inner_demon"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "karma": 8
+      }
+    },
+    "once": false,
+    "text": "夜深打坐时，过往那些因你而死、因你而苦的模糊面孔在识海里一张张浮现。你过去种下的恶业，化作浓稠的黑雾缠绕上你的道台。",
+    "options": [
+      {
+        "label": "静心诵经超度亡魂，偿还业障",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "你停下功法修持，以自身灵力为引，郑重为过往冤魂超度。黑雾渐渐稀薄，压在心头的大石轻了许多。",
+            "effects": {
+              "karma": -5,
+              "daoHeart": 3
+            }
+          },
+          {
+            "weight": 25,
+            "text": "业力反噬比预想的更深，你勉强净化了一半便力竭停下。",
+            "effects": {
+              "karma": -2,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "我命由我，任业力冲撞也要硬修",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "凭蛮力强行压制黑雾入丹田，你的修为是涨了，但心魔也悄悄在道基深处扎了根。",
+            "effects": {
+              "spiritRoot": 2,
+              "karma": 2,
+              "daoHeart": -3
+            }
+          },
+          {
+            "weight": 45,
+            "text": "业力与心魔里应外合，冲击得你经脉逆乱，一口心头血喷在蒲团上！",
+            "effects": {
+              "daoHeart": -4
+            },
+            "deathChance": 0.12
+          }
+        ]
+      }
+    ],
+    "deathType": "tribulation"
+  },
+  {
+    "id": "xx_gen_dao_heart_mountain",
+    "world": "xiuxian",
+    "title": "登不周崖问心",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "epiphany"
+    ],
+    "text": "宗门后山有一座陡峭的不周崖，终年吹拂着刺骨的罡风。不借半点灵力，单凭肉身与意志攀登其上，是磨炼道心的古法。",
+    "effects": {
+      "daoHeart": 3
+    },
+    "outcomeText": "十指磨出血痕，当你赤足站上崖顶任由罡风吹拂衣袍时，体内真元一片清明。"
+  },
+  {
+    "id": "xx_gen_mortal_world_look",
+    "world": "xiuxian",
+    "title": "回望人间烟火",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 7,
+    "once": false,
+    "tags": [
+      "memory",
+      "epiphany"
+    ],
+    "text": "云游途中你在一座凡俗小城歇脚。客栈里孩子哭闹、掌柜算账、说书人拍醒木讲着神仙故事——那些故事里呼风唤雨的仙人，正是现在的你。",
+    "outcomeText": "你坐在角落里慢慢喝完一碗粗茶，忽然觉得这条长生路若走得太冷，也不是自己想要的模样。",
+    "effects": {
+      "daoHeart": 2,
+      "comprehension": 1,
+      "karma": -1
+    }
+  },
+  {
+    "id": "xx_gen_beast_contract",
+    "world": "xiuxian",
+    "title": "救治受伤灵狐",
+    "type": "机缘",
+    "rarity": "rare",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 6,
+    "once": true,
+    "tags": [
+      "fortune"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "雨后的山道上，一只通体雪白的小灵狐被捕兽夹伤了后腿，见到你也不逃跑，只用湿漉漉的眼睛望着你。",
+    "options": [
+      {
+        "label": "蹲下替它解开夹子敷上灵药",
+        "effects": {
+          "serendipity": 4,
+          "karma": -3,
+          "daoHeart": 2
+        },
+        "flagsSet": [
+          "spirit_fox_friend"
+        ],
+        "outcomeText": "小灵狐舔了舔你的手心，临走前从嘴里吐出一块它珍藏的灵玉放在你鞋尖上，三步一回头地跑进了林子。"
+      },
+      {
+        "label": "灵狐通灵，抓回去当看门灵宠",
+        "effects": {
+          "karma": 2,
+          "daoHeart": -1
+        },
+        "outcomeText": "你强行画了个驭兽符把它带走。小狐狸虽然跟你回了洞府，却总躲在角落里不肯亲近你。"
+      }
+    ]
+  },
+  {
+    "id": "xx_gen_master_teach",
+    "world": "xiuxian",
+    "title": "师长讲法论道",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 8,
+    "once": false,
+    "tags": [
+      "study",
+      "social"
+    ],
+    "flagsRequired": [
+      "realm_qi"
+    ],
+    "text": "宗门长老在白露台开坛讲法，座无虚席。讲到精微处，长老随口点了一句关于灵气与道心关系的见解，如惊雷般在你耳边炸响。",
+    "outcomeText": "会后你留下来向长老请教了心中疑惑，长老虽严厉，却细致地替你拆解了功法中的两处隐患。",
+    "effects": {
+      "comprehension": 3,
+      "daoHeart": 1
+    }
+  },
+  {
+    "id": "xx_gen_tribulation_omen",
+    "world": "xiuxian",
+    "title": "天象异变，雷云压顶",
+    "type": "意外",
+    "rarity": "rare",
+    "ageRange": [
+      30,
+      12000
+    ],
+    "weight": 6,
+    "tags": [
+      "tribulation"
+    ],
+    "flagsRequired": [
+      "realm_core"
+    ],
+    "text": "某年盛夏，没有一丝风，头顶却凭空聚起一片紫黑色的雷云。老天似乎察觉到了你这方天地间不愿安分的修士气息，降下了一道小雷劫试探你的成色。",
+    "options": [
+      {
+        "label": "迎难而上，以雷霆淬炼道基",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "三道雷霆劈在身上，你护住要害硬抗了下来，周身灵力在雷火淬炼后精纯了一倍！",
+            "effects": {
+              "spiritRoot": 3,
+              "daoHeart": 3,
+              "karma": -2
+            }
+          },
+          {
+            "weight": 30,
+            "text": "雷霆威力惊人，你被劈得衣衫褴褛躺在焦坑里，庆幸只是试探性的小劫。",
+            "effects": {
+              "daoHeart": 1
+            },
+            "deathChance": 0.08
+          }
+        ]
+      },
+      {
+        "label": "催动遁术逃出雷云覆盖范围",
+        "effects": {
+          "serendipity": 1,
+          "karma": 1
+        },
+        "outcomeText": "你险之又险地避开了雷云中心，只是感应到你躲避的天道意志似乎在心里记了一笔。"
+      }
+    ],
+    "deathType": "tribulation"
+  },
+  {
+    "id": "xx_gen_sect_mentor_gift",
+    "world": "xiuxian",
+    "title": "师门传承玉简",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 7,
+    "once": true,
+    "flagsRequired": [
+      "realm_foundation"
+    ],
+    "flagsForbidden": [
+      "sect_cangwu_none"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "karma": 6
+      }
+    },
+    "text": "你在宗门修行多年，表现稳健。授业恩师寿元将近坐化前，把你唤到榻前，将毕生手书的修行心得玉简郑重交到了你手中。",
+    "effects": {
+      "comprehension": 5,
+      "daoHeart": 4,
+      "serendipity": 1
+    },
+    "outcomeText": "玉简里密密麻麻写满了老人一生走过的弯路与顿悟。你握着尚有温热的玉简在榻前守了三天三夜，暗自发誓定要将这一脉道统传下去。",
+    "flagsSet": [
+      "master_legacy"
+    ]
+  }
+]

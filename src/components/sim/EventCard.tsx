@@ -217,6 +217,27 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
             </div>
           )}
 
+          {/* 飞升登仙结局 */}
+          {record.ascended && (
+            <motion.div
+              initial={{ opacity: 0, scale: 0.96 }}
+              animate={{ opacity: 1, scale: 1 }}
+              className="mt-5 rounded-2xl border border-spirit/60 bg-gradient-to-r from-spirit/[0.16] via-gold/[0.12] to-purple-500/[0.14] p-5 shadow-[0_0_40px_-10px_rgba(62,198,192,0.5)]"
+            >
+              <div className="flex items-start justify-between gap-4">
+                <div>
+                  <p className="font-serif text-xl font-bold tracking-[0.3em] gold-text">白日飞升 · 功德圆满</p>
+                  <p className="mt-2 font-serif text-sm leading-relaxed text-slate-100 sm:text-base">
+                    九霄雷散，仙乐缥缈。你踏着自云端垂落的接引天梯一步步向上，最后回望了一眼人间的青山绿水与红尘灯火。从此仙籍有名，长生不再是残卷上的两个字。
+                  </p>
+                </div>
+                <div className="flex h-14 w-14 shrink-0 -rotate-6 items-center justify-center rounded-lg border border-gold bg-gradient-to-br from-gold-light to-gold text-slate-950 shadow-lg">
+                  <span className="font-serif text-xl font-bold">登仙</span>
+                </div>
+              </div>
+            </motion.div>
+          )}
+
           {/* 死亡结局 */}
           {record.died && (
             <div className="mt-5 rounded-2xl border border-gold/30 bg-gradient-to-r from-gold/[0.07] via-purple-900/15 to-transparent p-4">

@@ -74,6 +74,7 @@ export function getVisibleOptions(ev: EventDef, run: SimRunState): EventOption[]
         }
       }
       if (c.talents && !c.talents.some((id) => run.talentIds.includes(id))) return false;
+      if (!matchConditionFlags(c, run)) return false;
     }
     return true;
   });
@@ -81,6 +82,13 @@ export function getVisibleOptions(ev: EventDef, run: SimRunState): EventOption[]
 
 function isOnceEvent(ev: EventDef): boolean {
   return ev.once ?? ev.rarity !== 'common';
+}
+
+function matchConditionFlags(c: NonNullable<EventDef['conditions']>, run: SimRunState): boolean {
+  if (c.flags && !c.flags.every((f) => run.flags.includes(f))) return false;
+  if (c.notFlags && c.notFlags.some((f) => run.flags.includes(f))) return false;
+  if (c.flagsAny && !c.flagsAny.some((f) => run.flags.includes(f))) return false;
+  return true;
 }
 
 export function isEventEligible(ev: EventDef, run: SimRunState, age: number): boolean {
@@ -109,8 +117,33 @@ export function isEventEligible(ev: EventDef, run: SimRunState, age: number): bo
       }
     }
     if (c.talents && !c.talents.some((id) => run.talentIds.includes(id))) return false;
+    if (!matchConditionFlags(c, run)) return false;
   }
+  if (ev.world === 'xiuxian' && (run.realmYears ?? 0) < minRealmYearsForEvent(ev)) return false;
   return true;
+}
+
+const MIN_REALM_YEARS: Record<string, number> = {
+  qi_perfect: 12,
+  ready_core: 22,
+  ready_nascent: 35,
+  ready_soul: 55,
+  ready_fusion: 80,
+  ready_void: 110,
+  ready_mahayana: 150,
+};
+
+function minRealmYearsForEvent(ev: EventDef): number {
+  if (ev.flagsRequired?.includes('ready_ascension')) return 12;
+  if (ev.flagsSet?.includes('ready_ascension')) return 180;
+  let req = 0;
+  for (const [flag, yrs] of Object.entries(MIN_REALM_YEARS)) {
+    const produces =
+      ev.flagsSet?.includes(flag) ||
+      ev.options?.some((o) => o.flagsSet?.includes(flag) || o.outcomes?.some((b) => b.flagsSet?.includes(flag)));
+    if (produces) req = Math.max(req, yrs);
+  }
+  return req;
 }
 
 function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentDef[]): number {
@@ -125,6 +158,10 @@ function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentD
   }
   if (tags.includes('study')) {
     w *= 1 + (attrs.intelligence ?? attrs.comprehension ?? 5) * 0.015;
+  }
+  if (tags.includes('inner_demon')) {
+    const karma = attrs.karma ?? 0;
+    w *= 1 + Math.max(0, karma - 3) * 0.22;
   }
 
   for (const t of preTalents ?? talentsOf(run)) {
@@ -175,6 +212,11 @@ function applyAttributeDeltas(run: SimRunState, delta: Partial<Record<string, nu
       if (before >= 10) actual = 0;
       else if (before >= 8) actual = d >= 2 ? 1 : 0;
       if (before + actual > 10) actual = 10 - before;
+    } else if (run.world === 'xiuxian' && k !== 'karma' && d > 0) {
+      // 修仙五维温和递减：30 以上涨幅减半，50 软顶，避免数千年修炼后数值溢出
+      if (before >= 50) actual = 0;
+      else if (before >= 30) actual = Math.max(1, Math.floor(d * 0.5));
+      if (before + actual > 50) actual = 50 - before;
     }
     const after = Math.max(0, Math.round(before + actual));
     run.attributes[k] = after;
@@ -215,10 +257,15 @@ function computeEffectiveDeathChance(ctx: DeathContext, run: SimRunState): numbe
   if (ctx.baseChance <= 0) return 0;
   if (ctx.baseChance >= 0.999) return 1;
 
-  const con = run.attributes.constitution ?? run.attributes.daoHeart ?? 5;
+  const con = run.world === 'xiuxian' ? (run.attributes.daoHeart ?? 5) : (run.attributes.constitution ?? 5);
   const luck = run.attributes.luck ?? run.attributes.serendipity ?? 5;
 
   let p = ctx.baseChance;
+  if (ctx.deathType === 'tribulation') {
+    const daoFactor = Math.min(2.4, Math.max(0.3, 1 + (5 - con) * 0.06));
+    const karmaFactor = Math.min(3.2, Math.max(0.5, 1 + Math.max(0, (run.attributes.karma ?? 0) - 3) * 0.09));
+    return Math.min(0.95, Math.max(0, ctx.baseChance * daoFactor * karmaFactor));
+  }
   if (ctx.deathType !== 'anomaly') {
     const conFactor = Math.min(2.6, Math.max(0.35, 1 + (4 - con) * 0.07));
     p *= conFactor;
@@ -276,6 +323,8 @@ function defaultDeathText(deathType: string, age: number): string {
       return `病痛终究没能熬过去。${age} 岁这年，你在亲友的注视或病房的寂静里闭上了眼睛。`;
     case 'accident':
       return `意外来得毫无预兆。${age} 岁的你没能从那场灾祸里走出来。`;
+    case 'tribulation':
+      return `天雷与心魔齐至，你的道基在轰鸣中寸寸崩塌。长生路上，你又化作了一抔黄土。`;
     case 'natural':
       return age >= 90
         ? `你在一个阳光温和的午后安然睡去，再没醒来。${age} 岁，这一生平顺落笔。`
@@ -283,6 +332,10 @@ function defaultDeathText(deathType: string, age: number): string {
     default:
       return `命运的弦在 ${age} 岁这年骤然绷断，世间再无你的足迹。`;
   }
+}
+
+function optDeathType(ev: EventDef): NonNullable<EventDef['deathType']> {
+  return ev.deathType ?? (ev.type === '健康' ? 'illness' : ev.type === '意外' ? 'accident' : 'calamity');
 }
 
 function isKeyEvent(ev: EventDef, died: boolean, outcomeText: string): boolean {
@@ -298,6 +351,7 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   let flagsSet = ev.flagsSet ?? [];
   let flagsRemove = ev.flagsRemove ?? [];
   let baseDeathChance = ev.deathChance ?? 0;
+  let deathTextCustom = ev.deathText;
   let chosenOptionLabel: string | undefined;
 
   if (optionIdx !== undefined && ev.options && ev.options.length > 0) {
@@ -307,12 +361,13 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
       chosenOptionLabel = opt.label;
       flagsSet = [...flagsSet, ...(opt.flagsSet ?? [])];
       flagsRemove = [...flagsRemove, ...(opt.flagsRemove ?? [])];
+      if (opt.deathText) deathTextCustom = opt.deathText;
       if (opt.outcomes && opt.outcomes.length > 0) {
         const luck = run.attributes.luck ?? run.attributes.serendipity ?? 5;
         const weighted = opt.outcomes.map((o) => {
           let w = o.weight;
-          if (o.tone === 'good') w *= 1 + Math.max(0, luck) * 0.06;
-          if (o.tone === 'bad') w *= Math.max(0.4, 1 - Math.max(0, luck) * 0.03);
+          if (o.tone === 'good') w *= 1 + Math.min(0.4, Math.max(0, luck) * 0.03);
+          if (o.tone === 'bad') w *= 1 - Math.min(0.2, Math.max(0, luck) * 0.012);
           return { o, w };
         });
         const total = weighted.reduce((s, x) => s + Math.max(0, x.w), 0);
@@ -330,6 +385,7 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
         flagsSet = [...flagsSet, ...(branch.flagsSet ?? [])];
         flagsRemove = [...flagsRemove, ...(branch.flagsRemove ?? [])];
         baseDeathChance = branch.deathChance ?? opt.deathChance ?? ev.deathChance ?? 0;
+        if (branch.deathText) deathTextCustom = branch.deathText;
       } else {
         outcomeText = opt.outcomeText ?? '';
         effects = opt.effects ?? {};
@@ -338,20 +394,27 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     }
   }
 
+  const hadAscended = run.flags.includes('ascended');
   removeFlags(run, flagsRemove);
   const appliedEffects = applyAttributeDeltas(run, effects);
   const addedFlags = addFlags(run, flagsSet);
-  run.seenEventIds.push(ev.id);
+  if (addedFlags.some((f) => f.startsWith('realm_') && f !== 'realm_mortal')) {
+    run.realmYears = 0;
+  }
+  const justAscended = !hadAscended && run.flags.includes('ascended');
+  if (isOnceEvent(ev) || ev.maxTimes !== undefined) run.seenEventIds.push(ev.id);
   if (!isOnceEvent(ev)) run.lastSeenAge[ev.id] = card.age;
 
-  const effectiveDeath = computeEffectiveDeathChance(
-    {
-      baseChance: baseDeathChance,
-      deathType: ev.deathType ?? (ev.type === '健康' ? 'illness' : ev.type === '意外' ? 'accident' : 'calamity'),
-      ev,
-    },
-    run,
-  );
+  const effectiveDeath = justAscended
+    ? 0
+    : computeEffectiveDeathChance(
+        {
+          baseChance: baseDeathChance,
+          deathType: ev.deathType ?? (ev.type === '健康' ? 'illness' : ev.type === '意外' ? 'accident' : 'calamity'),
+          ev,
+        },
+        run,
+      );
 
   let died = false;
   let deathText: string | undefined;
@@ -363,10 +426,10 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
       waiverText = waiver;
     } else {
       died = true;
-      deathText = ev.deathText ?? defaultDeathText(ev.deathType ?? 'accident', card.age);
+      deathText = deathTextCustom ?? defaultDeathText(ev.deathType ?? 'accident', card.age);
       run.alive = false;
       run.deathText = deathText;
-      run.deathType = ev.anomalyTag ? 'anomaly' : (ev.deathType ?? 'unknown');
+      run.deathType = ev.anomalyTag ? 'anomaly' : (optDeathType(ev));
       if (ev.anomalyTag) {
         addedFlags.push(...addFlags(run, ['fate_unmoored']));
       }
@@ -382,7 +445,7 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   }
 
   const record: SimEventRecord = {
-    order: run.history.length,
+    order: run.totalEvents++,
     eventId: ev.id,
     age: card.age,
     title: ev.title,
@@ -395,10 +458,17 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     flagsAdded: addedFlags,
     anomalyTag: ev.anomalyTag ?? null,
     died,
+    ascended: justAscended || undefined,
     deathText,
     waiverText,
     key: isKeyEvent(ev, died, outcomeText),
   };
+
+  if (justAscended) {
+    run.alive = false;
+    run.deathType = 'ascension';
+    run.deathText = null;
+  }
 
   if (ev.anomalyTag) {
     run.anomalies.push(ev.id);
@@ -427,7 +497,93 @@ function drawAnomalyEvent(run: SimRunState, age: number): EventDef | null {
   return pickWeighted(candidates, run);
 }
 
+export const XIUXIAN_REALM_META: { key: string; label: string; lifespan: number }[] = [
+  { key: 'realm_mortal', label: '凡人', lifespan: 80 },
+  { key: 'realm_qi', label: '炼气', lifespan: 125 },
+  { key: 'realm_foundation', label: '筑基', lifespan: 260 },
+  { key: 'realm_core', label: '金丹', lifespan: 560 },
+  { key: 'realm_nascent', label: '元婴', lifespan: 1200 },
+  { key: 'realm_soul', label: '化神', lifespan: 2200 },
+  { key: 'realm_fusion', label: '炼虚', lifespan: 3600 },
+  { key: 'realm_void', label: '合体', lifespan: 5500 },
+  { key: 'realm_mahayana', label: '大乘', lifespan: 8200 },
+  { key: 'realm_tribulation', label: '渡劫', lifespan: 9500 },
+];
+
+export function getCurrentXiuxianLifespan(run: SimRunState): { label: string; limit: number } {
+  let best = XIUXIAN_REALM_META[0];
+  for (const m of XIUXIAN_REALM_META) {
+    if (run.flags.includes(m.key)) best = m;
+  }
+  const gifts = ['lifespan_gift_1', 'lifespan_gift_2', 'lifespan_gift_3'].filter((f) => run.flags.includes(f)).length;
+  return { label: best.label, limit: best.lifespan + gifts * 50 };
+}
+
+function xiuxianLifespanEvent(run: SimRunState, age: number): EventDef | null {
+  if (run.flags.includes('ascended')) return null;
+  const { limit } = getCurrentXiuxianLifespan(run);
+  const margin = Math.max(4, Math.round(limit * 0.012));
+  if (age < limit - margin) return null;
+
+  const giftIdx = !run.flags.includes('lifespan_gift_1')
+    ? 1
+    : !run.flags.includes('lifespan_gift_2')
+      ? 2
+      : !run.flags.includes('lifespan_gift_3')
+        ? 3
+        : 0;
+
+  const options: NonNullable<EventDef['options']> = [];
+  if (giftIdx > 0) {
+    options.push({
+      label: `燃尽最后寿元，再向天借五十载（第 ${giftIdx} 次逆天续命）`,
+      outcomes: [
+        {
+          weight: 45,
+          tone: 'good',
+          text: '你以燃烧神魂本源为代价换来一线生机！丹田内近乎枯竭的灵力重新沸腾，硬生生为你向天道多借来了五十载寿元！',
+          effects: { daoHeart: 3, spiritRoot: 2 },
+          flagsSet: [`lifespan_gift_${giftIdx}`],
+          deathChance: 0,
+        },
+        {
+          weight: 55,
+          tone: 'bad',
+          text: '最后一缕生机在冲击关隘时彻底燃尽……',
+          deathChance: 1,
+          deathText: '寿元彻底燃尽。你在冲击天道的最后一步力竭倒下，化作一缕青烟消散在蒲团上方，只余一枚尚有余温的玉简。',
+        },
+      ],
+      deathChance: 0.6,
+    });
+  }
+  options.push({
+    label: '无悲无喜，安然坐化于天地之间',
+    deathChance: 1,
+    outcomeText: '你盘膝端正，将这一生修道的心得与恩怨尽数放下，气息如晨雾般温柔散去。',
+    deathText: '你在寿元尽头安然坐化，肉身化作漫天流萤散入云海。没有痛苦，也没有遗憾——长生一梦，你认真走过。',
+    flagsSet: ['passed_peacefully'],
+  });
+
+  return {
+    id: `xiuxian_lifespan_end_${age}`,
+    world: 'xiuxian',
+    title: '寿元大限，天年将至',
+    type: '修仙',
+    rarity: 'legendary',
+    ageRange: [age, age],
+    weight: 1,
+    keyEvent: true,
+    text: `你感应到体内生机正在不可逆转地流失——当前寿元上限已至尽头。洞府外的灵泉还在流淌，而你这具躯壳的灯火只剩下最后一点微光。摆在你面前的只有两条路：拼尽最后一口气再搏一次长生，或者放下万缘，安然坐化。`,
+    options,
+    deathChance: 0.7,
+    deathType: 'natural',
+    deathText: '寿元耗尽，你在山巅云海间安然坐化，肉身化作点点灵光消散于风里，只留下一缕清香经久不散。',
+  };
+}
+
 function naturalDeathCheck(run: SimRunState, age: number): EventDef | null {
+  if (run.world === 'xiuxian') return xiuxianLifespanEvent(run, age);
   if (run.world !== 'mortal' || age < 68) return null;
   const con = run.attributes.constitution;
   const longevity = hasTalentTag(run, 'longevity');
@@ -477,11 +633,17 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
     count = 1;
   } else if (countRoll < 0.34) count = 2;
   else if (countRoll > 0.985) count = 3;
-  if (run.world === 'xiuxian') count = countRoll < 0.4 ? 2 : 1;
+  if (run.world === 'xiuxian') count = countRoll < 0.22 ? 2 : 1;
 
-  // 人生必经里程碑保底注入（weight >= 90 且 once 的事件在首个符合条件年份必触发）
+  // 人生必经里程碑保底注入（weight >= 90 且 once 的事件在首个符合条件年份必触发；飞升大劫必触发）
   const mandatory = pool
-    .filter((ev) => !ev.anomalyTag && (ev.weight ?? 0) >= 90 && isOnceEvent(ev) && isEventEligible(ev, run, age))
+    .filter(
+      (ev) =>
+        !ev.anomalyTag &&
+        (ev.weight ?? 0) >= 90 &&
+        (isOnceEvent(ev) || ev.flagsRequired?.includes('ready_ascension')) &&
+        isEventEligible(ev, run, age),
+    )
     .sort((a, b) => b.weight - a.weight);
   if (mandatory.length > 0) {
     queue.push(mandatory[0].id);
@@ -521,13 +683,18 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
   return queue;
 }
 
+function pushHistory(run: SimRunState, rec: SimEventRecord) {
+  run.history.push(rec);
+  if (run.history.length > 500) run.history.splice(0, run.history.length - 500);
+}
+
 function makeActiveCard(run: SimRunState, ev: EventDef): ActiveSimCard {
   const card: ActiveSimCard = { event: ev, age: run.age };
   const hasChoices = ev.options && ev.options.length > 0;
   if (!hasChoices) {
     const rec = resolveCard(run, card);
     card.record = rec;
-    run.history.push(rec);
+    pushHistory(run, rec);
   }
   return card;
 }
@@ -547,6 +714,7 @@ export function createSimRun(config: CreateSimConfig): SimRunState {
     seed: config.seed,
     world: config.world,
     age: startAge,
+    realmYears: 0,
     attributes: { ...config.startAttributes },
     talentIds: [...config.talentIds],
     flags: [
@@ -554,6 +722,7 @@ export function createSimRun(config: CreateSimConfig): SimRunState {
       ...config.talentIds.filter((id) => TALENT_MAP[id]?.crossWorldKey).map((id) => `talent_${id}`),
     ],
     seenEventIds: [],
+    totalEvents: 0,
     lastSeenAge: {},
     history: [],
     tempEvents: [],
@@ -610,7 +779,7 @@ export function resolveActiveChoice(runIn: SimRunState, optionIndex: number): Si
   if (!run.activeCard || run.activeCard.record || !run.alive) return run;
   const rec = resolveCard(run, run.activeCard, optionIndex);
   run.activeCard.record = rec;
-  run.history.push(rec);
+  pushHistory(run, rec);
   return run;
 }
 
@@ -623,7 +792,7 @@ export function continueSim(runIn: SimRunState): SimRunState {
     if (opts.length > 0) return run; // 必须先做选择
     const rec = resolveCard(run, run.activeCard, undefined);
     run.activeCard.record = rec;
-    run.history.push(rec);
+    pushHistory(run, rec);
   }
 
   while (run.yearQueue.length > 0) {
@@ -636,6 +805,7 @@ export function continueSim(runIn: SimRunState): SimRunState {
   }
 
   run.age += 1;
+  run.realmYears = (run.realmYears ?? 0) + 1;
   if (run.world === 'mortal') {
     if (run.age === 55 && !run.flags.includes('married')) addFlags(run, ['unmarried']);
     // 自然衰老：48/58 岁颜值回落，60 岁后体质随年岁渐衰（不老泉心减半）
@@ -683,13 +853,16 @@ function autoPickOption(run: SimRunState, ev: EventDef): number {
       for (const br of opt.outcomes) {
         const p = br.weight / totalW;
         score += p * (scoreEff(br.effects) + scoreEff(opt.effects) + (br.flagsSet?.includes('wealthy') ? 4 : 0));
-        if (br.deathChance) score -= br.deathChance * p * 35;
+        if (br.flagsSet?.some((f) => f.startsWith('realm_') || f === 'ascended')) score += p * 6;
+        if (br.deathChance) score -= br.deathChance * p * 20;
       }
     } else {
       score = scoreEff(opt.effects) + scoreEff(opt.outcomes as undefined);
     }
     if (opt.flagsSet?.includes('in_relationship')) score += 1.5;
-    if (opt.deathChance) score -= opt.deathChance * 25;
+    if (opt.deathChance) score -= opt.deathChance * 18;
+    // 拖延选项（只重复加已有 flag 且数值极少）降权，避免自动推演无限苟命
+    if (opt.label.includes('再缓') || opt.label.includes('暂缓') || opt.label.includes('不急')) score -= 2.5;
     score += createRng(`${run.seed}:autopick:${run.age}:${ev.id}:${idx}:${run.rngStep}`)() * 3.8;
     if (score > bestScore) {
       bestScore = score;
@@ -707,6 +880,35 @@ export function autoStep(runIn: SimRunState): SimRunState {
     return resolveActiveChoice(run, idx);
   }
   return continueSim(run);
+}
+
+export function retreatSim(runIn: SimRunState, maxYears: number): { run: SimRunState; yearsPassed: number; stopReason: string | null } {
+  const startAge = runIn.age;
+  let cur = runIn;
+  const stepsCap = maxYears * 4 + 40;
+  for (let i = 0; i < stepsCap; i++) {
+    if (!cur.alive) {
+      return { run: cur, yearsPassed: cur.age - startAge, stopReason: cur.flags.includes('ascended') ? 'ascended' : 'died' };
+    }
+    if (cur.age - startAge >= maxYears) break;
+    cur = autoStep(cur);
+    if (cur.activeCard) {
+      const ev = cur.activeCard.event;
+      const unresolvedChoice = !cur.activeCard.record;
+      if (ev.anomalyTag) return { run: cur, yearsPassed: cur.age - startAge, stopReason: 'anomaly' };
+      if (unresolvedChoice && (ev.rarity !== 'common' || ev.keyEvent || ev.tags?.includes('inner_demon'))) {
+        return { run: cur, yearsPassed: cur.age - startAge, stopReason: 'key_choice' };
+      }
+      if (cur.activeCard.record?.waiverText) {
+        return { run: cur, yearsPassed: cur.age - startAge, stopReason: 'waiver' };
+      }
+      if (cur.activeCard.record?.key && cur.age - startAge >= 1 && ev.rarity !== 'common') {
+        // 关键破境/奇遇已发生，停下让玩家亲眼查看结果
+        return { run: cur, yearsPassed: cur.age - startAge, stopReason: 'milestone' };
+      }
+    }
+  }
+  return { run: cur, yearsPassed: cur.age - startAge, stopReason: null };
 }
 
 export function simulateFullLife(run: SimRunState, maxSteps = 4000): SimRunState {

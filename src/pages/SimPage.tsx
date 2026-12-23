@@ -15,7 +15,7 @@ import AstrolabeRadar from '../components/attributes/AstrolabeRadar';
 import TimelinePanel from '../components/sim/TimelinePanel';
 import EventCard from '../components/sim/EventCard';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
-import { getAttrLabel, getVisibleOptions } from '../engine/simEngine';
+import { getAttrLabel, getCurrentXiuxianLifespan, getVisibleOptions } from '../engine/simEngine';
 import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
@@ -54,6 +54,7 @@ function mortalStageLabel(age: number): string {
 
 function xiuxianRealmLabel(attrs: SimAttributes, flags: string[]): string {
   void attrs;
+  if (flags.includes('ascended')) return '仙籍登名';
   const best = flags.reduce((max, f) => (f.startsWith('realm_') ? Math.max(max, REALM_POWER[f] ?? 0) : max), 0);
   const flag = Object.keys(REALM_POWER).find((k) => REALM_POWER[k] === best) ?? 'realm_mortal';
   return `${REALM_LABELS[flag] ?? '凡人'}境`;
@@ -69,6 +70,7 @@ export default function SimPage() {
   const simContinue = useGameStore((s) => s.simContinue);
   const simAutoStep = useGameStore((s) => s.simAutoStep);
   const simFastForward = useGameStore((s) => s.simFastForward);
+  const simRetreat = useGameStore((s) => s.simRetreat);
   const settleCurrentLife = useGameStore((s) => s.settleCurrentLife);
 
   const [autoPlay, setAutoPlay] = useState(false);
@@ -293,8 +295,40 @@ export default function SimPage() {
               )}
             </div>
             <div className="mx-auto mt-1 max-w-[220px]">
-              <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} colors={colors} />
+              <AstrolabeRadar
+                attributes={sim.attributes}
+                keys={keys}
+                labels={labels}
+                colors={colors}
+                scaleMax={isXiuxian ? 22 : 12}
+              />
             </div>
+
+            {isXiuxian && (
+              <div className="mt-2 rounded-xl border border-spirit/20 bg-spirit/[0.04] p-3 text-xs">
+                {(() => {
+                  const life = getCurrentXiuxianLifespan(sim);
+                  const pctLeft = Math.max(0, Math.min(100, Math.round((1 - sim.age / life.limit) * 100)));
+                  return (
+                    <>
+                      <div className="flex items-center justify-between text-slate-300">
+                        <span>寿元上限 · {life.label}境</span>
+                        <span className="font-mono text-spirit">{sim.age} / {life.limit}</span>
+                      </div>
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                        <div
+                          className={`h-full rounded-full transition-all ${pctLeft < 15 ? 'bg-purple-400' : 'bg-gradient-to-r from-spirit to-gold'}`}
+                          style={{ width: `${Math.max(pctLeft, 2)}%` }}
+                        />
+                      </div>
+                      {(sim.attributes.karma ?? 0) >= 8 && (
+                        <p className="mt-2 text-[11px] text-purple-300">业力深重（{sim.attributes.karma}）：心魔与天雷威势加重，宜静心化解。</p>
+                      )}
+                    </>
+                  );
+                })()}
+              </div>
+            )}
             <div className="mt-2 flex flex-wrap justify-center gap-1.5">
               {sim.talentIds.map((id) => {
                 const t = TALENT_MAP[id];
@@ -387,13 +421,37 @@ export default function SimPage() {
                 }}
                 className="btn-gold flex animate-pulse items-center gap-2 rounded-xl px-7 py-3 text-sm font-bold tracking-widest"
               >
-                命途结算 · 凝练因果
+                {sim.flags.includes('ascended') ? '白日飞升 · 登仙结算' : '命途结算 · 凝练因果'}
                 <ArrowRight className="h-4 w-4" />
               </button>
             )}
 
             {sim.alive && (
               <>
+                {isXiuxian && (
+                  <>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAutoPlay(false);
+                        simRetreat(10);
+                      }}
+                      className="rounded-xl border border-spirit/40 bg-spirit/10 px-3.5 py-3 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+                    >
+                      闭关十载
+                    </button>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setAutoPlay(false);
+                        simRetreat(60);
+                      }}
+                      className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-3 py-3 text-xs text-spirit/90 transition hover:bg-spirit/15"
+                    >
+                      闭关一甲子
+                    </button>
+                  </>
+                )}
                 <button
                   type="button"
                   onClick={() => setAutoPlay((a) => !a)}

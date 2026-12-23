@@ -18,6 +18,7 @@ import {
   autoStep,
   continueSim,
   createSimRun,
+  retreatSim,
   resolveActiveChoice,
   simulateFullLife,
 } from '../engine/simEngine';
@@ -66,6 +67,7 @@ interface GameStore {
   simContinue: () => void;
   simAutoStep: () => void;
   simFastForward: () => void;
+  simRetreat: (years: number) => void;
   settleCurrentLife: () => void;
   setActiveModal: (m: ModalKind) => void;
   showToast: (text: string, tone?: 'gold' | 'spirit' | 'violet') => void;
@@ -258,8 +260,22 @@ export const useGameStore = create<GameStore>()(
       simFastForward: () => {
         const { sim } = get();
         if (!sim || !sim.alive) return;
-        const next = simulateFullLife(sim, 4000);
+        const next = simulateFullLife(sim, 30000);
         set({ sim: next });
+      },
+
+      simRetreat: (years) => {
+        const { sim, showToast } = get();
+        if (!sim || !sim.alive) return;
+        const res = retreatSim(sim, years);
+        let msg = `闭关归来，山中已过 ${res.yearsPassed} 载春秋。`;
+        if (res.stopReason === 'ascended') msg = '雷海散尽，仙音贯耳——闭关途中你渡劫飞升了！';
+        else if (res.stopReason === 'died') msg = '闭关途中劫数降临，未能走出洞府……';
+        else if (res.stopReason === 'key_choice' || res.stopReason === 'milestone' || res.stopReason === 'anomaly') {
+          msg = `闭关至第 ${res.yearsPassed} 年，忽逢命途要事，已为你停下修行。`;
+        }
+        showToast(msg, res.stopReason === 'died' ? 'violet' : 'spirit');
+        set({ sim: res.run });
       },
 
       settleCurrentLife: () => {

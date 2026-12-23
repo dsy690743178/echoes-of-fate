@@ -1,6 +1,18 @@
 import type { SimEventRecord, SimRunState } from '../types';
 import { sumAttributes } from './attributes';
 
+function pickDistinctKeyEvents(history: SimEventRecord[]): SimEventRecord[] {
+  const seenIds = new Set<string>();
+  const out: SimEventRecord[] = [];
+  for (const h of [...history].reverse()) {
+    if (!h.key || seenIds.has(h.eventId)) continue;
+    seenIds.add(h.eventId);
+    out.push(h);
+    if (out.length >= 10) break;
+  }
+  return out.reverse();
+}
+
 export interface LifeVerdict {
   evaluation: string; // 平凡 / 小康 / 传奇 / 天选 / 悲惨 等
   title: string; // 本世人生命名（卷名）
@@ -156,7 +168,7 @@ function computeXiuxianVerdict(run: SimRunState): LifeVerdict {
   const causalityGain = Math.max(15, Math.round(age * 0.18) + REALM_POWER[realmFlag] * 12 + (ascended ? 120 : 0));
 
   const fragmentGains = { boxFragment: 1, oldCoin: 0, dreamEcho: run.flags.includes('saw_deja_vu') ? 1 : 0 };
-  const keyEvents = run.history.filter((h) => h.key).slice(-10);
+  const keyEvents = pickDistinctKeyEvents(run.history);
 
   return {
     evaluation,
