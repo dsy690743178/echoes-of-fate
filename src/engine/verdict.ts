@@ -53,10 +53,10 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   const eliteFlags = run.flags.includes('top_school') || run.flags.includes('tycoon') || run.flags.includes('famous');
   if (run.age < 12) evaluation = '夭折';
   else if (diedEarly && diedInSuffering) evaluation = '悲惨';
-  else if (run.flags.includes('centenarian') || (run.age >= 100 && eliteFlags) || score >= 252 || (run.flags.includes('tycoon') && run.flags.includes('top_school'))) evaluation = '天选';
-  else if (score >= 242 || run.flags.includes('great_fortune') || run.age >= 95 || (eliteFlags && run.age >= 78 && score >= 226)) evaluation = '传奇';
+  else if (run.flags.includes('centenarian') || (run.age >= 100 && eliteFlags) || score >= 218 || (run.flags.includes('tycoon') && run.flags.includes('top_school'))) evaluation = '天选';
+  else if (score >= 202 || run.flags.includes('great_fortune') || run.age >= 92 || (eliteFlags && run.age >= 70 && score >= 178)) evaluation = '传奇';
   else if (run.age < 46) evaluation = '坎坷';
-  else if (score >= 192 && run.age >= 60) evaluation = '小康';
+  else if (score >= 158 && run.age >= 55) evaluation = '小康';
   else evaluation = '平凡';
 
   let title = '人间寻常客';

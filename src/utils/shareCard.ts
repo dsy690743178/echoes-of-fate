@@ -19,7 +19,8 @@ function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number)
   let line = '';
   for (const ch of text) {
     const test = line + ch;
-    if (ctx.measureText(test).width > maxWidth && line) {
+    const isNoStartPunct = /[，。、；：？！）】》』」]/.test(ch);
+    if (ctx.measureText(test).width > maxWidth && line && !isNoStartPunct) {
       lines.push(line);
       line = ch;
     } else {
@@ -42,7 +43,10 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
 
 export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdict): Promise<HTMLCanvasElement> {
   try {
-    await document.fonts?.ready;
+    await Promise.race([
+      document.fonts ? document.fonts.ready : Promise.resolve(),
+      new Promise((resolve) => setTimeout(resolve, 800)),
+    ]);
   } catch {}
 
   const W = 960;
@@ -234,11 +238,21 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
     ctx.beginPath();
     ctx.arc(vx, vy, 5, 0, Math.PI * 2);
     ctx.fill();
-    const [lx, ly] = pt(i, scaleMax * 1.2);
+    const a = ((-90 + (i * 360) / n) * Math.PI) / 180;
+    const cosA = Math.cos(a);
+    const [lx0, ly] = pt(i, scaleMax * 1.2);
     ctx.fillStyle = '#e2e8f0';
     ctx.font = `bold 20px ${sansFont}`;
-    ctx.textAlign = 'center';
-    ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx, ly + 6);
+    if (cosA < -0.3) {
+      ctx.textAlign = 'right';
+      ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx0 - 4, ly + 6);
+    } else if (cosA > 0.3) {
+      ctx.textAlign = 'left';
+      ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx0 + 4, ly + 6);
+    } else {
+      ctx.textAlign = 'center';
+      ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx0, ly + (Math.sin(a) < 0 ? -8 : 18));
+    }
   }
   ctx.textAlign = 'left';
 

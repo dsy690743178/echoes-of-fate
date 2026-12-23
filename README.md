@@ -1,5 +1,44 @@
 # 《命途回响：月光宝盒》项目总纲
 
+---
+
+## 0. 参赛正式版快速导航（v1.0 已上线 · 2026-12-23）
+
+> 本小节为最终交付导览；下方「一～九节」完整保留立项时的原始设计总纲（v1.1），作为从 0 到 1 的设计演进存档。
+
+- **在线体验（推荐）**：https://moonlight.englisstudy.us.ci （自定义域名 + HTTPS + 同源 AI 接口）
+- **备用链接**：https://echoes-of-fate-b1m.pages.dev
+- **GitHub 源码仓库**：https://github.com/dsy690743178/echoes-of-fate
+- **参赛提交说明 / 30–60 秒录屏分镜脚本 / 答辩扩展路线**：见 [SUBMISSION.md](SUBMISSION.md)
+- **事件/天赋/成就原创说明与创作过程记录**：见 [docs/ORIGINALITY.md](docs/ORIGINALITY.md)
+- **关键界面截图与分享卡样例**：`screenshots/` 目录（含线上实机导出的 `m4-share-card-export.png`）
+
+### 当前完成状态
+
+M0～M6 里程碑已全部实现并上线验证：
+
+1. **凡尘人生线**：天生 10 点 + 自由 10 点分配、软上限 8 收益递减与破限标签、48 枚原创天赋（普通 16 / 稀有 14 / 史诗 9 / 传说 6 / 隐藏 3，十连选三 + 三选一简化）、173 个原创凡尘与异常事件（`src/data/events.json`）、确定性 seed 事件引擎、逐字浮现卡牌、可展开时间轴、自动推演/变速/速览此生、结算判词与命格印章。
+2. **跨周目因果与月光宝盒**：因果点、轮回印记、命格碎片跨局持久化；隐藏天赋觉醒入池；图鉴 `???` 星印；达成 3 轮回印记 + 120 因果后开启「修仙残卷」。
+3. **修仙残卷独立世界线**：灵根/悟性/道心/机缘/业力五维独立池、10 步大境界与境界修行年数（`realmYears`）、各境界寿元上限与坐化/燃寿大限、业力加重心魔与雷劫、丹药法宝消耗型选项、「闭关十载/一甲子」遇要事自动停下、九天飞升大劫与「白日飞升」独立结算及道号生成（`src/data/worldPacks/xiuxian.json`）。
+4. **视觉、音效与分享传播**：暗色星轨粒子 Canvas（对象池与 DPR 限制）、Framer Motion 卡牌翻转/入场、死亡与飞升星散粒子、Web Audio 程序化五声/钟磬/突破/异常耳语音效（可开关）、原生 Canvas 960×1320 高清分享卡预览与 PNG 下载。
+5. **AI 动态叙事层（Cloudflare Pages Functions 同源接口）**：`functions/api/ai-enhance.ts`（事件灵笔润色、人生判词、道号生成，主模型 `llama-3.3-70b-instruct-fp8-fast` + 备用 `llama-3.1-8b-instruct`）与 `functions/api/daily-seed.ts`（云端每日命途）。双层缓存（Cache API + 本地缓存）、敏感词与防注入过滤、超时自动回退本地模板，AI 不改动任何概率与结果。
+
+### 本地运行与部署命令
+
+```bash
+# 安装依赖（建议在 D 盘，且 npm cache 已迁至 D 盘）
+npm install
+
+# 本地前端开发预览（AI 接口不在本地 vite 启动，自动回退本地模板，主流程完全可玩）
+npm run dev
+
+# 严格类型检查 + 生产构建
+npm run build
+
+# 部署到 Cloudflare Pages 生产环境（含 Pages Functions 与 Workers AI 绑定）
+npm run deploy
+```
+
 > 英文名：**Echoes of Fate: Moonlight Box**  
 > 项目包名：`echoes-of-fate`  
 > 类型：AI 驱动的人生模拟 / 互动叙事 Web 游戏  

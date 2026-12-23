@@ -125,7 +125,8 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       return new Response(JSON.stringify({ ok: false, fallback: true }), { status: 400, headers: jsonHeaders });
     }
 
-    const bodyHash = fnvHash(JSON.stringify({ kind, payload, variant }));
+    const PROMPT_VERSION = 2;
+    const bodyHash = fnvHash(JSON.stringify({ v: PROMPT_VERSION, kind, payload, variant }));
     const url = new URL(request.url);
     const cacheKey = new Request(`${url.origin}${url.pathname}?ck=${bodyHash}`, { method: 'GET' });
 

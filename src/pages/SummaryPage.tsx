@@ -83,11 +83,15 @@ export default function SummaryPage() {
   useEffect(() => {
     let cancelled = false;
     if (!sim || !verdict) return;
-    void renderShareCardCanvas(sim, verdict).then((canvas) => {
-      if (cancelled) return;
-      canvasRef.current = canvas;
-      setShareUrl(canvas.toDataURL('image/png'));
-    });
+    void renderShareCardCanvas(sim, verdict)
+      .then((canvas) => {
+        if (cancelled) return;
+        canvasRef.current = canvas;
+        setShareUrl(canvas.toDataURL('image/png'));
+      })
+      .catch((err) => {
+        console.warn('share-card render failed', err);
+      });
     return () => {
       cancelled = true;
     };
