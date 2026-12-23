@@ -1,19 +1,38 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef } from 'react';
 import { GitBranch, MoonStar } from 'lucide-react';
 import type { SimEventRecord } from '../../types';
 
-export default function TimelinePanel({ history }: { history: SimEventRecord[] }) {
-  const [openOrder, setOpenOrder] = useState<number | null>(null);
+interface TimelinePanelProps {
+  history: SimEventRecord[];
+  selectedOrder?: number | null;
+  onSelect?: (order: number) => void;
+}
+
+export default function TimelinePanel({ history, selectedOrder = null, onSelect }: TimelinePanelProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
+  const isInitialMount = useRef(true);
 
   useEffect(() => {
     const el = scrollRef.current;
-    if (el) {
+    if (!el) return;
+    if (isInitialMount.current) {
+      isInitialMount.current = false;
+      el.scrollTop = el.scrollHeight;
+      return;
+    }
+    if (selectedOrder === null) {
       el.scrollTo({ top: el.scrollHeight, behavior: 'smooth' });
     }
-  }, [history.length]);
+  }, [history.length, selectedOrder]);
 
   const keyCount = history.filter((h) => h.key).length;
+
+  const handleClick = (h: SimEventRecord) => {
+    if (onSelect) onSelect(h.order);
+    const el = scrollRef.current;
+    const target = el?.querySelector(`[data-order="${h.order}"]`);
+    target?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  };
 
   return (
     <section className="glass-panel flex flex-col overflow-hidden">
@@ -31,7 +50,7 @@ export default function TimelinePanel({ history }: { history: SimEventRecord[] }
         ) : (
           <div className="relative space-y-1.5 before:absolute before:bottom-2 before:left-[42px] before:top-2 before:w-px before:bg-gold/15">
             {history.map((h) => {
-              const open = openOrder === h.order;
+              const active = selectedOrder === h.order;
               const dotColor = h.died
                 ? 'bg-gold ring-gold/30'
                 : h.anomalyTag
@@ -42,13 +61,16 @@ export default function TimelinePanel({ history }: { history: SimEventRecord[] }
               return (
                 <button
                   key={`${h.order}-${h.eventId}`}
+                  data-order={h.order}
                   type="button"
-                  onClick={() => setOpenOrder(open ? null : h.order)}
+                  onClick={() => handleClick(h)}
                   className={`relative flex w-full items-start gap-3 rounded-lg px-1 py-1.5 text-left transition hover:bg-white/[0.04] ${
-                    open ? 'bg-white/[0.05]' : ''
+                    active ? 'bg-gold/[0.08] ring-1 ring-gold/30' : ''
                   }`}
                 >
-                  <span className="w-8 shrink-0 pt-0.5 text-right font-mono text-xs text-slate-400">{h.age}岁</span>
+                  <span className={`w-8 shrink-0 pt-0.5 text-right font-mono text-xs ${active ? 'font-bold text-gold-light' : 'text-slate-400'}`}>
+                    {h.age}岁
+                  </span>
                   <span className={`relative z-10 mt-1.5 h-2.5 w-2.5 shrink-0 rounded-full ring-4 ${dotColor}`} />
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1.5">
@@ -70,12 +92,6 @@ export default function TimelinePanel({ history }: { history: SimEventRecord[] }
                     {h.chosenOption && (
                       <p className="mt-0.5 truncate text-[10px] text-gold-light/70">择：{h.chosenOption}</p>
                     )}
-                    {open && (
-                      <p className="mt-1.5 rounded-md bg-slate-950/60 p-2 text-[11px] leading-relaxed text-slate-300">
-                        {h.outcomeText || h.text}
-                        {h.waiverText ? `\n${h.waiverText}` : ''}
-                      </p>
-                    )}
                   </div>
                 </button>
               );
@@ -83,7 +99,9 @@ export default function TimelinePanel({ history }: { history: SimEventRecord[] }
           </div>
         )}
       </div>
-      <p className="border-t border-white/[0.05] px-4 py-2 text-center text-[10px] text-slate-500">点击节点可展开当年往事</p>
+      <p className="border-t border-white/[0.05] px-4 py-2 text-center text-[10px] text-slate-400">
+        点击节点可定位查看当时完整描述，逐条复盘
+      </p>
     </section>
   );
 }

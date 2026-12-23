@@ -29,7 +29,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
   };
 
   return (
-    <section className="glass-panel p-4 sm:p-5">
+    <section id="attribute-tuner" className="glass-panel p-4 sm:p-5">
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-slate-300">
           自由加点

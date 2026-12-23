@@ -3,6 +3,8 @@ import { AnimatePresence, motion } from 'framer-motion';
 import {
   ArrowRight,
   Award,
+  ChevronLeft,
+  ChevronRight,
   FastForward,
   Home,
   Pause,
@@ -13,6 +15,7 @@ import {
 } from 'lucide-react';
 import TimelinePanel from '../components/sim/TimelinePanel';
 import EventCard from '../components/sim/EventCard';
+import Modal from '../components/modals/Modal';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
 import { getAttrLabel, getCurrentXiuxianLifespan, getVisibleOptions, hasPendingChoice } from '../engine/simEngine';
 import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
@@ -78,6 +81,7 @@ export default function SimPage() {
   const [resumeAfterChoice, setResumeAfterChoice] = useState<'auto' | 'fast' | null>(null);
   const [speed, setSpeed] = useState(1);
   const [confirmEnd, setConfirmEnd] = useState(false);
+  const [reviewOrder, setReviewOrder] = useState<number | null>(null);
   const [flash, setFlash] = useState<Record<string, { delta: number; ts: number }>>({});
   const prevAttrs = useRef<Record<string, number> | null>(null);
 
@@ -176,12 +180,23 @@ export default function SimPage() {
     setResumeAfterChoice(cur?.alive && hasPendingChoice(cur) ? 'fast' : null);
   }, [resumeAfterChoice, isChoicePending, sim?.alive, simFastForward]);
 
-  // 键盘快捷键：1/2/3 抉择，Space 继续
+  // 键盘快捷键：1/2/3 抉择，Space 继续；复盘弹窗开启时改为左右方向键翻页
   useEffect(() => {
     const handler = (e: KeyboardEvent) => {
-      if (useGameStore.getState().activeModal || !sim?.alive) return;
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (reviewOrder !== null && sim) {
+        if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
+          e.preventDefault();
+          const idx = sim.history.findIndex((h) => h.order === reviewOrder);
+          const nextIdx = e.key === 'ArrowLeft' ? idx - 1 : idx + 1;
+          if (idx >= 0 && nextIdx >= 0 && nextIdx < sim.history.length) {
+            setReviewOrder(sim.history[nextIdx].order);
+          }
+        }
+        return;
+      }
+      if (useGameStore.getState().activeModal || !sim?.alive) return;
       if (isChoicePending && activeCard) {
         const opts = getVisibleOptions(activeCard.event, sim);
         const idx = parseInt(e.key, 10) - 1;
@@ -196,7 +211,7 @@ export default function SimPage() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [sim, activeCard, isChoicePending, simChoose, simContinue]);
+  }, [sim, activeCard, isChoicePending, simChoose, simContinue, reviewOrder]);
 
   const isXiuxian = sim?.world === 'xiuxian';
   const keys = useMemo(() => (isXiuxian ? XIUXIAN_KEYS : ATTRIBUTE_ORDER), [isXiuxian]);
@@ -218,6 +233,11 @@ export default function SimPage() {
   const stageText = isXiuxian ? xiuxianRealmLabel(sim.attributes, sim.flags) : mortalStageLabel(sim.age);
   const rootLabelFlag = sim.flags.find((f) => f.startsWith('spirit_root_label_'));
   const rootTier = rootLabelFlag ? rootLabelFlag.replace('spirit_root_label_', '') : null;
+
+  const reviewIdx = reviewOrder !== null ? sim.history.findIndex((h) => h.order === reviewOrder) : -1;
+  const reviewRecord = reviewIdx >= 0 ? sim.history[reviewIdx] : null;
+  const reviewPrev = reviewIdx > 0 ? sim.history[reviewIdx - 1] : null;
+  const reviewNext = reviewIdx >= 0 && reviewIdx < sim.history.length - 1 ? sim.history[reviewIdx + 1] : null;
 
   return (
     <div className="relative z-10 mx-auto flex min-h-screen w-full max-w-[1440px] flex-col px-3 pb-4 pt-3 sm:px-6 sm:pt-4">
@@ -372,7 +392,14 @@ export default function SimPage() {
             </div>
           </section>
 
-          <TimelinePanel history={sim.history} />
+          <TimelinePanel
+            history={sim.history}
+            selectedOrder={reviewOrder}
+            onSelect={(ord) => {
+              setAutoPlay(false);
+              setReviewOrder(ord);
+            }}
+          />
         </div>
 
         <div className="order-1 flex flex-col lg:order-2 lg:col-span-9">
@@ -577,6 +604,103 @@ export default function SimPage() {
           <span className="hidden text-slate-500 sm:inline">空格键继续 · 数字键择选</span>
         </div>
       </div>
+
+      {/* 人生时间轴往事复盘弹窗 */}
+      <Modal
+        open={reviewOrder !== null && Boolean(reviewRecord)}
+        onClose={() => setReviewOrder(null)}
+        title={reviewRecord ? `${reviewRecord.age} 岁 · ${reviewRecord.title}` : '往事复盘'}
+        subtitle={
+          reviewRecord
+            ? `第 ${reviewIdx + 1} / ${sim.history.length} 段际遇 · ${reviewRecord.type}${reviewRecord.anomalyTag ? ' · 命途微澜' : reviewRecord.key ? ' · 关键节点' : ''}`
+            : undefined
+        }
+        maxWidth="max-w-2xl"
+      >
+        {reviewRecord && (
+          <div className="space-y-4">
+            <div>
+              <p className="text-xs font-medium tracking-widest text-slate-400">当时情景</p>
+              <p className="mt-1.5 rounded-2xl border border-white/[0.07] bg-slate-950/50 p-4 font-serif text-base leading-[1.95] text-slate-100 sm:text-lg">
+                {reviewRecord.text}
+              </p>
+            </div>
+
+            {reviewRecord.chosenOption && (
+              <div>
+                <p className="text-xs font-medium tracking-widest text-gold/80">你的抉择</p>
+                <p className="mt-1.5 rounded-xl border border-gold/30 bg-gold/[0.08] px-4 py-2.5 font-serif text-sm font-semibold text-gold-light sm:text-base">
+                  择「{reviewRecord.chosenOption}」
+                </p>
+              </div>
+            )}
+
+            <div>
+              <p className="text-xs font-medium tracking-widest text-slate-400">{reviewRecord.died ? '人生终章' : '当年回响'}</p>
+              <p
+                className={`mt-1.5 rounded-2xl border p-4 font-serif text-base leading-[1.9] ${
+                  reviewRecord.died
+                    ? 'border-gold/40 bg-gold/[0.07] text-amber-50'
+                    : reviewRecord.anomalyTag
+                      ? 'border-purple-400/30 bg-purple-500/[0.07] text-purple-100'
+                      : 'border-spirit/20 bg-spirit/[0.04] text-slate-200'
+                }`}
+              >
+                {reviewRecord.died ? reviewRecord.deathText : reviewRecord.outcomeText || reviewRecord.text}
+              </p>
+              {reviewRecord.waiverText && (
+                <p className="mt-2 rounded-xl border border-spirit/40 bg-spirit/10 px-3.5 py-2 text-xs text-spirit">
+                  护命回响：{reviewRecord.waiverText}
+                </p>
+              )}
+            </div>
+
+            {Object.keys(reviewRecord.effects ?? {}).length > 0 && (
+              <div>
+                <p className="text-xs font-medium tracking-widest text-slate-400">数值变动</p>
+                <div className="mt-2 flex flex-wrap gap-2">
+                  {Object.entries(reviewRecord.effects).map(([k, v]) => (
+                    <span
+                      key={k}
+                      className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${
+                        (v ?? 0) >= 0
+                          ? 'border-gold/30 bg-gold/10 text-gold-light'
+                          : 'border-rose-400/35 bg-rose-500/10 text-rose-300'
+                      }`}
+                    >
+                      {getAttrLabel(k)} {(v ?? 0) >= 0 ? `+${v}` : v}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            )}
+
+            <div className="flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.06] pt-4">
+              <button
+                type="button"
+                disabled={!reviewPrev}
+                onClick={() => reviewPrev && setReviewOrder(reviewPrev.order)}
+                className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                <ChevronLeft className="h-3.5 w-3.5" />
+                上一段往事
+              </button>
+              <span className="text-xs text-slate-500">
+                {reviewIdx + 1} / {sim.history.length} · 方向键 ← → 翻页
+              </span>
+              <button
+                type="button"
+                disabled={!reviewNext}
+                onClick={() => reviewNext && setReviewOrder(reviewNext.order)}
+                className="flex items-center gap-1 rounded-xl border border-slate-700 bg-slate-900/70 px-3.5 py-2 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-35"
+              >
+                下一段往事
+                <ChevronRight className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          </div>
+        )}
+      </Modal>
     </div>
   );
 }

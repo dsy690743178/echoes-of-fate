@@ -1,12 +1,13 @@
 import { useState } from 'react';
+import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
+import { AlertTriangle, ArrowRight, Sparkles, SlidersHorizontal } from 'lucide-react';
 import { RARITY_META } from '../../data/talents';
-import { sumAttributes } from '../../engine/attributes';
-import type { DestinyProfile } from '../../engine/attributes';
+import { FREE_TOTAL, sumAttributes, type DestinyProfile } from '../../engine/attributes';
 import type { Attributes } from '../../types';
 import { TALENT_MAP, useGameStore } from '../../store/useGameStore';
 import { playChime } from '../../utils/sound';
+import Modal from '../modals/Modal';
 
 interface LaunchBannerProps {
   finalAttributes: Attributes;
@@ -15,13 +16,22 @@ interface LaunchBannerProps {
 
 export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerProps) {
   const selected = useGameStore((s) => s.selectedTalents);
+  const bonus = useGameStore((s) => s.bonus);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
   const showToast = useGameStore((s) => s.showToast);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const [shake, setShake] = useState(0);
+  const [pointsModalOpen, setPointsModalOpen] = useState(false);
 
   const ready = selected.length === 3;
   const selectedDefs = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
+  const freeLeft = Math.max(0, FREE_TOTAL - sumAttributes(bonus));
+
+  const proceedLaunch = () => {
+    setPointsModalOpen(false);
+    playChime(soundEnabled);
+    setActiveModal('launch');
+  };
 
   const handleLaunch = () => {
     if (!ready) {
@@ -30,8 +40,19 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
       document.getElementById('talent-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    playChime(soundEnabled);
-    setActiveModal('launch');
+    if (freeLeft > 0) {
+      setPointsModalOpen(true);
+      return;
+    }
+    proceedLaunch();
+  };
+
+  const backToConfigure = () => {
+    setPointsModalOpen(false);
+    window.setTimeout(() => {
+      document.getElementById('attribute-tuner')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    }, 80);
+    showToast('请分配剩余自由属性点，完成后再次点击「推演这一生」', 'spirit');
   };
 
   return (
@@ -43,6 +64,15 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
             <span className="text-xs tracking-[0.25em] text-spirit">此生卷首</span>
             <span className="font-serif text-xl font-semibold tracking-widest gold-text">{profile.name}</span>
             <span className="text-xs text-slate-400">六维总值 {sumAttributes(finalAttributes)}</span>
+            {freeLeft > 0 && (
+              <button
+                type="button"
+                onClick={() => document.getElementById('attribute-tuner')?.scrollIntoView({ behavior: 'smooth', block: 'center' })}
+                className="rounded-md border border-gold/30 bg-gold/10 px-2 py-0.5 text-[11px] text-gold-light transition hover:bg-gold/20"
+              >
+                自由余点 {freeLeft} 未配
+              </button>
+            )}
           </div>
 
           <div className="mt-3 flex flex-wrap items-center gap-2">
@@ -83,6 +113,46 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
           </button>
         </motion.div>
       </div>
+
+      {createPortal(
+      <Modal
+        open={pointsModalOpen}
+        onClose={() => setPointsModalOpen(false)}
+        title="尚有自由属性点未配置"
+        subtitle={`自由余点 ${freeLeft} / ${FREE_TOTAL} 未分配`}
+        maxWidth="max-w-lg"
+      >
+        <div className="rounded-2xl border border-gold/30 bg-gold/[0.06] p-4 text-sm leading-relaxed text-slate-200">
+          <p className="flex items-center gap-2 font-medium text-gold-light">
+            <AlertTriangle className="h-4 w-4" />
+            你还有 <span className="font-mono text-lg font-bold">{freeLeft}</span> 点自由属性点没有配置
+          </p>
+          <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+            若直接推演，这部分未配置的自由余点将不会算入本局开局六维（出生后的基础属性会偏低一些）。
+          </p>
+        </div>
+
+        <div className="mt-5 flex flex-col-reverse gap-2.5 sm:flex-row sm:items-center sm:justify-end">
+          <button
+            type="button"
+            onClick={proceedLaunch}
+            className="rounded-xl border border-rose-400/35 bg-rose-500/10 px-4 py-3 text-xs font-medium text-rose-200 transition hover:bg-rose-500/20 sm:text-sm"
+          >
+            确认丢弃属性继续
+          </button>
+          <button
+            type="button"
+            onClick={backToConfigure}
+            className="btn-gold flex items-center justify-center gap-2 rounded-xl px-5 py-3 text-sm font-bold tracking-wider"
+          >
+            <SlidersHorizontal className="h-4 w-4" />
+            返回继续分配
+          </button>
+        </div>
+        <p className="mt-3 text-center text-[11px] text-slate-500">「返回继续分配」将带你回到上方自由加点面板，配置完毕后再点「推演这一生」即可。</p>
+      </Modal>,
+      document.body,
+      )}
     </section>
   );
 }
