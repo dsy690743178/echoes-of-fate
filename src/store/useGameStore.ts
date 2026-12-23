@@ -27,7 +27,6 @@ import {
 import { computeLifeVerdict, type LifeVerdict } from '../engine/verdict';
 import { evaluateRunAchievements, evaluateTalentUnlocks } from '../engine/achievements';
 
-export type DrawMode = 'ten' | 'three';
 export type ModalKind = 'achievements' | 'talents' | 'box' | 'launch' | null;
 export type PageView = 'home' | 'sim' | 'summary';
 
@@ -36,11 +35,8 @@ export const XIUXIAN_BOX_MARKS = 3;
 
 interface GameStore {
   seed: string;
-  drawCount: number;
   innate: Attributes;
   bonus: Attributes;
-  mode: DrawMode;
-  drawnTalents: string[];
   selectedTalents: string[];
   soundEnabled: boolean;
   autoDecide: boolean;
@@ -81,9 +77,6 @@ interface GameStore {
   applySeed: (seed: string) => void;
   changeBonus: (key: AttributeKey, delta: number) => void;
   resetBonus: () => void;
-  setMode: (mode: DrawMode) => void;
-  drawTalents: () => void;
-  toggleTalent: (id: string) => void;
   draftPick: (id: string) => void;
   draftReroll: () => void;
   draftUndo: () => void;
@@ -95,37 +88,7 @@ interface GameStore {
 
 export { TALENT_MAP };
 
-function rollTalentCards(seed: string, drawCount: number, count: number, unlockedHidden: string[]): string[] {
-  const rand = createRng(`${seed}:talent:${drawCount}`);
-  const pool = [
-    ...DRAWABLE_TALENTS,
-    ...TALENTS.filter((t) => t.rarity === 'hidden' && unlockedHidden.includes(t.id)),
-  ];
-  const rarityWeight: Record<string, number> = { ...DRAW_POOL_WEIGHTS, hidden: 2 };
-  const picked: string[] = [];
-
-  while (picked.length < count) {
-    const totalWeight = Object.entries(rarityWeight)
-      .filter(([r]) => pool.some((t) => t.rarity === r && !picked.includes(t.id)))
-      .reduce((sum, [, w]) => sum + w, 0);
-    let roll = rand() * totalWeight;
-    let chosenRarity = 'common';
-    for (const [r, w] of Object.entries(rarityWeight)) {
-      if (!pool.some((t) => t.rarity === r && !picked.includes(t.id))) continue;
-      roll -= w;
-      if (roll <= 0) {
-        chosenRarity = r;
-        break;
-      }
-    }
-    const candidates = pool.filter((t) => t.rarity === chosenRarity && !picked.includes(t.id));
-    const chosen = candidates[Math.floor(rand() * candidates.length)];
-    picked.push(chosen.id);
-  }
-  return picked;
-}
-
-// 三选一专属候选池：约 24% 普通/高级凶签 + 约 6% 劫命签「命灯如豆」+ 约 70% 常规天赋
+// 三选一候选池：约 24% 普通/高级凶签 + 约 6% 劫命签「命灯如豆」+ 约 70% 常规天赋
 function rollDraftThree(
   seed: string,
   roundIdx: number,
@@ -213,11 +176,8 @@ export const useGameStore = create<GameStore>()(
   persist(
     (set, get) => ({
       seed: INITIAL_SEED,
-      drawCount: 1,
       innate: INITIAL_INNATE,
       bonus: createZeroAttributes(),
-      mode: 'three',
-      drawnTalents: rollTalentCards(INITIAL_SEED, 1, 10, []),
       selectedTalents: [],
       draftCurrent: freshDraftState(INITIAL_SEED, []),
       draftHistory: [],
@@ -463,8 +423,6 @@ export const useGameStore = create<GameStore>()(
         set({
           seed: nextSeed,
           innate,
-          drawCount: 1,
-          drawnTalents: rollTalentCards(nextSeed, 1, 10, meta.unlockedTalents),
           selectedTalents: [],
           draftHistory: [],
           draftResetCount: 0,
@@ -480,10 +438,8 @@ export const useGameStore = create<GameStore>()(
         const { meta } = get();
         set({
           seed: clean,
-          drawCount: 1,
           innate,
           bonus: createZeroAttributes(),
-          drawnTalents: rollTalentCards(clean, 1, 10, meta.unlockedTalents),
           selectedTalents: [],
           draftHistory: [],
           draftResetCount: 0,
@@ -515,50 +471,9 @@ export const useGameStore = create<GameStore>()(
         playClick(get().soundEnabled);
       },
 
-      setMode: (mode) => {
-        if (get().mode === mode) return;
-        const { seed, meta } = get();
-        set({
-          mode,
-          drawnTalents: mode === 'ten' ? rollTalentCards(seed, 1, 10, meta.unlockedTalents) : [],
-          selectedTalents: [],
-          drawCount: 1,
-          draftHistory: [],
-          draftResetCount: 0,
-          draftCurrent: freshDraftState(seed, meta.unlockedTalents),
-        });
-        playClick(get().soundEnabled);
-      },
-
-      drawTalents: () => {
-        const { mode, seed, drawCount, meta, soundEnabled } = get();
-        if (mode !== 'ten') return;
-        const nextCount = drawCount + 1;
-        const base = rollTalentCards(seed, nextCount, 10, meta.unlockedTalents);
-        set({ drawCount: nextCount, drawnTalents: base, selectedTalents: [] });
-        if (base.some((id) => TALENT_MAP[id]?.rarity === 'legendary')) playRareChime(soundEnabled);
-        else playDraw(soundEnabled);
-      },
-
-      toggleTalent: (id) => {
-        const { selectedTalents, soundEnabled } = get();
-        if (selectedTalents.includes(id)) {
-          set({ selectedTalents: selectedTalents.filter((t) => t !== id) });
-          playClick(soundEnabled);
-          return;
-        }
-        if (selectedTalents.length >= 3) {
-          get().showToast('至多携带 3 个天赋，点击已选天赋可撤下', 'gold');
-          return;
-        }
-        const next = [...selectedTalents, id];
-        set({ selectedTalents: next });
-        playChime(soundEnabled);
-      },
-
       draftPick: (id) => {
-        const { mode, selectedTalents, draftCurrent, draftHistory, seed, draftResetCount, meta, soundEnabled } = get();
-        if (mode !== 'three' || selectedTalents.length >= 3 || !draftCurrent.candidates.includes(id)) return;
+        const { selectedTalents, draftCurrent, draftHistory, seed, draftResetCount, meta, soundEnabled } = get();
+        if (selectedTalents.length >= 3 || !draftCurrent.candidates.includes(id)) return;
         const nextSelected = [...selectedTalents, id];
         const nextHistory = [...draftHistory, { picked: id, candidates: draftCurrent.candidates, rerolled: draftCurrent.rerolled }];
         const nextDraft =
@@ -574,8 +489,8 @@ export const useGameStore = create<GameStore>()(
       },
 
       draftReroll: () => {
-        const { mode, selectedTalents, draftCurrent, draftResetCount, seed, meta, soundEnabled } = get();
-        if (mode !== 'three' || selectedTalents.length >= 3 || draftCurrent.rerolled) return;
+        const { selectedTalents, draftCurrent, draftResetCount, seed, meta, soundEnabled } = get();
+        if (selectedTalents.length >= 3 || draftCurrent.rerolled) return;
         const nextCandidates = rollDraftThree(
           seed,
           selectedTalents.length,
@@ -590,8 +505,8 @@ export const useGameStore = create<GameStore>()(
       },
 
       draftUndo: () => {
-        const { mode, selectedTalents, draftHistory, soundEnabled } = get();
-        if (mode !== 'three' || draftHistory.length === 0) return;
+        const { selectedTalents, draftHistory, soundEnabled } = get();
+        if (draftHistory.length === 0) return;
         const prev = draftHistory[draftHistory.length - 1];
         set({
           selectedTalents: selectedTalents.slice(0, -1),
@@ -602,11 +517,10 @@ export const useGameStore = create<GameStore>()(
       },
 
       clearTalents: () => {
-        const { mode, seed, meta, draftResetCount } = get();
+        const { seed, meta, draftResetCount } = get();
         const nextSalt = draftResetCount + 1;
         set({
           selectedTalents: [],
-          drawnTalents: mode === 'ten' ? rollTalentCards(seed, 1, 10, meta.unlockedTalents) : [],
           draftHistory: [],
           draftResetCount: nextSalt,
           draftCurrent: freshDraftState(seed, meta.unlockedTalents, nextSalt),
@@ -624,7 +538,6 @@ export const useGameStore = create<GameStore>()(
         recentLives: state.recentLives,
         sim: state.sim,
         lastRunStart: state.lastRunStart,
-        mode: state.mode,
         draftCurrent: state.draftCurrent,
         draftHistory: state.draftHistory,
         draftResetCount: state.draftResetCount,
