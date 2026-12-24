@@ -12,13 +12,15 @@ import { createRng, randomSeedCode } from '../engine/rng';
 import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, STILLBIRTH_TALENT_ID, TALENT_MAP, TALENTS } from '../data/talents';
 import { playChime, playClick, playDraw, playRareChime } from '../utils/sound';
 import '../data/pools';
-import type { DraftRoundState, RecentLifeRecord, SimRunState, WorldId } from '../types';
+import { getGenderMeta, type DraftRoundState, type RecentLifeRecord, type SimRunState, type WorldId } from '../types';
 import { computeFinalAttributes } from '../engine/attributes';
 import {
   autoStep,
   continueSim,
   createSimRun,
   fastForwardManual,
+  genderForSeed,
+  hasPendingChoice,
   manualStep,
   retreatSim,
   resolveActiveChoice,
@@ -256,6 +258,9 @@ export const useGameStore = create<GameStore>()(
           extraFlags.push('unlocked_tiandao');
         } else {
           startAttributes = computeFinalAttributes(s.innate, s.bonus, chosen);
+          if (s.meta.unlockedWorlds.includes('xiuxian')) {
+            extraFlags.push('box_immortal_blessing');
+          }
         }
 
         const startCfg = {
@@ -333,6 +338,10 @@ export const useGameStore = create<GameStore>()(
       simRetreat: (years) => {
         const { sim, showToast } = get();
         if (!sim || !sim.alive) return;
+        if (hasPendingChoice(sim)) {
+          showToast('请先定夺当前抉择，再入定闭关', 'gold');
+          return;
+        }
         const res = retreatSim(sim, years);
         let msg = `闭关归来，山中已过 ${res.yearsPassed} 载春秋。`;
         if (res.stopReason === 'ascended') msg = '雷海散尽，仙音贯耳——闭关途中你渡劫飞升了！';
@@ -383,7 +392,11 @@ export const useGameStore = create<GameStore>()(
           age: sim.age,
           evaluation: verdict.evaluation,
           ending: sim.deathText ?? verdict.epitaph.slice(0, 46),
-          tags: [sim.world === 'xiuxian' ? '修仙残卷' : '凡尘人间', ...(verdict.anomalyEnding ? ['命途异常，因果未散'] : [])],
+          tags: [
+            sim.world === 'xiuxian' ? '修仙残卷' : sim.flags.includes('entered_cultivation') ? '凡尘入道' : '凡尘人间',
+            getGenderMeta(sim.gender).short,
+            ...(verdict.anomalyEnding ? ['命途异常，因果未散'] : []),
+          ],
           anomaly: verdict.anomalyEnding,
         };
 
@@ -530,7 +543,7 @@ export const useGameStore = create<GameStore>()(
     }),
     {
       name: 'echoes-of-fate-storage-v1',
-      version: 2,
+      version: 3,
       partialize: (state) => ({
         meta: state.meta,
         soundEnabled: state.soundEnabled,
@@ -538,12 +551,27 @@ export const useGameStore = create<GameStore>()(
         recentLives: state.recentLives,
         sim: state.sim,
         lastRunStart: state.lastRunStart,
+        selectedTalents: state.selectedTalents,
         draftCurrent: state.draftCurrent,
         draftHistory: state.draftHistory,
         draftResetCount: state.draftResetCount,
       }),
       migrate: (persisted: unknown) => {
-        const obj = (persisted ?? {}) as Partial<Pick<GameStore, 'meta' | 'soundEnabled' | 'recentLives'>>;
+        const obj = (persisted ?? {}) as Partial<
+          Pick<
+            GameStore,
+            | 'meta'
+            | 'soundEnabled'
+            | 'autoDecide'
+            | 'recentLives'
+            | 'sim'
+            | 'lastRunStart'
+            | 'selectedTalents'
+            | 'draftCurrent'
+            | 'draftHistory'
+            | 'draftResetCount'
+          >
+        >;
         const defaults = {
           causality: 0,
           reincarnationMarks: 0,
@@ -556,11 +584,61 @@ export const useGameStore = create<GameStore>()(
           livesLived: 0,
           clueFlags: [] as string[],
         };
+
+        // 旧版本可能只存了 draftHistory 未存 selectedTalents：以可回退栈为准精确对账
+        const rawHistory = Array.isArray(obj.draftHistory)
+          ? obj.draftHistory.filter((h) => h && Array.isArray(h.candidates) && h.candidates.length > 0)
+          : [];
+        const rawSelected = Array.isArray(obj.selectedTalents)
+          ? obj.selectedTalents.filter((id) => typeof id === 'string' && Boolean(TALENT_MAP[id]))
+          : [];
+        const selectedTalents = (
+          rawSelected.length === rawHistory.length ? rawSelected : rawHistory.map((h) => h.picked)
+        )
+          .filter((id) => Boolean(TALENT_MAP[id]))
+          .slice(0, 3);
+        const draftHistory = rawHistory.slice(0, selectedTalents.length);
+        const draftResetCount = Number(obj.draftResetCount ?? 0) || 0;
+        let draftCurrent = obj.draftCurrent;
+        if (
+          !draftCurrent ||
+          !Array.isArray(draftCurrent.candidates) ||
+          draftCurrent.candidates.length !== 3 ||
+          (selectedTalents.length < 3 && draftCurrent.candidates.some((id) => selectedTalents.includes(id)))
+        ) {
+          draftCurrent = {
+            candidates: rollDraftThree(INITIAL_SEED, selectedTalents.length, 0, draftResetCount, selectedTalents, []),
+            rerolled: false,
+          };
+        }
+
+        const sim =
+          obj.sim && typeof obj.sim === 'object'
+            ? {
+                ...obj.sim,
+                gender:
+                  obj.sim.gender === 'male' || obj.sim.gender === 'female' || obj.sim.gender === 'intersex'
+                    ? obj.sim.gender
+                    : genderForSeed(obj.sim.seed || INITIAL_SEED),
+                realmYears: obj.sim.realmYears ?? 0,
+              }
+            : null;
+
         return {
           ...obj,
-          meta: { ...defaults, ...(obj.meta ?? {}), fragments: { ...defaults.fragments, ...(obj.meta?.fragments ?? {}) } },
+          selectedTalents,
+          draftCurrent,
+          draftHistory,
+          draftResetCount,
+          sim,
+          meta: {
+            ...defaults,
+            ...(obj.meta ?? {}),
+            fragments: { ...defaults.fragments, ...(obj.meta?.fragments ?? {}) },
+          },
           recentLives: obj.recentLives ?? [],
           soundEnabled: obj.soundEnabled ?? true,
+          autoDecide: obj.autoDecide ?? true,
         } as GameStore;
       },
     },

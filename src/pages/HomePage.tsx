@@ -42,8 +42,8 @@ export default function HomePage() {
             {sim.alive ? (
               <>
                 你有一段未走完的
-                <span className={sim.world === 'xiuxian' ? 'text-spirit' : 'text-gold-light'}>
-                  「{sim.world === 'xiuxian' ? '修仙残卷' : '凡尘人间'}」
+                <span className={sim.world === 'xiuxian' || sim.flags.includes('entered_cultivation') ? 'text-spirit' : 'text-gold-light'}>
+                  「{sim.world === 'xiuxian' ? '修仙残卷' : sim.flags.includes('entered_cultivation') ? '凡尘入道' : '凡尘人间'}」
                 </span>
                 人生停在 <span className="font-mono text-base font-bold text-gold-light">{sim.age}</span> 岁，进度已为你保留。
               </>

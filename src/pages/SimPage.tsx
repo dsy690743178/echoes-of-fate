@@ -21,7 +21,7 @@ import { getAttrLabel, getCurrentXiuxianLifespan, getVisibleOptions, hasPendingC
 import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
-import type { SimAttributes } from '../types';
+import { getGenderMeta, type SimAttributes } from '../types';
 
 const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
 const XIUXIAN_LABELS: Record<string, string> = {
@@ -58,6 +58,7 @@ function xiuxianRealmLabel(attrs: SimAttributes, flags: string[]): string {
   void attrs;
   if (flags.includes('ascended')) return '仙籍登名';
   const best = flags.reduce((max, f) => (f.startsWith('realm_') ? Math.max(max, REALM_POWER[f] ?? 0) : max), 0);
+  if (best === 0 && flags.includes('entered_cultivation')) return '淬体';
   const flag = Object.keys(REALM_POWER).find((k) => REALM_POWER[k] === best) ?? 'realm_mortal';
   return `${REALM_LABELS[flag] ?? '凡人'}境`;
 }
@@ -214,9 +215,10 @@ export default function SimPage() {
   }, [sim, activeCard, isChoicePending, simChoose, simContinue, reviewOrder]);
 
   const isXiuxian = sim?.world === 'xiuxian';
-  const keys = useMemo(() => (isXiuxian ? XIUXIAN_KEYS : ATTRIBUTE_ORDER), [isXiuxian]);
-  const labels = isXiuxian ? XIUXIAN_LABELS : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
-  const colors = isXiuxian
+  const isCultivation = isXiuxian || Boolean(sim?.flags.includes('entered_cultivation'));
+  const keys = useMemo(() => (isCultivation ? XIUXIAN_KEYS : ATTRIBUTE_ORDER), [isCultivation]);
+  const labels = isCultivation ? XIUXIAN_LABELS : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
+  const colors = isCultivation
     ? XIUXIAN_COLORS
     : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].color]));
 
@@ -230,7 +232,8 @@ export default function SimPage() {
     );
   }
 
-  const stageText = isXiuxian ? xiuxianRealmLabel(sim.attributes, sim.flags) : mortalStageLabel(sim.age);
+  const stageText = isCultivation ? xiuxianRealmLabel(sim.attributes, sim.flags) : mortalStageLabel(sim.age);
+  const genderMeta = getGenderMeta(sim.gender);
   const rootLabelFlag = sim.flags.find((f) => f.startsWith('spirit_root_label_'));
   const rootTier = rootLabelFlag ? rootLabelFlag.replace('spirit_root_label_', '') : null;
 
@@ -267,13 +270,24 @@ export default function SimPage() {
             <span className="font-serif text-lg text-slate-200">岁</span>
             <span
               className={`rounded-full border px-2.5 py-0.5 text-xs ${
-                isXiuxian
+                isCultivation
                   ? 'border-spirit/40 bg-spirit/10 text-spirit'
                   : 'border-gold/25 bg-gold/5 text-gold-light/90'
               }`}
             >
               {stageText}
             </span>
+            <span
+              title={genderMeta.label}
+              className="rounded-full border border-purple-300/25 bg-purple-400/10 px-2.5 py-0.5 text-xs text-purple-200"
+            >
+              {genderMeta.short}
+            </span>
+            {isCultivation && !isXiuxian && (
+              <span className="hidden rounded-full border border-spirit/25 bg-spirit/5 px-2 py-0.5 text-[11px] text-spirit sm:inline">
+                凡尘入道
+              </span>
+            )}
           </div>
           {isXiuxian && rootTier && (
             <span className="hidden rounded-md border border-spirit/30 bg-spirit/5 px-2 py-0.5 text-xs text-spirit md:inline">
@@ -306,7 +320,7 @@ export default function SimPage() {
       </header>
 
       {/* 实时属性数值条（带增减飘标） */}
-      <div className="mt-3 grid grid-cols-3 gap-2 sm:grid-cols-6 sm:gap-2.5">
+      <div className={`mt-3 grid grid-cols-3 gap-2 sm:gap-2.5 ${isCultivation ? 'sm:grid-cols-5' : 'sm:grid-cols-6'}`}>
         {keys.map((k) => {
           const val = sim.attributes[k] ?? 0;
           const f = flash[k];
@@ -350,15 +364,16 @@ export default function SimPage() {
               )}
             </div>
 
-            {isXiuxian && (
+            {isCultivation && (
               <div className="mt-2 rounded-xl border border-spirit/20 bg-spirit/[0.04] p-3 text-xs">
                 {(() => {
                   const life = getCurrentXiuxianLifespan(sim);
+                  const lifeStageLabel = !isXiuxian && life.label === '凡人' ? '淬体' : life.label;
                   const pctLeft = Math.max(0, Math.min(100, Math.round((1 - sim.age / life.limit) * 100)));
                   return (
                     <>
                       <div className="flex items-center justify-between text-slate-300">
-                        <span>寿元上限 · {life.label}境</span>
+                        <span>寿元上限 · {lifeStageLabel}境</span>
                         <span className="font-mono text-spirit">{sim.age} / {life.limit}</span>
                       </div>
                       <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
@@ -367,6 +382,11 @@ export default function SimPage() {
                           style={{ width: `${Math.max(pctLeft, 2)}%` }}
                         />
                       </div>
+                      {!isXiuxian && sim.cultivationStartAge !== undefined && (
+                        <p className="mt-1.5 text-[11px] text-slate-400">
+                          于 {sim.cultivationStartAge} 岁凡尘入道 · 突破境界可增长寿元
+                        </p>
+                      )}
                       {(sim.attributes.karma ?? 0) >= 8 && (
                         <p className="mt-2 text-[11px] text-purple-300">业力深重（{sim.attributes.karma}）：心魔与天雷威势加重，宜静心化解。</p>
                       )}
@@ -417,7 +437,7 @@ export default function SimPage() {
 
           {sim.alive && (
             <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-              <span>已走过 {sim.history.length} 段际遇 · 每个抉择都会写入此生因果</span>
+              <span>已走过 {sim.totalEvents ?? sim.history.length} 段际遇 · 每个抉择都会写入此生因果</span>
               <button
                 type="button"
                 onClick={() => {
@@ -483,27 +503,31 @@ export default function SimPage() {
 
           {sim.alive && (
             <>
-              {isXiuxian && (
+              {isCultivation && (
                 <>
                   <button
                     type="button"
+                    disabled={isChoicePending}
+                    title={isChoicePending ? '请先定夺当前抉择，再入定闭关' : '闭关十载，遇关键抉择自动停下'}
                     onClick={() => {
                       setAutoPlay(false);
                       setResumeAfterChoice(null);
                       simRetreat(10);
                     }}
-                    className="rounded-xl border border-spirit/40 bg-spirit/10 px-2.5 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+                    className="rounded-xl border border-spirit/40 bg-spirit/10 px-2.5 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     闭关十载
                   </button>
                   <button
                     type="button"
+                    disabled={isChoicePending}
+                    title={isChoicePending ? '请先定夺当前抉择，再入定闭关' : '闭关一甲子，遇关键抉择自动停下'}
                     onClick={() => {
                       setAutoPlay(false);
                       setResumeAfterChoice(null);
                       simRetreat(60);
                     }}
-                    className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-2.5 py-2.5 text-xs text-spirit/90 transition hover:bg-spirit/15"
+                    className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-2.5 py-2.5 text-xs text-spirit/90 transition hover:bg-spirit/15 disabled:cursor-not-allowed disabled:opacity-40"
                   >
                     闭关一甲子
                   </button>

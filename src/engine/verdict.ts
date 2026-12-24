@@ -25,9 +25,145 @@ export interface LifeVerdict {
   clues: string[]; // 收集到的伏笔线索文本
 }
 
+export function getHighestRealmFlag(flags: string[]): string {
+  let best = 'realm_mortal';
+  for (const f of flags) {
+    if (f.startsWith('realm_') && (REALM_POWER[f] ?? 0) > (REALM_POWER[best] ?? 0)) best = f;
+  }
+  return best;
+}
+
+export function getCultivationRealmLabel(run: { flags: string[] }): string {
+  if (run.flags.includes('ascended')) return '白日飞升';
+  const flag = getHighestRealmFlag(run.flags);
+  if (flag === 'realm_mortal' && run.flags.includes('entered_cultivation')) return '淬体';
+  return REALM_LABELS[flag] ?? '凡人';
+}
+
+const CULT_ORIGIN_TEXT: [string, string][] = [
+  ['cult_origin_box', '月光宝盒的一缕银辉跨过十六岁的窗棂落进你手心'],
+  ['cult_origin_elder', '云游道人在人海里多看了你一眼，一句「眼里的神」点破了尘缘'],
+  ['cult_origin_kidnap', '山道黑影将你卷入幽洞，你在刀锋之下把绝境走成了师门'],
+  ['cult_origin_scroll', '旧书摊上一卷三文钱的无名图谱，被你翻开了另一重天地'],
+  ['cult_origin_martial', '武馆后巷的破缸与怪话，成了你叩开仙门的敲门砖'],
+  ['cult_origin_buy', '你用一年嚼用的重金买下那册《青牛养气集》，从此青灯相伴'],
+  ['cult_origin_sutra', '故纸堆里那卷蝉翼薄纸无火自燃，烧亮了你的道途'],
+  ['cult_origin_dream', '七夜星斗入梦，第八夜仙人一句「醒来，试试」把你唤醒在另一个世界'],
+  ['cult_origin_sword', '破庙山雨夜里的一堆篝火，换来了前辈托付于你的剑与传承'],
+  ['cult_origin_sect', '开山收徒日的测灵石前，你的名字被写进了仙门的名册'],
+];
+
+function computeMortalCultivationVerdict(run: SimRunState): LifeVerdict {
+  const realmFlag = getHighestRealmFlag(run.flags);
+  const power = REALM_POWER[realmFlag] ?? 0;
+  const realmLabel = getCultivationRealmLabel(run);
+  const ascended = run.flags.includes('ascended');
+  const diedCalamity = run.deathType === 'anomaly' || run.deathType === 'tribulation' || run.flags.includes('died_tribulation');
+  const diedLifespan = run.deathType === 'natural' || run.flags.includes('passed_peacefully');
+  const anomalyDied = run.deathType === 'anomaly' || run.flags.includes('fate_unmoored');
+  const anomalyEnding = anomalyDied || run.anomalies.length >= 2;
+
+  let evaluation = '淬体问道';
+  let title = '淬体问仙记';
+  if (ascended) {
+    evaluation = '白日飞升';
+    title = '白日飞仙传';
+  } else if (run.age < 14) {
+    evaluation = '仙途早夭';
+    title = '折枝问仙途';
+  } else if (power >= REALM_POWER.realm_mahayana) {
+    evaluation = '陆地神仙';
+    title = '乘槎问天录';
+  } else if (power >= REALM_POWER.realm_fusion) {
+    evaluation = '一方大能';
+    title = '星汉横笛行';
+  } else if (power >= REALM_POWER.realm_nascent) {
+    evaluation = '宗门长老';
+    title = '青冥驭剑图';
+  } else if (power === REALM_POWER.realm_core) {
+    evaluation = '金丹真人';
+    title = '丹火照夜行';
+  } else if (power === REALM_POWER.realm_foundation) {
+    evaluation = '仙门中坚';
+    title = '道基初成录';
+  } else if (power === REALM_POWER.realm_qi) {
+    evaluation = '炼气散修';
+    title = '引气登仙途';
+  }
+
+  const startAge = run.cultivationStartAge;
+  const originPhrase = CULT_ORIGIN_TEXT.find(([f]) => run.flags.includes(f))?.[1] ?? '在一次凡尘际遇里叩开了仙门';
+  const startLine =
+    startAge !== undefined
+      ? `${startAge === 16 ? '十六岁那年' : `${startAge} 岁那年`}，${originPhrase}。`
+      : `你自凡尘中踏上了仙途，${originPhrase}。`;
+
+  let outcomeLine = '';
+  if (ascended) {
+    outcomeLine = `历经 ${run.age} 载寒暑，你从淬体的凡骨一步步走到雷海尽头，终以白日飞升、登名仙籍——人间少了一个寻常客，九天多了一段你的传说。`;
+  } else if (diedCalamity) {
+    outcomeLine = `你自淬体入道，一路修至${realmLabel}之境，却在 ${run.age} 岁的劫数里停住了脚步。长生路上多风雨，你也曾在高处看过别人看不到的人间。`;
+  } else if (diedLifespan) {
+    outcomeLine = `你从淬体修至${realmLabel}之境，于 ${run.age} 岁寿元尽头放下万缘。长生一梦终有醒时，你把凡人百年的恩怨，走成了仙路上一段从容的足迹。`;
+  } else {
+    outcomeLine = `你从淬体修至${realmLabel}之境，于 ${run.age} 岁这一年合上了道途的书卷。半生问道，半生问心，来人间这一趟并不潦草。`;
+  }
+
+  const highlights: string[] = [];
+  if (run.flags.includes('top_school')) highlights.push('入道之前，你也曾凭一纸金榜让旧巷为你亮过灯');
+  if (run.flags.includes('married')) highlights.push('你也曾在红尘里与谁立过黄昏、暖过一盏灯');
+  if (run.flags.includes('cult_companion')) highlights.push('漫长的仙路上，曾有一人与你并肩看过雪');
+  if (run.flags.includes('cultivation_genius')) highlights.push('世人提起你的灵根，至今仍说是百年难遇的天资');
+
+  const fragmentGains = { boxFragment: power >= REALM_POWER.realm_foundation ? 1 : 0, oldCoin: 0, dreamEcho: 0 };
+  const clueLines: string[] = [];
+  for (const tag of run.anomalyTags) {
+    if (tag === 'box') {
+      fragmentGains.boxFragment += 1;
+      clueLines.push('你似乎见过盒子里的光。');
+    } else if (tag === 'coin') {
+      fragmentGains.oldCoin += 1;
+      clueLines.push('有一枚铜钱不属于这个时代。');
+    } else if (tag === 'dream') {
+      fragmentGains.dreamEcho += 1;
+      clueLines.push('那段旧梦在醒来后仍未散去。');
+    } else {
+      fragmentGains.dreamEcho += 1;
+      clueLines.push(tag === 'mirror' ? '镜子里的你曾慢过半秒。' : '你似乎望见过一扇不该存在的门。');
+    }
+  }
+
+  const lines = [startLine, outcomeLine];
+  if (highlights.length > 0) lines.push(highlights.slice(0, 2).join('；') + '。');
+  if (anomalyEnding) {
+    lines.push(anomalyDied ? '只是最后一刻，你听见虚空中传来一声轻笑：命途异常，因果未散。' : '那些无法解释的瞬间没有随你散去——命途异常，因果未散。');
+  }
+
+  const causalityGain = Math.max(18, Math.round(run.age * 0.25) + (power + 1) * 12 + (ascended ? 120 : 0));
+  const markGain = (ascended ? 3 : power >= REALM_POWER.realm_fusion ? 2 : 1) + (anomalyDied ? 1 : 0);
+  const score = Math.round(run.age * 0.8 + power * 35 + (ascended ? 300 : 0));
+  const keyEvents = pickDistinctKeyEvents(run.history);
+
+  return {
+    evaluation,
+    title,
+    epitaph: lines.join(''),
+    score,
+    causalityGain,
+    markGain,
+    fragmentGains,
+    keyEvents: keyEvents.length > 0 ? keyEvents : run.history.slice(-5),
+    anomalyEnding,
+    clues: clueLines,
+  };
+}
+
 export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   if (run.world === 'xiuxian') {
     return computeXiuxianVerdict(run);
+  }
+  if (run.flags.includes('entered_cultivation')) {
+    return computeMortalCultivationVerdict(run);
   }
 
   const a = run.attributes;
@@ -41,8 +177,16 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   const wealthScore = (fam * 8 + (run.flags.includes('wealthy') ? 35 : 0) + (run.flags.includes('tycoon') ? 60 : 0));
   const careerScore = (int * 4 + (run.flags.includes('top_school') ? 25 : 0) + (run.flags.includes('elite_career') ? 25 : 0));
   const socialScore = looks * 3 + (run.flags.includes('married') ? 12 : 0) + (run.flags.includes('children') ? 10 : 0);
+  // 凡尘入道者：按仙途境界折算人生评分加成
+  const cultivationRealmPower = run.flags.reduce(
+    (m, f) => (f.startsWith('realm_') ? Math.max(m, REALM_POWER[f] ?? 0) : m),
+    0,
+  );
+  const cultivationBoost = run.flags.includes('entered_cultivation')
+    ? 15 + Math.min(95, Math.round(cultivationRealmPower * 0.55))
+    : 0;
 
-  const score = Math.round(run.age * 1.1 + wealthScore * 0.45 + careerScore * 0.45 + socialScore * 0.3);
+  const score = Math.round(run.age * 1.1 + wealthScore * 0.45 + careerScore * 0.45 + socialScore * 0.3 + cultivationBoost);
 
   const diedEarly = run.age < 25;
   const diedInSuffering = run.deathType === 'illness' || run.deathType === 'accident';
@@ -67,6 +211,16 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   else if (evaluation === '坎坷') title = '逆旅短歌行';
   else if (run.flags.includes('recluse') || (run.flags.includes('unmarried') && run.age >= 70)) title = '空山独坐图';
 
+  // 凡尘入道者：按仙途境界重拟卷名
+  if (run.flags.includes('entered_cultivation')) {
+    if (run.flags.includes('ascended')) title = '白日飞仙传';
+    else if (cultivationRealmPower >= REALM_POWER.realm_nascent) title = '剑指苍穹录';
+    else if (cultivationRealmPower >= REALM_POWER.realm_core) title = '丹火照夜行';
+    else if (cultivationRealmPower >= REALM_POWER.realm_foundation) title = '道基初成录';
+    else if (cultivationRealmPower >= REALM_POWER.realm_qi) title = '引气登仙途';
+    else title = '淬体问仙记';
+  }
+
   const lines: string[] = [];
   if (run.age >= 85) {
     lines.push(`你在人间停留了 ${run.age} 个春秋，把皱纹走成了年轮，把故事讲给了晚风。`);
@@ -78,6 +232,21 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
     lines.push('你只来得及发出人间第一声啼哭，像一滴朝露还未来得及映见太阳，便消散在了清晨的风里。');
   } else {
     lines.push(`短短 ${run.age} 年的光阴，像一颗过早坠落的流星，照亮过某个人的眼眸便归于沉寂。`);
+  }
+
+  if (run.flags.includes('entered_cultivation')) {
+    const realmLabel = (() => {
+      let best = 'realm_mortal';
+      for (const f of run.flags) {
+        if (f.startsWith('realm_') && (REALM_POWER[f] ?? 0) > (REALM_POWER[best] ?? 0)) best = f;
+      }
+      return REALM_LABELS[best] ?? '凡人';
+    })();
+    lines.push(
+      run.flags.includes('ascended')
+        ? '这一世你自凡尘中踏上仙途，历经淬体、引气、破境，终以白日飞升，登名仙籍——人间少了一个普通人，天上多了一颗问道的星。'
+        : `这一世你于尘世中踏入仙门，自淬体而始，修至${realmLabel}之境：半生问道，半生问心，把凡人百年的恩怨，活成了仙路上的几度春秋。`,
+    );
   }
 
   const highlights: string[] = [];
@@ -147,10 +316,10 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
 
 function computeXiuxianVerdict(run: SimRunState): LifeVerdict {
   const age = run.age;
-  const realmFlag = [...run.flags].reverse().find((f) => f.startsWith('realm_')) ?? 'realm_mortal';
+  const realmFlag = getHighestRealmFlag(run.flags);
   const realmName = REALM_LABELS[realmFlag] ?? '凡人';
   const ascended = run.flags.includes('ascended');
-  const diedCalamity = run.deathType === 'anomaly' || run.flags.includes('died_tribulation');
+  const diedCalamity = run.deathType === 'anomaly' || run.deathType === 'tribulation' || run.flags.includes('died_tribulation');
 
   let evaluation = '散修庸碌';
   if (ascended) evaluation = '白日飞升';

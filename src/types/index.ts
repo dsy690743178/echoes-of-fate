@@ -10,6 +10,18 @@ export type Rarity = 'common' | 'rare' | 'epic' | 'legendary' | 'hidden';
 
 export type WorldId = 'mortal' | 'xiuxian' | 'yaoxiu' | 'cyber' | 'mystery' | 'dream';
 
+export type Gender = 'male' | 'female' | 'intersex';
+
+export const GENDER_META: Record<Gender, { label: string; short: string; seal: string }> = {
+  male: { label: '乾命 · 男', short: '男', seal: '乾' },
+  female: { label: '坤命 · 女', short: '女', seal: '坤' },
+  intersex: { label: '阴阳双身', short: '双性', seal: '双' },
+};
+
+export function getGenderMeta(gender?: Gender): { label: string; short: string; seal: string } {
+  return (gender && GENDER_META[gender]) || GENDER_META.male;
+}
+
 export type AnomalyTag = 'box' | 'coin' | 'dream' | 'mirror' | 'door';
 
 export type CrossWorldKey = 'deja_vu' | 'old_dream' | 'lost_memory' | 'relic_pick' | 'soul_echo';
@@ -54,6 +66,7 @@ export interface EventOutcomeBranch {
   flagsSet?: string[];
   flagsRemove?: string[];
   deathChance?: number;
+  deathType?: EventDef['deathType'];
   deathText?: string;
 }
 
@@ -66,6 +79,7 @@ export interface EventOption {
   talentTags?: string[]; // 持有带对应标签的天赋时出现隐藏选项
   outcomeText?: string;
   deathChance?: number;
+  deathType?: EventDef['deathType'];
   deathText?: string;
   outcomes?: EventOutcomeBranch[];
 }
@@ -128,8 +142,10 @@ export interface ActiveSimCard {
 export interface SimRunState {
   seed: string;
   world: WorldId;
+  gender: Gender;
   age: number;
   realmYears: number;
+  cultivationStartAge?: number;
   attributes: SimAttributes;
   talentIds: string[];
   flags: string[];

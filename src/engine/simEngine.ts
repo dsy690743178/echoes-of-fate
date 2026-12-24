@@ -1,6 +1,7 @@
 import type {
   ActiveSimCard,
   AttributeKey,
+  Gender,
   SimAttributes,
   EventDef,
   EventOption,
@@ -17,21 +18,36 @@ export const MAX_ANOMALIES_PER_LIFE = 3;
 export const ANOMALY_MIN_GAP_YEARS = 8;
 
 const pools: Partial<Record<WorldId, EventDef[]>> = {};
+const poolIndexById: Partial<Record<WorldId, Map<string, EventDef>>> = {};
 
 export function registerEventPool(world: WorldId, events: EventDef[]) {
   pools[world] = events;
+  poolIndexById[world] = new Map(events.map((ev) => [ev.id, ev]));
 }
 
 export function getEventPool(world: WorldId): EventDef[] {
   return pools[world] ?? [];
 }
 
+export function isCultivationRun(run: { world: WorldId; flags: string[] }): boolean {
+  return run.world === 'xiuxian' || run.flags.includes('entered_cultivation');
+}
+
+export function genderForSeed(seed: string): Gender {
+  const r = createRng(`${seed}:gender`)();
+  return r < 0.005 ? 'intersex' : r < 0.5025 ? 'male' : 'female';
+}
+
+const XIU_SOFT_KEYS = new Set(['spiritRoot', 'comprehension', 'daoHeart', 'serendipity']);
+
 export function getEventById(id: string, world?: WorldId, run?: SimRunState): EventDef | undefined {
-  const inTemp = run?.tempEvents.find((e) => e.id === id);
-  if (inTemp) return inTemp;
-  if (world && pools[world]) return pools[world]!.find((e) => e.id === id);
-  for (const list of Object.values(pools)) {
-    const found = list?.find((e) => e.id === id);
+  if (run && run.tempEvents.length > 0) {
+    const inTemp = run.tempEvents.find((e) => e.id === id);
+    if (inTemp) return inTemp;
+  }
+  if (world) return poolIndexById[world]?.get(id);
+  for (const list of Object.values(poolIndexById)) {
+    const found = list?.get(id);
     if (found) return found;
   }
   return undefined;
@@ -91,8 +107,19 @@ function matchConditionFlags(c: NonNullable<EventDef['conditions']>, run: SimRun
   return true;
 }
 
-export function isEventEligible(ev: EventDef, run: SimRunState, age: number): boolean {
-  if (ev.world !== run.world) return false;
+export function isEventEligible(ev: EventDef, run: SimRunState, age: number, ignoreCooldown = false): boolean {
+  const isTempEvent = run.tempEvents.length > 0 && run.tempEvents.some((t) => t.id === ev.id);
+  if (ev.world !== run.world && !isTempEvent) return false;
+  // 凡尘入道后切换为江湖仙途日常池：普通现代凡尘事件不再触发，异常伏笔事件不受影响
+  if (
+    run.world === 'mortal' &&
+    run.flags.includes('entered_cultivation') &&
+    !ev.anomalyTag &&
+    !ev.id.startsWith('mx_') &&
+    !isTempEvent
+  ) {
+    return false;
+  }
   if (age < ev.ageRange[0] || age > ev.ageRange[1]) return false;
   if (isOnceEvent(ev) && run.seenEventIds.includes(ev.id)) return false;
   if (ev.maxTimes !== undefined) {
@@ -100,7 +127,9 @@ export function isEventEligible(ev: EventDef, run: SimRunState, age: number): bo
     for (const id of run.seenEventIds) if (id === ev.id) cnt++;
     if (cnt >= ev.maxTimes) return false;
   }
-  if (!isOnceEvent(ev) && run.lastSeenAge[ev.id] !== undefined && age - run.lastSeenAge[ev.id] < 4) return false;
+  if (!ignoreCooldown && !isOnceEvent(ev) && run.lastSeenAge[ev.id] !== undefined && age - run.lastSeenAge[ev.id] < 4) {
+    return false;
+  }
   if (ev.flagsRequired && !ev.flagsRequired.every((f) => run.flags.includes(f))) return false;
   if (ev.flagsForbidden && ev.flagsForbidden.some((f) => run.flags.includes(f))) return false;
 
@@ -119,7 +148,14 @@ export function isEventEligible(ev: EventDef, run: SimRunState, age: number): bo
     if (c.talents && !c.talents.some((id) => run.talentIds.includes(id))) return false;
     if (!matchConditionFlags(c, run)) return false;
   }
-  if (ev.world === 'xiuxian' && (run.realmYears ?? 0) < minRealmYearsForEvent(ev)) return false;
+  if (run.world === 'xiuxian' && (run.realmYears ?? 0) < minRealmYearsForEvent(ev)) return false;
+  if (
+    run.world === 'mortal' &&
+    run.flags.includes('entered_cultivation') &&
+    (run.realmYears ?? 0) < minRealmYearsForMortalCultivator(ev)
+  ) {
+    return false;
+  }
   return true;
 }
 
@@ -132,6 +168,32 @@ const MIN_REALM_YEARS: Record<string, number> = {
   ready_void: 110,
   ready_mahayana: 150,
 };
+
+// 凡尘入道者（entered_cultivation）境界节奏门槛：realmYears 在入道与每次晋入新境界时清零
+// 先在本境修行满对应年数才会触发「圆满」事件（或引动仙劫），随后突破卡只会在持有圆满标记时进入候选
+const MORTAL_REALM_MIN_YEARS: Record<string, number> = {
+  mx_ready_qi: 6,
+  mx_ready_foundation: 14,
+  mx_ready_core: 28,
+  mx_ready_nascent: 45,
+  mx_ready_soul: 70,
+  mx_ready_fusion: 110,
+  mx_ready_void: 160,
+  mx_ready_mahayana: 220,
+  ready_ascension: 150,
+  ascended: 16,
+};
+
+function minRealmYearsForMortalCultivator(ev: EventDef): number {
+  let req = 0;
+  for (const [flag, yrs] of Object.entries(MORTAL_REALM_MIN_YEARS)) {
+    const produces =
+      ev.flagsSet?.includes(flag) ||
+      ev.options?.some((o) => o.flagsSet?.includes(flag) || o.outcomes?.some((b) => b.flagsSet?.includes(flag)));
+    if (produces) req = Math.max(req, yrs);
+  }
+  return req;
+}
 
 function minRealmYearsForEvent(ev: EventDef): number {
   if (ev.flagsRequired?.includes('ready_ascension')) return 12;
@@ -157,17 +219,18 @@ function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentD
   }
 
   const attrs = run.attributes;
-  const luck = attrs.luck ?? attrs.serendipity ?? 5;
+  const cult = isCultivationRun(run);
+  const luck = cult ? (attrs.serendipity ?? 5) : (attrs.luck ?? 5);
   const tags = ev.tags ?? [];
   if (tags.includes('fortune') || tags.includes('curiosity')) {
     w *= 1 + Math.max(0, luck) * 0.03;
   }
   if (tags.includes('study')) {
-    w *= 1 + (attrs.intelligence ?? attrs.comprehension ?? 5) * 0.015;
+    w *= 1 + (cult ? (attrs.comprehension ?? 5) : (attrs.intelligence ?? 5)) * 0.015;
   }
   if (tags.includes('inner_demon')) {
     const karma = attrs.karma ?? 0;
-    w *= 1 + Math.max(0, karma - 3) * 0.22;
+    w *= Math.min(4, 1 + Math.max(0, karma - 3) * 0.22);
   }
 
   for (const t of preTalents ?? talentsOf(run)) {
@@ -218,8 +281,8 @@ function applyAttributeDeltas(run: SimRunState, delta: Partial<Record<string, nu
       if (before >= 10) actual = 0;
       else if (before >= 8) actual = d >= 2 ? 1 : 0;
       if (before + actual > 10) actual = 10 - before;
-    } else if (run.world === 'xiuxian' && k !== 'karma' && d > 0) {
-      // 修仙五维温和递减：30 以上涨幅减半，50 软顶，避免数千年修炼后数值溢出
+    } else if (isCultivationRun(run) && XIU_SOFT_KEYS.has(k) && d > 0) {
+      // 修仙五维温和递减：30 以上涨幅减半，50 软顶，避免数千年修炼后数值溢出（业力另行在底部截断为非负）
       if (before >= 50) actual = 0;
       else if (before >= 30) actual = Math.max(1, Math.floor(d * 0.5));
       if (before + actual > 50) actual = 50 - before;
@@ -263,8 +326,9 @@ function computeEffectiveDeathChance(ctx: DeathContext, run: SimRunState): numbe
   if (ctx.baseChance <= 0) return 0;
   if (ctx.baseChance >= 0.999) return 1;
 
-  const con = run.world === 'xiuxian' ? (run.attributes.daoHeart ?? 5) : (run.attributes.constitution ?? 5);
-  const luck = run.attributes.luck ?? run.attributes.serendipity ?? 5;
+  const cult = isCultivationRun(run);
+  const con = cult ? (run.attributes.daoHeart ?? 5) : (run.attributes.constitution ?? 5);
+  const luck = cult ? (run.attributes.serendipity ?? 5) : (run.attributes.luck ?? 5);
 
   let p = ctx.baseChance;
   if (ctx.deathType === 'tribulation') {
@@ -350,6 +414,27 @@ function isKeyEvent(ev: EventDef, died: boolean, outcomeText: string): boolean {
   return outcomeText.length > 0 && (ev.tags ?? []).includes('key');
 }
 
+// 凡尘入道时先按凡尘禀赋映射出完整修仙五维，再叠加入门事件的属性增减，避免事件自带 spiritRoot 导致初始化被跳过
+function initCultivationBase(run: SimRunState, startAge: number): boolean {
+  const a = run.attributes;
+  const insight = a.insight ?? a.intelligence ?? 5;
+  const con = a.constitution ?? 5;
+  const luck = a.luck ?? 5;
+  const genius = nextRandom(run) < 0.06;
+  const darkSeed = run.flags.includes('dark_sect') || run.flags.includes('karma_seed_dark');
+  run.attributes = {
+    ...run.attributes,
+    spiritRoot: Math.max(2, Math.min(10, Math.round(2 + insight * 0.6 + con * 0.15) + (genius ? 2 : 0))),
+    comprehension: Math.max(2, Math.min(12, Math.round(2 + insight * 0.65))),
+    daoHeart: Math.max(2, Math.min(10, Math.round(3 + con * 0.4))),
+    serendipity: Math.max(2, Math.min(10, Math.round(2 + luck * 0.5))),
+    karma: darkSeed ? 6 : 2,
+  };
+  run.realmYears = 0;
+  run.cultivationStartAge = startAge;
+  return genius;
+}
+
 function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number): SimEventRecord {
   const ev = card.event;
   let outcomeText = ev.outcomeText ?? '';
@@ -357,6 +442,7 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   let flagsSet = ev.flagsSet ?? [];
   let flagsRemove = ev.flagsRemove ?? [];
   let baseDeathChance = ev.deathChance ?? 0;
+  let chosenDeathType = ev.deathType;
   let deathTextCustom = ev.deathText;
   let chosenOptionLabel: string | undefined;
 
@@ -368,8 +454,9 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
       flagsSet = [...flagsSet, ...(opt.flagsSet ?? [])];
       flagsRemove = [...flagsRemove, ...(opt.flagsRemove ?? [])];
       if (opt.deathText) deathTextCustom = opt.deathText;
+      if (opt.deathType) chosenDeathType = opt.deathType;
       if (opt.outcomes && opt.outcomes.length > 0) {
-        const luck = run.attributes.luck ?? run.attributes.serendipity ?? 5;
+        const luck = isCultivationRun(run) ? (run.attributes.serendipity ?? 5) : (run.attributes.luck ?? 5);
         const weighted = opt.outcomes.map((o) => {
           let w = o.weight;
           if (o.tone === 'good') w *= 1 + Math.min(0.4, Math.max(0, luck) * 0.03);
@@ -391,6 +478,7 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
         flagsSet = [...flagsSet, ...(branch.flagsSet ?? [])];
         flagsRemove = [...flagsRemove, ...(branch.flagsRemove ?? [])];
         baseDeathChance = branch.deathChance ?? opt.deathChance ?? ev.deathChance ?? 0;
+        if (branch.deathType) chosenDeathType = branch.deathType;
         if (branch.deathText) deathTextCustom = branch.deathText;
       } else {
         outcomeText = opt.outcomeText ?? '';
@@ -400,27 +488,25 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     }
   }
 
+  const enteringNow = flagsSet.includes('entered_cultivation') && !run.flags.includes('entered_cultivation');
+  const geniusOnEntry = enteringNow ? initCultivationBase(run, card.age) : false;
+
   const hadAscended = run.flags.includes('ascended');
   removeFlags(run, flagsRemove);
   const appliedEffects = applyAttributeDeltas(run, effects);
   const addedFlags = addFlags(run, flagsSet);
+  if (geniusOnEntry) addedFlags.push(...addFlags(run, ['cultivation_genius']));
   if (addedFlags.some((f) => f.startsWith('realm_') && f !== 'realm_mortal')) {
     run.realmYears = 0;
   }
+  const effectiveDeathType: NonNullable<EventDef['deathType']> = chosenDeathType ?? optDeathType(ev);
   const justAscended = !hadAscended && run.flags.includes('ascended');
   if (isOnceEvent(ev) || ev.maxTimes !== undefined) run.seenEventIds.push(ev.id);
   if (!isOnceEvent(ev)) run.lastSeenAge[ev.id] = card.age;
 
   const effectiveDeath = justAscended
     ? 0
-    : computeEffectiveDeathChance(
-        {
-          baseChance: baseDeathChance,
-          deathType: ev.deathType ?? (ev.type === '健康' ? 'illness' : ev.type === '意外' ? 'accident' : 'calamity'),
-          ev,
-        },
-        run,
-      );
+    : computeEffectiveDeathChance({ baseChance: baseDeathChance, deathType: effectiveDeathType, ev }, run);
 
   let died = false;
   let deathText: string | undefined;
@@ -432,10 +518,10 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
       waiverText = waiver;
     } else {
       died = true;
-      deathText = deathTextCustom ?? defaultDeathText(ev.deathType ?? 'accident', card.age);
+      deathText = deathTextCustom ?? defaultDeathText(effectiveDeathType, card.age);
       run.alive = false;
       run.deathText = deathText;
-      run.deathType = ev.anomalyTag ? 'anomaly' : (optDeathType(ev));
+      run.deathType = ev.anomalyTag ? 'anomaly' : effectiveDeathType;
       if (ev.anomalyTag) {
         addedFlags.push(...addFlags(run, ['fate_unmoored']));
       }
@@ -573,7 +659,7 @@ function xiuxianLifespanEvent(run: SimRunState, age: number): EventDef | null {
 
   return {
     id: `xiuxian_lifespan_end_${age}`,
-    world: 'xiuxian',
+    world: run.world,
     title: '寿元大限，天年将至',
     type: '修仙',
     rarity: 'legendary',
@@ -651,7 +737,9 @@ function infantMortalityCheck(run: SimRunState, age: number): EventDef | null {
 }
 
 function naturalDeathCheck(run: SimRunState, age: number): EventDef | null {
-  if (run.world === 'xiuxian') return xiuxianLifespanEvent(run, age);
+  if (isCultivationRun(run)) {
+    return xiuxianLifespanEvent(run, age);
+  }
   if (run.world !== 'mortal') return null;
   if (age < 68) {
     return age <= 5 ? infantMortalityCheck(run, age) : null;
@@ -704,15 +792,42 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
     count = 1;
   } else if (countRoll < 0.34) count = 2;
   else if (countRoll > 0.985) count = 3;
-  if (run.world === 'xiuxian') count = countRoll < 0.22 ? 2 : 1;
+  if (isCultivationRun(run)) count = countRoll < 0.22 ? 2 : 1;
 
-  // 人生必经里程碑保底注入（weight >= 90 且 once 的事件在首个符合条件年份必触发；飞升大劫必触发）
+  // 16 岁仙缘界限：宝盒「仙缘感应」加持者 16 岁必逢一次仙缘抉择（入不入道自定）；普通凡人按属性概率触发仙缘
+  if (run.world === 'mortal' && age === 16 && !run.flags.includes('entered_cultivation')) {
+    if (run.flags.includes('box_immortal_blessing')) {
+      const boxEv = getEventById('mx_entry_box_resonance', run.world, run);
+      if (boxEv && isEventEligible(boxEv, run, age)) {
+        queue.push(boxEv.id);
+        excludedThisYear.push(boxEv.id);
+      }
+    } else {
+      const a = run.attributes;
+      const p16 = Math.min(
+        0.1,
+        0.008 + Math.max(0, (a.insight ?? 5) - 4) * 0.006 + Math.max(0, (a.constitution ?? 5) - 4) * 0.003 + Math.max(0, (a.luck ?? 5) - 4) * 0.002,
+      );
+      if (nextRandom(run) < p16) {
+        const gatePool = pool.filter(
+          (ev) => ev.tags?.includes('cult_entry') && ev.id !== 'mx_entry_box_resonance' && isEventEligible(ev, run, age),
+        );
+        const pickedGate = pickWeighted(gatePool, run);
+        if (pickedGate) {
+          queue.push(pickedGate.id);
+          excludedThisYear.push(pickedGate.id);
+        }
+      }
+    }
+  }
+
+  // 人生必经里程碑保底注入（weight >= 90 且 once / 飞升大劫 / 凡尘突破契机 在首个符合条件年份必触发）
   const mandatory = pool
     .filter(
       (ev) =>
         !ev.anomalyTag &&
         (ev.weight ?? 0) >= 90 &&
-        (isOnceEvent(ev) || ev.flagsRequired?.includes('ready_ascension')) &&
+        (isOnceEvent(ev) || ev.flagsRequired?.includes('ready_ascension') || ev.tags?.includes('cult_breakthrough')) &&
         isEventEligible(ev, run, age),
     )
     .sort((a, b) => b.weight - a.weight);
@@ -732,17 +847,9 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
       (ev) => !ev.anomalyTag && isEventEligible(ev, run, age) && !excludedThisYear.includes(ev.id),
     );
     if (candidates.length === 0) {
-      // 极端情况下放宽“非一次性”事件的已见限制，保证每年都有事发生
+      // 极端情况下仅放宽非一次性事件的 4 年冷却，仍严格保留 maxTimes、条件、境界年数与世界池限制
       candidates = pool.filter(
-        (ev) =>
-          !ev.anomalyTag &&
-          ev.ageRange[0] <= age &&
-          ev.ageRange[1] >= age &&
-          ev.world === run.world &&
-          !isOnceEvent(ev) &&
-          !excludedThisYear.includes(ev.id) &&
-          !(ev.flagsRequired && !ev.flagsRequired.every((f) => run.flags.includes(f))) &&
-          !(ev.flagsForbidden && ev.flagsForbidden.some((f) => run.flags.includes(f))),
+        (ev) => !ev.anomalyTag && !isOnceEvent(ev) && isEventEligible(ev, run, age, true) && !excludedThisYear.includes(ev.id),
       );
     }
     const picked = pickWeighted(candidates, run);
@@ -781,9 +888,11 @@ export interface CreateSimConfig {
 
 export function createSimRun(config: CreateSimConfig): SimRunState {
   const startAge = config.startAge ?? 0;
+  const gender = genderForSeed(config.seed);
   const run: SimRunState = {
     seed: config.seed,
     world: config.world,
+    gender,
     age: startAge,
     realmYears: 0,
     attributes: { ...config.startAttributes },
@@ -808,6 +917,10 @@ export function createSimRun(config: CreateSimConfig): SimRunState {
     achievements: [],
     rngStep: 0,
   };
+
+  if (run.world === 'mortal' && run.flags.includes('entered_cultivation')) {
+    initCultivationBase(run, startAge);
+  }
 
   run.yearQueue = buildYearQueue(run, run.age);
   while (run.yearQueue.length > 0 && !run.activeCard) {
@@ -877,7 +990,7 @@ export function continueSim(runIn: SimRunState): SimRunState {
 
   run.age += 1;
   run.realmYears = (run.realmYears ?? 0) + 1;
-  if (run.world === 'mortal') {
+  if (run.world === 'mortal' && !run.flags.includes('entered_cultivation')) {
     if (run.age === 55 && !run.flags.includes('married')) addFlags(run, ['unmarried']);
     // 自然衰老：48/58 岁颜值回落，60 岁后体质随年岁渐衰（不老泉心减半）
     if (run.age === 48 || run.age === 58) applyAttributeDeltas(run, { looks: -1 });
@@ -909,7 +1022,9 @@ function autoPickOption(run: SimRunState, ev: EventDef): number {
     let s = 0;
     for (const [k, v] of Object.entries(eff ?? {})) {
       if (typeof v !== 'number') continue;
-      s += v;
+      // 凡尘入道者业力越高心魔与雷劫越重，消除业力是正收益（纯修仙旧线公式保持不变）
+      if (k === 'karma' && run.world === 'mortal') s -= v;
+      else s += v;
       if (k === 'constitution' && (run.attributes.constitution ?? 5) <= 3) s += v * 1.5;
     }
     return s;
@@ -917,20 +1032,29 @@ function autoPickOption(run: SimRunState, ev: EventDef): number {
 
   let bestIdx = 0;
   let bestScore = -Infinity;
+  const isMxBreak = ev.tags?.includes('cult_breakthrough') === true;
   visible.forEach((opt, idx) => {
     let score = 0;
+    const hasMxAscend = isMxBreak && Boolean(opt.outcomes?.some((b) => b.flagsSet?.includes('ascended')));
+    if (hasMxAscend) score += 14;
     if (opt.outcomes && opt.outcomes.length > 0) {
       const totalW = opt.outcomes.reduce((s, b) => s + b.weight, 0) || 1;
       for (const br of opt.outcomes) {
         const p = br.weight / totalW;
         score += p * (scoreEff(br.effects) + scoreEff(opt.effects) + (br.flagsSet?.includes('wealthy') ? 4 : 0));
+        if (br.flagsSet?.includes('entered_cultivation')) score += p * 7;
         if (br.flagsSet?.some((f) => f.startsWith('realm_') || f === 'ascended')) score += p * 6;
-        if (br.deathChance) score -= br.deathChance * p * 20;
+        if (br.deathChance) score -= br.deathChance * p * (hasMxAscend ? 8 : 20);
       }
     } else {
       score = scoreEff(opt.effects) + scoreEff(opt.outcomes as undefined);
     }
     if (opt.flagsSet?.includes('in_relationship')) score += 1.5;
+    if (opt.outcomes?.some((b) => b.flagsSet?.includes('elixir_guard'))) score += 4;
+    if (opt.outcomes?.some((b) => b.flagsSet?.includes('thunder_charm'))) score += 6;
+    if (opt.flagsSet?.includes('entered_cultivation')) score += 7;
+    if (opt.flagsSet?.some((f) => f.startsWith('realm_'))) score += 6;
+    if (opt.flagsSet?.includes('ascended')) score += 20;
     if (opt.deathChance) score -= opt.deathChance * 18;
     // 拖延选项（只重复加已有 flag 且数值极少）降权，避免自动推演无限苟命
     if (opt.label.includes('再缓') || opt.label.includes('暂缓') || opt.label.includes('不急')) score -= 2.5;
@@ -960,6 +1084,12 @@ export function retreatSim(runIn: SimRunState, maxYears: number): { run: SimRunS
   for (let i = 0; i < stepsCap; i++) {
     if (!cur.alive) {
       return { run: cur, yearsPassed: cur.age - startAge, stopReason: cur.flags.includes('ascended') ? 'ascended' : 'died' };
+    }
+    if (hasPendingChoice(cur)) {
+      return { run: cur, yearsPassed: cur.age - startAge, stopReason: 'key_choice' };
+    }
+    if (cur.activeCard && !cur.activeCard.record && cur.activeCard.event.anomalyTag) {
+      return { run: cur, yearsPassed: cur.age - startAge, stopReason: 'anomaly' };
     }
     if (cur.age - startAge >= maxYears) break;
     cur = autoStep(cur);

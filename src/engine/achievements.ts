@@ -3,7 +3,7 @@ import { TALENT_MAP } from '../data/talents';
 import { REALM_POWER } from './verdict';
 
 export function isXiuxianPeakReached(run: SimRunState): boolean {
-  if (run.world !== 'xiuxian') return false;
+  if (run.world !== 'xiuxian' && !run.flags.includes('entered_cultivation')) return false;
   const highestRealm = run.flags.reduce((max, f) => {
     if (!f.startsWith('realm_')) return max;
     return Math.max(max, REALM_POWER[f] ?? 0);
@@ -18,7 +18,7 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState): stri
     if (cond && !owned.has(id) && !unlocked.includes(id)) unlocked.push(id);
   };
 
-  const isMortal = run.world === 'mortal';
+  const isMortal = run.world === 'mortal' && !run.flags.includes('entered_cultivation');
   const isXiuxian = run.world === 'xiuxian';
   const movedCount = run.flags.filter((f) => f.startsWith('moved_')).length;
   const hasCrossTalent = run.talentIds.some((id) => Boolean(TALENT_MAP[id]?.crossWorldKey));
@@ -38,7 +38,7 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState): stri
   );
 
   check('a_xiuxian_peak', isXiuxianPeakReached(run));
-  check('a_fly_up', isXiuxian && run.flags.includes('ascended'));
+  check('a_fly_up', (isXiuxian || run.flags.includes('entered_cultivation')) && run.flags.includes('ascended'));
 
   check('a_secret_box', run.anomalyTags.includes('box') || meta.fragments.boxFragment > 0);
   check('a_secret_coin', run.anomalyTags.includes('coin') || meta.fragments.oldCoin > 0);

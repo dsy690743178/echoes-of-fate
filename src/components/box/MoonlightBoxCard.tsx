@@ -8,7 +8,6 @@ export const BOX_REQUIRED_MARKS = XIUXIAN_BOX_MARKS;
 export default function MoonlightBoxCard() {
   const meta = useGameStore((s) => s.meta);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
-  const startSimulation = useGameStore((s) => s.startSimulation);
   const causality = meta.causality;
   const marks = meta.reincarnationMarks;
   const unlocked = meta.unlockedWorlds.includes('xiuxian');
@@ -70,17 +69,17 @@ export default function MoonlightBoxCard() {
       </div>
 
       {unlocked ? (
-        <div className="relative mt-3 flex items-center justify-between">
-          <span className="text-[11px] text-spirit">残卷已为你敞开，可入长生路</span>
+        <div className="relative mt-3 flex items-center justify-between gap-2">
+          <span className="text-[11px] text-spirit">仙缘感应已融入凡尘入道</span>
           <button
             type="button"
             onClick={(e) => {
               e.stopPropagation();
-              startSimulation('xiuxian');
+              setActiveModal('box');
             }}
-            className="rounded-lg bg-gradient-to-r from-spirit to-emerald-300 px-3 py-1.5 text-xs font-bold text-slate-950 shadow transition hover:brightness-110"
+            className="shrink-0 rounded-lg border border-spirit/40 bg-spirit/15 px-2.5 py-1.5 text-xs font-semibold text-spirit transition hover:bg-spirit/25"
           >
-            踏入仙途
+            查看仙缘
           </button>
         </div>
       ) : (

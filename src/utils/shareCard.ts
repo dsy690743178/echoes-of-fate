@@ -1,9 +1,9 @@
 import type { LifeVerdict } from '../engine/verdict';
-import type { SimRunState } from '../types';
+import { getGenderMeta, type SimRunState } from '../types';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
 import { RARITY_META, TALENT_MAP } from '../data/talents';
 import { computeDaoName } from './daoNameHelper';
-import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
+import { getCultivationRealmLabel } from '../engine/verdict';
 
 const XIU_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
 const XIU_LABELS: Record<string, string> = {
@@ -17,12 +17,13 @@ const XIU_LABELS: Record<string, string> = {
 function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
   const lines: string[] = [];
   let line = '';
-  for (const ch of text) {
-    const test = line + ch;
-    const isNoStartPunct = /[，。、；：？！）】》』」]/.test(ch);
+  const tokens = text.match(/[A-Za-z0-9]+|[\s\S]/g) ?? [];
+  for (const tok of tokens) {
+    const test = line + tok;
+    const isNoStartPunct = tok.length === 1 && /[，。、；：？！）】》』」]/.test(tok);
     if (ctx.measureText(test).width > maxWidth && line && !isNoStartPunct) {
       lines.push(line);
-      line = ch;
+      line = tok;
     } else {
       line = test;
     }
@@ -138,7 +139,13 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
   ctx.fillText(`命签 #${sim.seed}`, W - 74, 118);
   ctx.fillStyle = '#94a3b8';
   ctx.font = `14px ${sansFont}`;
-  ctx.fillText(sim.world === 'xiuxian' ? '世界线 · 修仙残卷' : '世界线 · 凡尘人间', W - 74, 145);
+  const isXiuxian = sim.world === 'xiuxian' || sim.flags.includes('entered_cultivation');
+  const genderMeta = getGenderMeta(sim.gender);
+  ctx.fillText(
+    sim.world === 'xiuxian' ? '世界线 · 修仙残卷' : isXiuxian ? '世界线 · 凡尘入道' : '世界线 · 凡尘人间',
+    W - 74,
+    145,
+  );
   ctx.textAlign = 'left';
 
   // 评价与书名
@@ -154,18 +161,12 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
   ctx.font = `30px ${serifFont}`;
   ctx.fillText(`《${verdict.title}》`, 76, 356);
 
-  const isXiuxian = sim.world === 'xiuxian';
-  const bestRealm = sim.flags.reduce(
-    (b, f) => (f.startsWith('realm_') && (REALM_POWER[f] ?? 0) > (REALM_POWER[b] ?? 0) ? f : b),
-    'realm_mortal',
-  );
-  ctx.fillStyle = '#a5b4fc';
   ctx.font = `21px ${sansFont}`;
   ctx.fillStyle = '#cbd5e1';
   ctx.fillText(
     isXiuxian
-      ? `道号 ${computeDaoName(sim.seed)}  ·  终境 ${REALM_LABELS[bestRealm]}  ·  仙寿 ${sim.age} 载`
-      : `享年 ${sim.age} 岁  ·  人生评分 ${verdict.score}  ·  历经 ${sim.history.length} 段际遇`,
+      ? `${genderMeta.short} · 道号 ${computeDaoName(sim.seed)}  ·  终境 ${getCultivationRealmLabel(sim)}  ·  ${sim.age} 载`
+      : `${genderMeta.label}  ·  享年 ${sim.age} 岁  ·  历经 ${sim.totalEvents ?? sim.history.length} 段际遇`,
     76,
     404,
   );
@@ -302,19 +303,28 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
 
   ctx.fillStyle = '#f1f5f9';
   ctx.font = `24px ${serifFont}`;
-  const epiLines = wrapText(ctx, verdict.epitaph, W - 156).slice(0, 4);
+  const rawEpiLines = wrapText(ctx, verdict.epitaph, W - 156);
+  const epiLines = rawEpiLines.slice(0, 4);
+  if (rawEpiLines.length > 4 && epiLines.length > 0) {
+    const last = epiLines[epiLines.length - 1];
+    const cut = Math.max(last.lastIndexOf('。'), last.lastIndexOf('；'), last.lastIndexOf('，'));
+    epiLines[epiLines.length - 1] =
+      (cut >= Math.floor(last.length * 0.4) ? last.slice(0, cut) : last.slice(0, Math.max(0, last.length - 2))) + '…';
+  }
   epiLines.forEach((line, i) => ctx.fillText(line, 76, 944 + i * 38));
 
-  // 关键事件 2 条
+  // 关键事件：按底部横线（H-118）以上的剩余空间动态截断，避免长判词压线重叠
   let keyY = 944 + epiLines.length * 38 + 24;
   ctx.fillStyle = '#f3d98b';
   ctx.font = `bold 18px ${sansFont}`;
   ctx.fillText('命 途 高 光', 76, keyY);
   keyY += 34;
+  const maxKeyRows = Math.max(1, Math.floor((H - 128 - keyY) / 32) + 1);
   ctx.font = `19px ${sansFont}`;
   ctx.fillStyle = '#cbd5e1';
-  verdict.keyEvents.slice(0, 3).forEach((ev) => {
-    ctx.fillText(`· ${ev.age} 岁  ${ev.title}${ev.chosenOption ? `（${ev.chosenOption.slice(0, 10)}）` : ''}`, 82, keyY);
+  verdict.keyEvents.slice(0, Math.min(3, maxKeyRows)).forEach((ev) => {
+    const optShort = ev.chosenOption ? (ev.chosenOption.length > 10 ? `${ev.chosenOption.slice(0, 10)}…` : ev.chosenOption) : '';
+    ctx.fillText(`· ${ev.age} 岁  ${ev.title}${optShort ? `（${optShort}）` : ''}`, 82, keyY);
     keyY += 32;
   });
 

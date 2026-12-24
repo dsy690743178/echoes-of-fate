@@ -1,0 +1,3294 @@
+[
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "rare",
+    "once": true,
+    "id": "mx_entry_elder_gaze",
+    "title": "云游道人的一眼",
+    "ageRange": [
+      6,
+      15
+    ],
+    "weight": 0.27,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry",
+      "fortune"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "insight": 5
+      }
+    },
+    "text": "集市口支着个算命摊子，一位背着松纹剑的云游道人从你身边走过，忽然停下脚步，回身盯着你看了好一会儿：「小娃娃，你眼里的神，不该糟蹋在这条街上。」",
+    "options": [
+      {
+        "label": "跪下磕头，求他收你为徒",
+        "outcomes": [
+          {
+            "weight": 72,
+            "text": "道人抚须大笑，探手一拂，你只觉眉心一凉，天地间竟多了无数细若游丝的光。他带你离乡而去，自此随他云游四方，从打熬筋骨开始修那山野间的无名吐纳法。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 1,
+              "serendipity": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "loose_cultivator",
+              "cult_origin_elder"
+            ]
+          },
+          {
+            "weight": 28,
+            "text": "道人掐指一算，叹了口气：「根骨可造，却有一劫未消。现在收你，是害你。」他留下一页《清心诀》残句飘然而去，那几行字你记了很多年。",
+            "effects": {
+              "insight": 2
+            },
+            "flagsSet": [
+              "tome_page_hint"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "只当是江湖骗术，扭头回家",
+        "outcomeText": "你回家把这事当笑话讲给爹娘听。许多年后你才咂摸过来，那天道人袖中剑柄上的松纹，和寻常铁匠铺里的剑不大一样。",
+        "effects": {
+          "luck": 1
+        }
+      },
+      {
+        "label": "追上去问，什么叫「眼里的神」",
+        "outcomes": [
+          {
+            "weight": 42,
+            "text": "道人放慢脚步等你，一路走一路讲。讲到日头西斜，他从怀里摸出一枚温热的玉简按进你手心：「既肯问，便是有缘。」当夜你随他住进山脚破观，次日天未亮，他让你先挑满两缸水。",
+            "tone": "good",
+            "effects": {
+              "insight": 2,
+              "constitution": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "dream_taught",
+              "loose_cultivator",
+              "cult_origin_elder"
+            ]
+          },
+          {
+            "weight": 58,
+            "text": "道人只是笑，说天机不可轻泄。你追出城门口，他的背影却已在十丈之外，再一眨眼，人就不见了。",
+            "effects": {
+              "insight": 1,
+              "luck": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "id": "mx_entry_kidnap",
+    "title": "山道上掳人的黑影",
+    "ageRange": [
+      6,
+      15
+    ],
+    "weight": 0.19,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "text": "那日你独自去邻村送东西，山道上突地刮起一阵腥风，一个黑袍人自树影里窜出，一指点中你后颈。等你转醒，已身处一处阴冷石洞，洞壁上刻满看不懂的符文。",
+    "options": [
+      {
+        "label": "咬牙顺从，拜他为师学那门阴冷功夫",
+        "outcomeText": "黑袍人冷笑一声收了你做记名弟子，第一件事便是让你在山洞口站满七日桩功。那功夫阴损霸道，越练越冷，偶尔照见溪水里的自己，眼神陌生得厉害。",
+        "effects": {
+          "constitution": 1,
+          "spiritRoot": 1,
+          "karma": 2,
+          "daoHeart": -1
+        },
+        "flagsSet": [
+          "entered_cultivation",
+          "dark_sect",
+          "cult_origin_kidnap"
+        ]
+      },
+      {
+        "label": "拼死反抗，找机会逃出山洞",
+        "outcomes": [
+          {
+            "weight": 62,
+            "text": "你趁他外出寻食，用石片磨断了绳子，连滚带爬逃出山去。那之后你大病一场，却也比寻常孩子更能扛事了，只是每逢阴雨，后颈仍会隐隐发凉。",
+            "tone": "good",
+            "effects": {
+              "constitution": -1,
+              "luck": 1,
+              "insight": 1
+            }
+          },
+          {
+            "weight": 38,
+            "text": "没跑出二里地，黑袍人便如鬼魅般拦在你面前，一掌将你打回冰冷的泥水里。这一掌几乎震碎你的心脉，黑暗迅速漫了上来。",
+            "deathChance": 0.85,
+            "deathType": "calamity",
+            "deathText": "荒山野岭，你的呼救声渐渐被风吹散。后来村里的老人说，那山道夜里常能听见极轻的脚步声，像在找回家的路。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "rare",
+    "once": true,
+    "id": "mx_entry_scroll_stall",
+    "title": "旧书摊上的残页",
+    "ageRange": [
+      8,
+      15
+    ],
+    "weight": 0.31,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry",
+      "curiosity"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "text": "放学路上，旧书摊最底下压着一卷泛黄的册子，封面无字。摊主说收来的时候就这样，三文钱。你翻开一看，里面画的竟是小人盘坐吐纳的图谱，旁边蝇头小楷写着「引气」二字。",
+    "options": [
+      {
+        "label": "买下它，照着图偷偷练",
+        "outcomes": [
+          {
+            "weight": 75,
+            "text": "你按图索骥练了半年，某夜忽觉小腹微热，一缕气顺着脊背游走。自那以后，你爬树不喘了，耳朵也比从前灵光——虽无名师，门却已推开一线。",
+            "tone": "good",
+            "effects": {
+              "constitution": 1,
+              "spiritRoot": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "loose_cultivator",
+              "cult_origin_scroll"
+            ]
+          },
+          {
+            "weight": 25,
+            "text": "无人指点，那吐纳法门练得岔了半分气，胸口闷了半个月。可图谱上的小人你已刻进心里，索性咬牙从头把姿势一处处校正过来，竟也慢慢入了门。",
+            "effects": {
+              "constitution": -1,
+              "daoHeart": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "loose_cultivator",
+              "qi_deviation_early",
+              "cult_origin_scroll"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "只当是废纸，丢下走开",
+        "outcomeText": "多年后你在一本杂书里瞧见相似的图谱，才知道当年错过的可能是一场泼天机缘。",
+        "effects": {
+          "insight": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "common",
+    "once": true,
+    "id": "mx_entry_martial_school",
+    "title": "武馆里打杂的老头",
+    "ageRange": [
+      16,
+      25
+    ],
+    "weight": 0.55,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "constitution": 3
+      }
+    },
+    "text": "十六岁这一年，你到镇上武馆谋了份扫地打杂的差事。馆里人人都说后巷住着个疯老头，整天对着一口破缸发呆。只有你每天给他送饭，听他絮絮叨叨讲些「气行百脉」「以意驭力」的怪话。",
+    "options": [
+      {
+        "label": "认认真真听，天天跟着比划",
+        "outcomes": [
+          {
+            "weight": 68,
+            "text": "老头见你心诚，一日忽然教你一套吐纳桩功。你练了月余，夜里竟能「看见」自己经脉里流动的微光。老头拍着你的肩：「我这一脉，总算没断。先把这身筋骨打熬出来。」",
+            "tone": "good",
+            "effects": {
+              "constitution": 2,
+              "spiritRoot": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "loose_cultivator",
+              "old_man_lineage",
+              "cult_origin_martial"
+            ]
+          },
+          {
+            "weight": 32,
+            "text": "老头嫌你下手太重，只肯先传你半套打磨筋骨的笨桩。你老老实实站了半年，某日推磨时，周身气血忽然自己往丹田里一沉——门，算是敲开了。",
+            "effects": {
+              "constitution": 2,
+              "daoHeart": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "old_man_lineage",
+              "cult_origin_martial"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "觉得他是疯子，敷衍了事",
+        "outcomeText": "半年后老头不知所踪，只留下那口破缸。有夜你路过，见缸底竟印着个焦黑的手印，五指向下，像从缸底拍出去的。",
+        "effects": {
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "common",
+    "once": true,
+    "id": "mx_entry_buy_manual",
+    "title": "花大价钱买下的秘籍",
+    "ageRange": [
+      16,
+      30
+    ],
+    "weight": 0.51,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 4
+      }
+    },
+    "text": "一位家道中落的书生在茶馆门口摆摊，摊上放着一册祖传的《青牛养气集》，标价够寻常人家吃用一年。书生红着眼说，若不是老母病重，打死也不卖。",
+    "options": [
+      {
+        "label": "重金买下，按书中法门修炼",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "这《青牛养气集》竟是一部难得的养气正宗。你花了数月把第一卷字句嚼碎，又照着附录的导引术日日操练，终于摸到了气息归元的门径。只是买书的钱花出去，家里的日子紧了好一阵。",
+            "tone": "good",
+            "effects": {
+              "family": -3,
+              "constitution": 1,
+              "spiritRoot": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "bought_manual",
+              "loose_cultivator",
+              "cult_origin_buy"
+            ]
+          },
+          {
+            "weight": 35,
+            "text": "书是好书，无人护持练起来事倍功半。你前头练岔了几次，索性把晦涩处抄下来贴满整面墙，日日对照琢磨，硬是靠笨功夫把门径磨通了。",
+            "effects": {
+              "family": -3,
+              "daoHeart": 1,
+              "comprehension": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "bought_manual",
+              "loose_cultivator",
+              "cult_origin_buy"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "书太贵，还要留钱养家，算了",
+        "outcomeText": "三日后再去，书生早已离开。听人说那册书后来被个行脚商人买走，转手卖了高价。你摸了摸空空的袖口，继续过自己的日子。",
+        "effects": {
+          "luck": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "rare",
+    "once": true,
+    "id": "mx_entry_market_sutra",
+    "title": "故纸堆里的无名经卷",
+    "ageRange": [
+      16,
+      35
+    ],
+    "weight": 0.34,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry",
+      "curiosity"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "text": "你在旧货市场的故纸堆里翻出一卷无名经卷，纸页薄如蝉翼，像浸过水一般。夜里无眠，你点灯细读，那些字句竟在纸面上微微浮动，像活了过来。",
+    "options": [
+      {
+        "label": "如饥似渴通读，记诵于心",
+        "outcomes": [
+          {
+            "weight": 66,
+            "text": "读罢最后一页，经卷无火自燃，化作一地飞灰。而每一句都刻进了你脑子里——你照着第一句缓缓呼吸，胸口那点浊气竟渐渐散了。",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "loose_cultivator",
+              "tome_page_hint",
+              "cult_origin_sutra"
+            ]
+          },
+          {
+            "weight": 34,
+            "text": "字句认得，凑在一处却如天书。你枯坐到天明，只隐约悟出一段调息的法子。虽谈不上登堂入室，身体的底子却在不知不觉中换了模样。",
+            "effects": {
+              "comprehension": 1,
+              "constitution": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "loose_cultivator",
+              "cult_origin_sutra"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "心头发毛，把经卷丢出窗外",
+        "outcomeText": "次日清晨你去窗外看，地上只有一摊纸灰，中间端端正正摆着三枚旧铜钱，擦得锃亮。你没敢捡。",
+        "effects": {
+          "luck": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "epic",
+    "once": true,
+    "id": "mx_entry_dream_taught",
+    "title": "梦中仙人传法",
+    "ageRange": [
+      10,
+      18
+    ],
+    "weight": 0.19,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "insight": 6
+      }
+    },
+    "text": "你接连七夜做同一个梦：一位看不清面目的仙人立在云海之上，袖袍一挥，万千星斗如雨落下，尽数没入你的眉心。第八夜，仙人开口，声音像从九天之外传来：「醒来，试试。」",
+    "options": [
+      {
+        "label": "醒来立刻盘坐，照梦中的法门吐纳",
+        "outcomes": [
+          {
+            "weight": 76,
+            "text": "一丝凉气自百会穴灌入，转瞬走遍四肢百骸。你缓缓睁眼，窗外的麻雀、墙角的虫鸣，全都清晰了数倍。窗外月色正好，你第一次觉得天地离你这般近。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 1,
+              "comprehension": 2,
+              "serendipity": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "dream_taught",
+              "cult_origin_dream"
+            ]
+          },
+          {
+            "weight": 24,
+            "text": "那一夜你周身骨骼噼啪轻响，梦里仙人似是回头看了你一眼。次日清晨，你掌心凝出一小团怎么也散不去的温热气团——旁人苦求十年的灵觉，你一夜之间开了。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 3,
+              "comprehension": 2,
+              "serendipity": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "dream_taught",
+              "cultivation_genius",
+              "cult_origin_dream"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "只当是连日劳累的幻觉",
+        "outcomeText": "此后你再没做过那个梦。只是每逢月圆，你的眉心会隐隐发烫，像有什么在轻轻敲门。",
+        "effects": {
+          "insight": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "rare",
+    "once": true,
+    "id": "mx_entry_sword_inheritance",
+    "title": "山雨夜里的托剑人",
+    "ageRange": [
+      14,
+      26
+    ],
+    "weight": 0.36,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "text": "一场暴雨困住了进山的脚程。你在破山神庙的廊下撞见一个重伤的蓑衣客，怀里死死抱着一柄连鞘旧剑。他抬眼看你，声音低哑：「小友，火折子……借个暖。」庙外雨幕里，隐约有马蹄声在逼近。",
+    "options": [
+      {
+        "label": "生起火堆，替他守住庙门这一夜",
+        "outcomes": [
+          {
+            "weight": 72,
+            "text": "后半夜追兵在雨里兜了两圈没敢进庙，天亮便散了。蓑衣客把旧剑推到你面前，自嘲一笑：「剑认主，也认人心。我这一身剑诀不该跟我进棺材——你若肯吃苦，跟我学。」",
+            "tone": "good",
+            "effects": {
+              "daoHeart": 1,
+              "comprehension": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "sword_lineage",
+              "cult_origin_sword"
+            ]
+          },
+          {
+            "weight": 28,
+            "text": "他伤势太重，五更天时还是咽了气。剑鞘里掉出一册薄薄的手书与一封托你送往听雪阁的信。你依言把信送到，阁中一位老执事翻了翻手书，叹道：「既是他的眼光，你便留下来从基础剑桩学起吧。」",
+            "effects": {
+              "comprehension": 2
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "sword_lineage",
+              "cult_origin_sword"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "冒雨下山请大夫，不碰他的剑",
+        "outcomeText": "你冒雨跑了十里路请来郎中，又替他垫了药钱。半个月后他痊愈离开，托人给你送来一柄精铁短剑和一句话：「江湖险恶，良善最难得。」",
+        "effects": {
+          "luck": 2,
+          "intelligence": 1
+        }
+      },
+      {
+        "label": "趁他昏沉，拿走剑谱悄悄溜走",
+        "outcomeText": "你抽出他怀里的薄册子逃进雨幕。册子最后几页写的是一种急功近利的吐纳法，你照着练了三月，力气暴涨，眼底却也多了一丝挥不去的阴翳。远处传来一声极轻的叹息，像有人在找你。",
+        "effects": {
+          "spiritRoot": 1,
+          "daoHeart": -1
+        },
+        "flagsSet": [
+          "entered_cultivation",
+          "karma_seed_dark",
+          "sword_lineage",
+          "cult_origin_sword"
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "common",
+    "once": true,
+    "id": "mx_entry_sect_selection",
+    "title": "仙门三年一次的开山日",
+    "ageRange": [
+      15,
+      17
+    ],
+    "weight": 0.47,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "text": "苍梧宗开山收徒的告示贴到了县城：年十五至十七者皆可上山测灵骨，过了山门试便录为外门弟子。十六岁上下的少年人把山脚下的小镇挤得水泄不通，有人欢喜，有人攥紧了家人的手。",
+    "options": [
+      {
+        "label": "排队登山，上台测一测灵骨",
+        "outcomes": [
+          {
+            "weight": 55,
+            "text": "测灵石在你掌心亮起一层清润的青辉。负责登记的执事提笔写下你的名字：「外门，跟队上山。先去杂役峰领三个月的体功课，别想着一步登天。」山风浩荡，你回头望了一眼故乡的方向。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 1,
+              "comprehension": 1
+            },
+            "flagsSet": [
+              "entered_cultivation",
+              "cangwu_outer",
+              "cult_origin_sect"
+            ]
+          },
+          {
+            "weight": 45,
+            "text": "测灵石只亮了微弱的一瞬便暗下去。执事摇了摇头，递给你一小袋路费：「仙缘讲究个缘字，下山去吧，人间自有你的前程。」下山时夕阳很好，你捏着那袋铜钱站了很久。",
+            "effects": {
+              "insight": 1,
+              "constitution": 1,
+              "luck": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "不凑这个热闹，回家把自家的日子过好",
+        "outcomeText": "你在人群外站了一会儿，看着山顶的云被钟声撞开。转身回家的路上买了包热腾腾的糖炒栗子，心里忽然很踏实。",
+        "effects": {
+          "family": 1,
+          "luck": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "epic",
+    "once": true,
+    "id": "mx_entry_box_resonance",
+    "title": "月光宝盒 · 匣中仙缘",
+    "ageRange": [
+      16,
+      16
+    ],
+    "weight": 0,
+    "keyEvent": true,
+    "tags": [
+      "cult_entry"
+    ],
+    "flagsRequired": [
+      "box_immortal_blessing"
+    ],
+    "flagsForbidden": [
+      "entered_cultivation"
+    ],
+    "text": "十六岁生辰这夜，你无意间开启的月光宝盒深处泛起一层薄薄的银辉。第一卷「修仙残卷」的纹路缓缓亮起，一页薄如蝉翼的古卷自光里浮出，上面只有寥寥数行引气口诀。盒外人间虫鸣如常，盒内似有千山月色在等你一句话。",
+    "options": [
+      {
+        "label": "依古卷盘坐引气，把这份仙缘握在手里",
+        "outcomeText": "你合上宝盒又缓缓打开，照着那页古卷调匀呼吸。月光像水一样漫过窗台，顺着你的眉心一点点沉进丹田。没有天崩地裂，只有你清楚地知道：从今夜起，自己再也不是昨日那个凡人了。",
+        "effects": {
+          "spiritRoot": 2,
+          "comprehension": 1,
+          "serendipity": 1
+        },
+        "flagsSet": [
+          "entered_cultivation",
+          "loose_cultivator",
+          "box_blessed_root",
+          "cult_origin_box"
+        ]
+      },
+      {
+        "label": "合上宝匣，把月光留在人间",
+        "outcomeText": "你静静看了那页古卷很久，最终还是把它推回了微光深处。宝盒轻轻「嗒」了一声，重归沉静，只余枕边一缕极淡的檀香。",
+        "effects": {
+          "luck": 2,
+          "insight": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_qi",
+    "title": "淬体圆满，气机盈身",
+    "ageRange": [
+      10,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "mx_ready_qi",
+      "realm_qi"
+    ],
+    "flagsSet": [
+      "mx_ready_qi"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "本境根基已固，丹田隐隐有了吸引天地灵气的悸动。引气入体的时机，成熟了。",
+    "text": "十年寒暑不辍，挑水砍柴磨出的厚茧下，你的筋骨皮肉已淬炼得圆融一体。这夜收功时，你忽然感觉一股暖流自尾闾而起，无须刻意导引便在周身转了一周天——淬体，已然圆满。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_qi",
+    "title": "淬体圆满，引气入体",
+    "ageRange": [
+      10,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "mx_ready_qi"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "师父看过你引气的桩架，只说今夜月满，适合开丹田第一扇门。将天地间那口清灵之气引入体内，自此才算真正踏入仙途；若心浮气躁，也容易伤了经脉。",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 86,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——灵台清明，一缕真气沉入丹田化作气旋，炼气一层成矣，从此寿元增至一百二十五载。",
+            "tone": "good",
+            "flagsSet": [
+              "realm_qi"
+            ],
+            "flagsRemove": [
+              "mx_ready_qi"
+            ],
+            "effects": {
+              "spiritRoot": 1,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 14,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_qi"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 68,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——灵台清明，一缕真气沉入丹田化作气旋，炼气一层成矣，从此寿元增至一百二十五载。",
+            "tone": "good",
+            "flagsSet": [
+              "realm_qi"
+            ],
+            "flagsRemove": [
+              "mx_ready_qi"
+            ],
+            "effects": {
+              "spiritRoot": 1,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 32,
+            "text": "灵气行至督脉忽然涣散，你胸口如遭锤击，一口淤血涌上喉头——冲关失败了，刚聚起的灵韵尽数散去。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_qi"
+            ],
+            "effects": {
+              "spiritRoot": -1,
+              "daoHeart": 1
+            },
+            "deathChance": 0.14,
+            "deathType": "illness",
+            "deathText": "第一次引气便强闯玄关，逆行的灵气震断了心脉。崖顶月色依旧，那个挑水的少年却再也醒不过来了。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_foundation",
+    "title": "炼气圆满，灵液将凝",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_qi"
+    ],
+    "flagsForbidden": [
+      "mx_ready_foundation",
+      "realm_foundation"
+    ],
+    "flagsSet": [
+      "mx_ready_foundation"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "丹田灵力已至本境圆满，气海饱满，可尝试凝液筑基。",
+    "text": "山中无岁月。你在炼气境打磨了多年，丹田里的雾气终于浓得化不开，每一缕灵力都沉甸甸地往下坠。你知道，筑基的天关就在前方。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_foundation",
+    "title": "筑基天关，凝液成基",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_qi",
+      "mx_ready_foundation"
+    ],
+    "flagsForbidden": [
+      "realm_foundation"
+    ],
+    "text": "筑基如起高楼，地基差一寸，楼高十丈便多一分倾覆之险。气海中的灵力已在沸腾边缘，是借势一鼓作气凝成道基，还是再压一压火候？",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 84,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——气海灵液层层沉淀，一座晶莹道基自丹田深处缓缓升起——筑基成，寿至两百六十载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_foundation"
+            ],
+            "flagsRemove": [
+              "mx_ready_foundation",
+              "realm_qi"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 16,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_foundation"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 58,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——气海灵液层层沉淀，一座晶莹道基自丹田深处缓缓升起——筑基成，寿至两百六十载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_foundation"
+            ],
+            "flagsRemove": [
+              "mx_ready_foundation",
+              "realm_qi"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 42,
+            "text": "灵液将凝未凝之际散作一团雾气。你脸色苍白地跌坐出关，道基雏形溃散，不得不从头再把炼气灵力温养回圆满。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_foundation"
+            ],
+            "effects": {
+              "spiritRoot": -1
+            },
+            "deathChance": 0.18,
+            "deathType": "calamity",
+            "deathText": "筑基冲关失控，气海逆爆。洞府石门上的寒霜三日未化，你端坐蒲团，如睡去一般安静。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_core",
+    "title": "道基圆满，丹胎初结",
+    "ageRange": [
+      30,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_foundation"
+    ],
+    "flagsForbidden": [
+      "mx_ready_core",
+      "realm_core"
+    ],
+    "flagsSet": [
+      "mx_ready_core"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "道基已臻圆满，丹胎之气已成，结丹的心魔关即将开启。",
+    "text": "筑基道台稳如磐石，灵液在道台之上越聚越稠，隐隐有了凝成丹丸的趋势。只是心湖深处，一些久未翻动的旧念头也开始跟着水声起伏。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_core",
+    "title": "结丹心魔劫，火里炼真金",
+    "ageRange": [
+      30,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough",
+      "inner_demon"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_foundation",
+      "mx_ready_core"
+    ],
+    "flagsForbidden": [
+      "realm_core"
+    ],
+    "text": "欲结金丹，须先问心。那些你以为早已放下的人和事——旧巷的灯光、未说完的一句话、某年冬天没拉住的手——都会在结丹时化作心魔，温柔地问你：长生如此孤寂，何必呢？",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 80,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——心魔幻象如春雪遇阳，一寸寸消融。丹田深处一点金光破茧而出——金丹成，寿至五百六十载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_core"
+            ],
+            "flagsRemove": [
+              "mx_ready_core",
+              "realm_foundation"
+            ],
+            "effects": {
+              "daoHeart": 2,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 20,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_core"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 54,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——心魔幻象如春雪遇阳，一寸寸消融。丹田深处一点金光破茧而出——金丹成，寿至五百六十载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_core"
+            ],
+            "flagsRemove": [
+              "mx_ready_core",
+              "realm_foundation"
+            ],
+            "effects": {
+              "daoHeart": 2,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 46,
+            "text": "你在心魔幻境里多停留了一瞬。就是这一瞬的动摇，让将成的金丹轰然散开，丹气反震得你心神俱裂。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_core"
+            ],
+            "effects": {
+              "daoHeart": -2
+            },
+            "deathChance": 0.2,
+            "deathType": "calamity",
+            "deathText": "结丹时心魔夺舍，道心崩散。洞府中的长明灯无风自灭，再没人见过那个修士走出来。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_nascent",
+    "title": "金丹圆满，丹纹九转",
+    "ageRange": [
+      50,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_core"
+    ],
+    "flagsForbidden": [
+      "mx_ready_nascent",
+      "realm_nascent"
+    ],
+    "flagsSet": [
+      "mx_ready_nascent"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "金丹九转圆满，丹内已有微弱搏动，可择机碎丹成婴。",
+    "text": "金丹上的丹纹一道接着一道亮起，第九道丹纹成形那夜，洞府外的草木无风自动。碎丹成婴的大关，终于到了眼前。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_nascent",
+    "title": "碎丹成婴，另塑真身",
+    "ageRange": [
+      50,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_core",
+      "mx_ready_nascent"
+    ],
+    "flagsForbidden": [
+      "realm_nascent"
+    ],
+    "text": "金丹圆满，下一步是亲手打碎自己苦修数百年的金丹，从中孕育出另一个「你」。碎丹如剖心，稍有不慎便是丹毁人亡。",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 80,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——金丹寸寸碎裂的剧痛里，一个与你一般无二的小小婴孩自金光中盘膝睁眼——元婴成，寿至一千二百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_nascent"
+            ],
+            "flagsRemove": [
+              "mx_ready_nascent",
+              "realm_core"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 20,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_nascent"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 52,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——金丹寸寸碎裂的剧痛里，一个与你一般无二的小小婴孩自金光中盘膝睁眼——元婴成，寿至一千二百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_nascent"
+            ],
+            "flagsRemove": [
+              "mx_ready_nascent",
+              "realm_core"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 48,
+            "text": "碎丹的剧痛让你神魂一晃，碎裂的金丹未能凝成婴形便重新凝固，只余几道触目惊心的裂纹。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_nascent"
+            ],
+            "effects": {
+              "spiritRoot": -2
+            },
+            "deathChance": 0.22,
+            "deathType": "calamity",
+            "deathText": "碎丹成婴失败，丹毁神散。那一夜方圆百里的灵鸟都惊飞离巢，像替谁送了一场无声的葬。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_soul",
+    "title": "元婴圆满，神光冲顶",
+    "ageRange": [
+      70,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_nascent"
+    ],
+    "flagsForbidden": [
+      "mx_ready_soul",
+      "realm_soul"
+    ],
+    "flagsSet": [
+      "mx_ready_soul"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "元婴已足，神念凝实，化神出窍之门已开。",
+    "text": "丹田内的元婴眉眼愈发清晰，吐纳之间竟能离体三寸。你能感觉到，神魂与天地之间的那层薄膜正在变薄。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_soul",
+    "title": "化神出窍，神游太虚",
+    "ageRange": [
+      70,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_nascent",
+      "mx_ready_soul"
+    ],
+    "flagsForbidden": [
+      "realm_soul"
+    ],
+    "text": "元婴壮大之后，再进一步便是化神：让神魂彻底超脱肉身桎梏，遨游太虚。此关最忌惊扰与迷失，肉身如朽木留在世间，回不来便是一抔黄土。",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 78,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——神魂扶摇直上九万里，看见星河如带、沧海如盂。神念归位时，天地在你眼中再无遮蔽——化神成，寿至两千二百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_soul"
+            ],
+            "flagsRemove": [
+              "mx_ready_soul",
+              "realm_nascent"
+            ],
+            "effects": {
+              "comprehension": 2,
+              "spiritRoot": 1
+            }
+          },
+          {
+            "weight": 22,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_soul"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 52,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——神魂扶摇直上九万里，看见星河如带、沧海如盂。神念归位时，天地在你眼中再无遮蔽——化神成，寿至两千二百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_soul"
+            ],
+            "flagsRemove": [
+              "mx_ready_soul",
+              "realm_nascent"
+            ],
+            "effects": {
+              "comprehension": 2,
+              "spiritRoot": 1
+            }
+          },
+          {
+            "weight": 48,
+            "text": "神魂离窍至半途，一缕杂念如丝线缠住脚踝，将你狠狠拽回了躯壳，识海震裂般剧痛。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_soul"
+            ],
+            "effects": {
+              "comprehension": -1,
+              "daoHeart": -1
+            },
+            "deathChance": 0.08,
+            "deathType": "calamity",
+            "deathText": "神魂迷失于太虚，肉身空留人间。洞府门前那一盏为你留的灯，燃了四十九天后终于熄了。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_fusion",
+    "title": "化神圆满，道则共鸣",
+    "ageRange": [
+      100,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_soul"
+    ],
+    "flagsForbidden": [
+      "mx_ready_fusion",
+      "realm_fusion"
+    ],
+    "flagsSet": [
+      "mx_ready_fusion"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "神魂与本境道则已臻圆满，可以尝试身合虚空、炼虚入体。",
+    "text": "你的神念已能笼罩千里山河，与山川草木的呼吸渐渐同频。虚空深处仿佛有另一重天地在向你招手——炼虚之机已至。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_fusion",
+    "title": "炼虚合道，身化虚空",
+    "ageRange": [
+      100,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_soul",
+      "mx_ready_fusion"
+    ],
+    "flagsForbidden": [
+      "realm_fusion"
+    ],
+    "text": "化神之后，再进一步是炼虚：将自身道则一点点融入虚空，又要在无边虚空中重新找回「我是谁」。多少惊才绝艳之辈，在这一步化作了天地里一缕无名清风。",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 76,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——你的身体与方圆百里的山川草木呼吸与共。最终你抬手一握，满天星光落入掌心——炼虚境成，寿至三千六百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_fusion"
+            ],
+            "flagsRemove": [
+              "mx_ready_fusion",
+              "realm_soul"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 2
+            }
+          },
+          {
+            "weight": 24,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_fusion"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——你的身体与方圆百里的山川草木呼吸与共。最终你抬手一握，满天星光落入掌心——炼虚境成，寿至三千六百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_fusion"
+            ],
+            "flagsRemove": [
+              "mx_ready_fusion",
+              "realm_soul"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "道则融合至七成时，你对「我」字的执念忽然一松，险些被天地同化。靠着心底一声极轻的乡音把自己喊回来时，道躯已濒临溃散。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_fusion"
+            ],
+            "effects": {
+              "daoHeart": -2,
+              "spiritRoot": -1
+            },
+            "deathChance": 0.08,
+            "deathType": "calamity",
+            "deathText": "炼虚失我，道身归虚。你坐化的山崖此后每逢月圆开满细碎的白色小花，香气极淡，像一声无人听见的叹息。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_void",
+    "title": "炼虚圆满，四象归一之兆",
+    "ageRange": [
+      130,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_fusion"
+    ],
+    "flagsForbidden": [
+      "mx_ready_void",
+      "realm_void"
+    ],
+    "flagsSet": [
+      "mx_ready_void"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "炼虚之道已至化境，四象具备，可尝试合体归真。",
+    "text": "肉身、神魂、元婴与虚空之力在你体内运转了数百年，彼此之间再无隔阂。你知道，合体归真的最后一层窗户纸已经薄如蝉翼。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_void",
+    "title": "合体归真，万法归一",
+    "ageRange": [
+      130,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_fusion",
+      "mx_ready_void"
+    ],
+    "flagsForbidden": [
+      "realm_void"
+    ],
+    "text": "炼虚之后，需让肉身、元婴、神魂与天地道则归于一体。千年修道路走到此处，你早已记不清山下故人的模样，只记得每一道伤、每一次回头时的月光。",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 75,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——天地灵气如百川归海涌入你的躯壳，万法在你的呼吸间浑然一体——合体境成，寿至五千五百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_void"
+            ],
+            "flagsRemove": [
+              "mx_ready_void",
+              "realm_fusion"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 2
+            }
+          },
+          {
+            "weight": 25,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_void"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——天地灵气如百川归海涌入你的躯壳，万法在你的呼吸间浑然一体——合体境成，寿至五千五百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_void"
+            ],
+            "flagsRemove": [
+              "mx_ready_void",
+              "realm_fusion"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "肉身与道则相合至最后一寸时起了剧烈排异，如山洪撞上了石壁，将你一身的道则震得七零八落。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_void"
+            ],
+            "effects": {
+              "spiritRoot": -2,
+              "constitution": -2
+            },
+            "deathChance": 0.08,
+            "deathType": "tribulation",
+            "deathText": "合体反噬，万法崩于己身。那片山谷后来成了一处灵气紊乱的禁地，飞鸟不渡，千年如斯。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ready_mahayana",
+    "title": "合体圆满，天机垂青",
+    "ageRange": [
+      150,
+      12000
+    ],
+    "weight": 2,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_void"
+    ],
+    "flagsForbidden": [
+      "mx_ready_mahayana",
+      "realm_mahayana"
+    ],
+    "flagsSet": [
+      "mx_ready_mahayana"
+    ],
+    "effects": {
+      "daoHeart": 1
+    },
+    "outcomeText": "合体圆满，洞彻天机的契机已至，大乘就在眼前。",
+    "text": "苍穹之上的云海在你静坐时自动分列两旁，天地灵气不再需要牵引便主动向你靠拢。大乘之门，已为你裂开一线光。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_break_mahayana",
+    "title": "大乘圆满，洞彻天机",
+    "ageRange": [
+      150,
+      12000
+    ],
+    "weight": 9,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_void",
+      "mx_ready_mahayana"
+    ],
+    "flagsForbidden": [
+      "realm_mahayana"
+    ],
+    "text": "合体既成，距离那传说中的仙境只差一步。大乘之境，要求的已不只是力与法，而是能否在洞悉天地规律之后，依然做一个有情、有畏的修道人。",
+    "options": [
+      {
+        "label": "服下温养多年的护脉灵丹，稳妥冲关",
+        "conditions": {
+          "flags": [
+            "elixir_guard"
+          ]
+        },
+        "flagsRemove": [
+          "elixir_guard"
+        ],
+        "outcomes": [
+          {
+            "weight": 72,
+            "text": "温厚的药力顺着经脉缓缓铺开，将冲关时最易震荡的几处关隘护得严严实实。你顺着这股药力一鼓作气——你睁眼时，窗外的桃花恰好开了第一朵。你看着那一点粉色，忽然明白了生灭往复的全部道理——大乘境成，寿至八千二百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_mahayana"
+            ],
+            "flagsRemove": [
+              "mx_ready_mahayana",
+              "realm_void"
+            ],
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 2
+            }
+          },
+          {
+            "weight": 28,
+            "text": "虽有灵丹护住心脉，最后一线关隘却仍未推开。你收功吐出胸中浊气，把散乱的灵力重新归拢——只好回去重新温养圆满，再择良辰。",
+            "effects": {
+              "daoHeart": 1,
+              "spiritRoot": -1
+            },
+            "flagsRemove": [
+              "mx_ready_mahayana"
+            ]
+          }
+        ]
+      },
+      {
+        "label": "凝神定气，凭自身积累正面冲关",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "灵气如潮水漫过丹田，冲刷着每一寸经脉。你在剧痛与清明之间守住了那一念灵台，周身气机轰然一变——你睁眼时，窗外的桃花恰好开了第一朵。你看着那一点粉色，忽然明白了生灭往复的全部道理——大乘境成，寿至八千二百载！",
+            "tone": "good",
+            "flagsSet": [
+              "realm_mahayana"
+            ],
+            "flagsRemove": [
+              "mx_ready_mahayana",
+              "realm_void"
+            ],
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "你试图参透的那一缕天机太过庞杂，万千因果线缠成一团，反噬的心神之力让你道基动摇。",
+            "tone": "bad",
+            "flagsRemove": [
+              "mx_ready_mahayana"
+            ],
+            "effects": {
+              "comprehension": -2,
+              "daoHeart": -1
+            },
+            "deathChance": 0.08,
+            "deathType": "tribulation",
+            "deathText": "强窥天机，因果反噬。你坐化之地留下一块温润白玉，上面无字，后人见了却都说心里发静。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_tribulation_ready",
+    "title": "大乘绝巅，仙劫引动",
+    "ageRange": [
+      180,
+      12000
+    ],
+    "weight": 3,
+    "tags": [
+      "cult_ready"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_mahayana"
+    ],
+    "flagsForbidden": [
+      "ready_ascension",
+      "realm_tribulation"
+    ],
+    "flagsSet": [
+      "ready_ascension",
+      "realm_tribulation"
+    ],
+    "flagsRemove": [
+      "realm_mahayana"
+    ],
+    "effects": {
+      "daoHeart": 3,
+      "comprehension": 2
+    },
+    "text": "当你在大乘之境走到绝巅，高空之上的云层忽然染成淡淡的金色。天穹深处传来一声宏大而无情的轰鸣，万千雷光在云层背后汇聚成一座若隐若现的门扉——天道已经感应到了你的存在，渡劫期，就此开启。",
+    "outcomeText": "你正式踏入渡劫期（寿元上限九千五百载）。仙门已在雷云深处若隐若现，只待你在渡劫期将根基打磨圆满，便可登临九天雷劫台。"
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "legendary",
+    "once": false,
+    "id": "mx_ascend_tribulation",
+    "title": "九天雷劫，白日飞升",
+    "ageRange": [
+      150,
+      12000
+    ],
+    "weight": 120,
+    "keyEvent": true,
+    "tags": [
+      "cult_breakthrough",
+      "cult_ascend_final"
+    ],
+    "flagsRequired": [
+      "entered_cultivation",
+      "ready_ascension"
+    ],
+    "flagsForbidden": [
+      "ascended"
+    ],
+    "text": "渡劫期最后一段岁月也已圆满。这一日，九天之外劫云翻涌如墨色大海，紫电在云层深处游走成一座古老的门形。人间千百年的悲欢在你心头一闪而过，你知道，门后便是仙籍。",
+    "options": [
+      {
+        "label": "祭出温养多年的渡厄雷符，借符光护道破劫",
+        "conditions": {
+          "flags": [
+            "thunder_charm"
+          ]
+        },
+        "flagsRemove": [
+          "thunder_charm"
+        ],
+        "outcomes": [
+          {
+            "weight": 10,
+            "text": "金符燃起万丈紫霄之光，九重雷海劈在符幕上如春雨打檐。你在雷光最盛处踏出最后一步，天门洞开，仙乐自云端垂落——白日飞升，登名仙籍！",
+            "tone": "good",
+            "flagsSet": [
+              "ascended"
+            ],
+            "effects": {
+              "daoHeart": 3,
+              "spiritRoot": 2
+            }
+          },
+          {
+            "weight": 50,
+            "text": "雷符一层层碎裂，替你挡去了大半劫威。你虽在第九重雷门前力竭退回山巅，符箓却已化为灰烬——好在道基尚存，只得重新祭炼符箓、择机再渡。",
+            "tone": "neutral",
+            "effects": {
+              "daoHeart": 1,
+              "constitution": -1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "雷劫之威终究超出了符箓的极限。符幕碎尽的刹那，万道紫电同时落下，山巅只剩一缕直上青天的清风。",
+            "tone": "bad",
+            "deathChance": 1,
+            "deathType": "tribulation",
+            "deathText": "雷符护住了你肉身最后一刻的体面，却未能挡住第九重天雷。你在雷海深处兵解，残存的一点真灵随清风散去。"
+          }
+        ]
+      },
+      {
+        "label": "不借外物，凭一身道骨正面硬撼九重雷劫",
+        "outcomes": [
+          {
+            "weight": 2,
+            "text": "九道天雷一道比一道凶，你衣衫尽裂却仍挺立云端，硬是以自己的脊骨扛下了最后一道。雷海散尽时，你回首望了一眼人间烟火，转身踏入洞开的仙门。",
+            "tone": "good",
+            "flagsSet": [
+              "ascended"
+            ],
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 3
+            }
+          },
+          {
+            "weight": 52,
+            "text": "你撑过了前八道天雷，第九重雷光落下时气海几尽枯竭。生死一线间你当机立断散劫归元，借一道残余遁光退回山巅——虽未能破门，却把这道天雷的纹路记进了骨子里。",
+            "tone": "neutral",
+            "effects": {
+              "daoHeart": 1,
+              "constitution": -1
+            }
+          },
+          {
+            "weight": 46,
+            "text": "第八道天雷落下时，你的护体灵光便已寸寸碎裂。你没有退，可天地不仁，雷海无情。",
+            "tone": "bad",
+            "deathChance": 1,
+            "deathType": "tribulation",
+            "deathText": "九天雷海倾泻而下，你的道基与肉身同碎。山巅雷火烧了整整一夜，天亮时只余剑匣半截，静静插在焦土里。"
+          }
+        ]
+      },
+      {
+        "label": "暂缓冲关，继续温养本境根基",
+        "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
+        "effects": {
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_day_water_wood",
+    "title": "挑水劈柴，打熬筋骨",
+    "ageRange": [
+      6,
+      200
+    ],
+    "weight": 6,
+    "tags": [
+      "body_temper"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "师父说，修仙先修凡躯，凡骨不固，仙途难远。于是你日复一日地挑水、劈柴、翻山越岭，手掌磨出厚茧，肩膀压出深痕。",
+    "outcomeText": "一年下来，你的身子骨比从前硬朗许多，呼吸间已有几分绵长沉稳的气象。",
+    "effects": {
+      "spiritRoot": 1,
+      "daoHeart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_day_horse_stance",
+    "title": "扎马步的黄昏",
+    "ageRange": [
+      6,
+      200
+    ],
+    "weight": 5,
+    "tags": [
+      "body_temper"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "院里老槐树下，你扎着马步，头顶一瓢水。师父坐在阶上打盹，说什么时候瓢里的水一个时辰不洒一滴，什么时候再谈「气沉丹田」。",
+    "outcomeText": "双腿从打颤到纹丝不动，你渐渐明白，所谓下盘功夫，稳的不只是腿，还有心。",
+    "effects": {
+      "spiritRoot": 1,
+      "daoHeart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_body_medicine_bath",
+    "title": "药浴伐骨",
+    "ageRange": [
+      6,
+      200
+    ],
+    "weight": 4.5,
+    "tags": [
+      "body_temper"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "后山药房送来一只漆黑木桶，里面是熬了三个时辰的深褐色药汤，辛烈气味熏得人眼睛发酸。负责看火的师兄憋笑道：「泡进去不许喊，喊了加半个时辰。」",
+    "options": [
+      {
+        "label": "咬牙沉进滚烫药汤，一声不吭",
+        "outcomes": [
+          {
+            "weight": 70,
+            "text": "药力像无数根细针钻进骨缝，疼到最后反而化作一股暖流。你出来时天已黑透，握拳一捏，指节间竟有了从前没有的力道。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 30,
+            "text": "你泡到一半头晕眼花差点滑进桶底，被师兄一把捞出来灌了碗姜汤。罪没少受，气血倒也活络了几分。",
+            "effects": {
+              "spiritRoot": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "偷偷舀掉半桶浓药，兑上清水",
+        "outcomeText": "水温舒服多了，你泡得昏昏欲睡。次日发现药渣沉在桶底，师兄盯着你的背影意味深长地看了半天。",
+        "effects": {
+          "comprehension": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_body_teacher_night",
+    "title": "师父夜话传灯",
+    "ageRange": [
+      6,
+      200
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "冬夜雪大，师父把你叫到灯下，既没有讲经也没有罚站，只慢悠悠煮了一壶粗茶，问你：「你修仙，图的是什么？」",
+    "options": [
+      {
+        "label": "「想不被命运摆弄，护住想护的人。」",
+        "outcomeText": "师父看了你很久，没有说好也没有说不好，只把炉边的红薯掰了一半给你：「图这个好。记得住这话，以后风再大也不容易迷眼。」",
+        "effects": {
+          "daoHeart": 2,
+          "spiritRoot": 1
+        }
+      },
+      {
+        "label": "「想长生不老，看看天上到底有什么。」",
+        "outcomeText": "师父笑了笑，抬手指了指屋顶漏下来的那一小块天：「天有什么，看了也未必懂。不如先把眼前这盏茶喝热。」",
+        "effects": {
+          "comprehension": 2,
+          "serendipity": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_body_cliff_path",
+    "title": "雨后绝壁背篓行",
+    "ageRange": [
+      6,
+      200
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "连日阴雨，库房里的干柴见了底。管事把一只比你还高的背篓递给你，指了指后山那条湿滑如抹了油的栈道。路上云雾缭绕，脚下就是深不见底的山涧。",
+    "options": [
+      {
+        "label": "背满一篓，稳稳当当地走回来",
+        "outcomes": [
+          {
+            "weight": 75,
+            "text": "你把脚步放得很慢，每一步都踩实了才挪下一步。日落前你把满满一篓柴倒进库房时，浑身湿透，腰背却挺得笔直。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 2
+            }
+          },
+          {
+            "weight": 25,
+            "text": "半路脚下一滑，你死死抱住路边松树才没跌下去，柴丢了大半。回到院里你没找替罪羊，默默把剩下的路重新走了一趟。",
+            "effects": {
+              "spiritRoot": 1,
+              "constitution": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "约几个同门结伴轮流背",
+        "outcomeText": "四个人一路说说笑笑，摔了跟头也有人拉一把。天黑前柴也齐了，你多得了一段过命的同门情分。",
+        "effects": {
+          "daoHeart": 1,
+          "serendipity": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_body_jianghu_first",
+    "title": "小镇集市不平事",
+    "ageRange": [
+      8,
+      200
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "realm_qi"
+    ],
+    "text": "你下山采买米盐，正撞见几个镇上的泼皮掀翻了一位瞎眼老翁的草鞋担子，嘴里还不干不净地嚷着「规矩」。街上来来往往的人不少，却都低着头绕开了走。",
+    "options": [
+      {
+        "label": "拦住泼皮，替老翁把道理讨回来",
+        "outcomes": [
+          {
+            "weight": 65,
+            "text": "你没报师门，也没亮家伙，只把规矩掰开揉碎说得几个泼皮脸上挂不住，扔下银子灰溜溜地走了。老翁把一双新草鞋硬塞给你，你推辞不过收下了。",
+            "tone": "good",
+            "effects": {
+              "karma": -1,
+              "daoHeart": 2,
+              "serendipity": 1
+            }
+          },
+          {
+            "weight": 35,
+            "text": "泼皮仗着人多围上来推搡，你虽然没吃亏却也挨了两下暗拳。最后闹到里正那里才散了场，理是讨回来了，脸上青了一块。",
+            "effects": {
+              "daoHeart": 2,
+              "karma": -1,
+              "spiritRoot": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "悄悄替老翁收起摊子，塞些铜钱给他",
+        "outcomeText": "你没有和泼皮起正面冲突，而是绕到街尾把老翁搀扶回家。临走时老翁摸索着拍了拍你的手背，说：「后生仔，你手是暖的。」",
+        "effects": {
+          "karma": -1,
+          "daoHeart": 1,
+          "comprehension": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_day_dawn_breath",
+    "title": "晨钟声里的吐纳",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 6,
+    "tags": [
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "天光未亮，山寺的晨钟先一步漫过林梢。你盘坐在崖边吐故纳新，一口气吸进去，仿佛把整片云海晨雾都纳进了肺腑。",
+    "outcomeText": "某一次呼吸的间隙里，你忽然「听」见了露水从叶尖滴落的声音。原来静到极致，万物都在说话。",
+    "effects": {
+      "comprehension": 1,
+      "spiritRoot": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_day_scripture",
+    "title": "藏经阁抄经明心",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 4.5,
+    "tags": [
+      "epiphany"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "藏经阁里光线幽深，千年墨香混着旧竹简的气味扑面而来。你领了一册前人批注过的典籍抄录校对，蝇头小楷在纸上一笔一画地排开。",
+    "outcomeText": "抄到第七十页，你忘了自己还在数页数。墨在纸上走，心也像被清泉洗过一遍。",
+    "effects": {
+      "daoHeart": 2,
+      "comprehension": 1,
+      "karma": -1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_day_spar",
+    "title": "同门喂招，剑下见真章",
+    "ageRange": [
+      8,
+      12000
+    ],
+    "weight": 4.5,
+    "tags": [
+      "body_temper"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "演武场上又到了切磋的日子。今日与你搭手的是门里出了名的快手，一柄木剑舞得密不透风，场边已经围了一圈等着叫好的同门。",
+    "options": [
+      {
+        "label": "只守不攻，先看清他的剑路",
+        "outcomes": [
+          {
+            "weight": 62,
+            "text": "你且退且守，把对方的剑路一招一式看了个透。最后一剑刺来时，你侧身让过，木剑尖稳稳停在对方肋下三寸。满场寂静片刻，随即叫好声如潮。",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 38,
+            "text": "你算准了剑路却没算准力道，被人家一记回身磕在手腕上，木剑脱手飞了出去。你捡回剑苦笑拱手，心里却把刚才那招过了十几遍。",
+            "effects": {
+              "spiritRoot": -1,
+              "comprehension": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "放手抢攻，以快破快",
+        "outcomes": [
+          {
+            "weight": 48,
+            "text": "你豁出去一顿抢攻，剑风逼得对手连退七步。虽然后半程气劲稍滞被扳了回去，但「敢出剑」三个字，已在场边众人眼里立住了。",
+            "tone": "good",
+            "effects": {
+              "daoHeart": 2,
+              "spiritRoot": 1
+            }
+          },
+          {
+            "weight": 52,
+            "text": "抢攻露出的破绽被对手看得清清楚楚，三招之内就被点了手腕穴道。围观的师弟师妹们哄笑起来，你也忍不住跟着笑了。",
+            "effects": {
+              "daoHeart": 1,
+              "comprehension": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_day_descent",
+    "title": "下山历练，人间问心",
+    "ageRange": [
+      14,
+      12000
+    ],
+    "weight": 4.5,
+    "keyEvent": false,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "山中说到底只有一方天。长辈给了你几枚碎银与一柄伞，让你下山走一趟——不许御剑，不许显露术法，像个普通人一样走村过镇，三个月后回来讲一讲你看见了什么。",
+    "options": [
+      {
+        "label": "帮乡民修渠补路，听他们讲家长里短",
+        "outcomeText": "你挽起袖子跟庄稼汉一起泡在泥水里，晒得黝黑。临走那日全村人来送你，一位婆婆把煮鸡蛋塞进你兜里还是热的。你在路上想：道大概就在这颗鸡蛋的温度里。",
+        "effects": {
+          "karma": -1,
+          "daoHeart": 2,
+          "comprehension": 1
+        }
+      },
+      {
+        "label": "寻访各地武师与隐士，印证所学",
+        "outcomes": [
+          {
+            "weight": 62,
+            "text": "你拜访了三位成名多年的老拳师，有输有赢。输得最惨的那场是被一位在渡口撑了四十年船的老汉用竹篙点倒的——他笑呵呵地说：「后生，船桨不是这么使的。」你却在心里开了窍。",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2,
+              "spiritRoot": 1
+            }
+          },
+          {
+            "weight": 38,
+            "text": "你在小镇擂台上被人一记老练的擒拿撂倒，左臂酸了半个月。灰头土脸回山的路上，你反复琢磨那一扣一拧，竟觉得比赢了还有意思。",
+            "effects": {
+              "daoHeart": 1,
+              "comprehension": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "在桥头茶寮坐上七天，只看人来了又走",
+        "outcomeText": "七天里你听过赶考书生的豪言、听过卖炭老翁的叹息、见过迎亲的队伍披红挂彩，也见过白布孝幡被雨打湿。第七天傍晚你合上茶碗，觉得自己心里某块地方静了下来。",
+        "effects": {
+          "comprehension": 2,
+          "daoHeart": 1,
+          "karma": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_alchemy_brew",
+    "title": "丹房开炉，火候之间",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "elixir_guard"
+    ],
+    "text": "丹房的青铜炉已经温了三天。这一炉「护脉灵丹」药性温和，最适合在冲关时护住心脉，但成丹极看火候：火猛一分药力太燥，火弱一分灵气凝不住。",
+    "options": [
+      {
+        "label": "守在炉边寸步不离，按古法细调文武火",
+        "outcomes": [
+          {
+            "weight": 58,
+            "text": "第七日清晨炉盖自行轻跳三下。你揭开炉盖，六枚龙眼大小的青色灵丹静静躺在荷叶托上，药香清而不烈——护脉灵丹成了！",
+            "tone": "good",
+            "effects": {
+              "comprehension": 1,
+              "spiritRoot": 1
+            },
+            "flagsSet": [
+              "elixir_guard"
+            ]
+          },
+          {
+            "weight": 42,
+            "text": "开炉时丹香是有了，可惜最后一轮火急了些，灵丹裂开了细纹，只能留作平日温养之用。你记下这一次的火候，下次再试。",
+            "effects": {
+              "comprehension": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "借炉火先炼一炉日常养气散",
+        "outcomeText": "没有冒成大丹的风险，稳稳当当出了几十包养气散，分给门中弟子后换回来不少人情与药材。",
+        "effects": {
+          "spiritRoot": 1,
+          "serendipity": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_artifact_talisman",
+    "title": "朱砂画符，温养雷符",
+    "ageRange": [
+      12,
+      12000
+    ],
+    "weight": 3.2,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "thunder_charm"
+    ],
+    "text": "符堂的老执事答应教你画一道「渡厄雷符」——此符不成攻伐之用，只为在雷劫之下多护住一线生机。可一张雷符需耗百日朱砂、灵墨与你的心头血温养，极费心神。",
+    "options": [
+      {
+        "label": "闭关百日，专心温养这一道雷符",
+        "outcomes": [
+          {
+            "weight": 52,
+            "text": "第一百日夜半，符纸上最后一笔金线骤然亮起微光，随即内敛如古玉。老执事接过符纸看了半晌，郑重地还到你手里：「收好。将来真到了雷云底下，它能替你挡一回。」",
+            "tone": "good",
+            "flagsSet": [
+              "thunder_charm"
+            ],
+            "effects": {
+              "daoHeart": 1,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 48,
+            "text": "第九十九天时符纸突然焦了一角，前功尽弃。你没有懊恼太久，把烧残的纸收进木匣，重新研了一池新朱砂。符道比你想的急不得。",
+            "effects": {
+              "daoHeart": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "只学画日常平安符，赠予山下凡人",
+        "outcomeText": "你画了一摞平安符带到山下镇上，分发给过路的旅人。看着他们小心翼翼贴身收好的样子，你忽然觉得这比符成的那一刻更欢喜。",
+        "effects": {
+          "karma": -2,
+          "serendipity": 2
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_sect_lecture",
+    "title": "祖师堂论道辩经",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "祖师堂前古柏森森，苍梧宗一位闭关了许久的长老亲自开坛讲道。讲到一半，长老忽然停下，目光扫过座下众人：「都说大道至简，那我问你们——简到极致，还剩什么？」",
+    "options": [
+      {
+        "label": "起身直言心中所想，与长老辩上一辩",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "你说了四个字：「一念而已。」长老追问：「一念何来？」你答：「从人间来。」长老愣了片刻，抚掌大笑，命人给你斟了一杯灵茶。",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "你的话刚说一半就被旁边一位老成修士接过去驳了回去。你站在原地思索片刻，向他深深一揖：「受教。」长老满意地点了点头。",
+            "effects": {
+              "comprehension": 1,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "安静听完全场，把疑问留在心里慢慢化",
+        "outcomeText": "整整三个时辰你没有插一句话。散场时众人起身离去，你最后一个走出祖师堂，看着门槛外被雨打落的柏叶，心里某个盘旋多年的疑问忽然松了。",
+        "effects": {
+          "daoHeart": 2,
+          "comprehension": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_jianghu_injustice",
+    "title": "江湖夜雨不平声",
+    "ageRange": [
+      14,
+      12000
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "夜宿临水客栈时，你听见隔壁几个客商低声议论：上游的折梅山庄勾结了地方豪强，强征了沿岸百姓的水田，有个去府城告状的老汉昨夜死在了护城河里。",
+    "options": [
+      {
+        "label": "深入山庄查清账目，把证据公之于众",
+        "outcomes": [
+          {
+            "weight": 60,
+            "text": "你花了半个月翻进账房、走访佃户，又冒雨把人证与账册一并送到巡按行辕。半月后山庄庄主被革职拿问，被占的田地重新插上了禾苗。你走的时候没人知道你的名字。",
+            "tone": "good",
+            "effects": {
+              "karma": -2,
+              "daoHeart": 2,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "取证时你触动了山庄暗哨，在屋脊上被三名黑衣护卫围了一夜。你且战且退受了些内伤脱身，却把最要紧的一页账册抢了出来。",
+            "effects": {
+              "spiritRoot": -2,
+              "karma": -1,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "不涉门派争斗，只出钱替失去田地的几户人家赎田",
+        "outcomeText": "你托牙行做中人，悄悄替几户最苦的人家赎回了春耕的田契，又雇了牲口替他们翻好地。农家汉子蹲在田埂上嚎啕大哭时，你只是远远看了一眼便离开了。",
+        "effects": {
+          "karma": -2,
+          "daoHeart": 1,
+          "serendipity": 1
+        }
+      },
+      {
+        "label": "江湖事非黑白二字可断，不在局中多留",
+        "outcomeText": "你第二日一早便退了房继续赶路。走出很远后回头看了一眼烟雨中的河埠头，你心里说不上是清醒还是凉意。",
+        "effects": {
+          "daoHeart": -1,
+          "comprehension": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_sect_duty",
+    "title": "山门职守与灵脉巡查",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 3.8,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "轮到你执守宗门后山的灵脉关口。青石牌坊外云海浩荡，守关的日子枯燥得像一碗放凉的白水：白日登记出入玉牌，夜里提着灯笼沿着阵纹走一圈又一圈。",
+    "outcomeText": "在无人看见的山道与阵纹之间，你把耐心磨得极细。偶尔夜色极静时，你能听见脚下灵脉深处如大地心跳般的搏动。",
+    "effects": {
+      "spiritRoot": 1,
+      "daoHeart": 1,
+      "serendipity": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_mortal_letter",
+    "title": "红尘来信，故人白头",
+    "ageRange": [
+      18,
+      12000
+    ],
+    "weight": 3.5,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "山下来了一位头发花白的陌生中年人，背着干粮走了三天山路，只为给你送一封泛黄的信。信是旧巷里一位你少年时最熟的老街坊写的——写信的人半年前已经走了，这封信在他枕头底下压了许多年。",
+    "options": [
+      {
+        "label": "下山送他回乡，在那座旧坟前坐上一日",
+        "outcomeText": "坟前的草已经青过一轮了。你拔去杂草，倒了两杯酒，把山下这些年的收成、旧巷新开的铺子都讲给他听。说到最后你自己笑了笑：原来你还记得这么多人间小事。",
+        "effects": {
+          "daoHeart": 2,
+          "comprehension": 1,
+          "karma": -1
+        }
+      },
+      {
+        "label": "收好信笺，提笔写一封回信托来人带回",
+        "outcomeText": "你在信里写山下冬日不必总省炭火，写院里的桂花树今年该修枝了，写到落款时停了很久，才写下自己的名字。送信人走后，你把那些信纸折得方方正正收进袖中。",
+        "effects": {
+          "daoHeart": 2,
+          "serendipity": 1
+        }
+      },
+      {
+        "label": "谢过来客，只赠他一点盘缠便送他下山",
+        "outcomeText": "你不忍再去翻那些旧名字，托他带了些山中茶饼回去。夜深人静时，那封信在桌上放了整夜，到底还是没有拆开。",
+        "effects": {
+          "spiritRoot": 1,
+          "daoHeart": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_mortal_dynasty",
+    "title": "山外烽烟，王朝更迭",
+    "ageRange": [
+      20,
+      12000
+    ],
+    "weight": 2.8,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "山外换了人间旗号。两支军队争夺渡口，无数失了家园的百姓拖家带口往山里逃。山下城池里来了一队传令兵，请求仙门出手「平定乱局」，话里话外却带着上位者的命令口吻。",
+    "options": [
+      {
+        "label": "宗门只开粮仓与山道收留流民，不替任何一方杀人",
+        "outcomeText": "你在山口设下粥棚与草药摊，又划出不许兵士入内的界线。乱军几次试探，见山门前静静立着几位修士，终究不敢越雷池一步。战乱过去时，这片山坳里多救活了几千条人命。",
+        "effects": {
+          "karma": -3,
+          "daoHeart": 2
+        }
+      },
+      {
+        "label": "孤身下山，斩断主将兵锋迫其议和",
+        "outcomes": [
+          {
+            "weight": 62,
+            "text": "你单剑立于两军阵前，连出三剑削断三军帅旗，只说了一句：「你们要打，离开这片百姓往来的地方打。」当夜双方主帅都派来了和谈使者。",
+            "tone": "good",
+            "effects": {
+              "daoHeart": 3,
+              "serendipity": 1,
+              "karma": -2
+            }
+          },
+          {
+            "weight": 38,
+            "text": "军中不乏不怕死的悍勇之辈，甚至请来了旁门术士助阵。你费了一番周折才破了他们的阵，袖口被血浸透了一片，其中也有你自己的。",
+            "effects": {
+              "spiritRoot": -2,
+              "daoHeart": 2
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_ruins_explore",
+    "title": "古修洞府残迹",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 3.2,
+    "maxTimes": 4,
+    "tags": [
+      "curiosity"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "一次雨后山洪冲开了深谷里一道被掩埋多年的石门。门楣上的符文早已风化大半，只勉强认出「勿入」二字的半边。石门内吹出来的风，比外面的山风冷了不止十度。",
+    "options": [
+      {
+        "label": "提灯深入，探一探最里面那间石室",
+        "outcomes": [
+          {
+            "weight": 52,
+            "text": "石室里没有金银，只有一具盘膝而坐的白骨和满墙壁画。画上画的是一位修士从年少学剑直到寿尽的一生。你在最后一幅壁画前站了三天，出来时整个人的气息沉稳了数倍，石壁缝隙里还嵌着几块温润灵晶。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 2,
+              "comprehension": 2,
+              "serendipity": 1
+            }
+          },
+          {
+            "weight": 40,
+            "text": "最里面的禁制虽已残缺，余威仍在。你刚迈过门槛便被一股无形巨力掀飞，重重撞在石壁上才停住。你没敢硬闯，带伤退出来后养了很久。",
+            "effects": {
+              "spiritRoot": -1,
+              "constitution": -1,
+              "comprehension": 1
+            }
+          },
+          {
+            "weight": 8,
+            "text": "脚下的青砖在某一步骤然塌陷，你整个人直直坠进了幽深的古井，冰水没过头顶。凭着最后一口真气护住心脉，你虽在刺骨黑暗里保住了一缕意识，四肢却已冻得没了知觉。",
+            "deathChance": 0.35,
+            "deathType": "accident",
+            "deathText": "你终究没能爬出那口寒彻骨髓的古井，古修洞府深处的黑暗永远合拢了。多年后又有冒险者路过那扇石门，门楣上的「勿入」二字在苔痕里沉默不语。"
+          }
+        ]
+      },
+      {
+        "label": "只在外围墓室拓下壁画与残碑便封门",
+        "outcomeText": "你把能看到的东西仔细拓印成册，又搬了几块巨石把洞口重新掩好。遗物不应被打扰，能带走的教训已经够了。",
+        "effects": {
+          "comprehension": 2,
+          "karma": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_sect_bond",
+    "title": "道途相逢，结为道侣之问",
+    "ageRange": [
+      18,
+      12000
+    ],
+    "weight": 2.8,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "flagsForbidden": [
+      "cult_companion"
+    ],
+    "text": "你在太微剑宗与听雪阁的联宴上重遇了那位故人。许多年前你们曾同乘一叶扁舟过河，后来各奔前程，谁也没提那句没说完的话。今夜灯影落在水面，对方举杯走到你面前，轻声问：「往后漫长的路，可愿一道走一段？」",
+    "options": [
+      {
+        "label": "以道心为证，结下清净道侣之缘",
+        "outcomeText": "没有盛大的排场，你们只在后山种了一棵梅树，约定各自修行、彼此照拂。从此风大雪急时，知道洞府外总有一盏灯为自己留着。",
+        "effects": {
+          "daoHeart": 2,
+          "serendipity": 2
+        },
+        "flagsSet": [
+          "cult_companion"
+        ]
+      },
+      {
+        "label": "笑着举杯祝福，把情谊留在知己的位置",
+        "outcomeText": "你们碰了一杯，聊了一整夜当年那条河的水色。天亮时各自道别，没有遗憾是假的，可心里也很干净——知己二字，自有知己的分量。",
+        "effects": {
+          "comprehension": 2,
+          "daoHeart": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "红尘",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_companion_walk",
+    "title": "道侣同行，岁月知寒暖",
+    "ageRange": [
+      18,
+      12000
+    ],
+    "weight": 4.2,
+    "flagsRequired": [
+      "entered_cultivation",
+      "cult_companion"
+    ],
+    "text": "修行日久，洞府外的那棵梅树已经高过了屋檐。对方今日没有谈功法也没有谈破境，只在收拾茶具时随口说了一句：「后山的雪化了，陪我走一圈吧。」",
+    "options": [
+      {
+        "label": "放下手头一切闭关计划，陪对方走这一程",
+        "outcomeText": "你们沿着山溪慢慢走了很久，说过的话不多，风穿过新叶的声音却很清楚。回洞府时鞋底沾了泥，你觉得比闭一次死关舒畅得多。",
+        "effects": {
+          "daoHeart": 2,
+          "serendipity": 2,
+          "spiritRoot": 1
+        }
+      },
+      {
+        "label": "难得今日两人都有空闲，彼此论道切磋到天明",
+        "outcomeText": "你们在院中以指代剑过了百余招，招招留三分力。最后谁也没赢，笑声倒惊起了树上的宿鸟。",
+        "effects": {
+          "comprehension": 2,
+          "spiritRoot": 1
+        }
+      },
+      {
+        "label": "若一方道尽先走一步，把余生所悟留给后来人",
+        "outcomeText": "这一段路你们终究没有走到头。送走了对方之后，你在梅树下坐了很久，后来继续修道时，心里多装了一份不属于自己一个人的执着。",
+        "effects": {
+          "daoHeart": 2,
+          "comprehension": 1
+        },
+        "flagsRemove": [
+          "cult_companion"
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_heart_demon",
+    "title": "心魔夜访",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 3.2,
+    "tags": [
+      "inner_demon"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "入定至最深处时，耳畔忽然响起一个极熟悉的声音，温柔地数着你此生最不愿回看的几处亏欠。你睁开眼，洞府里空无一人，后背的道袍却已被冷汗浸透。",
+    "options": [
+      {
+        "label": "重新合上眼，任它千般引诱万般哭诉",
+        "outcomes": [
+          {
+            "weight": 58,
+            "text": "你不辩、不怒、也不逃，只看着那些念头来了又走，像看一场与自己无关的雨。天光初亮时，心湖重新静了下来，水面比从前更清澈。",
+            "tone": "good",
+            "effects": {
+              "daoHeart": 2,
+              "karma": -2
+            }
+          },
+          {
+            "weight": 42,
+            "text": "那声音偏偏挑中了最软的一处戳下去，你道心一乱，气血翻涌着冲上喉头。天明时你只觉满心疲惫，却也看清了心魔依附的那道缝隙在哪里。",
+            "effects": {
+              "daoHeart": -1,
+              "comprehension": 2,
+              "karma": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "起身去寻一位至交故友煮茶夜谈",
+        "outcomes": [
+          {
+            "weight": 90,
+            "text": "你敲开一位至交洞府的门，把昨夜那些不堪的念头原原本本说了出来。对方没有惊讶也没有安慰，只默默添了一炉炭。茶煮到第二沸时，你心里那块冰先化了。",
+            "effects": {
+              "daoHeart": 2,
+              "karma": -1
+            }
+          },
+          {
+            "weight": 10,
+            "text": "话到嘴边你终究觉得难以启齿，只和朋友扯了几句山中天气便告辞了。山风吹过，孤独感倒比来时淡了些。",
+            "effects": {
+              "daoHeart": 1,
+              "serendipity": 1
+            }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": true,
+    "id": "mx_qi_deviation",
+    "title": "气机逆行，走火入魔大劫",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 1.6,
+    "tags": [
+      "inner_demon"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "连日赶进度的修行在一夜之间尝到了苦果：丹田中的灵力忽然像脱了缰的野马，逆着经脉四处乱撞，皮肤下的经络鼓起一条条细线，剧痛直往骨头缝里钻。",
+    "options": [
+      {
+        "label": "当机立断自散部分灵力，先保心脉不失",
+        "outcomeText": "你忍痛散去了辛苦积攒的一部分灵力。剧痛如潮水退去，留下一身湿透的衣衫和空荡荡的丹田。命保住了，从头再来的勇气也还在。",
+        "effects": {
+          "spiritRoot": -2,
+          "daoHeart": 2,
+          "comprehension": -1
+        }
+      },
+      {
+        "label": "咬牙引导乱流归海，赌自己的经脉足够坚韧",
+        "outcomes": [
+          {
+            "weight": 34,
+            "text": "你在几乎要昏厥的剧痛里死死守住导引诀，一寸一寸把暴走的灵力逼回原路。天光破晓时，最后一缕乱流归入了丹田——因祸得福，这条经脉比从前宽阔了许多。",
+            "tone": "good",
+            "effects": {
+              "spiritRoot": 2,
+              "daoHeart": 2
+            }
+          },
+          {
+            "weight": 66,
+            "text": "乱流在最后关头冲垮了数处窍穴，狂暴的灵力如刀绞过心脉。你猛地喷出一口鲜血昏死在蒲团上，周身气息微弱得只剩游丝。",
+            "deathChance": 0.4,
+            "deathType": "illness",
+            "deathText": "这一次，游丝般的呼吸没能再续上。走火入魔反噬心脉，你在洞府的寂静里坐化，多年后仍有入山采药的人说，那间石屋一到夜里便冷得像冰窖。"
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_sect_feast",
+    "title": "山门雪夜，围炉煮茶",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 3.5,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "大雪封山的夜晚，不知谁先在斋堂里生起了一盆炭火。大家把各自珍藏的茶叶、野果、干果凑到一处，不讲修为，不比出身，只聊山下哪家馆子的酱肘子最好吃。",
+    "outcomeText": "你被灌了三杯果酒，脸颊发烫，听一位平日古板得很的长老讲他年轻时走镖摔进雪沟的糗事，笑得直拍桌子。原来长生路上，也有这么热气腾腾的夜晚。",
+    "effects": {
+      "daoHeart": 1,
+      "serendipity": 1,
+      "comprehension": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_cloud_travel",
+    "title": "御风远游，山河入怀",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 3.6,
+    "tags": [
+      "curiosity"
+    ],
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "看惯了洞府前三尺见方的云，你忽然生出一个念头：出去走走。不为了采药，也不为了秘境，只是想看看这人间山河如今是什么模样。",
+    "options": [
+      {
+        "label": "去东海看一次真正的潮起潮落",
+        "outcomeText": "你在礁石上坐了七天七夜，看大浪把千年礁岩拍得粉碎，又在下一轮潮水里把碎沫轻轻推回来。某一瞬间你忽然懂了什么叫「柔能克刚」。",
+        "effects": {
+          "comprehension": 2,
+          "daoHeart": 1
+        }
+      },
+      {
+        "label": "去极北雪原看极光与星空",
+        "outcomeText": "头顶整片夜空像被谁用翡翠和紫晶重新涂了一遍。你躺在雪地里伸出手，觉得自己渺小得像一粒尘，却又广阔得能装下整片星空。",
+        "effects": {
+          "spiritRoot": 2,
+          "serendipity": 1
+        }
+      },
+      {
+        "label": "去繁华大城的人海里挤一挤",
+        "outcomeText": "你在茶楼听书、在夜市看灯、替一个走丢的孩子找到爹娘。回到山门时身上还沾着人间烟火的热气，你对「凡人」两个字多了许多亲近。",
+        "effects": {
+          "daoHeart": 1,
+          "karma": -1,
+          "serendipity": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_meditate_stones",
+    "title": "观星崖静坐",
+    "ageRange": [
+      6,
+      12000
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "entered_cultivation"
+    ],
+    "text": "观星崖上风声极净，脚下云海翻涌，头顶星河低垂。你找了一块被岁月磨平的青石坐下，打算把心绪放空一阵子。",
+    "outcomeText": "不知过了多久，连呼吸都慢得近乎停止。再睁眼时，一颗流星恰好划过天际——你没有去许愿，只觉得这方天地待你不薄。",
+    "effects": {
+      "spiritRoot": 1,
+      "daoHeart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_tournament_inner",
+    "title": "宗门小比，剑试锋芒",
+    "ageRange": [
+      12,
+      12000
+    ],
+    "weight": 4.5,
+    "keyEvent": true,
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_qi"
+    ],
+    "text": "又到了宗门同门较艺的日子。擂台四角的铜铃被山风吹得叮当响，几个平日里最出挑的弟子摩拳擦掌。你摸了摸袖口，掌心微微出汗。",
+    "options": [
+      {
+        "label": "全力以赴，争个名次",
+        "outcomes": [
+          {
+            "weight": 52,
+            "text": "你一路过关斩将打进决胜场，与上届魁首拆了百余招，最后以半招之差惜败。台下长老却抚须一笑：「败得不冤，可这份剑意，比他们几个都干净。」",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1,
+              "serendipity": 1
+            }
+          },
+          {
+            "weight": 48,
+            "text": "第二轮你便遇上了硬茬子，被一套连环剑逼得连连后退，最终跌出了擂台白线。你拍拍身上的土，把输掉的每一招在心里过了一遍。",
+            "effects": {
+              "spiritRoot": -1,
+              "comprehension": 2
+            }
+          }
+        ]
+      },
+      {
+        "label": "藏拙三分，点到为止",
+        "outcomeText": "你赢的不难看，输的也不狼狈。无人把你当成最耀眼的那一个，只是台边一位老执事多看了你两眼，在心里记下了这个名字。",
+        "effects": {
+          "daoHeart": 2,
+          "serendipity": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_duel_rival",
+    "title": "宿敌下帖，旧怨一战",
+    "ageRange": [
+      16,
+      12000
+    ],
+    "weight": 3.2,
+    "keyEvent": true,
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_qi"
+    ],
+    "text": "当年与你结下梁子的那位旧对手已另投一派，近日忽然遣人送来一封战书，约你在断云崖前做个了断。信纸末尾只有一句话：「十年后，不想再听人说当年是我手下留情。」",
+    "options": [
+      {
+        "label": "应战，赴断云崖一决高下",
+        "outcomes": [
+          {
+            "weight": 56,
+            "text": "断云崖上剑光交错斗了百余回合。你在最后电光石火间看穿了他的虚招，剑脊轻轻拍在他持剑的手腕上。兵器落地的脆响过后，你们对视良久，他弯腰拾剑，低声说了句「多谢」。",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 2
+            }
+          },
+          {
+            "weight": 44,
+            "text": "你棋差一着，被他一掌印在肩头跌出三丈远。崖边青松托住了你的身子，虽受了不轻的内伤，性命无忧。他在崖边站了很久，最终一言不发地走了。",
+            "effects": {
+              "spiritRoot": -2,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "退回战书：道不同，不必以剑论高下",
+        "outcomeText": "你把战书原样封好退了回去。门中有人笑你怯战，你也没有解释。十年后那人于大劫中身死的消息传来时，你只是沉默地喝了一杯冷茶——当年的恩怨，原来也不必非有一战。",
+        "effects": {
+          "daoHeart": 3,
+          "karma": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": false,
+    "id": "mx_martial_gathering",
+    "title": "落霞台论剑大会",
+    "ageRange": [
+      18,
+      12000
+    ],
+    "weight": 3.2,
+    "keyEvent": true,
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_foundation"
+    ],
+    "text": "十年一度的「落霞台论剑」广发英雄帖，苍梧、听雪、太微等正道仙门与各路江湖名家齐聚落霞岭。英雄帖也送到了你的案头，帖上印着一枚小小的枫叶火漆。",
+    "options": [
+      {
+        "label": "登台论剑，会一会天下英雄",
+        "outcomes": [
+          {
+            "weight": 50,
+            "text": "你连过数场，剑下结识了两位性情相投的豪杰。最后一战你与一位成名多年的前辈斗到日暮，虽未分胜负，台下却已掌声雷动。你的名字，开始在仙门与江湖间传开了。",
+            "tone": "good",
+            "effects": {
+              "comprehension": 2,
+              "serendipity": 2,
+              "daoHeart": 1
+            }
+          },
+          {
+            "weight": 50,
+            "text": "你在八强之战中败给了一手极精妙的回风剑式。输得干脆，心服口服。赛后你还特意留下来把那套剑式从头看完，收获远比赢一场更大。",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "坐在台下做一回看客，替晚辈斟茶",
+        "outcomeText": "你抱着一壶茶看完了三日论剑，把各家的路数在心里拆解了不知多少遍。有年轻后辈来请教你，你也倾囊相授——看客有看客的风景。",
+        "effects": {
+          "daoHeart": 2,
+          "comprehension": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "修仙",
+    "rarity": "common",
+    "once": false,
+    "id": "mx_heavenly_convocation",
+    "title": "天元法会，万宗论道",
+    "ageRange": [
+      60,
+      12000
+    ],
+    "weight": 2.8,
+    "keyEvent": true,
+    "flagsRequired": [
+      "entered_cultivation",
+      "realm_core"
+    ],
+    "text": "千年一度的天元法会于云上天宫召开，天下金丹以上修士云集。殿前不设擂台，只设论道台——所讲之道若能折服群雄，便可请动坐镇天元的那位老祖亲自评点一句。",
+    "options": [
+      {
+        "label": "登论道台，讲一讲你从人间带来的「道」",
+        "outcomes": [
+          {
+            "weight": 48,
+            "text": "你没有引经据典，只讲了凡人如何在一场大旱里分一碗水、如何在雪夜里给陌生人留一扇门。满殿寂静许久，云端老祖睁开眼，只说了一个字：「善。」",
+            "tone": "good",
+            "effects": {
+              "daoHeart": 3,
+              "comprehension": 2,
+              "serendipity": 1
+            }
+          },
+          {
+            "weight": 52,
+            "text": "你讲了一半，台下一位大能起身反驳，双方辩了足足一日。虽然最终谁也没能说服谁，但你走出大殿时，眼前的天地仿佛比进去时宽了许多。",
+            "effects": {
+              "comprehension": 2,
+              "daoHeart": 1
+            }
+          }
+        ]
+      },
+      {
+        "label": "在法会市集上淘换灵材与古旧玉简",
+        "outcomeText": "你用几块闲置灵晶换来一枚蒙尘的旧玉简，回去解开禁制一看，里面记载的竟是一门早已失传的古修淬神诀——虽与你的路数不同，参照之下却大有裨益。",
+        "effects": {
+          "spiritRoot": 2,
+          "comprehension": 1
+        }
+      }
+    ]
+  }
+]

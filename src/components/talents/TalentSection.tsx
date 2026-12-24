@@ -160,10 +160,11 @@ export default function TalentSection() {
             </motion.div>
           </AnimatePresence>
         ) : (
-          <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-3">
-            {selectedDefs.map((t, i) => (
-              <TalentCardItem key={t.id} talent={t} index={i} drawKey={`final-${i}`} selectable={false} />
-            ))}
+          <div className="mt-4 rounded-xl border border-spirit/25 bg-spirit/[0.05] px-4 py-5 text-center">
+            <p className="font-serif text-sm font-medium tracking-widest text-spirit">三签皆已入命，命盘已定</p>
+            <p className="mt-1.5 text-[11px] text-slate-500">
+              天赋展示已收起 · 可下拉点击「推演这一生」启程；如需调整，点上方最后一枚星签或「回退上一择」
+            </p>
           </div>
         )}
       </div>

@@ -17,7 +17,7 @@ const LOCKED_SLOTS: { numeral: string; motif: MotifKind }[] = [
 export default function MoonlightBoxModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const meta = useGameStore((s) => s.meta);
   const showToast = useGameStore((s) => s.showToast);
-  const startSimulation = useGameStore((s) => s.startSimulation);
+  const setView = useGameStore((s) => s.setView);
 
   const canOpenXiuxian = meta.unlockedWorlds.includes('xiuxian');
 
@@ -80,7 +80,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
         >
           <div className="flex items-center justify-between">
             <span className="rounded-full border border-spirit/40 bg-spirit/15 px-2.5 py-0.5 text-[11px] font-medium text-spirit">
-              {canOpenXiuxian ? '仙缘已启 · 第一卷' : '已点亮 · 第一卷'}
+              {canOpenXiuxian ? '仙缘感应 · 第一卷' : '已点亮 · 第一卷'}
             </span>
             <Sparkles className="h-4 w-4 text-gold-light" />
           </div>
@@ -100,31 +100,45 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
           </div>
 
           <p className="mt-2 text-xs leading-relaxed text-slate-300">
-            残卷之上字句斑驳，唯「长生」二字隐约可辨。此世因果积厚，卷中仙途自会为你敞开。
+            残卷之上字句斑驳，唯「长生」二字隐约可辨。仙途已融入凡尘：16 岁前后，仙门慧眼、旧书残卷、武馆高人皆有可能叩门，入道者自淬体而始。
           </p>
 
           <div className="mt-auto pt-3">
-            <div className="space-y-1.5 rounded-xl border border-white/[0.06] bg-slate-950/50 p-3 text-[11px]">
-              <div className="flex justify-between">
-                <span className="text-slate-400">轮回印记</span>
-                <span className="font-mono text-purple-300">
-                  {meta.reincarnationMarks} / {BOX_REQUIRED_MARKS}
-                </span>
+            {canOpenXiuxian ? (
+              <div className="space-y-1.5 rounded-xl border border-spirit/20 bg-spirit/[0.06] p-3 text-[11px]">
+                <div className="flex justify-between">
+                  <span className="text-slate-400">仙缘感应</span>
+                  <span className="text-spirit">已常驻凡尘命盘</span>
+                </div>
+                <p className="leading-relaxed text-slate-400">
+                  此后每次入凡自动携带仙缘加持：16 岁必逢一次匣中仙缘抉择，入不入道由你定夺。
+                </p>
               </div>
-              <div className="flex justify-between">
-                <span className="text-slate-400">因果点</span>
-                <span className="font-mono text-gold-light">
-                  {meta.causality} / {BOX_REQUIRED_CAUSALITY}
-                </span>
+            ) : (
+              <div className="space-y-1.5 rounded-xl border border-white/[0.06] bg-slate-950/50 p-3 text-[11px]">
+                <div className="flex justify-between">
+                  <span className="text-slate-400">轮回印记</span>
+                  <span className="font-mono text-purple-300">
+                    {meta.reincarnationMarks} / {BOX_REQUIRED_MARKS}
+                  </span>
+                </div>
+                <div className="flex justify-between">
+                  <span className="text-slate-400">因果点</span>
+                  <span className="font-mono text-gold-light">
+                    {meta.causality} / {BOX_REQUIRED_CAUSALITY}
+                  </span>
+                </div>
               </div>
-            </div>
+            )}
             <button
               type="button"
               onClick={() => {
                 if (canOpenXiuxian) {
-                  startSimulation('xiuxian');
+                  onClose();
+                  setView('home');
+                  showToast('仙缘感应已随命盘同行：每次入凡自动携带仙缘加持', 'spirit');
                 } else {
-                  showToast('完成凡尘人生凝练轮回印记与因果，即可推开仙途之门', 'spirit');
+                  showToast('仙缘已散入凡尘，16 岁前后可自然遇仙缘；积满印记与因果可唤醒宝盒常驻加持', 'spirit');
                 }
               }}
               className={`mt-3 w-full rounded-xl py-2.5 text-xs font-semibold tracking-[0.2em] transition ${
@@ -133,7 +147,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
                   : 'border border-spirit/35 bg-spirit/10 text-spirit hover:bg-spirit/20'
               }`}
             >
-              {canOpenXiuxian ? '踏入仙途' : '凝神感应'}
+              {canOpenXiuxian ? '携仙缘入凡' : '凝神感应'}
             </button>
           </div>
         </motion.div>

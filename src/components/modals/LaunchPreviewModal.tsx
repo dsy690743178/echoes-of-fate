@@ -27,6 +27,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
   const showToast = useGameStore((s) => s.showToast);
   const startSimulation = useGameStore((s) => s.startSimulation);
   const sim = useGameStore((s) => s.sim);
+  const xiuxianUnlocked = useGameStore((s) => s.meta.unlockedWorlds.includes('xiuxian'));
   const setView = useGameStore((s) => s.setView);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
 
@@ -77,6 +78,12 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
 
         <p className="mt-4 rounded-xl border-l-2 border-gold/50 bg-slate-950/40 px-3.5 py-2.5 font-serif text-sm leading-relaxed text-slate-200">
           {prologue}
+        </p>
+        <p className="mt-2.5 rounded-xl border border-spirit/20 bg-spirit/[0.05] px-3.5 py-2 text-[11px] leading-relaxed text-slate-300">
+          仙缘已融入凡尘：16 岁前后可能照见仙缘（悟性、体质、福缘出众者更易被看中），入道者自淬体修起。
+          {xiuxianUnlocked && (
+            <span className="mt-0.5 block text-spirit">月光宝盒「仙缘感应」加持中：本世 16 岁必逢一次匣中仙缘抉择。</span>
+          )}
         </p>
 
         <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">

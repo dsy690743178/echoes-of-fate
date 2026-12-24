@@ -12,7 +12,6 @@ import {
   RotateCcw,
   Share2,
   Sparkles,
-  Swords,
   Wand2,
   X,
 } from 'lucide-react';
@@ -20,7 +19,8 @@ import AstrolabeRadar from '../components/attributes/AstrolabeRadar';
 import { ACHIEVEMENTS } from '../data/achievements';
 import { RARITY_META } from '../data/talents';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
-import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
+import { getGenderMeta } from '../types';
+import { getCultivationRealmLabel } from '../engine/verdict';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
 import { computeDaoName } from '../utils/daoNameHelper';
@@ -35,7 +35,6 @@ export default function SummaryPage() {
   const newlyAchievements = useGameStore((s) => s.newlyAchievements);
   const newlyTalents = useGameStore((s) => s.newlyTalents);
   const worldJustUnlocked = useGameStore((s) => s.worldJustUnlocked);
-  const startSimulation = useGameStore((s) => s.startSimulation);
   const replaySameSeed = useGameStore((s) => s.replaySameSeed);
   const rerollInnate = useGameStore((s) => s.rerollInnate);
   const setView = useGameStore((s) => s.setView);
@@ -73,6 +72,9 @@ export default function SummaryPage() {
       'epitaph',
       {
         world: sim.world,
+        pathLabel:
+          sim.world === 'xiuxian' ? '仙门直入修仙' : sim.flags.includes('entered_cultivation') ? '凡尘入道（自淬体修至仙途）' : '凡尘人间',
+        gender: getGenderMeta(sim.gender).label,
         evaluation: verdict.evaluation,
         title: verdict.title,
         age: sim.age,
@@ -95,8 +97,12 @@ export default function SummaryPage() {
     setAiDaoName(null);
     setAiVariant(0);
     runAiEpitaph(0, false);
-    if (sim?.world === 'xiuxian') {
-      void fetchAiEnhance('daoName', { realm: sim.flags.filter((f) => f.startsWith('realm_')).slice(-1)[0] ?? '', age: sim.age }, 0).then(
+    if (sim?.world === 'xiuxian' || sim?.flags.includes('entered_cultivation')) {
+      void fetchAiEnhance(
+        'daoName',
+        { realm: getCultivationRealmLabel(sim), startAge: sim.cultivationStartAge, age: sim.age },
+        0,
+      ).then(
         (res) => {
           if (res) setAiDaoName(res);
         },
@@ -133,20 +139,19 @@ export default function SummaryPage() {
   }
 
   const isXiuxian = sim.world === 'xiuxian';
+  const isCultivation = isXiuxian || sim.flags.includes('entered_cultivation');
   const xiuxianUnlocked = meta.unlockedWorlds.includes('xiuxian');
-  const keys = isXiuxian ? ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'] : ATTRIBUTE_ORDER;
-  const labels: Record<string, string> = isXiuxian
+  const keys = isCultivation ? ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'] : ATTRIBUTE_ORDER;
+  const labels: Record<string, string> = isCultivation
     ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘', karma: '业力' }
     : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
-  const bestRealmFlag = sim.flags.reduce((best, f) => {
-    if (!f.startsWith('realm_')) return best;
-    return (REALM_POWER[f] ?? 0) > (REALM_POWER[best] ?? 0) ? f : best;
-  }, 'realm_mortal');
+  const genderMeta = getGenderMeta(sim.gender);
+  const realmDisplay = isCultivation ? getCultivationRealmLabel(sim) : '';
 
   const daoName = aiDaoName ?? computeDaoName(sim.seed);
 
   const copySummary = async () => {
-    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${isXiuxian ? `道号 ${daoName} · 终境 ${REALM_LABELS[bestRealmFlag]}` : `享年 ${sim.age} 岁`}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${aiEpitaph ?? verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
+    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${genderMeta.label}｜${isCultivation ? `道号 ${daoName} · 终境 ${realmDisplay} · 仙寿 ${sim.age} 载` : `享年 ${sim.age} 岁`}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${aiEpitaph ?? verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
     try {
       await navigator.clipboard.writeText(text);
       showToast('此生判词已复制，可分享给你的同路人', 'gold');
@@ -176,7 +181,7 @@ export default function SummaryPage() {
 
   const shareTextShort = useMemo(() => {
     if (!sim || !verdict) return '';
-    return `【命途回响：月光宝盒】我这一世获评「${verdict.evaluation}」《${verdict.title}》，${sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : `享年 ${sim.age} 岁`}（命签 #${sim.seed}）。换你来活这一世，会比我的命途更好吗？`;
+    return `【命途回响：月光宝盒】我这一世获评「${verdict.evaluation}」《${verdict.title}》，${getGenderMeta(sim.gender).short}命，${sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : sim.flags.includes('entered_cultivation') ? `凡尘入道，仙寿 ${sim.age} 载` : `享年 ${sim.age} 岁`}（命签 #${sim.seed}）。换你来活这一世，会比我的命途更好吗？`;
   }, [sim, verdict]);
 
   const copyShareLink = async () => {
@@ -267,21 +272,28 @@ export default function SummaryPage() {
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex-1">
             <p className="font-mono text-xs tracking-[0.3em] text-spirit">
-              {isXiuxian ? '修仙残卷 · 仙途结算' : '凡尘人间 · 此生结算'} <span className="ml-2 text-slate-500">命签 #{sim.seed}</span>
+              {isXiuxian ? '修仙残卷 · 仙途结算' : isCultivation ? '凡尘入道 · 仙途结算' : '凡尘人间 · 此生结算'} <span className="ml-2 text-slate-500">命签 #{sim.seed}</span>
             </p>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
               <h1 className="font-serif text-4xl font-bold tracking-[0.2em] gold-text sm:text-6xl">{verdict.evaluation}</h1>
               <span className="font-serif text-xl text-slate-200 sm:text-2xl">《{verdict.title}》</span>
             </div>
             <p className="mt-3 flex flex-wrap items-center gap-3 text-sm text-slate-300">
-              {isXiuxian ? (
+              <span
+                title={genderMeta.label}
+                className="rounded-full border border-purple-300/25 bg-purple-400/10 px-2.5 py-0.5 text-xs text-purple-200"
+              >
+                {genderMeta.short}
+              </span>
+              <span className="text-slate-600">|</span>
+              {isCultivation ? (
                 <>
                   <span className="flex items-center gap-1 text-spirit">
                     道号 · {daoName}
                     {aiDaoName && <Sparkles className="h-3 w-3 text-gold-light" />}
                   </span>
                   <span className="text-slate-600">|</span>
-                  <span>终境 · {REALM_LABELS[bestRealmFlag]}</span>
+                  <span>终境 · {realmDisplay}</span>
                   <span className="text-slate-600">|</span>
                   <span>仙寿 {sim.age} 载</span>
                 </>
@@ -384,18 +396,17 @@ export default function SummaryPage() {
               </div>
               <h2 className="mt-2 font-serif text-2xl font-bold tracking-widest gold-text sm:text-3xl">第一卷「修仙残卷」已开启</h2>
               <p className="mt-2 max-w-2xl text-sm leading-relaxed text-slate-300">
-                经数世因果积攒，你终于照亮了宝盒深处的第一个星位。踏入其中，六维散去，取而代之的是
-                <span className="text-spirit"> 灵根、悟性、道心、机缘、业力 </span>
-                ；你将面对拜师、炼丹、心魔、宗门大比与九天雷劫，探索凡尘之外的生死规则。
+                经数世因果积攒，你终于照亮了宝盒深处的第一个星位。仙途不再另开一条独立道路，而是化作
+                <span className="text-spirit">「仙缘感应」常驻融入你的每一世凡尘</span>
+                ：此后每次入凡，16 岁必逢一次匣中仙缘抉择；一旦入道，便从淬体起步，面对灵根悟性、宗门小比、红尘问心与渡劫飞升。
               </p>
             </div>
             <button
               type="button"
-              onClick={() => startSimulation('xiuxian')}
+              onClick={goNextMortalLife}
               className="btn-gold flex shrink-0 items-center gap-2 rounded-2xl px-7 py-4 font-serif text-base font-bold tracking-widest"
             >
-              <Swords className="h-5 w-5" />
-              即刻踏入仙途
+              携仙缘再入凡尘
             </button>
           </div>
         </motion.section>
@@ -440,19 +451,14 @@ export default function SummaryPage() {
                   <span>因果点 {meta.causality} / {XIUXIAN_BOX_CAUSALITY}</span>
                 </div>
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">继续入凡经历不同人生，因果与印记积满之日，宝盒自启。</p>
+              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+                继续入凡经历不同人生；因果与印记积满之日，首卷「仙缘感应」将常驻融入凡尘。
+              </p>
             </div>
           ) : (
-            sim.world !== 'xiuxian' && (
-              <button
-                type="button"
-                onClick={() => startSimulation('xiuxian')}
-                className="mt-4 flex w-full items-center justify-center gap-2 rounded-xl border border-spirit/40 bg-spirit/10 py-3 text-xs font-semibold text-spirit transition hover:bg-spirit/20"
-              >
-                <Swords className="h-4 w-4" />
-                进入已开启的「修仙残卷」
-              </button>
-            )
+            <div className="mt-4 rounded-xl border border-spirit/20 bg-spirit/[0.04] px-3.5 py-2.5 text-[11px] leading-relaxed text-spirit/90">
+              仙缘感应已常驻：此后入凡 16 岁必逢仙缘抉择，凡尘中亦可自然遇见仙缘。
+            </div>
           )}
         </div>
 
@@ -493,7 +499,7 @@ export default function SummaryPage() {
       <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="glass-panel p-5 lg:col-span-4">
           <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">终局命盘</h3>
-          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} scaleMax={isXiuxian ? 22 : 12} />
+          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} scaleMax={isCultivation ? 22 : 12} />
           <div className="mt-3 space-y-2">
             <p className="text-xs text-slate-400">此生携带天赋</p>
             <div className="flex flex-wrap gap-1.5">
