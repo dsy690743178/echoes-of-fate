@@ -92,7 +92,11 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
   const mentorNpc = getNpc(run, 'mentor');
   const mentor = mentorNpc?.name ?? '沈先生';
   const traitOf = (role: NpcRole) => getNpc(run, role)?.trait ?? '重情义';
-  const elderKin = run.gender === 'female' ? '奶奶' : '爷爷';
+  // 长辈统一以奶奶形象出现（与原「她自己」指代一致）；玩家自身称谓按真实性别动态生成，杜绝「爸爸/妈妈」斜杠模板
+  const elderKin = '奶奶';
+  const selfParent = run.gender === 'female' ? '妈妈' : '爸爸';
+  const selfChild = run.gender === 'female' ? '闺女' : '儿子';
+  const selfTitle = run.gender === 'female' ? '妈' : '爸';
   return text
     .replace(/\{npc_friend\}/g, friend)
     .replace(/\{npc_rival\}/g, rival)
@@ -101,6 +105,11 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
     .replace(/\{npc_rival_trait\}/g, traitOf('rival'))
     .replace(/\{npc_mentor_trait\}/g, traitOf('mentor'))
     .replace(/\{elder_kin\}/g, elderKin)
+    .replace(/\{self_parent\}/g, selfParent)
+    .replace(/\{self_child\}/g, selfChild)
+    .replace(/\{self_title\}/g, selfTitle)
+    // 兜底：任何漏配的英文占位符一律替换为中文「故人」，绝不让大括号英文出现在玩家面前
+    .replace(/\{[a-zA-Z_][a-zA-Z0-9_]*\}/g, '故人')
     .replace(/太爷爷\/太奶奶/g, '祖辈老人')
     .replace(/爷爷你吃/g, '您尝尝');
 }

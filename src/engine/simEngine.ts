@@ -22,6 +22,7 @@ import {
   genreForSeed,
   personalizeEventBody,
   personalizeOutcomeText,
+  renderNpcTokens,
 } from './narrative';
 
 export const ANOMALY_BASE_CHANCE = 0.0016; // 0.16%/年，处于 README 0.1%–1% 区间，保证普通人生不被诡异感冲淡
@@ -503,7 +504,7 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     const visible = getVisibleOptions(ev, run);
     const opt = visible[optionIdx] ?? visible[0];
     if (opt) {
-      chosenOptionLabel = opt.label;
+      chosenOptionLabel = renderNpcTokens(opt.label, run);
       flagsSet = [...flagsSet, ...(opt.flagsSet ?? [])];
       flagsRemove = [...flagsRemove, ...(opt.flagsRemove ?? [])];
       addTemper(opt.temperament);
@@ -598,10 +599,10 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   if (effectiveDeath > 0 && nextRandom(run) < effectiveDeath) {
     const waiver = tryDeathWaiver(run);
     if (waiver) {
-      waiverText = waiver;
+      waiverText = renderNpcTokens(waiver, run);
     } else {
       died = true;
-      deathText = deathTextCustom ?? defaultDeathText(effectiveDeathType, card.age);
+      deathText = renderNpcTokens(deathTextCustom ?? defaultDeathText(effectiveDeathType, card.age), run);
       run.alive = false;
       run.deathText = deathText;
       run.deathType = ev.anomalyTag ? 'anomaly' : effectiveDeathType;
@@ -637,10 +638,10 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     order: run.totalEvents++,
     eventId: ev.id,
     age: card.age,
-    title: ev.title,
+    title: renderNpcTokens(ev.title, run),
     type: ev.type,
     rarity: ev.rarity,
-    text: fullText,
+    text: renderNpcTokens(fullText, run),
     chosenOption: chosenOptionLabel,
     outcomeText,
     effects: appliedEffects,
@@ -981,7 +982,16 @@ function makeActiveCard(run: SimRunState, ev: EventDef): ActiveSimCard {
     source = { ...ev, text: texts[idx], outcomeText: outs[idx] || ev.outcomeText };
   }
   const bodyText = personalizeEventBody(source, run);
-  const cardEvent = bodyText !== source.text ? { ...source, text: bodyText } : source;
+  const titleText = renderNpcTokens(source.title, run);
+  // 始终浅拷贝新对象并渲染标题与所有选项标签中的占位符，绝不把未替换的英文 token 或 JSON 原引用直接暴露给 UI/历史
+  const cardEvent: EventDef = {
+    ...source,
+    title: titleText,
+    text: bodyText,
+    options: source.options
+      ? source.options.map((o) => ({ ...o, label: renderNpcTokens(o.label, run) }))
+      : source.options,
+  };
   const card: ActiveSimCard = { event: cardEvent, age: run.age };
   const hasChoices = ev.options && ev.options.length > 0;
   if (!hasChoices) {
@@ -1280,10 +1290,10 @@ export interface NarrativeFastForwardResult {
 }
 
 // 「岁月快进」：推进到下一折/下一处关键剧情关口即停，并生成快进期间的「岁月掠影」旁白（面向玩家的小说式推进）
+// 「岁月快进」：推进到下折、异常或任何抉择关口即停，绝不替玩家自动做抉择
 export function fastForwardNarrative(
   runIn: SimRunState,
   maxYears = 4,
-  autoDecide = true,
 ): NarrativeFastForwardResult {
   let cur = runIn;
   const startAge = runIn.age;
@@ -1304,19 +1314,9 @@ export function fastForwardNarrative(
       stopReason = 'chapter';
       break;
     }
-    if (cur.activeCard && !cur.activeCard.record) {
-      const ev = cur.activeCard.event;
-      const isKeyChoice =
-        ev.rarity !== 'common' ||
-        ev.keyEvent ||
-        Boolean(ev.npcRole) ||
-        ev.tags?.includes('cult_entry') ||
-        ev.tags?.includes('cult_breakthrough') ||
-        Boolean(ev.genre && (ev.weight ?? 0) >= 90);
-      if (hasPendingChoice(cur) && (!autoDecide || isKeyChoice)) {
-        stopReason = 'key_choice';
-        break;
-      }
+    if (hasPendingChoice(cur)) {
+      stopReason = 'choice';
+      break;
     }
     if (cur.age - startAge >= maxYears) {
       stopReason = 'years';

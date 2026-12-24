@@ -59,7 +59,9 @@ export async function fetchAiEnhance(
     const data = (await res.json()) as { ok?: boolean; text?: string };
     if (!data.ok || typeof data.text !== 'string') return null;
     const text = data.text.trim();
+    // 前端兜底过滤：含未替换大括号占位符、连续长英文串或残留斜杠模板的 AI 文本一律弃用，回退本地原文
     if (!text || text.length > 480) return null;
+    if (/[{}]/.test(text) || /[A-Za-z]{10,}/.test(text) || /[\u4e00-\u9fa5]\/[\u4e00-\u9fa5]/.test(text)) return null;
     MEM_CACHE.set(cacheKey, text);
     writeLsCache(cacheKey, text);
     return text;

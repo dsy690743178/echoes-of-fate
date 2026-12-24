@@ -11,6 +11,7 @@ import TalentCodexModal from './components/modals/TalentCodexModal';
 import LaunchPreviewModal from './components/modals/LaunchPreviewModal';
 import ArchiveModal from './components/modals/ArchiveModal';
 import FatePostModal from './components/modals/FatePostModal';
+import DevUnlockModal from './components/modals/DevUnlockModal';
 import { parseFateInput } from './utils/fatePost';
 import { computeFinalAttributes, deriveDestinyProfile } from './engine/attributes';
 import { TALENT_MAP, useGameStore } from './store/useGameStore';
@@ -22,7 +23,6 @@ export default function App() {
   const selectedIds = useGameStore((s) => s.selectedTalents);
   const activeModal = useGameStore((s) => s.activeModal);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
-  const devMode = useGameStore((s) => s.devMode);
   const setDevMode = useGameStore((s) => s.setDevMode);
   const readingLarge = useGameStore((s) => s.readingLarge);
 
@@ -33,7 +33,7 @@ export default function App() {
     const hasFp = url.searchParams.has('fp');
     const rawSeed = url.searchParams.get('seed');
     const dev = url.searchParams.get('dev');
-    if (!hasFp && !rawSeed && dev !== '1') return;
+    if (!hasFp && !rawSeed && !dev) return;
 
     const state = useGameStore.getState();
     if (hasFp || rawSeed) {
@@ -47,8 +47,9 @@ export default function App() {
         state.showToast('这条命帖链接似乎不完整，已为你保留当前进度，可让对方重新复制完整链接', 'violet');
       }
     }
-    if (dev === '1') {
-      useGameStore.setState({ devMode: true });
+    // 安全约束：URL 中的 dev 参数不再直接开启开发者模式（开启仅能通过连点版本号 + 管理员口令验证）
+    if (dev && state.devMode) {
+      useGameStore.setState({ devMode: false });
     }
     url.searchParams.delete('fp');
     url.searchParams.delete('seed');
@@ -66,7 +67,12 @@ export default function App() {
     st.last = now;
     if (st.count >= 5) {
       st.count = 0;
-      setDevMode(!devMode);
+      // 已是开发者模式时连点 5 次直接关闭（退出免密）；未开启时必须弹出管理员口令输入框，正确才开启
+      if (useGameStore.getState().devMode) {
+        setDevMode(false);
+      } else {
+        useGameStore.getState().setDevUnlockOpen(true);
+      }
     }
   };
 
@@ -100,10 +106,10 @@ export default function App() {
         <button
           type="button"
           onClick={handleVersionTap}
-          title="命途回响 v1.3.0"
+          title="命途回响 v1.3.1"
           className="rounded-lg px-3 py-1.5 transition hover:text-gold-light"
         >
-          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.3.0</span>
+          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.3.1</span>
           <span className="mx-2 text-gold/30">◆</span>
           原创人生推演与多维叙事
         </button>
@@ -120,6 +126,7 @@ export default function App() {
       />
       <ArchiveModal />
       <FatePostModal />
+      <DevUnlockModal />
       <ToastHost />
     </div>
   );

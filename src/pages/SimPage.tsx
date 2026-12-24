@@ -81,11 +81,8 @@ export default function SimPage() {
   const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
   const simRetreat = useGameStore((s) => s.simRetreat);
   const settleCurrentLife = useGameStore((s) => s.settleCurrentLife);
-  const autoDecide = useGameStore((s) => s.autoDecide);
-  const setAutoDecide = useGameStore((s) => s.setAutoDecide);
 
   const [autoPlay, setAutoPlay] = useState(false);
-  const [resumeAfterChoice, setResumeAfterChoice] = useState<'auto' | 'fast' | null>(null);
   const [speed, setSpeed] = useState(1);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [reviewOrder, setReviewOrder] = useState<number | null>(null);
@@ -125,7 +122,7 @@ export default function SimPage() {
     return () => window.clearTimeout(t);
   }, [flash]);
 
-  // 自动播放定时器：直接读 getState，不因 sim 更新而重置节拍
+  // 自动播放定时器：不替玩家做抉择，遇到待决选项或异常事件自动暂停交给玩家定夺
   useEffect(() => {
     if (!autoPlay) return;
     if (!sim?.alive) {
@@ -134,31 +131,18 @@ export default function SimPage() {
     }
     const ms = speed === 1 ? 1450 : speed === 2 ? 720 : 300;
     const id = window.setInterval(() => {
-      const state = useGameStore.getState();
-      const s = state.sim;
-      if (!s || !s.alive) {
+      const s = useGameStore.getState().sim;
+      if (!s || !s.alive || hasPendingChoice(s)) {
         setAutoPlay(false);
-        setResumeAfterChoice(null);
         return;
       }
-      if (!state.autoDecide) {
-        if (hasPendingChoice(s)) {
-          setAutoPlay(false);
-          setResumeAfterChoice('auto');
-          return;
-        }
-        if (s.activeCard?.event.anomalyTag && !s.activeCard.record) {
-          setAutoPlay(false);
-          setResumeAfterChoice(null);
-          return;
-        }
+      if (s.activeCard?.event.anomalyTag && !s.activeCard.record) {
+        setAutoPlay(false);
+        return;
       }
       simAutoStep();
-      const after = useGameStore.getState();
-      if (!after.autoDecide && after.sim?.alive && hasPendingChoice(after.sim)) {
-        setAutoPlay(false);
-        setResumeAfterChoice('auto');
-      }
+      const after = useGameStore.getState().sim;
+      if (!after?.alive || hasPendingChoice(after)) setAutoPlay(false);
     }, ms);
     return () => window.clearInterval(id);
   }, [autoPlay, speed, sim?.alive, simAutoStep]);
@@ -167,25 +151,11 @@ export default function SimPage() {
   useEffect(() => {
     if (sim?.activeCard?.event.anomalyTag && autoPlay) {
       setAutoPlay(false);
-      setResumeAfterChoice(null);
     }
   }, [sim?.activeCard?.event.id, sim?.activeCard?.event.anomalyTag, autoPlay]);
 
   const activeCard = sim?.activeCard;
   const isChoicePending = Boolean(activeCard && !activeCard.record && sim?.alive);
-
-  // 未勾选自动决策时：玩家在抉择点选完后，自动接着上次的推演方式继续跑
-  useEffect(() => {
-    if (!resumeAfterChoice || !sim?.alive || isChoicePending) return;
-    if (resumeAfterChoice === 'auto') {
-      setResumeAfterChoice(null);
-      setAutoPlay(true);
-      return;
-    }
-    simFastForward();
-    const cur = useGameStore.getState().sim;
-    setResumeAfterChoice(cur?.alive && hasPendingChoice(cur) ? 'fast' : null);
-  }, [resumeAfterChoice, isChoicePending, sim?.alive, simFastForward]);
 
   // 键盘快捷键：1/2/3 抉择，Space 继续；复盘弹窗开启时改为左右方向键翻页
   useEffect(() => {
@@ -203,7 +173,7 @@ export default function SimPage() {
         }
         return;
       }
-      if (useGameStore.getState().activeModal || !sim?.alive) return;
+      if (useGameStore.getState().activeModal || useGameStore.getState().devUnlockOpen || !sim?.alive) return;
       if (isChoicePending && activeCard) {
         const opts = getVisibleOptions(activeCard.event, sim);
         const idx = parseInt(e.key, 10) - 1;
@@ -517,7 +487,6 @@ export default function SimPage() {
             disabled={!sim.alive || isChoicePending}
             onClick={() => {
               setAutoPlay(false);
-              setResumeAfterChoice(null);
               simContinue();
             }}
             className={`flex items-center gap-1.5 rounded-xl px-3.5 py-2.5 text-xs font-bold tracking-wider transition sm:gap-2 sm:px-6 sm:py-3 sm:text-sm sm:tracking-widest ${
@@ -542,7 +511,6 @@ export default function SimPage() {
               type="button"
               onClick={() => {
                 setAutoPlay(false);
-                setResumeAfterChoice(null);
                 settleCurrentLife();
               }}
               className="btn-gold flex flex-1 animate-pulse items-center justify-center gap-2 rounded-xl px-4 py-2.5 text-xs font-bold tracking-widest sm:flex-none sm:px-7 sm:py-3 sm:text-sm"
@@ -562,7 +530,6 @@ export default function SimPage() {
                     title={isChoicePending ? '请先定夺当前抉择，再入定闭关' : '闭关十载，遇关键抉择自动停下'}
                     onClick={() => {
                       setAutoPlay(false);
-                      setResumeAfterChoice(null);
                       simRetreat(10);
                     }}
                     className="rounded-xl border border-spirit/40 bg-spirit/10 px-2.5 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20 disabled:cursor-not-allowed disabled:opacity-40"
@@ -575,7 +542,6 @@ export default function SimPage() {
                     title={isChoicePending ? '请先定夺当前抉择，再入定闭关' : '闭关一甲子，遇关键抉择自动停下'}
                     onClick={() => {
                       setAutoPlay(false);
-                      setResumeAfterChoice(null);
                       simRetreat(60);
                     }}
                     className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-2.5 py-2.5 text-xs text-spirit/90 transition hover:bg-spirit/15 disabled:cursor-not-allowed disabled:opacity-40"
@@ -586,15 +552,8 @@ export default function SimPage() {
               )}
               <button
                 type="button"
-                onClick={() => {
-                  if (autoPlay) {
-                    setAutoPlay(false);
-                    setResumeAfterChoice(null);
-                  } else {
-                    setResumeAfterChoice(null);
-                    setAutoPlay(true);
-                  }
-                }}
+                onClick={() => setAutoPlay((prev) => !prev)}
+                title="自动连续推进文字段落，遇到需要抉择的关口自动暂停交给你定夺"
                 className={`flex items-center gap-1.5 rounded-xl border px-3 py-2.5 text-xs font-medium transition sm:px-4 ${
                   autoPlay
                     ? 'border-gold/50 bg-gold/15 text-gold-light'
@@ -623,10 +582,9 @@ export default function SimPage() {
               <button
                 type="button"
                 disabled={isChoicePending}
-                title={isChoicePending ? '请先定夺当前抉择，再翻向下一页' : '岁月快进：推进到下一折、下一处关键剧情或抉择关口即停，并写下「岁月掠影」'}
+                title={isChoicePending ? '请先定夺当前抉择，再翻向下一页' : '岁月快进：连续翻过平淡岁月，遇到下一折、异常事件或需要你定夺的抉择即停，并写下「岁月掠影」'}
                 onClick={() => {
                   setAutoPlay(false);
-                  setResumeAfterChoice(null);
                   simNarrativeFastForward();
                 }}
                 className="flex items-center gap-1 rounded-xl border border-gold/40 bg-gold/10 px-3 py-2.5 text-xs font-medium text-gold-light transition hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-1.5 sm:px-3.5"
@@ -641,43 +599,14 @@ export default function SimPage() {
                   onClick={() => {
                     setAutoPlay(false);
                     simFastForward();
-                    const cur = useGameStore.getState().sim;
-                    setResumeAfterChoice(cur?.alive && !useGameStore.getState().autoDecide && hasPendingChoice(cur) ? 'fast' : null);
                   }}
-                  title="开发者测试工具：一键推演至人生终点（普通玩家默认不显示）"
+                  title="管理员测试工具：一键推演至人生终点"
                   className="flex items-center gap-1 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-2.5 text-xs text-spirit transition hover:bg-spirit/20 sm:gap-1.5 sm:px-3.5"
                 >
                   <SkipForward className="h-3.5 w-3.5" />
                   速览此生（测试）
                 </button>
               )}
-
-              <label
-                title="勾选后，自动推演会替你选择选项；取消勾选则遇到抉择点暂停，由你亲自定夺"
-                className={`flex cursor-pointer select-none items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs transition ${
-                  autoDecide
-                    ? 'border-gold/35 bg-gold/[0.08] text-gold-light'
-                    : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:border-gold/30'
-                }`}
-              >
-                <input
-                  type="checkbox"
-                  checked={autoDecide}
-                  onChange={(e) => {
-                    const checked = e.target.checked;
-                    setAutoDecide(checked);
-                    if (!checked && autoPlay) {
-                      const cur = useGameStore.getState().sim;
-                      if (cur && hasPendingChoice(cur)) {
-                        setAutoPlay(false);
-                        setResumeAfterChoice('auto');
-                      }
-                    }
-                  }}
-                  className="h-3.5 w-3.5 accent-amber-400 [color-scheme:dark]"
-                />
-                自动决策
-              </label>
             </>
           )}
         </div>
@@ -686,12 +615,10 @@ export default function SimPage() {
           <span className="flex items-center gap-1.5">
             <FastForward className="h-3 w-3 shrink-0 text-gold/60" />
             {autoPlay
-              ? `自动推演中 · ${speed} 倍速${autoDecide ? ' · 自动抉择' : ' · 遇抉择即停'}`
-              : resumeAfterChoice === 'fast' && isChoicePending
-                ? '已停在抉择点 · 选好后将自动继续速览此生'
-                : isChoicePending
-                  ? '请定夺上方选项 · 每个抉择都会写入此生因果'
-                  : `自动决策已${autoDecide ? '开启' : '关闭（抉择由你定）'}`}
+              ? `自动推演中 · ${speed} 倍速 · 遇抉择自动暂停`
+              : isChoicePending
+                ? '请定夺上方选项 · 每个抉择都会写入此生因果'
+                : '点「继续推演」或「岁月快进」翻页 · 抉择皆由你亲手定'}
           </span>
           <span className="hidden text-slate-500 sm:inline">空格键继续 · 数字键择选</span>
         </div>

@@ -10,11 +10,9 @@ import { getGenderMeta, type DraftRoundState, type LifeOriginSnapshot, type Rece
 import { computeFinalAttributes } from '../engine/attributes';
 import { parseFateInput, type FatePost } from '../utils/fatePost';
 import {
-  autoStep,
   continueSim,
   createSimRun,
   type CreateSimConfig,
-  fastForwardManual,
   fastForwardNarrative,
   genderForSeed,
   hasPendingChoice,
@@ -60,8 +58,8 @@ interface GameStore {
   innateSalt: number;
   selectedTalents: string[];
   soundEnabled: boolean;
-  autoDecide: boolean;
   devMode: boolean;
+  devUnlockOpen: boolean;
   readingLarge: boolean;
   meta: MetaState;
   activeModal: ModalKind;
@@ -80,8 +78,8 @@ interface GameStore {
   archiveTick: number;
 
   setView: (v: PageView) => void;
-  setAutoDecide: (v: boolean) => void;
   setDevMode: (v: boolean) => void;
+  setDevUnlockOpen: (open: boolean) => void;
   toggleReadingLarge: () => void;
   abandonCurrentLife: () => void;
   startSimulation: (world?: WorldId, force?: boolean) => void;
@@ -410,8 +408,8 @@ export const useGameStore = create<GameStore>()(
       draftHistory: [],
       draftResetCount: 0,
       soundEnabled: true,
-      autoDecide: true,
       devMode: false,
+      devUnlockOpen: false,
       readingLarge: false,
       meta: defaultMeta(),
       activeModal: null,
@@ -430,7 +428,7 @@ export const useGameStore = create<GameStore>()(
       archiveTick: 0,
 
       setView: (v) => set({ view: v }),
-      setAutoDecide: (v) => set({ autoDecide: v }),
+      setDevUnlockOpen: (open) => set({ devUnlockOpen: open }),
       setDevMode: (v) => {
         set({ devMode: v });
         get().showToast(v ? '开发者模式已开启：速览此生等测试工具已显示' : '开发者模式已关闭', 'spirit');
@@ -614,24 +612,26 @@ export const useGameStore = create<GameStore>()(
         set({ sim: { ...next, lastInterlude: undefined } });
       },
 
+      // 自动连播步：不替玩家选选项，遇到抉择或异常即停（由 SimPage 暂停自动播放）
       simAutoStep: () => {
-        const { sim, autoDecide } = get();
+        const { sim } = get();
         if (!sim || !sim.alive || sim.settled) return;
-        const next = autoDecide ? autoStep(sim) : manualStep(sim);
+        const next = manualStep(sim);
         set({ sim: { ...next, lastInterlude: undefined } });
       },
 
+      // 开发者「速览此生」专用：一键推演到人生终点（普通玩家不可见，需管理员口令开启）
       simFastForward: () => {
-        const { sim, autoDecide } = get();
+        const { sim } = get();
         if (!sim || !sim.alive || sim.settled) return;
-        const next = autoDecide ? simulateFullLife(sim, 30000) : fastForwardManual(sim, 30000);
+        const next = simulateFullLife(sim, 30000);
         set({ sim: { ...next, lastInterlude: undefined } });
       },
 
       simNarrativeFastForward: () => {
-        const { sim, autoDecide, soundEnabled } = get();
+        const { sim, soundEnabled } = get();
         if (!sim || !sim.alive || sim.settled) return;
-        const res = fastForwardNarrative(sim, 4, autoDecide);
+        const res = fastForwardNarrative(sim, 4);
         if (!res.run.alive) playDraw(soundEnabled);
         else if (res.stopReason === 'chapter') playChime(soundEnabled);
         else playClick(soundEnabled);
@@ -1165,7 +1165,6 @@ export const useGameStore = create<GameStore>()(
         seed: state.seed,
         meta: state.meta,
         soundEnabled: state.soundEnabled,
-        autoDecide: state.autoDecide,
         devMode: state.devMode,
         readingLarge: state.readingLarge,
         recentLives: state.recentLives,
@@ -1189,7 +1188,6 @@ export const useGameStore = create<GameStore>()(
           ...obj,
           ...normalized,
           soundEnabled: obj.soundEnabled ?? true,
-          autoDecide: obj.autoDecide ?? true,
           devMode: obj.devMode ?? false,
           readingLarge: obj.readingLarge ?? false,
         } as GameStore;

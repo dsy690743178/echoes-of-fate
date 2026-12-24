@@ -4,6 +4,7 @@ import { ArrowRight, MoonStar, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ActiveSimCard, SimRunState } from '../../types';
 import { RARITY_META } from '../../data/talents';
 import { getAttrLabel, getVisibleOptions } from '../../engine/simEngine';
+import { renderNpcTokens } from '../../engine/narrative';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useGameStore } from '../../store/useGameStore';
 import ParticleBurst from '../effects/ParticleBurst';
@@ -191,7 +192,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                   >
                     {OPTION_NUMERALS[idx] ?? idx + 1}
                   </span>
-                  <span className="text-sm font-medium text-slate-100 sm:text-[15px]">{opt.label}</span>
+                  <span className="text-sm font-medium text-slate-100 sm:text-[15px]">{renderNpcTokens(opt.label, sim)}</span>
                 </div>
                 <div className="flex shrink-0 items-center gap-1.5">
                   {opt.talentTags?.length ? (
