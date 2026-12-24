@@ -107,7 +107,7 @@ export default function SidebarInfo() {
             {unlockedCount} / {totalAch}
           </span>
         </div>
-        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+        <div className="mt-2.5 h-1.5 w-full overflow-hidden rounded-full bg-gold/15">
           <div
             className="h-full rounded-full bg-gradient-to-r from-gold-dim to-gold-light transition-all duration-500"
             style={{ width: `${Math.max(unlockedCount === 0 ? 0 : 6, (unlockedCount / totalAch) * 100)}%` }}

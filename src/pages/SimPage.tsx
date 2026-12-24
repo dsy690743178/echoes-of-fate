@@ -33,7 +33,7 @@ const XIUXIAN_LABELS: Record<string, string> = {
   comprehension: '悟性',
   daoHeart: '道心',
   serendipity: '机缘',
-  karma: '业力',
+  karma: '根骨因果',
 };
 const XIUXIAN_COLORS: Record<string, string> = {
   spiritRoot: '#3ec6c0',
@@ -392,19 +392,19 @@ export default function SimPage() {
                         <span>寿元上限 · {lifeStageLabel}境</span>
                         <span className="font-mono text-spirit">{sim.age} / {life.limit}</span>
                       </div>
-                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                      <div className="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-gold/15">
                         <div
                           className={`h-full rounded-full transition-all ${pctLeft < 15 ? 'bg-purple-400' : 'bg-gradient-to-r from-spirit to-gold'}`}
                           style={{ width: `${Math.max(pctLeft, 2)}%` }}
                         />
                       </div>
                       {!isXiuxian && sim.cultivationStartAge !== undefined && (
-                        <p className="mt-1.5 text-[11px] text-slate-400">
+                        <p className="detail-note mt-1.5 text-[11px] text-slate-400">
                           于 {sim.cultivationStartAge} 岁凡尘入道 · 突破境界可增长寿元
                         </p>
                       )}
                       {(sim.attributes.karma ?? 0) >= 8 && (
-                        <p className="mt-2 text-[11px] text-purple-300">业力深重（{sim.attributes.karma}）：心魔与天雷威势加重，宜静心化解。</p>
+                        <p className="mt-2 text-[11px] text-purple-300">根骨因果深重（{sim.attributes.karma}）：心魔与天雷威势加重，宜静心化解。</p>
                       )}
                     </>
                   );
@@ -466,7 +466,7 @@ export default function SimPage() {
 
           {sim.alive && (
             <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-              <span>已走过 {sim.totalEvents ?? sim.history.length} 段际遇 · 每个抉择都会写入此生因果与性情</span>
+              <span className="detail-note">已走过 {sim.totalEvents ?? sim.history.length} 段际遇 · 每个抉择都会写入此生因果与性情</span>
               <button
                 type="button"
                 title="主动在此处搁笔，此世将以「留白」卷结算并收进人生卷宗（不会重复结算）"
@@ -479,7 +479,7 @@ export default function SimPage() {
                     settleCurrentLife();
                   }
                 }}
-                className={`transition ${confirmEnd ? 'text-gold-light underline' : 'text-slate-400 hover:text-slate-200'}`}
+                className={`ml-auto transition ${confirmEnd ? 'text-gold-light underline' : 'text-slate-400 hover:text-slate-200'}`}
               >
                 {confirmEnd ? '再点确认：以「留白」收笔' : '在此收笔（留白）'}
               </button>
@@ -593,7 +593,7 @@ export default function SimPage() {
           )}
         </div>
 
-        <div className="mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
+        <div className="detail-note mt-2 flex items-center justify-between gap-2 text-[11px] text-slate-400">
           <span className="flex items-center gap-1.5">
             <FastForward className="h-3 w-3 shrink-0 text-gold/60" />
             {autoPlay

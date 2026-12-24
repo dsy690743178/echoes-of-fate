@@ -6,11 +6,11 @@ export const RARITY_META: Record<
 > = {
   common: {
     label: '普通',
-    accent: '#9fb1c9',
-    border: 'rgba(159,177,201,0.32)',
-    glow: 'rgba(159,177,201,0.12)',
-    badgeClass: 'bg-slate-400/10 text-slate-300 border-slate-400/30',
-    textClass: 'text-slate-200',
+    accent: '#cdd8e8',
+    border: 'rgba(205,216,232,0.34)',
+    glow: 'rgba(205,216,232,0.12)',
+    badgeClass: 'bg-white/[0.05] text-slate-200 border-white/15',
+    textClass: 'text-slate-100',
   },
   rare: {
     label: '稀有',

@@ -22,7 +22,7 @@ export default function TalentSection() {
         <div className="flex items-center gap-2">
           <Sparkles className="h-4 w-4 text-gold" />
           <h2 className="font-serif text-lg font-semibold tracking-widest text-slate-100">天赋择取</h2>
-          <span className="hidden text-xs text-slate-400 sm:inline">天赋入命，吉凶难料</span>
+          <span className="detail-note hidden text-xs text-slate-400 sm:inline">天赋入命，吉凶难料</span>
         </div>
 
         <div className="flex items-center gap-1.5 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-1.5 text-xs font-medium text-spirit">
@@ -37,7 +37,7 @@ export default function TalentSection() {
           <span className="text-xs text-slate-300">
             携带命格 <span className="font-mono font-bold text-gold-light">{selected.length}</span> / 3
             {selected.length > 0 && (
-              <span className="ml-2 hidden text-[11px] text-slate-400 sm:inline">只可逐轮择签与回退，命签不变池子不变</span>
+              <span className="detail-note ml-2 hidden text-[11px] text-slate-400 sm:inline">只可逐轮择签与回退，命签不变池子不变</span>
             )}
           </span>
         </div>
@@ -64,7 +64,7 @@ export default function TalentSection() {
                   title="回退上一次选择，重新择这枚"
                   onClick={draftUndo}
                   className="flex h-10 items-center justify-between gap-1 rounded-lg border px-2.5 text-left transition hover:brightness-125"
-                  style={{ borderColor: rm.border, backgroundColor: 'rgba(15,23,42,0.7)' }}
+                  style={{ borderColor: rm.border, backgroundColor: 'var(--fate-tile-bg)' }}
                 >
                   <span className={`truncate font-serif text-xs font-medium sm:text-sm ${rm.textClass}`}>{t.name}</span>
                   <Undo2 className="h-3.5 w-3.5 shrink-0 text-slate-400" />
@@ -75,7 +75,7 @@ export default function TalentSection() {
               <div
                 key={t.id}
                 className="flex h-10 items-center justify-between gap-1 rounded-lg border px-2.5"
-                style={{ borderColor: rm.border, backgroundColor: 'rgba(15,23,42,0.7)' }}
+                style={{ borderColor: rm.border, backgroundColor: 'var(--fate-tile-bg)' }}
               >
                 <span className={`truncate font-serif text-xs font-medium sm:text-sm ${rm.textClass}`}>{t.name}</span>
               </div>
@@ -123,7 +123,7 @@ export default function TalentSection() {
           </div>
         </div>
 
-        <p className="mt-2 text-xs leading-relaxed text-slate-400">
+        <p className="detail-note mt-2 text-xs leading-relaxed text-slate-400">
           三选一连续择三次，可回退重选；每轮换批限 1 次，回退不返还换批次数。重掷天生只换先天六维，不会改变命签与天赋池。
         </p>
 
@@ -152,7 +152,7 @@ export default function TalentSection() {
         ) : (
           <div className="mt-4 rounded-xl border border-spirit/25 bg-spirit/[0.05] px-4 py-5 text-center">
             <p className="font-serif text-sm font-medium tracking-widest text-spirit">三签皆已入命，命盘已定</p>
-            <p className="mt-1.5 text-xs text-slate-400">
+            <p className="detail-note mt-1.5 text-xs text-slate-400">
               天赋展示已收起 · 可下拉点击「推演这一生」启程；如需调整，点上方最后一枚星签或「回退上一择」
             </p>
           </div>

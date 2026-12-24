@@ -220,7 +220,7 @@ export default function ArchiveModal() {
               <div className="rounded-2xl border border-white/[0.06] bg-slate-950/40 px-6 py-12 text-center">
                 <ScrollText className="mx-auto h-8 w-8 text-gold/60" />
                 <p className="mt-3 font-serif text-base text-slate-200">卷宗库还在等你的第一世落定</p>
-                <p className="mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-400">
+                <p className="detail-note mx-auto mt-2 max-w-md text-xs leading-relaxed text-slate-400">
                   每完成一次人生结算（或主动收笔），这一世的时间轴、当时的场景、你的选择与结果都会自动收进这本本地卷宗，随时可以回来逐条复盘或连续阅读。
                 </p>
               </div>
@@ -419,7 +419,7 @@ export default function ArchiveModal() {
 
         {tab === 'slots' && (
           <div className="space-y-4">
-            <p className="text-xs leading-relaxed text-slate-300">
+            <p className="detail-note text-xs leading-relaxed text-slate-300">
               你有 3 个独立存档位，可随时把当前命盘/推演/结算进度存进任意一格；之后点「读取」即可回到存档现场。<span className="text-gold-light">每次读档前都会自动备份当前进度</span>，不怕覆盖后找不回来。
             </p>
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
@@ -515,7 +515,7 @@ export default function ArchiveModal() {
           <div className="space-y-4">
             <div className="rounded-2xl border border-white/[0.07] bg-slate-950/40 p-4">
               <h4 className="font-serif text-sm font-semibold text-gold-light">数据为什么会“找不到”？—— 三种情况说明</h4>
-              <ul className="mt-2 list-inside list-disc space-y-1.5 text-xs leading-relaxed text-slate-300">
+              <ul className="detail-note mt-2 list-inside list-disc space-y-1.5 text-xs leading-relaxed text-slate-300">
                 <li>本地存档按<strong>浏览器与网址</strong>各自独立保存：电脑 Chrome、手机 Safari、微信里点开的内置浏览器，它们的本地存储互相不通。</li>
                 <li>用微信分享链接后，在微信里点开是另一套存储——回到原浏览器进度当然“还在”，不是丢了。</li>
                 <li>清理浏览器缓存、无痕窗口关闭后，本机存储会被清空。重要进度请用下方「导出完整存档文件」备份！</li>
@@ -525,7 +525,7 @@ export default function ArchiveModal() {
             <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
               <div className="rounded-2xl border border-gold/20 bg-gold/[0.04] p-4">
                 <h4 className="font-serif text-sm font-semibold text-gold-light">完整存档文件（最推荐）</h4>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">包含当前人生、因果图鉴与全部 3 个手动存档位，换电脑/换浏览器最完整。</p>
+                <p className="detail-note mt-1.5 text-xs leading-relaxed text-slate-300">包含当前人生、因果图鉴与全部 3 个手动存档位，换电脑/换浏览器最完整。</p>
                 <button
                   type="button"
                   onClick={() => {
@@ -548,7 +548,7 @@ export default function ArchiveModal() {
 
               <div className="rounded-2xl border border-spirit/25 bg-spirit/[0.04] p-4 md:col-span-2">
                 <h4 className="font-serif text-sm font-semibold text-spirit">因果进度恢复码（适合微信里粘贴）</h4>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-300">
+                <p className="detail-note mt-1.5 text-xs leading-relaxed text-slate-300">
                   编码你的因果点、轮回印记、命格碎片、已解锁天赋与成就图鉴以及命签（不含完整逐条历史），长度较短，复制发到微信“文件传输助手”，换手机/微信内外粘贴就能找回你的跨周目积累。正式站玩法不联网、不传任何服务器。
                 </p>
                 <button

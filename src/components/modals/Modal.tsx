@@ -11,9 +11,11 @@ interface ModalProps {
   children: ReactNode;
   maxWidth?: string;
   accentClass?: string;
+  /** 可选吸底操作栏：始终悬挂在弹窗底部，不随内容滚动 */
+  footer?: ReactNode;
 }
 
-export default function Modal({ open, onClose, title, subtitle, children, maxWidth = 'max-w-4xl', accentClass = 'text-gold-light' }: ModalProps) {
+export default function Modal({ open, onClose, title, subtitle, children, maxWidth = 'max-w-4xl', accentClass = 'text-gold-light', footer }: ModalProps) {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -53,7 +55,7 @@ export default function Modal({ open, onClose, title, subtitle, children, maxWid
             <div className="relative flex items-start justify-between border-b border-gold/15 px-5 py-4 sm:px-6 sm:py-5">
               <div>
                 <h2 className={`font-serif text-xl font-semibold tracking-[0.18em] sm:text-2xl ${accentClass}`}>{title}</h2>
-                {subtitle && <p className="mt-1 text-xs text-slate-400">{subtitle}</p>}
+                {subtitle && <p className="detail-note mt-1 text-xs text-slate-400">{subtitle}</p>}
               </div>
               <button
                 type="button"
@@ -65,6 +67,11 @@ export default function Modal({ open, onClose, title, subtitle, children, maxWid
               </button>
             </div>
             <div className="relative flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
+            {footer && (
+              <div className="relative z-10 shrink-0 border-t border-gold/15 bg-slate-950/85 px-5 py-3.5 backdrop-blur-md sm:px-6">
+                {footer}
+              </div>
+            )}
           </motion.div>
         </motion.div>
       )}

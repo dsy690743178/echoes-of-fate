@@ -180,7 +180,7 @@ export default function SummaryPage() {
   const xiuxianUnlocked = meta.unlockedWorlds.includes('xiuxian');
   const keys = isCultivation ? ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'] : ATTRIBUTE_ORDER;
   const labels: Record<string, string> = isCultivation
-    ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘', karma: '业力' }
+    ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘', karma: '根骨因果' }
     : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
   const genderMeta = getGenderMeta(sim.gender);
   const realmDisplay = isCultivation ? getCultivationRealmLabel(sim) : '';
@@ -522,7 +522,7 @@ export default function SummaryPage() {
                 回帖给故人 · 复制我的新命帖
               </button>
             </div>
-            <p className="mt-2.5 text-[11px] text-slate-500">回帖里会附上你这一世的新命帖，故人收到后点开就能继承你的这套开局，替你再闯一次。</p>
+            <p className="detail-note mt-2.5 text-[11px] text-slate-500">回帖里会附上你这一世的新命帖，故人收到后点开就能继承你的这套开局，替你再闯一次。</p>
           </motion.section>
         );
       })()}
@@ -596,7 +596,7 @@ export default function SummaryPage() {
                   <span>因果点 {meta.causality} / {XIUXIAN_BOX_CAUSALITY}</span>
                 </div>
               </div>
-              <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
+              <p className="detail-note mt-2 text-[11px] leading-relaxed text-slate-500">
                 继续入凡经历不同人生；因果与印记积满之日，首卷「仙缘感应」将常驻融入凡尘。
               </p>
             </div>
@@ -685,7 +685,7 @@ export default function SummaryPage() {
           <div>
             <p className="text-xs tracking-[0.3em] text-spirit">命途定格 · 邀友同签</p>
             <h3 className="mt-1.5 font-serif text-xl font-semibold tracking-widest gold-text sm:text-2xl">分享这一世</h3>
-            <p className="mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
+            <p className="detail-note mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
               专属分享卡已在后台绘好，点击分享即可查看卡片大图、微信扫码或复制链接，不占用结算页版面。
             </p>
           </div>
@@ -812,7 +812,7 @@ export default function SummaryPage() {
                       {linkCopied ? '已复制命帖与邀请文案' : '复制命帖邀请文案'}
                     </button>
                   </div>
-                  <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
+                  <p className="detail-note mt-3 text-[11px] leading-relaxed text-slate-500">
                     发微信好友：点「复制命帖邀请文案」粘贴发送（也可只复制 MT1. 口令给对方粘贴）；发朋友圈：保存左图（右下角已带扫码命帖二维码）直接发圈，好友扫码即可接帖破局。
                   </p>
                 </div>

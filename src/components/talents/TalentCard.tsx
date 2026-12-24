@@ -57,7 +57,7 @@ export default function TalentCard({
           ? `0 0 26px -4px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px ${r.accent}`
           : `0 0 20px -8px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.06)`,
       }}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-slate-900/90 via-slate-950/90 to-slate-950/95 p-3 sm:p-3.5 text-left transition-opacity ${
+      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-slate-900/90 to-slate-950/95 p-3 sm:p-3.5 text-left transition-opacity ${
         compact ? 'min-h-[166px]' : 'min-h-[192px]'
       } ${selectable ? 'cursor-pointer' : 'cursor-default opacity-95'}`}
     >

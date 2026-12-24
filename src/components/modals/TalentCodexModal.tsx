@@ -46,7 +46,7 @@ export default function TalentCodexModal({ open, onClose }: { open: boolean; onC
             </button>
           ))}
         </div>
-        <span className="text-xs text-slate-500">共收录 {TALENTS.length} 枚原创天赋</span>
+        <span className="detail-note text-xs text-slate-500">共收录 {TALENTS.length} 枚原创天赋</span>
       </div>
 
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">

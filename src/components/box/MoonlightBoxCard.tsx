@@ -62,7 +62,7 @@ export default function MoonlightBoxCard() {
             <span className="text-[11px] text-slate-400">余星未照见</span>
           </div>
           <p className="mt-1 font-serif text-sm font-semibold text-gold-light">修仙残卷</p>
-          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+          <div className="mt-2 h-1.5 w-full overflow-hidden rounded-full bg-gold/15">
             <div className="h-full rounded-full bg-gradient-to-r from-spirit to-gold transition-all duration-500" style={{ width: `${Math.max(progress, 4)}%` }} />
           </div>
         </div>

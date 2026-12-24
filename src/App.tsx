@@ -37,6 +37,11 @@ export default function App() {
     document.documentElement.dataset.theme = resolvedTheme;
   }, [resolvedTheme]);
 
+  // 简/详阅读态挂到根节点，供 `.detail-note` 全局隐藏次要说明
+  useEffect(() => {
+    document.documentElement.dataset.detail = readingDetail;
+  }, [readingDetail]);
+
   useEffect(() => {
     const url = new URL(window.location.href);
     const hasFp = url.searchParams.has('fp');
@@ -116,10 +121,10 @@ export default function App() {
         <button
           type="button"
           onClick={handleVersionTap}
-          title="命途回响 v1.4.0"
+          title="命途回响 v1.4.1"
           className="rounded-lg px-3 py-1.5 transition hover:text-gold-light"
         >
-          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.4.0</span>
+          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.4.1</span>
           <span className="mx-2 text-gold/30">◆</span>
           原创人生推演与多维叙事
         </button>

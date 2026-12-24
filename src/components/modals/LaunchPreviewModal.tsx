@@ -34,6 +34,8 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
   const bonus = useGameStore((s) => s.bonus);
   const autoFillBonus = useGameStore((s) => s.autoFillBonus);
   const setView = useGameStore((s) => s.setView);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
 
   const hasOngoing = Boolean(sim?.alive);
@@ -46,6 +48,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
   const prologue = PROLOGUES[Math.floor(createRng(`${seed}:prologue`)() * PROLOGUES.length)];
   const lifeGenre = genreForSeed(seed);
   const genreMeta = GENRE_META[lifeGenre];
+  const profileLines = conciseMode ? profile.lines.slice(0, 1) : profile.lines;
 
   const copyFateCard = async () => {
     const attrText = ATTRIBUTE_ORDER.map((k) => `${ATTRIBUTE_META[k].label}${finalAttributes[k]}`).join(' ');
@@ -61,6 +64,54 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
     }
   };
 
+  // 底部操作栏悬挂在弹窗底部：再长的人生卷首也不必滚到底才能开局
+  const footer = (
+    <div className="flex flex-wrap items-center justify-between gap-3">
+      <p className="detail-note flex items-center gap-1.5 text-xs text-slate-400">
+        <ScrollText className="h-3.5 w-3.5 text-gold/70" />
+        同命签与同样抉择，命轨分毫不差
+      </p>
+      <div className="ml-auto flex flex-wrap gap-2.5">
+        <button
+          type="button"
+          onClick={() => void copyFateCard()}
+          className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+        >
+          <Copy className="h-3.5 w-3.5" />
+          复制命帖邀请
+        </button>
+        <button
+          type="button"
+          onClick={onClose}
+          className="rounded-xl border border-slate-700 px-4 py-2.5 text-xs text-slate-300 transition hover:text-white"
+        >
+          再斟酌
+        </button>
+        <button
+          type="button"
+          onClick={() => {
+            if (hasOngoing && !confirmOverwrite) {
+              setConfirmOverwrite(true);
+              return;
+            }
+            startSimulation('mortal', true);
+          }}
+          className={`rounded-xl px-6 py-2.5 text-sm font-bold tracking-widest ${
+            hasOngoing && confirmOverwrite
+              ? 'border border-rose-400/60 bg-rose-500/20 text-rose-100'
+              : 'btn-gold'
+          }`}
+        >
+          {hasOngoing
+            ? confirmOverwrite
+              ? '再点一次 · 放下旧世重新启卷'
+              : '放下旧世 · 重新推演'
+            : '启卷入凡 · 开始推演'}
+        </button>
+      </div>
+    </div>
+  );
+
   return (
     <Modal
       open={open}
@@ -68,13 +119,14 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
       title="命盘已定 · 因果将启"
       subtitle={`命签编号 #${seed} · 携带三枚天赋入凡`}
       maxWidth="max-w-2xl"
+      footer={footer}
     >
       <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-b from-gold/[0.08] via-slate-950/70 to-spirit/[0.06] p-5 sm:p-6">
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-xs tracking-[0.3em] text-spirit">此生判词</p>
             <h3 className="mt-1.5 font-serif text-3xl font-bold tracking-[0.25em] gold-text">{profile.name}</h3>
-            <p className="mt-2 text-xs text-slate-300">{profile.lines.join(' ')}</p>
+            <p className="mt-2 text-xs leading-relaxed text-slate-300">{profileLines.join(' ')}</p>
           </div>
           <div className="seal-stamp flex h-16 w-16 shrink-0 -rotate-6 items-center justify-center rounded-lg">
             <span className="px-1 text-center font-serif text-xs font-bold leading-tight text-amber-50">
@@ -85,22 +137,32 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           </div>
         </div>
 
-        <p className="mt-4 rounded-xl border-l-2 border-gold/50 bg-slate-950/40 px-3.5 py-2.5 font-serif text-sm leading-relaxed text-slate-200">
+        <p className="detail-note mt-4 rounded-xl border-l-2 border-gold/50 bg-slate-950/40 px-3.5 py-2.5 font-serif text-sm leading-relaxed text-slate-200">
           {prologue}
         </p>
-        <div className="mt-3 rounded-xl border border-gold/20 bg-gradient-to-r from-gold/[0.06] to-transparent px-3.5 py-2.5">
+        <div className="detail-note mt-3 rounded-xl border border-gold/20 bg-gradient-to-r from-gold/[0.06] to-transparent px-3.5 py-2.5">
           <div className="flex flex-wrap items-center justify-between gap-2">
             <p className="font-serif text-xs font-semibold tracking-widest text-gold-light">此生命卷 · {genreMeta.label}</p>
             <span className="text-[11px] text-gold-light/75">{genreMeta.subtitle}</span>
           </div>
           <p className="mt-1 text-xs leading-relaxed text-slate-300">{genreMeta.tagLine}</p>
         </div>
-        <p className="mt-2.5 rounded-xl border border-spirit/20 bg-spirit/[0.05] px-3.5 py-2 text-[11px] leading-relaxed text-slate-300">
-          仙缘已融入凡尘：16 岁前后可能照见仙缘（悟性、体质、福缘出众者更易被看中），入道者自淬体修起。
-          {xiuxianUnlocked && (
-            <span className="mt-0.5 block text-spirit">月光宝盒「仙缘感应」加持中：本世 16 岁必逢一次匣中仙缘抉择。</span>
-          )}
-        </p>
+        {xiuxianUnlocked ? (
+          <p className="mt-2.5 rounded-xl border border-spirit/20 bg-spirit/[0.05] px-3.5 py-2 text-[11px] leading-relaxed text-spirit">
+            月光宝盒「仙缘感应」加持中：本世 16 岁必逢一次匣中仙缘抉择。
+            {!conciseMode && (
+              <span className="mt-0.5 block text-slate-300">
+                仙缘已融入凡尘：16 岁前后可能照见仙缘（悟性、体质、福缘出众者更易被看中），入道者自淬体修起。
+              </span>
+            )}
+          </p>
+        ) : (
+          !conciseMode && (
+            <p className="mt-2.5 rounded-xl border border-spirit/20 bg-spirit/[0.05] px-3.5 py-2 text-[11px] leading-relaxed text-slate-300">
+              仙缘已融入凡尘：16 岁前后可能照见仙缘（悟性、体质、福缘出众者更易被看中），入道者自淬体修起。
+            </p>
+          )
+        )}
 
         <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
           {ATTRIBUTE_ORDER.map((k) => (
@@ -116,11 +178,11 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
             <div
               key={t.id}
               className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5"
-              style={{ borderColor: RARITY_META[t.rarity].border, backgroundColor: 'rgba(9,11,20,0.55)' }}
+              style={{ borderColor: RARITY_META[t.rarity].border, backgroundColor: 'var(--fate-tile-bg)' }}
             >
-              <div className="flex items-center gap-2.5">
+              <div className="flex flex-wrap items-center gap-2.5">
                 <span className={`font-serif text-sm font-semibold ${RARITY_META[t.rarity].textClass}`}>{t.name}</span>
-                <span className="text-xs text-slate-400">{t.description}</span>
+                <span className="text-xs text-slate-300">{t.description}</span>
               </div>
               <span className={`rounded px-1.5 py-0.5 text-[10px] ${RARITY_META[t.rarity].badgeClass}`}>
                 {RARITY_META[t.rarity].label}
@@ -142,7 +204,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
               </button>
             )}
           </span>
-          <span>同命帖继承天赋与六维，起点分毫不差</span>
+          <span className="detail-note">同命帖继承天赋与六维，起点分毫不差</span>
         </div>
       </div>
 
@@ -164,51 +226,6 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           </button>
         </div>
       )}
-
-      <div className="mt-5 flex flex-wrap items-center justify-between gap-3">
-        <p className="flex items-center gap-1.5 text-xs text-slate-400">
-          <ScrollText className="h-3.5 w-3.5 text-gold/70" />
-          同命签与同样抉择，命轨分毫不差
-        </p>
-        <div className="flex flex-wrap gap-2.5">
-          <button
-            type="button"
-            onClick={() => void copyFateCard()}
-            className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
-          >
-            <Copy className="h-3.5 w-3.5" />
-            复制命帖邀请
-          </button>
-          <button
-            type="button"
-            onClick={onClose}
-            className="rounded-xl border border-slate-700 px-4 py-2.5 text-xs text-slate-300 transition hover:text-white"
-          >
-            再斟酌
-          </button>
-          <button
-            type="button"
-            onClick={() => {
-              if (hasOngoing && !confirmOverwrite) {
-                setConfirmOverwrite(true);
-                return;
-              }
-              startSimulation('mortal', true);
-            }}
-            className={`rounded-xl px-6 py-2.5 text-sm font-bold tracking-widest ${
-              hasOngoing && confirmOverwrite
-                ? 'border border-rose-400/60 bg-rose-500/20 text-rose-100'
-                : 'btn-gold'
-            }`}
-          >
-            {hasOngoing
-              ? confirmOverwrite
-                ? '再点一次 · 放下旧世重新启卷'
-                : '放下旧世 · 重新推演'
-              : '启卷入凡 · 开始推演'}
-          </button>
-        </div>
-      </div>
     </Modal>
   );
 }

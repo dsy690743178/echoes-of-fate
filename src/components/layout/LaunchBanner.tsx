@@ -149,7 +149,7 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
             返回继续分配
           </button>
         </div>
-        <p className="mt-3 text-center text-[11px] text-slate-500">「返回继续分配」将带你回到上方自由加点面板，配置完毕后再点「推演这一生」即可。</p>
+        <p className="detail-note mt-3 text-center text-[11px] text-slate-500">「返回继续分配」将带你回到上方自由加点面板，配置完毕后再点「推演这一生」即可。</p>
       </Modal>,
       document.body,
       )}

@@ -61,7 +61,7 @@ export default function TimelinePanel({ history, selectedOrder = null, onSelect 
                   ? 'bg-purple-400 ring-purple-400/30'
                   : h.key
                     ? 'bg-gold-light ring-gold/20'
-                    : 'bg-slate-500 ring-transparent';
+                    : 'bg-gold/40 ring-transparent';
               return (
                 <div key={`${h.order}-${h.eventId}`}>
                   {showChapterDivider && (
@@ -112,7 +112,7 @@ export default function TimelinePanel({ history, selectedOrder = null, onSelect 
           </div>
         )}
       </div>
-      <p className="border-t border-white/[0.05] px-4 py-2 text-center text-xs text-slate-400">
+      <p className="detail-note border-t border-white/[0.05] px-4 py-2 text-center text-xs text-slate-400">
         点击节点可定位查看当时完整描述，逐条复盘
       </p>
     </section>

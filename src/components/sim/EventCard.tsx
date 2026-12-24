@@ -125,7 +125,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
             style={{
               borderColor: isAnomaly ? 'rgba(192,132,252,0.4)' : rm.border,
               color: isAnomaly ? '#e9d5ff' : rm.accent,
-              backgroundColor: isAnomaly ? 'rgba(192,132,252,0.12)' : 'rgba(255,255,255,0.04)',
+              backgroundColor: isAnomaly ? 'rgba(192,132,252,0.12)' : 'var(--fate-pill-bg)',
             }}
           >
             {isAnomaly ? '命途微澜' : rm.label}
@@ -135,7 +135,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-400">
           <span className="font-mono text-gold-light">{card.age} 岁</span>
-          {!done && <span className="text-[10px] text-slate-500">（点击卡牌速显）</span>}
+          {!done && <span className="detail-note text-[10px] text-slate-500">（点击卡牌速显）</span>}
         </div>
       </div>
 
@@ -221,7 +221,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
               </motion.button>
             ))}
           </AnimatePresence>
-          <p className="pt-1 text-right text-[11px] text-slate-500">键盘数字 1 / 2 / 3 可直接抉择</p>
+          <p className="detail-note pt-1 text-right text-[11px] text-slate-500">键盘数字 1 / 2 / 3 可直接抉择</p>
         </div>
       )}
 

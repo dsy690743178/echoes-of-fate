@@ -167,7 +167,7 @@ export default function FatePostModal() {
               </div>
             </div>
 
-            <p className="rounded-xl border border-white/[0.06] bg-slate-950/40 px-3.5 py-2.5 text-xs leading-relaxed text-slate-300">
+            <p className="detail-note rounded-xl border border-white/[0.06] bg-slate-950/40 px-3.5 py-2.5 text-xs leading-relaxed text-slate-300">
               你的命签、三枚天赋、六维与仙缘加持与故人<strong className="text-gold-light">完全相同</strong>；推演途中<strong className="text-slate-100">不显示任何故人选择提示</strong>，每一步都由你自己决定。走到结算页时，可以展开「同命帖对照」看看同一手牌在你手中走出了怎样的天地。
             </p>
 
@@ -250,12 +250,12 @@ export default function FatePostModal() {
                   </div>
                 ))}
               </div>
-              <p className="mt-2 text-[11px] text-slate-500">上方六维已暂按你当前自由点 {freeUsed}/10 点试算预览，换签本身不会清空你的自由点。</p>
+              <p className="detail-note mt-2 text-[11px] text-slate-500">上方六维已暂按你当前自由点 {freeUsed}/10 点试算预览，换签本身不会清空你的自由点。</p>
             </div>
 
             <div className="rounded-xl border border-white/[0.06] bg-slate-950/40 p-3.5 text-xs leading-relaxed text-slate-300">
               <p>当前你的命盘草稿：<span className="text-slate-100">已选天赋 {selectedTalents.length} / 3 枚</span>，<span className="text-slate-100">自由点已配 {freeUsed} / {FREE_TOTAL} 点</span>。</p>
-              <p className="mt-1 text-slate-400">注意：只输入命签码只能继承「命格种子与先天六维」，不含好友的天赋、自由点和仙缘加持。若对方已给你完整「命帖口令（MT1. 开头）」或链接，直接粘贴进来可完整继承。</p>
+              <p className="detail-note mt-1 text-slate-400">注意：只输入命签码只能继承「命格种子与先天六维」，不含好友的天赋、自由点和仙缘加持。若对方已给你完整「命帖口令（MT1. 开头）」或链接，直接粘贴进来可完整继承。</p>
             </div>
 
             <div className="flex flex-col gap-2.5">
@@ -358,7 +358,7 @@ export default function FatePostModal() {
                     );
                   })}
                 </div>
-                <p className="mt-2 text-[11px] text-slate-400">来自今日命签的公共池首轮推荐，全国玩家开局池完全一致。</p>
+                <p className="detail-note mt-2 text-[11px] text-slate-400">来自今日命签的公共池首轮推荐，全国玩家开局池完全一致。</p>
               </button>
 
               {canUseCurrent ? (
@@ -417,7 +417,7 @@ export default function FatePostModal() {
               )}
             </div>
 
-            <p className="text-center font-mono text-xs text-slate-400">
+            <p className="detail-note text-center font-mono text-xs text-slate-400">
               试算今日入凡六维：{ATTRIBUTE_ORDER.map((k) => `${ATTRIBUTE_META[k].label} ${previewAttrs[k]}`).join(' · ')}
             </p>
 

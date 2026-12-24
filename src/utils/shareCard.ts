@@ -12,7 +12,7 @@ const XIU_LABELS: Record<string, string> = {
   comprehension: '悟性',
   daoHeart: '道心',
   serendipity: '机缘',
-  karma: '业力',
+  karma: '根骨因果',
 };
 
 function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
@@ -243,17 +243,26 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
     const a = ((-90 + (i * 360) / n) * Math.PI) / 180;
     const cosA = Math.cos(a);
     const [lx0, ly] = pt(i, scaleMax * 1.2);
+    const labelText = `${labels[k]} ${sim.attributes[k] ?? 0}`;
     ctx.fillStyle = '#e2e8f0';
     ctx.font = `bold 20px ${sansFont}`;
     if (cosA < -0.3) {
       ctx.textAlign = 'right';
-      ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx0 - 4, ly + 6);
+      if (labels[k].length >= 4) {
+        // 长标签（如「根骨因果」）分两行并略缩字号，避免超出画布左缘与边框
+        ctx.font = `bold 18px ${sansFont}`;
+        ctx.fillText(labels[k], lx0 - 4, ly - 4);
+        ctx.fillText(String(sim.attributes[k] ?? 0), lx0 - 4, ly + 20);
+        ctx.font = `bold 20px ${sansFont}`;
+      } else {
+        ctx.fillText(labelText, lx0 - 4, ly + 6);
+      }
     } else if (cosA > 0.3) {
       ctx.textAlign = 'left';
-      ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx0 + 4, ly + 6);
+      ctx.fillText(labelText, lx0 + 4, ly + 6);
     } else {
       ctx.textAlign = 'center';
-      ctx.fillText(`${labels[k]} ${sim.attributes[k] ?? 0}`, lx0, ly + (Math.sin(a) < 0 ? -8 : 18));
+      ctx.fillText(labelText, lx0, ly + (Math.sin(a) < 0 ? -8 : 18));
     }
   }
   ctx.textAlign = 'left';

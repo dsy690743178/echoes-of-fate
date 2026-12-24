@@ -133,6 +133,37 @@ html {
 }
 
 /* ==========================================================================
+   暗夜主题：题材墨蓝／靛紫底色
+   把中性石板灰底（slate）统一改为墨蓝／靛紫，与鎏金、青玉同属一套题材色
+   ========================================================================== */
+:root {
+  --fate-tile-bg: rgba(15, 21, 55, 0.84);
+  --fate-tile-bg-soft: rgba(10, 14, 40, 0.55);
+  --fate-pill-bg: rgba(212, 175, 55, 0.08);
+}
+html[data-theme='light'] {
+  --fate-tile-bg: rgba(252, 247, 235, 0.94);
+  --fate-tile-bg-soft: rgba(250, 243, 228, 0.88);
+  --fate-pill-bg: rgba(138, 106, 48, 0.08);
+}
+
+html[data-theme='dark'] [class*='bg-slate-950'] {
+  background-color: rgba(10, 14, 40, 0.72);
+}
+html[data-theme='dark'] [class*='bg-slate-900'] {
+  background-color: rgba(19, 27, 64, 0.72);
+}
+html[data-theme='dark'] [class*='from-slate-900'] {
+  --tw-gradient-from: rgba(27, 35, 80, 0.92) var(--tw-gradient-from-position);
+}
+html[data-theme='dark'] [class*='to-slate-950'] {
+  --tw-gradient-to: rgba(15, 20, 52, 0.95) var(--tw-gradient-to-position);
+}
+html[data-theme='dark'] [class*='bg-white/']:not([class*='hover:bg-white/']) {
+  background-color: rgba(212, 175, 55, 0.045);
+}
+
+/* ==========================================================================
    明亮主题（暖玉宣纸 · 深墨靛蓝 · 深金棕 · 深碧青）
    由 document.documentElement.dataset.theme = 'light' 驱动
    ========================================================================== */
@@ -330,6 +361,16 @@ html[data-theme='light'] [class*='text-spirit'] {
 html[data-theme='light'] .text-spirit-dim,
 html[data-theme='light'] [class*='text-spirit-dim'] {
   color: #0a6a66;
+}
+/* 命盘雷达 SVG 文字填充：亮色宣纸上加深，避免浅色字看不清 */
+html[data-theme='light'] [class*='fill-slate-'] {
+  fill: #16263d;
+}
+html[data-theme='light'] [class*='fill-spirit'] {
+  fill: #0a6662;
+}
+html[data-theme='light'] [class*='fill-gold'] {
+  fill: #7a4c0a;
 }
 
 html[data-theme='light'] [class*='text-purple-100'],

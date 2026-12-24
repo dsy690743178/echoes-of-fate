@@ -59,7 +59,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
           </div>
         </div>
         <p className="mt-2 font-serif text-sm tracking-[0.3em] text-gold-light/90">盒开一线光 · 万世照前尘</p>
-        <p className="mt-1 text-xs text-slate-400">
+        <p className="detail-note mt-1 text-xs text-slate-400">
           凡尘之上尚有他世。此刻唯有第一卷星位被微光唤醒，余下五处星轨仍在浓雾之中。
         </p>
       </div>
@@ -95,11 +95,11 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
             </svg>
             <div>
               <h3 className="font-serif text-2xl font-semibold tracking-[0.2em] gold-text">修仙残卷</h3>
-              <p className="mt-1 text-xs text-slate-300">灵根 · 悟性 · 道心 · 机缘 · 业力</p>
+              <p className="mt-1 text-xs text-slate-300">灵根 · 悟性 · 道心 · 机缘 · 根骨因果</p>
             </div>
           </div>
 
-          <p className="mt-2 text-xs leading-relaxed text-slate-300">
+          <p className="detail-note mt-2 text-xs leading-relaxed text-slate-300">
             残卷之上字句斑驳，唯「长生」二字隐约可辨。仙途已融入凡尘：16 岁前后，仙门慧眼、旧书残卷、武馆高人皆有可能叩门，入道者自淬体而始。
           </p>
 
@@ -110,7 +110,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
                   <span className="text-slate-400">仙缘感应</span>
                   <span className="text-spirit">已常驻凡尘命盘</span>
                 </div>
-                <p className="leading-relaxed text-slate-400">
+                <p className="detail-note leading-relaxed text-slate-400">
                   此后每次入凡自动携带仙缘加持：16 岁必逢一次匣中仙缘抉择，入不入道由你定夺。
                 </p>
               </div>
@@ -198,7 +198,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
           轮回印记 <span className="font-mono text-lg font-bold text-purple-300">{meta.reincarnationMarks}</span>
           <span className="mx-2 text-slate-500">/</span>需要 <span className="font-mono text-gold-light">{BOX_REQUIRED_MARKS}</span>
         </div>
-        <p className="text-xs text-slate-500">未照见之星位，唯待因果深时，自现微光。</p>
+        <p className="detail-note text-xs text-slate-500">未照见之星位，唯待因果深时，自现微光。</p>
       </div>
     </Modal>
   );

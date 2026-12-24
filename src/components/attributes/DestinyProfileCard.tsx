@@ -13,17 +13,15 @@ export default function DestinyProfileCard({ profile }: { profile: DestinyProfil
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
           命格倾向
         </div>
-        {!conciseMode && (
-          <motion.span
-            key={profile.subtitle}
-            initial={{ opacity: 0, y: 4 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="min-w-0 truncate text-right text-[11px] text-slate-400"
-            title={profile.subtitle}
-          >
-            {profile.subtitle}
-          </motion.span>
-        )}
+        <motion.span
+          key={profile.subtitle}
+          initial={{ opacity: 0, y: 4 }}
+          animate={{ opacity: 1, y: 0 }}
+          className="min-w-0 truncate text-right text-[11px] text-slate-400"
+          title={profile.subtitle}
+        >
+          {profile.subtitle}
+        </motion.span>
       </div>
 
       <motion.div
@@ -35,15 +33,14 @@ export default function DestinyProfileCard({ profile }: { profile: DestinyProfil
         {profile.name}
       </motion.div>
 
-      {!conciseMode && (
-        <div className="mt-2 space-y-1 text-xs leading-relaxed text-slate-300">
-          {profile.lines.map((line, i) => (
-            <p key={i}>{line}</p>
-          ))}
-        </div>
-      )}
+      {/* 精简模式保留首句批注与命格标签，避免卡片显得空 */}
+      <div className="mt-2 space-y-1 text-xs leading-relaxed text-slate-300">
+        {(conciseMode ? profile.lines.slice(0, 1) : profile.lines).map((line, i) => (
+          <p key={i}>{line}</p>
+        ))}
+      </div>
 
-      {!conciseMode && profile.tags.length > 0 && (
+      {profile.tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {profile.tags.map((tag) => (
             <span
