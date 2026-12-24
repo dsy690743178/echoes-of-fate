@@ -26,6 +26,7 @@ import { randomSeedCode } from '../engine/rng';
 import { BookOpen, Type } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
+import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../utils/fatePost';
 import { computeDaoName } from '../utils/daoNameHelper';
 import { fetchAiEnhance } from '../utils/aiNarrative';
 
@@ -35,6 +36,7 @@ export default function SummaryPage() {
   const sim = useGameStore((s) => s.sim);
   const verdict = useGameStore((s) => s.lastVerdict);
   const meta = useGameStore((s) => s.meta);
+  const panelBonus = useGameStore((s) => s.bonus);
   const newlyAchievements = useGameStore((s) => s.newlyAchievements);
   const newlyTalents = useGameStore((s) => s.newlyTalents);
   const worldJustUnlocked = useGameStore((s) => s.worldJustUnlocked);
@@ -57,11 +59,35 @@ export default function SummaryPage() {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const lastRequestRef = useRef(0);
 
+  const sharePost = useMemo(() => {
+    if (!sim || !verdict) return null;
+    const originBonus = sim.originSnapshot?.bonus ?? panelBonus;
+    const bless = sim.flags.includes('box_immortal_blessing') || (sim.originSnapshot?.extraFlags ?? []).includes('box_immortal_blessing');
+    const isCult = sim.world === 'xiuxian' || sim.flags.includes('entered_cultivation');
+    return buildFatePostFull(
+      sim.seed,
+      sim.innateSalt ?? sim.originSnapshot?.innateSalt ?? 0,
+      originBonus,
+      sim.talentIds,
+      bless,
+      sim.world,
+      {
+        evaluation: verdict.evaluation,
+        title: verdict.title,
+        age: sim.age,
+        endedByChoice: Boolean(sim.endedByChoice || sim.alive),
+        realm: isCult ? getCultivationRealmLabel(sim) : undefined,
+        score: verdict.score,
+        isCult,
+        epitaph: verdict.epitaph.replace(/\s+/g, ' ').slice(0, 60),
+      },
+    );
+  }, [sim, verdict, panelBonus]);
+
   const shareLink = useMemo(() => {
-    if (!sim || typeof window === 'undefined') return '';
-    const base = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(sim.seed)}`;
-    return (sim.innateSalt ?? 0) > 0 ? `${base}&ir=${sim.innateSalt}` : base;
-  }, [sim]);
+    if (!sharePost || typeof window === 'undefined') return '';
+    return buildFatePostLink(sharePost);
+  }, [sharePost]);
 
   const endedByChoice = Boolean(sim?.endedByChoice || (sim && sim.alive));
 
@@ -125,7 +151,7 @@ export default function SummaryPage() {
   useEffect(() => {
     let cancelled = false;
     if (!sim || !verdict) return;
-    void renderShareCardCanvas(sim, verdict)
+    void renderShareCardCanvas(sim, verdict, shareLink)
       .then((canvas) => {
         if (cancelled) return;
         canvasRef.current = canvas;
@@ -137,7 +163,7 @@ export default function SummaryPage() {
     return () => {
       cancelled = true;
     };
-  }, [sim, verdict]);
+  }, [sim, verdict, shareLink]);
 
   if (!sim || !verdict) {
     return (
@@ -195,7 +221,8 @@ export default function SummaryPage() {
 
   const shareTextShort = useMemo(() => {
     if (!sim || !verdict) return '';
-    return `【命途回响：月光宝盒】我这一世获评「${verdict.evaluation}」《${verdict.title}》，${getGenderMeta(sim.gender).short}命，${sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : sim.flags.includes('entered_cultivation') ? `凡尘入道，仙寿 ${sim.age} 载` : endedByChoice ? `在 ${sim.age} 岁主动收笔留白` : `享年 ${sim.age} 岁`}（命签 #${sim.seed}）。换你来活这一世，会比我的命途更好吗？`;
+    const cultText = sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : sim.flags.includes('entered_cultivation') ? `凡尘入道，仙寿 ${sim.age} 载` : endedByChoice ? `在 ${sim.age} 岁主动收笔留白` : `享年 ${sim.age} 岁`;
+    return `【命途回响：月光宝盒】我寄出这一世的命帖——「${verdict.evaluation}」《${verdict.title}》，${getGenderMeta(sim.gender).short}命，${cultText}，评分 ${verdict.score}（命签 #${sim.seed}）。接我的命帖，你将拿到与我完全相同的三枚天赋与六维起点——换你来活，能比我走得更远吗？`;
   }, [sim, verdict]);
 
   const copyShareLink = async () => {
@@ -268,6 +295,27 @@ export default function SummaryPage() {
   const goNextMortalLife = () => {
     applySeed(randomSeedCode());
     setView('home');
+  };
+
+  const copyReplyPost = async () => {
+    if (!sim || !verdict || !sharePost || !shareLink || !sim.fateSource) return;
+    const fs = sim.fateSource;
+    const myAgeTxt = isCultivation
+      ? endedByChoice
+        ? `仙途 ${sim.age} 载留白收笔`
+        : `仙寿 ${sim.age} 载`
+      : endedByChoice
+        ? `在 ${sim.age} 岁留白收笔`
+        : `享年 ${sim.age} 岁`;
+    const fsAgeTxt = fs.isCult ? `仙寿 ${fs.age} 载` : fs.endedByChoice ? `收于 ${fs.age} 岁` : `享年 ${fs.age} 岁`;
+    const code = encodeFatePost(sharePost);
+    const text = `【命帖回帖 · 命签 #${sim.seed}】接了故人的命帖（故人当年「${fs.evaluation}」${fsAgeTxt}，评分 ${fs.score}），我带着完全相同的三枚天赋与六维起点，走出了「${verdict.evaluation}」《${verdict.title}》，${myAgeTxt}，评分 ${verdict.score}。同一手牌，命各不同——这张是我的新命帖，换你来接招看看？\n命帖口令：${code}\n接帖链接：${shareLink}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('回帖已复制，直接粘贴发给故人就能邀他接招', 'gold');
+    } catch {
+      showToast('浏览器限制了复制权限，请手动复制分享链接发给他', 'gold');
+    }
   };
 
   return (
@@ -406,6 +454,79 @@ export default function SummaryPage() {
           </div>
         </div>
       </motion.section>
+
+      {sim.fateSource && (() => {
+        const fs = sim.fateSource!;
+        const fsAgeText = fs.isCult ? `仙寿 ${fs.age} 载` : fs.endedByChoice ? `收于 ${fs.age} 岁` : `享年 ${fs.age} 岁`;
+        const myAgeText = isCultivation
+          ? endedByChoice
+            ? `仙途 ${sim.age} 载 · 留白`
+            : `仙寿 ${sim.age} 载`
+          : endedByChoice
+            ? `收于 ${sim.age} 岁`
+            : `享年 ${sim.age} 岁`;
+        const diff = verdict.score - fs.score;
+        const compareLine =
+          diff > 0
+            ? `这一世你比故人高出了 ${diff} 分——同一手牌，你走出了更开阔的天地！`
+            : diff < 0
+              ? `这一世比故人低了 ${Math.abs(diff)} 分——只差一线，换几个路口再战必能反超！`
+              : '你与故人同分秋色！同一命签竟走出相同分数，缘分不浅。';
+        return (
+          <motion.section
+            initial={{ opacity: 0, y: 16 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.45 }}
+            className="glass-panel mt-5 overflow-hidden border-spirit/35 p-5 sm:p-7"
+          >
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <div>
+                <p className="font-mono text-xs tracking-[0.25em] text-spirit">命帖对照 · 同命破局</p>
+                <h2 className="mt-1 font-serif text-xl font-bold text-slate-100 sm:text-2xl">同一手牌，两种人生</h2>
+              </div>
+              <span className="rounded-full border border-gold/30 bg-gold/10 px-3 py-1 text-[11px] text-gold-light">
+                命签 #{sim.seed} · 天赋与六维起点完全一致
+              </span>
+            </div>
+
+            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2">
+              <div className="rounded-2xl border border-slate-700/70 bg-slate-950/45 p-4">
+                <p className="text-xs text-slate-400">故人之卷（寄帖人）</p>
+                <p className="mt-2 font-serif text-xl font-bold text-slate-100">
+                  「{fs.evaluation}」<span className="ml-1 text-base font-medium">《{fs.title}》</span>
+                </p>
+                <p className="mt-2 text-xs text-slate-300">
+                  {fsAgeText}{fs.realm ? ` · ${fs.realm}` : ''} · 评分 <span className="font-mono font-semibold text-gold-light">{fs.score}</span>
+                </p>
+                {fs.epitaph && <p className="mt-3 line-clamp-3 font-serif text-xs leading-relaxed text-slate-400">“{fs.epitaph}”</p>}
+              </div>
+
+              <div className="rounded-2xl border border-gold/35 bg-gold/[0.05] p-4">
+                <p className="text-xs text-gold-light">我之人生（这一世）</p>
+                <p className="mt-2 font-serif text-xl font-bold gold-text">
+                  「{verdict.evaluation}」<span className="ml-1 text-base font-medium text-slate-100">《{verdict.title}》</span>
+                </p>
+                <p className="mt-2 text-xs text-slate-200">
+                  {myAgeText}{isCultivation && realmDisplay ? ` · ${realmDisplay}` : ''} · 评分 <span className="font-mono font-semibold text-gold-light">{verdict.score}</span>
+                </p>
+                <p className="mt-3 line-clamp-3 font-serif text-xs leading-relaxed text-slate-300">“{aiEpitaph ?? verdict.epitaph}”</p>
+              </div>
+            </div>
+
+            <div className="mt-4 flex flex-col justify-between gap-3 rounded-xl border border-spirit/20 bg-spirit/[0.05] px-4 py-3 sm:flex-row sm:items-center">
+              <p className="text-xs leading-relaxed text-slate-200 sm:text-sm">{compareLine}</p>
+              <button
+                type="button"
+                onClick={() => void copyReplyPost()}
+                className="shrink-0 rounded-xl border border-gold/40 bg-gold/10 px-4 py-2 text-xs font-semibold text-gold-light transition hover:bg-gold/20"
+              >
+                回帖给故人 · 复制我的新命帖
+              </button>
+            </div>
+            <p className="mt-2.5 text-[11px] text-slate-500">回帖里会附上你这一世的新命帖，故人收到后点开就能继承你的这套开局，替你再闯一次。</p>
+          </motion.section>
+        );
+      })()}
 
       {worldJustUnlocked === 'xiuxian' && (
         <motion.section
@@ -665,8 +786,8 @@ export default function SummaryPage() {
                       <div className="flex h-24 w-24 shrink-0 items-center justify-center text-[10px] text-slate-500 sm:h-28 sm:w-28">二维码生成中</div>
                     )}
                     <div className="min-w-0 text-xs leading-relaxed text-slate-300">
-                      <p className="font-medium text-gold-light">微信「扫一扫」承接命签</p>
-                      <p className="mt-1 text-slate-400">命签 #{sim.seed} · 好友扫码自动带入此命签起点</p>
+                      <p className="font-medium text-gold-light">微信「扫一扫」接此命帖</p>
+                      <p className="mt-1 text-slate-400">命签 #{sim.seed} · 好友接帖直接继承你的三天赋与六维起点</p>
                     </div>
                   </div>
 
@@ -689,11 +810,11 @@ export default function SummaryPage() {
                       className="flex items-center justify-center gap-1.5 rounded-xl border border-gold/35 bg-gold/10 px-3 py-2.5 text-xs text-gold-light transition hover:bg-gold/20"
                     >
                       {linkCopied ? <Check className="h-3.5 w-3.5" /> : <Link2 className="h-3.5 w-3.5" />}
-                      {linkCopied ? '已复制链接与文案' : '复制链接与文案'}
+                      {linkCopied ? '已复制命帖与邀请文案' : '复制命帖邀请文案'}
                     </button>
                   </div>
                   <p className="mt-3 text-[11px] leading-relaxed text-slate-500">
-                    发微信好友：复制链接粘贴发送；发朋友圈：保存分享图 + 复制文案，好友扫码或点链接都能同签开局。
+                    发微信好友：点「复制命帖邀请文案」粘贴发送（也可只复制 MT1. 口令给对方粘贴）；发朋友圈：保存左图（右下角已带扫码命帖二维码）直接发圈，好友扫码即可接帖破局。
                   </p>
                 </div>
               </div>

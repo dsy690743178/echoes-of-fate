@@ -2,16 +2,18 @@ import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AttributeKey, Attributes, MetaState } from '../types';
 import { FREE_SINGLE_CAP, FREE_TOTAL, createZeroAttributes, rollInnateAttributes, sumAttributes } from '../engine/attributes';
-import { createRng } from '../engine/rng';
+import { createRng, getDailySeedCode, getTodayKey } from '../engine/rng';
 import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, STILLBIRTH_TALENT_ID, TALENT_MAP, TALENTS } from '../data/talents';
 import { playChime, playClick, playDraw, playRareChime } from '../utils/sound';
 import '../data/pools';
-import { getGenderMeta, type DraftRoundState, type RecentLifeRecord, type SimRunState, type WorldId } from '../types';
+import { getGenderMeta, type DraftRoundState, type LifeOriginSnapshot, type RecentLifeRecord, type SimRunState, type WorldId } from '../types';
 import { computeFinalAttributes } from '../engine/attributes';
+import { parseFateInput, type FatePost } from '../utils/fatePost';
 import {
   autoStep,
   continueSim,
   createSimRun,
+  type CreateSimConfig,
   fastForwardManual,
   fastForwardNarrative,
   genderForSeed,
@@ -37,21 +39,19 @@ import {
   type SavedStateSlice,
 } from '../utils/saveSystem';
 
-export type ModalKind = 'achievements' | 'talents' | 'box' | 'launch' | 'archive' | null;
+export type ModalKind = 'achievements' | 'talents' | 'box' | 'launch' | 'archive' | 'fate' | null;
 export type PageView = 'home' | 'sim' | 'summary';
 
 export const XIUXIAN_BOX_CAUSALITY = 120;
 export const XIUXIAN_BOX_MARKS = 3;
 
-type LastRunStartCfg = {
-  seed: string;
-  world: WorldId;
-  talentIds: string[];
-  startAttributes: Record<string, number>;
-  startAge?: number;
-  extraFlags?: string[];
-  innateSalt?: number;
-};
+type LastRunStartCfg = CreateSimConfig;
+
+// 命帖/今日命途统一弹窗数据源（不持久化，仅本次会话弹窗态）
+export type FateModalData =
+  | { kind: 'post'; post: FatePost }
+  | { kind: 'seed'; seed: string; salt: number }
+  | { kind: 'daily'; dailySeed: string; dateLabel: string; recommendedTalents: string[] };
 
 interface GameStore {
   seed: string;
@@ -65,6 +65,7 @@ interface GameStore {
   readingLarge: boolean;
   meta: MetaState;
   activeModal: ModalKind;
+  fateModalData: FateModalData | null;
   toast: { id: number; text: string; tone: 'gold' | 'spirit' | 'violet' } | null;
   view: PageView;
   sim: SimRunState | null;
@@ -85,7 +86,8 @@ interface GameStore {
   abandonCurrentLife: () => void;
   startSimulation: (world?: WorldId, force?: boolean) => void;
   replaySameSeed: () => void;
-  replayPresetStart: (seed: string, talentIds: string[], salt?: number) => void;
+  replayFromSnapshot: (snap: LifeOriginSnapshot) => void;
+  replayPresetStart: (seed: string, talentIds: string[], salt?: number, snapshot?: LifeOriginSnapshot) => void;
   simChoose: (optionIndex: number) => void;
   simContinue: () => void;
   simAutoStep: () => void;
@@ -99,7 +101,15 @@ interface GameStore {
   rerollInnate: () => void;
   applySeed: (seed: string) => void;
   applyInnateSalt: (salt: number) => void;
+  openFateModal: (data: FateModalData) => void;
+  submitSeedInput: (raw: string) => boolean;
+  startFateRun: (post: FatePost, force?: boolean) => boolean;
+  applyFatePostToDraft: (post: FatePost) => void;
+  changeSeedDraft: (seed: string, salt: number, keepTalents: boolean) => void;
+  applyDailyDraft: (mode: 'recommended' | 'current' | 'keep-current-draft', dailySeed?: string) => 'launch' | 'talents';
+  openDailyFateModal: () => void;
   changeBonus: (key: AttributeKey, delta: number) => void;
+  autoFillBonus: () => void;
   resetBonus: () => void;
   draftPick: (id: string) => void;
   draftReroll: () => void;
@@ -140,20 +150,17 @@ function defaultMeta(): MetaState {
 
 // 三选一候选池：约 24% 普通/高级凶签 + 约 6% 劫命签「命灯如豆」+ 约 70% 常规天赋
 // 同一命签 salt 固定为 0，只有每轮自带的 1 次换批能换一轮候选——杜绝任何「重掷/重择刷传说池」漏洞
+// 全服公共天赋池：只由命签 seed 决定，不再混入个人 meta.unlockedTalents，确保天下人同命签必同候选池
 function rollDraftThree(
   seed: string,
   roundIdx: number,
   rerollIdx: number,
   salt: number,
   excludeIds: string[],
-  unlockedHidden: string[],
   avoidIds: string[] = [],
 ): string[] {
   const rand = createRng(`${seed}:draft3:${roundIdx}:${rerollIdx}:${salt}:${excludeIds.join(',')}:${avoidIds.join(',')}`);
-  const positivePool = [
-    ...DRAWABLE_TALENTS,
-    ...TALENTS.filter((t) => t.rarity === 'hidden' && unlockedHidden.includes(t.id)),
-  ];
+  const positivePool = [...DRAWABLE_TALENTS];
   const otherCurses = TALENTS.filter((t) => t.curse && t.id !== STILLBIRTH_TALENT_ID);
   const stillbirthTalent = TALENT_MAP[STILLBIRTH_TALENT_ID];
   const rarityWeight: Record<string, number> = { ...DRAW_POOL_WEIGHTS, hidden: 2 };
@@ -216,8 +223,47 @@ function rollDraftThree(
   return picked;
 }
 
-function freshDraftState(seed: string, unlockedHidden: string[], salt = 0): DraftRoundState {
-  return { candidates: rollDraftThree(seed, 0, 0, salt, [], unlockedHidden), rerolled: false };
+function freshDraftState(seed: string, salt = 0): DraftRoundState {
+  return { candidates: rollDraftThree(seed, 0, 0, salt, []), rerolled: false };
+}
+
+function buildDraftForTalents(
+  seed: string,
+  rawTalents: string[],
+): { selectedTalents: string[]; draftHistory: GameStore['draftHistory']; draftCurrent: DraftRoundState } {
+  const selectedTalents = [...new Set(rawTalents.filter((id) => Boolean(TALENT_MAP[id])))].slice(0, 3);
+  const draftHistory: GameStore['draftHistory'] = [];
+  for (let i = 0; i < selectedTalents.length; i++) {
+    const prev = selectedTalents.slice(0, i);
+    const cands = rollDraftThree(seed, i, 0, 0, prev);
+    if (!cands.includes(selectedTalents[i])) cands[0] = selectedTalents[i];
+    draftHistory.push({ picked: selectedTalents[i], candidates: cands, rerolled: false });
+  }
+  const draftCurrent: DraftRoundState =
+    selectedTalents.length < 3
+      ? { candidates: rollDraftThree(seed, selectedTalents.length, 0, 0, selectedTalents), rerolled: false }
+      : { candidates: rollDraftThree(seed, 2, 0, 0, selectedTalents), rerolled: false };
+  return { selectedTalents, draftHistory, draftCurrent };
+}
+
+function buildXiuxianStartAttributes(innate: Attributes, bonus: Attributes, talentIds: string[], seed: string) {
+  const finalMortal = computeFinalAttributes(innate, bonus, talentIds.map((id) => TALENT_MAP[id]));
+  const rootRand = createRng(`${seed}:xiuxian:root`)();
+  const spiritRoot = rootRand < 0.25 ? 2 : rootRand < 0.75 ? 4 : rootRand < 0.95 ? 6 : 8;
+  const rootTier = spiritRoot <= 2 ? '凡灵根' : spiritRoot <= 4 ? '真灵根' : spiritRoot <= 6 ? '地灵根' : '天灵根';
+  const startAttributes = {
+    spiritRoot,
+    comprehension: Math.max(2, Math.min(12, Math.round(2 + finalMortal.insight * 0.6))),
+    daoHeart: Math.max(2, Math.min(10, Math.round(3 + finalMortal.constitution * 0.4))),
+    serendipity: Math.max(2, Math.min(10, Math.round(2 + finalMortal.luck * 0.5))),
+    karma: 2,
+  };
+  const extraFlags = [
+    `root_tier_${spiritTierCode(spiritRoot)}`,
+    `spirit_root_label_${rootTier}`,
+    'unlocked_tiandao',
+  ];
+  return { startAttributes, extraFlags };
 }
 
 function innateForSeedAndSalt(seed: string, salt: number): Attributes {
@@ -284,7 +330,7 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     (selectedTalents.length < 3 && draftCurrent.candidates.some((id) => selectedTalents.includes(id)))
   ) {
     draftCurrent = {
-      candidates: rollDraftThree(seed, selectedTalents.length, 0, 0, selectedTalents, meta.unlockedTalents),
+      candidates: rollDraftThree(seed, selectedTalents.length, 0, 0, selectedTalents),
       rerolled: false,
     };
   }
@@ -360,7 +406,7 @@ export const useGameStore = create<GameStore>()(
       bonus: createZeroAttributes(),
       innateSalt: 0,
       selectedTalents: [],
-      draftCurrent: freshDraftState(INITIAL_SEED, []),
+      draftCurrent: freshDraftState(INITIAL_SEED),
       draftHistory: [],
       draftResetCount: 0,
       soundEnabled: true,
@@ -369,6 +415,7 @@ export const useGameStore = create<GameStore>()(
       readingLarge: false,
       meta: defaultMeta(),
       activeModal: null,
+      fateModalData: null,
       toast: null,
       view: 'home',
       sim: null,
@@ -431,20 +478,9 @@ export const useGameStore = create<GameStore>()(
 
         if (isXiuxian) {
           startAge = 16;
-          const finalMortal = computeFinalAttributes(s.innate, s.bonus, chosen);
-          const rootRand = createRng(`${s.seed}:xiuxian:root`)();
-          const spiritRoot = rootRand < 0.25 ? 2 : rootRand < 0.75 ? 4 : rootRand < 0.95 ? 6 : 8;
-          const rootTier = spiritRoot <= 2 ? '凡灵根' : spiritRoot <= 4 ? '真灵根' : spiritRoot <= 6 ? '地灵根' : '天灵根';
-          startAttributes = {
-            spiritRoot,
-            comprehension: Math.max(2, Math.min(12, Math.round(2 + finalMortal.insight * 0.6))),
-            daoHeart: Math.max(2, Math.min(10, Math.round(3 + finalMortal.constitution * 0.4))),
-            serendipity: Math.max(2, Math.min(10, Math.round(2 + finalMortal.luck * 0.5))),
-            karma: 2,
-          };
-          extraFlags.push(`root_tier_${spiritTierCode(spiritRoot)}`);
-          extraFlags.push(`spirit_root_label_${rootTier}`);
-          extraFlags.push('unlocked_tiandao');
+          const xs = buildXiuxianStartAttributes(s.innate, s.bonus, s.selectedTalents, s.seed);
+          startAttributes = xs.startAttributes;
+          extraFlags.push(...xs.extraFlags);
         } else {
           startAttributes = computeFinalAttributes(s.innate, s.bonus, chosen);
           if (s.meta.unlockedWorlds.includes('xiuxian')) {
@@ -457,6 +493,7 @@ export const useGameStore = create<GameStore>()(
           world: targetWorld,
           talentIds: s.selectedTalents.length === 3 ? s.selectedTalents : ['t_eaves_wind', 't_glean_gold', 't_palm_callus'],
           startAttributes,
+          bonus: { ...s.bonus },
           startAge,
           extraFlags,
           innateSalt: isXiuxian ? 0 : s.innateSalt,
@@ -477,61 +514,47 @@ export const useGameStore = create<GameStore>()(
         playChime(s.soundEnabled);
       },
 
+      // 直接以当前 sim 自带的 originSnapshot（真实出生快照）重活，不再错用当前自由点或当前解锁状态
       replaySameSeed: () => {
         const s = get();
-        if (!s.lastRunStart) return;
-        const sim = createSimRun(s.lastRunStart);
-        set({
-          sim,
-          view: 'sim',
-          lastVerdict: null,
-          newlyAchievements: [],
-          newlyTalents: [],
-          worldJustUnlocked: null,
-          activeModal: null,
-        });
-        playChime(s.soundEnabled);
+        const snap: LifeOriginSnapshot | null = s.sim?.originSnapshot
+          ? s.sim.originSnapshot
+          : s.lastRunStart
+            ? {
+                seed: s.lastRunStart.seed,
+                world: s.lastRunStart.world,
+                talentIds: [...s.lastRunStart.talentIds],
+                startAttributes: { ...s.lastRunStart.startAttributes },
+                bonus: s.lastRunStart.bonus ? { ...s.lastRunStart.bonus } : undefined,
+                startAge: s.lastRunStart.startAge ?? 0,
+                extraFlags: [...(s.lastRunStart.extraFlags ?? [])],
+                innateSalt: s.lastRunStart.innateSalt ?? 0,
+                genre: s.lastRunStart.genre,
+              }
+            : null;
+        if (!snap) return;
+        get().replayFromSnapshot(snap);
       },
 
-      replayPresetStart: (rawSeed, rawTalentIds, salt) => {
+      replayFromSnapshot: (snap) => {
         const s = get();
-        const seed = rawSeed.trim().toUpperCase();
-        const talentIds = rawTalentIds.filter((id) => Boolean(TALENT_MAP[id])).slice(0, 3);
-        if (talentIds.length !== 3 || !seed) {
-          s.showToast('卷宗天赋记录不完整，已为你返回命盘重新择签', 'gold');
-          set({ seed: seed || s.seed, view: 'home', activeModal: null });
-          return;
+        if (s.sim && s.sim.alive && !s.sim.settled) {
+          saveAutoBackup(buildCurrentSlice(s), '同命重活前自动备份上一段人生');
         }
-        const nextSalt = Math.max(0, Math.floor(salt ?? s.innateSalt));
-        const innate = innateForSeedAndSalt(seed, nextSalt);
-        const draftHistory = talentIds.map((picked, i) => ({
-          picked,
-          candidates: rollDraftThree(seed, i, 0, 0, talentIds.slice(0, i), s.meta.unlockedTalents),
-          rerolled: false,
-        }));
-        const draftCurrent = {
-          candidates: rollDraftThree(seed, 2, 0, 0, talentIds.slice(0, 2), s.meta.unlockedTalents),
-          rerolled: false,
-        };
-        const startAttributes = computeFinalAttributes(innate, s.bonus, talentIds.map((id) => TALENT_MAP[id]));
         const startCfg: LastRunStartCfg = {
-          seed,
-          world: 'mortal',
-          talentIds,
-          startAttributes,
-          startAge: 0,
-          extraFlags: s.meta.unlockedWorlds.includes('xiuxian') ? ['box_immortal_blessing'] : [],
-          innateSalt: nextSalt,
+          seed: snap.seed,
+          world: snap.world,
+          talentIds: snap.talentIds.filter((id) => Boolean(TALENT_MAP[id])).slice(0, 3),
+          startAttributes: { ...snap.startAttributes },
+          bonus: snap.bonus ? { ...snap.bonus } : undefined,
+          startAge: snap.startAge ?? 0,
+          extraFlags: [...(snap.extraFlags ?? [])],
+          innateSalt: snap.innateSalt ?? 0,
+          genre: snap.genre,
+          fateSource: s.sim?.fateSource ?? null,
         };
         const sim = createSimRun(startCfg);
         set({
-          seed,
-          innate,
-          innateSalt: nextSalt,
-          selectedTalents: talentIds,
-          draftHistory,
-          draftCurrent,
-          draftResetCount: 0,
           sim,
           lastRunStart: startCfg,
           view: 'sim',
@@ -542,6 +565,34 @@ export const useGameStore = create<GameStore>()(
           activeModal: null,
         });
         playChime(s.soundEnabled);
+      },
+
+      replayPresetStart: (rawSeed, rawTalentIds, salt, snapshot) => {
+        const s = get();
+        if (snapshot) {
+          get().replayFromSnapshot(snapshot);
+          return;
+        }
+        const seed = rawSeed.trim().toUpperCase();
+        const talentIds = rawTalentIds.filter((id) => Boolean(TALENT_MAP[id])).slice(0, 3);
+        if (talentIds.length !== 3 || !seed) {
+          s.showToast('卷宗天赋记录不完整，已为你返回命盘重新择签', 'gold');
+          set({ view: 'home', activeModal: null });
+          return;
+        }
+        const nextSalt = Math.max(0, Math.floor(salt ?? s.innateSalt));
+        const innate = innateForSeedAndSalt(seed, nextSalt);
+        // 早期卷宗无出生快照时按零自由点还原，绝不错用当前面板上的自由加点
+        const startAttributes = computeFinalAttributes(innate, createZeroAttributes(), talentIds.map((id) => TALENT_MAP[id]));
+        get().replayFromSnapshot({
+          seed,
+          world: 'mortal',
+          talentIds,
+          startAttributes,
+          startAge: 0,
+          extraFlags: [],
+          innateSalt: nextSalt,
+        });
       },
 
       simChoose: (optionIndex) => {
@@ -739,7 +790,7 @@ export const useGameStore = create<GameStore>()(
       applySeed: (rawSeed) => {
         const clean = rawSeed.trim().toUpperCase();
         if (!clean) return;
-        const { meta, slotsRevision } = get();
+        const { slotsRevision } = get();
         set({
           seed: clean,
           innateSalt: 0,
@@ -748,7 +799,7 @@ export const useGameStore = create<GameStore>()(
           selectedTalents: [],
           draftHistory: [],
           draftResetCount: 0,
-          draftCurrent: freshDraftState(clean, meta.unlockedTalents),
+          draftCurrent: freshDraftState(clean),
           slotsRevision: slotsRevision + 1,
         });
         playChime(get().soundEnabled);
@@ -758,6 +809,164 @@ export const useGameStore = create<GameStore>()(
         const s = get();
         const salt = Math.max(0, Math.min(99999, Math.floor(Number(rawSalt) || 0)));
         set({ innateSalt: salt, innate: innateForSeedAndSalt(s.seed, salt) });
+      },
+
+      openFateModal: (data) => {
+        set({ fateModalData: data, activeModal: 'fate' });
+      },
+
+      openDailyFateModal: () => {
+        const dailySeed = getDailySeedCode();
+        const recommendedTalents = rollDraftThree(dailySeed, 0, 0, 0, []);
+        get().openFateModal({ kind: 'daily', dailySeed, dateLabel: getTodayKey(), recommendedTalents });
+      },
+
+      // 命签框统一入口：能识别 MT1. 命帖、?fp=、?seed=&ir=、#Q9W2E7、命签 #Q9W2E7、裸码等，统一先弹确认卡绝不静默清盘
+      submitSeedInput: (raw) => {
+        const res = parseFateInput(raw);
+        if (!res.ok) {
+          get().showToast(res.message, 'violet');
+          return false;
+        }
+        if (res.kind === 'post') {
+          get().openFateModal({ kind: 'post', post: res.post });
+        } else {
+          get().openFateModal({ kind: 'seed', seed: res.seed, salt: res.salt });
+        }
+        playChime(get().soundEnabled);
+        return true;
+      },
+
+      // 接帖入凡：完整继承好友三枚天赋（含未解锁隐藏天赋）、自由加点、先天盐值与仙缘加持，不带路标提示
+      startFateRun: (post, force = false) => {
+        const s = get();
+        if (!force && s.sim && s.sim.alive && !s.sim.settled) return false;
+        if (s.sim && s.sim.alive && !s.sim.settled) {
+          saveAutoBackup(buildCurrentSlice(s), '接帖开启新人生前自动备份');
+        }
+        const seed = post.seed.trim().toUpperCase();
+        const salt = Math.max(0, Math.floor(post.innateSalt || 0));
+        const innate = innateForSeedAndSalt(seed, salt);
+        const bonus: Attributes = { ...createZeroAttributes(), ...post.bonus };
+        const draftPack = buildDraftForTalents(seed, post.talents);
+        const talentIds = draftPack.selectedTalents;
+        const world: WorldId = post.world === 'xiuxian' ? 'xiuxian' : 'mortal';
+
+        let startAttributes: Record<string, number>;
+        let startAge = 0;
+        let extraFlags: string[];
+        let effectiveSalt = salt;
+        if (world === 'xiuxian') {
+          const xs = buildXiuxianStartAttributes(innate, bonus, talentIds, seed);
+          startAttributes = xs.startAttributes;
+          extraFlags = xs.extraFlags;
+          startAge = 16;
+          effectiveSalt = 0;
+        } else {
+          startAttributes = computeFinalAttributes(innate, bonus, talentIds.map((id) => TALENT_MAP[id]));
+          extraFlags = post.bless ? ['box_immortal_blessing'] : [];
+        }
+        const startCfg: LastRunStartCfg = {
+          seed,
+          world,
+          talentIds,
+          startAttributes,
+          bonus: { ...bonus },
+          startAge,
+          extraFlags,
+          innateSalt: effectiveSalt,
+          fateSource: post.metaCard ?? null,
+        };
+        const sim = createSimRun(startCfg);
+        set({
+          seed,
+          innate,
+          bonus,
+          innateSalt: salt,
+          selectedTalents: draftPack.selectedTalents,
+          draftHistory: draftPack.draftHistory,
+          draftCurrent: draftPack.draftCurrent,
+          draftResetCount: 0,
+          sim,
+          lastRunStart: startCfg,
+          view: 'sim',
+          activeModal: null,
+          lastVerdict: null,
+          newlyAchievements: [],
+          newlyTalents: [],
+          worldJustUnlocked: null,
+          slotsRevision: s.slotsRevision + 1,
+        });
+        playChime(s.soundEnabled);
+        return true;
+      },
+
+      applyFatePostToDraft: (post) => {
+        const seed = post.seed.trim().toUpperCase();
+        const salt = Math.max(0, Math.floor(post.innateSalt || 0));
+        const innate = innateForSeedAndSalt(seed, salt);
+        const bonus: Attributes = { ...createZeroAttributes(), ...post.bonus };
+        const draftPack = buildDraftForTalents(seed, post.talents);
+        set({
+          seed,
+          innate,
+          bonus,
+          innateSalt: salt,
+          selectedTalents: draftPack.selectedTalents,
+          draftHistory: draftPack.draftHistory,
+          draftCurrent: draftPack.draftCurrent,
+          draftResetCount: 0,
+          view: 'home',
+          activeModal: null,
+          slotsRevision: get().slotsRevision + 1,
+        });
+        get().showToast('命帖的三枚天赋与六维已放入命盘，可自由微调后再点「推演这一生」', 'gold');
+      },
+
+      // 换命签但保留自由加点（不再把自由点清空）；keepTalents 控制是否保留已选天赋，全程由用户在确认卡主动选择
+      changeSeedDraft: (rawSeed, rawSalt, keepTalents) => {
+        const clean = rawSeed.trim().toUpperCase();
+        if (!clean) return;
+        const salt = Math.max(0, Math.min(99999, Math.floor(rawSalt || 0)));
+        const innate = innateForSeedAndSalt(clean, salt);
+        const draftPack = buildDraftForTalents(clean, keepTalents ? get().selectedTalents : []);
+        set({
+          seed: clean,
+          innate,
+          innateSalt: salt,
+          selectedTalents: draftPack.selectedTalents,
+          draftHistory: draftPack.draftHistory,
+          draftCurrent: draftPack.draftCurrent,
+          draftResetCount: 0,
+          view: 'home',
+          activeModal: null,
+          slotsRevision: get().slotsRevision + 1,
+        });
+      },
+
+      applyDailyDraft: (mode, dailySeedRaw) => {
+        const dailySeed = (dailySeedRaw ?? '').trim().toUpperCase() || getDailySeedCode();
+        if (mode === 'keep-current-draft') {
+          get().changeSeedDraft(dailySeed, 0, true);
+          return 'talents';
+        }
+        const recommended = rollDraftThree(dailySeed, 0, 0, 0, []);
+        const targetTalents = mode === 'recommended' ? recommended : get().selectedTalents;
+        const innate = innateForSeedAndSalt(dailySeed, 0);
+        const draftPack = buildDraftForTalents(dailySeed, targetTalents);
+        set({
+          seed: dailySeed,
+          innate,
+          innateSalt: 0,
+          selectedTalents: draftPack.selectedTalents,
+          draftHistory: draftPack.draftHistory,
+          draftCurrent: draftPack.draftCurrent,
+          draftResetCount: 0,
+          view: 'home',
+          activeModal: null,
+          slotsRevision: get().slotsRevision + 1,
+        });
+        return 'launch';
       },
 
       changeBonus: (key, delta) => {
@@ -778,20 +987,39 @@ export const useGameStore = create<GameStore>()(
         playClick(soundEnabled);
       },
 
+      autoFillBonus: () => {
+        const next: Attributes = { ...get().bonus };
+        const keys: AttributeKey[] = ['looks', 'intelligence', 'constitution', 'family', 'luck', 'insight'];
+        let used = sumAttributes(next);
+        let guard = 0;
+        while (used < FREE_TOTAL && guard < 120) {
+          for (const k of keys) {
+            if (used >= FREE_TOTAL) break;
+            if (next[k] < FREE_SINGLE_CAP) {
+              next[k] += 1;
+              used += 1;
+            }
+          }
+          guard += 1;
+        }
+        set({ bonus: next });
+        playClick(get().soundEnabled);
+      },
+
       resetBonus: () => {
         set({ bonus: createZeroAttributes() });
         playClick(get().soundEnabled);
       },
 
       draftPick: (id) => {
-        const { selectedTalents, draftCurrent, draftHistory, seed, draftResetCount, meta, soundEnabled } = get();
+        const { selectedTalents, draftCurrent, draftHistory, seed, draftResetCount, soundEnabled } = get();
         if (selectedTalents.length >= 3 || !draftCurrent.candidates.includes(id) || selectedTalents.includes(id)) return;
         const nextSelected = [...selectedTalents, id];
         const nextHistory = [...draftHistory, { picked: id, candidates: draftCurrent.candidates, rerolled: draftCurrent.rerolled }];
         const nextDraft =
           nextSelected.length < 3
             ? {
-                candidates: rollDraftThree(seed, nextSelected.length, 0, draftResetCount, nextSelected, meta.unlockedTalents),
+                candidates: rollDraftThree(seed, nextSelected.length, 0, draftResetCount, nextSelected),
                 rerolled: false,
               }
             : draftCurrent;
@@ -801,7 +1029,7 @@ export const useGameStore = create<GameStore>()(
       },
 
       draftReroll: () => {
-        const { selectedTalents, draftCurrent, draftResetCount, seed, meta, soundEnabled } = get();
+        const { selectedTalents, draftCurrent, draftResetCount, seed, soundEnabled } = get();
         if (selectedTalents.length >= 3 || draftCurrent.rerolled) return;
         const nextCandidates = rollDraftThree(
           seed,
@@ -809,7 +1037,6 @@ export const useGameStore = create<GameStore>()(
           1,
           draftResetCount,
           selectedTalents,
-          meta.unlockedTalents,
           draftCurrent.candidates,
         );
         set({ draftCurrent: { candidates: nextCandidates, rerolled: true } });
@@ -894,7 +1121,7 @@ export const useGameStore = create<GameStore>()(
               selectedTalents: [],
               draftHistory: [],
               draftResetCount: 0,
-              draftCurrent: freshDraftState(seed, meta.unlockedTalents),
+              draftCurrent: freshDraftState(seed),
               view: 'home',
               sim: null,
               lastVerdict: null,
@@ -935,6 +1162,7 @@ export const useGameStore = create<GameStore>()(
       name: 'echoes-of-fate-storage-v1',
       version: 4,
       partialize: (state) => ({
+        seed: state.seed,
         meta: state.meta,
         soundEnabled: state.soundEnabled,
         autoDecide: state.autoDecide,

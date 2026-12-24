@@ -4,6 +4,7 @@ import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
 import { RARITY_META, TALENT_MAP } from '../data/talents';
 import { computeDaoName } from './daoNameHelper';
 import { getCultivationRealmLabel } from '../engine/verdict';
+import QRCode from 'qrcode';
 
 const XIU_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
 const XIU_LABELS: Record<string, string> = {
@@ -42,7 +43,7 @@ function roundRect(ctx: CanvasRenderingContext2D, x: number, y: number, w: numbe
   ctx.closePath();
 }
 
-export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdict): Promise<HTMLCanvasElement> {
+export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdict, qrTarget?: string): Promise<HTMLCanvasElement> {
   try {
     await Promise.race([
       document.fonts ? document.fonts.ready : Promise.resolve(),
@@ -337,7 +338,7 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
 
   if (verdict.anomalyEnding) {
     ctx.fillStyle = '#d8b4fe';
-    ctx.font = `bold 24px ${serifFont}`;
+    ctx.font = `bold 22px ${serifFont}`;
     ctx.fillText('命途异常，因果未散', 76, H - 68);
   } else {
     ctx.fillStyle = '#f3d98b';
@@ -345,12 +346,40 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
     ctx.fillText('一掷因果 · 照见命途', 76, H - 70);
   }
 
-  ctx.textAlign = 'right';
-  ctx.fillStyle = '#94a3b8';
-  ctx.font = `15px ${sansFont}`;
-  const origin = typeof window !== 'undefined' ? window.location.origin.replace(/^https?:\/\//, '') : 'moonlight.englisstudy.us.ci';
-  ctx.fillText(`同命签挑战：${origin}`, W - 74, H - 68);
-  ctx.textAlign = 'left';
+  // 右下角真二维码（编码完整命帖链接，扫码即可继承三天赋与六维起点）+ 扫码提示文字
+  if (qrTarget) {
+    try {
+      const qrDataUrl = await QRCode.toDataURL(qrTarget, { width: 256, margin: 1, color: { dark: '#151a30', light: '#f5ecd7' } });
+      const img = await new Promise<HTMLImageElement>((resolve, reject) => {
+        const el = new Image();
+        el.onload = () => resolve(el);
+        el.onerror = reject;
+        el.src = qrDataUrl;
+      });
+      const qrSize = 78;
+      const qrX = W - 74 - qrSize;
+      const qrY = H - 116;
+      roundRect(ctx, qrX - 4, qrY - 4, qrSize + 8, qrSize + 8, 10);
+      ctx.fillStyle = '#f5ecd7';
+      ctx.fill();
+      ctx.drawImage(img, qrX, qrY, qrSize, qrSize);
+
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#e2e8f0';
+      ctx.font = `bold 17px ${serifFont}`;
+      ctx.fillText('扫码接此命帖 · 同命开局', qrX - 14, qrY + 34);
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = `13px ${sansFont}`;
+      ctx.fillText('继承我的天赋与六维 · 看我能否被超越', qrX - 14, qrY + 60);
+      ctx.textAlign = 'left';
+    } catch {
+      ctx.textAlign = 'right';
+      ctx.fillStyle = '#94a3b8';
+      ctx.font = `14px ${sansFont}`;
+      ctx.fillText(`命签 #${sim.seed}`, W - 74, H - 68);
+      ctx.textAlign = 'left';
+    }
+  }
 
   return canvas;
 }

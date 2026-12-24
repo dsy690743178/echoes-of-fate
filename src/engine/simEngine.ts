@@ -1,4 +1,5 @@
 import type {
+  Attributes,
   ActiveSimCard,
   AttributeKey,
   Gender,
@@ -996,10 +997,12 @@ export interface CreateSimConfig {
   world: WorldId;
   talentIds: string[];
   startAttributes: SimAttributes;
+  bonus?: Attributes;
   startAge?: number;
   extraFlags?: string[];
   genre?: LifeGenre;
   innateSalt?: number;
+  fateSource?: SimRunState['fateSource'];
 }
 
 export function createSimRun(config: CreateSimConfig): SimRunState {
@@ -1012,6 +1015,18 @@ export function createSimRun(config: CreateSimConfig): SimRunState {
     gender,
     genre,
     innateSalt: config.innateSalt ?? 0,
+    originSnapshot: {
+      seed: config.seed,
+      world: config.world,
+      talentIds: [...config.talentIds],
+      startAttributes: { ...config.startAttributes },
+      bonus: config.bonus ? { ...config.bonus } : undefined,
+      startAge,
+      extraFlags: [...(config.extraFlags ?? [])],
+      innateSalt: config.innateSalt ?? 0,
+      genre,
+    },
+    fateSource: config.fateSource ?? null,
     settled: false,
     temperament: {},
     timelineMarks: {},
@@ -1083,6 +1098,16 @@ function cloneRunDraft(run: SimRunState): SimRunState {
     timelineMarks: { ...(run.timelineMarks ?? {}) },
     npcs: run.npcs?.map((n) => ({ ...n })),
     keyHistory: run.keyHistory ? [...run.keyHistory] : undefined,
+    originSnapshot: run.originSnapshot
+      ? {
+          ...run.originSnapshot,
+          talentIds: [...run.originSnapshot.talentIds],
+          startAttributes: { ...run.originSnapshot.startAttributes },
+          bonus: run.originSnapshot.bonus ? { ...run.originSnapshot.bonus } : undefined,
+          extraFlags: [...(run.originSnapshot.extraFlags ?? [])],
+        }
+      : undefined,
+    fateSource: run.fateSource ? { ...run.fateSource } : null,
   };
 }
 

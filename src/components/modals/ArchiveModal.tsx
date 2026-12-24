@@ -13,6 +13,7 @@ import {
 } from '../../utils/saveSystem';
 import { getGenderMeta, type SimEventRecord } from '../../types';
 import { ATTRIBUTE_META } from '../../engine/attributes';
+import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../../utils/fatePost';
 
 type TabKey = 'lives' | 'slots' | 'transfer';
 
@@ -55,6 +56,32 @@ export default function ArchiveModal() {
 
   const [slotNames, setSlotNames] = useState<Record<number, string>>({ 1: '', 2: '', 3: '' });
   const [confirmDelSlot, setConfirmDelSlot] = useState<number | null>(null);
+
+  const shareArchiveLife = async (life: ArchiveLife) => {
+    const snap = life.originSnapshot;
+    const zeroBonus = { looks: 0, intelligence: 0, constitution: 0, family: 0, luck: 0, insight: 0 };
+    const bonus = snap?.bonus ?? zeroBonus;
+    const bless = (snap?.extraFlags ?? []).includes('box_immortal_blessing');
+    const isCult = life.worldTag.includes('入道') || life.worldTag.includes('修仙');
+    const post = buildFatePostFull(life.seed, snap?.innateSalt ?? life.innateSalt, bonus, life.talentIds, bless, snap?.world ?? 'mortal', {
+      evaluation: life.evaluation,
+      title: life.title,
+      age: life.age,
+      endedByChoice: life.endedByChoice,
+      realm: life.realmLabel,
+      score: life.score ?? 0,
+      isCult,
+      epitaph: life.epitaph.replace(/\s+/g, ' ').slice(0, 60),
+    });
+    const link = buildFatePostLink(post);
+    const text = `【命途回响：月光宝盒 · 故世命帖】\n我这一世获评「${life.evaluation}」《${life.title}》（${life.age} 岁），寄出当年的原样开局——接帖即可完整继承我的三枚天赋、六维与仙缘加持起点（不带提示，全凭你破局）：\n命帖口令：${encodeFatePost(post)}\n点链接接帖：${link}`;
+    try {
+      await navigator.clipboard.writeText(text);
+      showToast('这一世的命帖已复制，好友接帖即可继承当年的天赋与六维', 'gold');
+    } catch {
+      showToast('浏览器限制了自动复制，可打开分享链接手动复制', 'violet');
+    }
+  };
 
   const [importText, setImportText] = useState('');
   const [transferMsg, setTransferMsg] = useState<{ ok: boolean; text: string } | null>(null);
@@ -272,11 +299,20 @@ export default function ArchiveModal() {
                       <div className="flex flex-wrap gap-2">
                         <button
                           type="button"
-                          onClick={() => replayPresetStart(selected.seed, selected.talentIds, selected.innateSalt)}
+                          onClick={() => replayPresetStart(selected.seed, selected.talentIds, selected.innateSalt, selected.originSnapshot)}
                           className="btn-gold rounded-xl px-3 py-2 text-xs font-semibold"
-                          title="以同样的命签、重掷盐值与三枚天赋重新活一次"
+                          title="严格以这一世出生时的命签、天赋、自由点与仙缘加持重活一次"
                         >
-                          以此命签重活
+                          以此命帖重活
+                        </button>
+                        <button
+                          type="button"
+                          onClick={() => void shareArchiveLife(selected)}
+                          className="flex items-center gap-1 rounded-xl border border-spirit/35 bg-spirit/10 px-3 py-2 text-xs text-spirit transition hover:bg-spirit/20"
+                          title="把这一世的原始开局（天赋、自由点、仙缘加持）封装成命帖发给好友"
+                        >
+                          <Copy className="h-3 w-3" />
+                          寄出此世命帖
                         </button>
                         {confirmDelId === selected.id ? (
                           <button

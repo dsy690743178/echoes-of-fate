@@ -9,14 +9,14 @@ import {
   sumAttributes,
 } from '../../engine/attributes';
 import { useGameStore } from '../../store/useGameStore';
-import { getDailySeedCode } from '../../engine/rng';
 import type { Attributes } from '../../types';
 
 export default function AttributePanel({ finalAttributes }: { finalAttributes: Attributes }) {
   const bonus = useGameStore((s) => s.bonus);
   const changeBonus = useGameStore((s) => s.changeBonus);
   const resetBonus = useGameStore((s) => s.resetBonus);
-  const applySeed = useGameStore((s) => s.applySeed);
+  const submitSeedInput = useGameStore((s) => s.submitSeedInput);
+  const openDailyFateModal = useGameStore((s) => s.openDailyFateModal);
   const [seedInput, setSeedInput] = useState('');
 
   const freeUsed = sumAttributes(bonus);
@@ -24,8 +24,8 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
 
   const submitSeed = (value: string) => {
     if (!value.trim()) return;
-    applySeed(value);
-    setSeedInput('');
+    // 走统一解析与确认弹窗：支持 MT1. 命帖、链接、#命签码、整段文案，绝不静默清空天赋或自由点
+    if (submitSeedInput(value)) setSeedInput('');
   };
 
   return (
@@ -99,12 +99,13 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
         <span className="text-xs text-slate-400">命签：</span>
         <input
           value={seedInput}
-          onChange={(e) => setSeedInput(e.target.value.toUpperCase())}
+          onChange={(e) => setSeedInput(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter') submitSeed(seedInput);
           }}
-          placeholder="输入命签复现起点"
-          maxLength={20}
+          placeholder="粘贴命帖口令 / 链接 / #命签码"
+          maxLength={3000}
+          title="可直接粘贴好友发来的完整文案或链接，也可输入 #Q9W2E7 或 Q9W2E7"
           className="min-w-[120px] flex-1 rounded-lg border border-slate-700/80 bg-slate-950/70 px-3 py-1.5 font-mono text-xs text-slate-100 placeholder:font-sans placeholder:text-slate-600 focus:border-gold/50 focus:outline-none"
         />
         <button
@@ -118,7 +119,8 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
         </button>
         <button
           type="button"
-          onClick={() => submitSeed(getDailySeedCode())}
+          onClick={openDailyFateModal}
+          title="打开今日天命帖（不会直接清空你已选的天赋和自由点）"
           className="rounded-lg border border-spirit/30 bg-spirit/10 px-2.5 py-1.5 text-xs text-spirit transition hover:bg-spirit/20"
         >
           今日命途签

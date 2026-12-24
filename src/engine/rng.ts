@@ -26,10 +26,12 @@ export function randomSeedCode(): string {
   return Array.from(arr, (n) => chars[n % chars.length]).join('');
 }
 
+// 统一按北京时间（UTC+8）计算今日日期：保证本地 getDailySeedCode、云端 /api/daily-seed、GitHub Pages 三处命签码完全一致
 export function getTodayKey(date = new Date()): string {
-  const y = date.getFullYear();
-  const m = String(date.getMonth() + 1).padStart(2, '0');
-  const d = String(date.getDate()).padStart(2, '0');
+  const cst = new Date(date.getTime() + 8 * 3600 * 1000);
+  const y = cst.getUTCFullYear();
+  const m = String(cst.getUTCMonth() + 1).padStart(2, '0');
+  const d = String(cst.getUTCDate()).padStart(2, '0');
   return `${y}-${m}-${d}`;
 }
 

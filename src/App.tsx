@@ -10,6 +10,8 @@ import AchievementModal from './components/modals/AchievementModal';
 import TalentCodexModal from './components/modals/TalentCodexModal';
 import LaunchPreviewModal from './components/modals/LaunchPreviewModal';
 import ArchiveModal from './components/modals/ArchiveModal';
+import FatePostModal from './components/modals/FatePostModal';
+import { parseFateInput } from './utils/fatePost';
 import { computeFinalAttributes, deriveDestinyProfile } from './engine/attributes';
 import { TALENT_MAP, useGameStore } from './store/useGameStore';
 
@@ -28,24 +30,27 @@ export default function App() {
 
   useEffect(() => {
     const url = new URL(window.location.href);
+    const hasFp = url.searchParams.has('fp');
     const rawSeed = url.searchParams.get('seed');
-    const rawIr = url.searchParams.get('ir');
     const dev = url.searchParams.get('dev');
-    if (!rawSeed && dev !== '1') return;
+    if (!hasFp && !rawSeed && dev !== '1') return;
 
     const state = useGameStore.getState();
-    if (rawSeed) {
-      const clean = rawSeed.trim().toUpperCase().slice(0, 20);
-      if (clean) {
-        state.applySeed(clean);
-        if (rawIr !== null && Number.isFinite(Number(rawIr))) state.applyInnateSalt(Number(rawIr));
-        state.setView('home');
-        state.showToast(`已承接友人命签 #${clean}，择定三枚天赋即可开启同签人生`, 'gold');
+    if (hasFp || rawSeed) {
+      // 不静默改命盘：解析链接中的命帖/命签后弹出确认卡，由用户主动选择是否接帖（保护当前未走完人生与天赋草稿）
+      const res = parseFateInput(url.search);
+      if (res.ok && res.kind === 'post') {
+        state.openFateModal({ kind: 'post', post: res.post });
+      } else if (res.ok && res.kind === 'seed') {
+        state.openFateModal({ kind: 'seed', seed: res.seed, salt: res.salt });
+      } else {
+        state.showToast('这条命帖链接似乎不完整，已为你保留当前进度，可让对方重新复制完整链接', 'violet');
       }
     }
     if (dev === '1') {
       useGameStore.setState({ devMode: true });
     }
+    url.searchParams.delete('fp');
     url.searchParams.delete('seed');
     url.searchParams.delete('ir');
     url.searchParams.delete('dev');
@@ -95,10 +100,10 @@ export default function App() {
         <button
           type="button"
           onClick={handleVersionTap}
-          title="命途回响 v1.2.0"
+          title="命途回响 v1.3.0"
           className="rounded-lg px-3 py-1.5 transition hover:text-gold-light"
         >
-          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.2.0</span>
+          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.3.0</span>
           <span className="mx-2 text-gold/30">◆</span>
           原创人生推演与多维叙事
         </button>
@@ -114,6 +119,7 @@ export default function App() {
         profile={profile}
       />
       <ArchiveModal />
+      <FatePostModal />
       <ToastHost />
     </div>
   );

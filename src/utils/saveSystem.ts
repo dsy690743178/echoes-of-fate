@@ -1,6 +1,7 @@
 import type { Gender, MetaState, SimEventRecord, SimRunState } from '../types';
 import type { LifeVerdict } from '../engine/verdict';
 import { GENRE_META } from '../engine/narrative';
+import { getCultivationRealmLabel } from '../engine/verdict';
 
 export interface SavedStateSlice {
   meta: MetaState;
@@ -47,6 +48,10 @@ export interface ArchiveLife {
   talentNames: string[];
   talentIds: string[];
   innateSalt: number;
+  originSnapshot?: SimRunState['originSnapshot'];
+  fateSource?: SimRunState['fateSource'];
+  score?: number;
+  realmLabel?: string;
   recordCount: number;
   records: SimEventRecord[];
 }
@@ -217,6 +222,17 @@ export function buildArchiveLife(sim: SimRunState, verdict: LifeVerdict, talentN
     talentNames: sim.talentIds.map(talentNameOf),
     talentIds: [...sim.talentIds],
     innateSalt: sim.innateSalt ?? 0,
+    originSnapshot: sim.originSnapshot
+      ? {
+          ...sim.originSnapshot,
+          talentIds: [...sim.originSnapshot.talentIds],
+          startAttributes: { ...sim.originSnapshot.startAttributes },
+          extraFlags: [...(sim.originSnapshot.extraFlags ?? [])],
+        }
+      : undefined,
+    fateSource: sim.fateSource ? { ...sim.fateSource } : null,
+    score: verdict.score,
+    realmLabel: isCult ? getCultivationRealmLabel(sim) : undefined,
     recordCount: records.length,
     records,
   };

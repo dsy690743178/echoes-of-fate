@@ -168,6 +168,31 @@ export interface ActiveSimCard {
   record?: SimEventRecord;
 }
 
+// 出生起点自包含快照：直接随 sim / 卷宗持久化，重活或接帖重开时不依赖当前面板自由点或当前账号解锁状态
+export interface LifeOriginSnapshot {
+  seed: string;
+  world: WorldId;
+  talentIds: string[];
+  startAttributes: Record<string, number>;
+  bonus?: Attributes;
+  startAge?: number;
+  extraFlags?: string[];
+  innateSalt: number;
+  genre?: LifeGenre;
+}
+
+// 命帖来源名片：记录寄帖人这一世的最终成绩，供接帖页与结算页「同命帖对照」展示（不带路标提示）
+export interface FateSourceCard {
+  evaluation: string;
+  title: string;
+  age: number;
+  endedByChoice?: boolean;
+  realm?: string;
+  score: number;
+  isCult: boolean;
+  epitaph?: string;
+}
+
 export interface SimRunState {
   seed: string;
   world: WorldId;
@@ -177,6 +202,8 @@ export interface SimRunState {
   cultivationStartAge?: number;
   genre?: LifeGenre;
   innateSalt?: number;
+  originSnapshot?: LifeOriginSnapshot;
+  fateSource?: FateSourceCard | null;
   temperament?: TemperamentMap;
   timelineMarks?: Record<string, number>;
   npcs?: NpcState[];

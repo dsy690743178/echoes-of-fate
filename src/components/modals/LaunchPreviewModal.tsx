@@ -6,6 +6,7 @@ import { GENRE_META, genreForSeed } from '../../engine/narrative';
 import { RARITY_META } from '../../data/talents';
 import type { Attributes } from '../../types';
 import { TALENT_MAP, useGameStore } from '../../store/useGameStore';
+import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../../utils/fatePost';
 import Modal from './Modal';
 
 const PROLOGUES = [
@@ -30,6 +31,8 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
   const startSimulation = useGameStore((s) => s.startSimulation);
   const sim = useGameStore((s) => s.sim);
   const xiuxianUnlocked = useGameStore((s) => s.meta.unlockedWorlds.includes('xiuxian'));
+  const bonus = useGameStore((s) => s.bonus);
+  const autoFillBonus = useGameStore((s) => s.autoFillBonus);
   const setView = useGameStore((s) => s.setView);
   const [confirmOverwrite, setConfirmOverwrite] = useState(false);
 
@@ -46,11 +49,13 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
 
   const copyFateCard = async () => {
     const attrText = ATTRIBUTE_ORDER.map((k) => `${ATTRIBUTE_META[k].label}${finalAttributes[k]}`).join(' ');
-    const link = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(seed)}${innateSalt > 0 ? `&ir=${innateSalt}` : ''}`;
-    const text = `【命途回响：月光宝盒】命签 #${seed}\n命格：${profile.name}\n命卷：${genreMeta.label}（${genreMeta.subtitle}）\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n同签挑战：${link}\n——一掷因果，照见命途。`;
+    const post = buildFatePostFull(seed, innateSalt, bonus, selected, xiuxianUnlocked, 'mortal');
+    const code = encodeFatePost(post);
+    const link = buildFatePostLink(post);
+    const text = `【命途回响：月光宝盒 · 命帖相邀】\n命格：${profile.name}｜命卷：${genreMeta.label}\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n命帖口令：${code}\n点链接直接接帖，完整继承我的三枚天赋、六维与仙缘加持起点（不带你路标，全凭你破局）：${link}`;
     try {
       await navigator.clipboard.writeText(text);
-      showToast('命签卷文已复制，可与同签之人比试命途', 'gold');
+      showToast('命帖口令与链接已复制，好友接帖可完整继承你的开局', 'gold');
     } catch {
       showToast('当前环境不支持自动复制，请手动记录命签编号', 'gold');
     }
@@ -124,9 +129,20 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           ))}
         </div>
 
-        <div className="mt-4 flex items-center justify-between text-xs text-slate-400">
-          <span>六维总评 {sumAttributes(finalAttributes)}</span>
-          <span>同命签、同天赋选择，命轨起点分毫不差</span>
+        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+          <span className="flex items-center gap-2">
+            六维总评 {sumAttributes(finalAttributes)}
+            {sumAttributes(bonus) < 10 && (
+              <button
+                type="button"
+                onClick={autoFillBonus}
+                className="rounded-md border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] text-gold-light hover:bg-gold/20"
+              >
+                自由余点 {10 - sumAttributes(bonus)} 未配 · 一键配满
+              </button>
+            )}
+          </span>
+          <span>同命帖继承天赋与六维，起点分毫不差</span>
         </div>
       </div>
 
@@ -161,7 +177,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
             className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
           >
             <Copy className="h-3.5 w-3.5" />
-            复制命签
+            复制命帖邀请
           </button>
           <button
             type="button"
