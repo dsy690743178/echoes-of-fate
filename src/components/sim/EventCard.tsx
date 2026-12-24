@@ -3,8 +3,10 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MoonStar, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ActiveSimCard, SimRunState } from '../../types';
 import { RARITY_META } from '../../data/talents';
-import { getAttrLabel, getVisibleOptions } from '../../engine/simEngine';
+import { getAttrLabel, getPublicChoicePercent, getVisibleOptions } from '../../engine/simEngine';
 import { renderNpcTokens } from '../../engine/narrative';
+import { sceneArtForEvent } from '../../data/sceneArt';
+import SceneBanner from '../art/SceneBanner';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useGameStore } from '../../store/useGameStore';
 import ParticleBurst from '../effects/ParticleBurst';
@@ -58,6 +60,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
 
   const options = getVisibleOptions(ev, sim);
   const rm = RARITY_META[ev.rarity] ?? RARITY_META.common;
+  const sceneArt = sceneArtForEvent(ev, { age: card.age, enteredCultivation: sim.flags.includes('entered_cultivation') });
 
   const choose = (idx: number) => {
     if (resolved || !sim.alive) return;
@@ -149,6 +152,12 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
         <ParticleBurst key={`burst-${record.order}`} tone={record.ascended ? 'ascension' : isAnomaly ? 'anomaly' : 'gold'} />
       )}
 
+      {sceneArt && (
+        <div className="relative mt-4">
+          <SceneBanner src={sceneArt.src} caption={sceneArt.caption} />
+        </div>
+      )}
+
       {aiPolished && (
         <motion.div
           initial={{ opacity: 0, x: -4 }}
@@ -201,6 +210,12 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                       命格感应
                     </span>
                   ) : null}
+                  <span
+                    title="大众选择参考占比（数据积累初期展示参考值）"
+                    className="rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
+                  >
+                    众 {getPublicChoicePercent(ev, idx, sim)}%
+                  </span>
                   <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-1 group-hover:text-gold-light" />
                 </div>
               </motion.button>

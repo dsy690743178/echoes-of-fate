@@ -5,6 +5,8 @@ import mortalXiuxianJson from './worldPacks/mortal-xiuxian.json';
 import mortalVarietyJson from './worldPacks/mortal-variety.json';
 import genreMarketJson from './worldPacks/genre-market.json';
 import genreWuxiaJson from './worldPacks/genre-wuxia.json';
+import childhoodFamilyJson from './worldPacks/childhood-family.json';
+import storyChainsJson from './worldPacks/story-chains.json';
 import { registerEventPool } from '../engine/simEngine';
 
 export const BASE_MORTAL_EVENTS = mortalJson as unknown as EventDef[];
@@ -12,6 +14,8 @@ export const MORTAL_XIUXIAN_EVENTS = mortalXiuxianJson as unknown as EventDef[];
 export const MORTAL_VARIETY_EVENTS = mortalVarietyJson as unknown as EventDef[];
 export const GENRE_MARKET_EVENTS = genreMarketJson as unknown as EventDef[];
 export const GENRE_WUXIA_EVENTS = genreWuxiaJson as unknown as EventDef[];
+export const CHILDHOOD_FAMILY_EVENTS = childhoodFamilyJson as unknown as EventDef[];
+export const STORY_CHAIN_EVENTS = storyChainsJson as unknown as EventDef[];
 
 export const MORTAL_EVENTS = [
   ...BASE_MORTAL_EVENTS,
@@ -19,6 +23,8 @@ export const MORTAL_EVENTS = [
   ...MORTAL_VARIETY_EVENTS,
   ...GENRE_MARKET_EVENTS,
   ...GENRE_WUXIA_EVENTS,
+  ...CHILDHOOD_FAMILY_EVENTS,
+  ...STORY_CHAIN_EVENTS,
 ];
 export const XIUXIAN_EVENTS = xiuxianJson as unknown as EventDef[];
 

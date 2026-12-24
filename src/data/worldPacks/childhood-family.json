@@ -1,0 +1,1415 @@
+[
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_newyear_meat",
+    "title": "年夜饭那碗肉",
+    "ageRange": [
+      3,
+      10
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "年夜饭桌上只有一碗红烧肉，白瓷碗沿还豁了个口。你伸筷子去夹，爹把碗往你跟前推了推：「吃，长身体。」娘没动筷子，就着咸菜喝了半碗稀饭，一直笑着说看你吃。",
+    "outcomeText": "那碗肉你吃了一半，剩下的娘用碗扣好收进碗柜，说是初三再热给你。",
+    "effects": {
+      "family": 1,
+      "constitution": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_tuition",
+    "title": "垫上的学费",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "开学第三天，你揣着攒不齐的学费在教室门口磨蹭，不敢进去。先生把你叫到廊下，从袖袋里数出几张毛票压在你手心：「先拿着，别声张。等你出息了，记得帮衬旁人。」",
+    "outcomeText": "那笔钱你记了半辈子账，逢年过节先生家灶上总会多一包点心。",
+    "effects": {
+      "intelligence": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_patch_laugh",
+    "title": "补丁袖口",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "娘把你的旧褂子补了又补，袖口那块靛蓝的补丁针脚细密，可到底是补丁。同桌指着它笑出了声，你一整天把胳膊藏在桌板底下，放学绕到村口河滩，一个人坐到天黑才回家。",
+    "outcomeText": "娘后来知道了，没说别的，只是那晚煤油灯下，她把全家的旧衣裳翻出来逐个检查了一遍。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "worldly": 1,
+      "heart": -1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_chilblains",
+    "title": "冻疮与凉水",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "腊月里的井水咬手，你的手背上裂了口子，肿得像发面馒头。娘要你烧水洗碗，你说灶膛里火弱省着点用。碗洗完了，十根手指红得发亮，娘抓过来哈了口热气，转身进屋翻出半罐冻疮膏——那是她攒了小半年没舍得抹的。",
+    "outcomeText": "开春后冻疮好了，落下几块浅色的印子，许多年后天一冷还会发痒。",
+    "effects": {
+      "constitution": 1,
+      "family": -1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_quarrel_money",
+    "title": "门外的争吵",
+    "ageRange": [
+      4,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "为着几块钱的事，爹娘在门外压着嗓子吵。你隔着门缝听不清词句，只听见娘哭了一声，又很快忍住。你假装睡着，把被子拉过头顶。第二天早上，娘照常给你烙了饼，眼睛肿着，饼摊得很圆。",
+    "outcomeText": "那几块钱的窟窿后来怎么补上的，大人们从没提起，你也识趣地不问。",
+    "effects": {},
+    "temperament": {
+      "heart": -1,
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_scrap_frost_cream",
+    "title": "五分钱的冻疮膏",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "你跟着二癞子学会了在供销社后头捡废铜烂铁，攒了半个月，换回五分钱。供销社的玻璃柜台里，冻疮膏卖四分。你买了一盒，剩下那一分钱捏出汗也没舍得花，回家塞进娘的针线笸箩底下。",
+    "outcomeText": "娘发现了那一分钱，逢人便说她家娃懂事，说了整整一个正月。",
+    "effects": {
+      "family": 1,
+      "constitution": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_relative_mock",
+    "title": "拜年的闲话",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "亲戚来拜年，嗑着瓜子打量你家徒四壁，当着你的面对爹娘说：「日子过成这样，娃跟着遭罪。」爹陪笑递烟，娘在灶间没出来。你蹲在门槛上，把这句闲话嚼了一整个下午。",
+    "outcomeText": "多年后你回想起那个下午，记得的不是难堪，而是爹递烟时那只微微发抖的手。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_barefoot_snow",
+    "title": "雪地里的旧棉鞋",
+    "ageRange": [
+      5,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "那年雪下得早，你的旧棉鞋开了线，雪水顺着针脚渗进去。上学的四里路，你走一段就把脚趾蜷起来暖一暖。同村的木匠叔路过，把你拎上他的独轮车，一路推到学堂门口，骂了句：「你爹娘也是，娃的脚当不得铁。」",
+    "outcomeText": "当晚爹蹲在门槛上搓麻绳，娘拆了自家的旧手套，连夜给你絮了双新棉鞋。",
+    "effects": {
+      "constitution": 1,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_egg_mother",
+    "title": "卧病那颗蛋",
+    "ageRange": [
+      3,
+      10
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "你发了一场高烧，迷迷糊糊躺了两天。醒来时床头粗瓷碗里卧着一颗水煮蛋——家里统共三只下蛋的鸡，蛋攒着要换盐换煤油。娘坐在床沿打盹，见你醒了，把蛋壳剥好递过来：「快吃，趁热。」",
+    "outcomeText": "你咬了一口就哭了。娘慌得直摸你额头，以为烧还没退。",
+    "effects": {
+      "constitution": 1,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_jobless_father",
+    "title": "爹的空扁担",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "接连半个月，爹挑着空扁担天黑才回。那天他破天荒拎回半斤猪头肉，进门就笑：「今儿有活儿了，工头说年后还用咱。」你看见他肩膀上两道红痕，磨得渗着血珠。娘烫了壶酒，一家人难得吃了顿像样的晚饭。",
+    "outcomeText": "后来你才知道，那半斤猪头肉，是他拿工钱里的一部分给全家宽的心。",
+    "effects": {
+      "family": 1,
+      "constitution": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_move_school",
+    "title": "转学那天",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "爹在外乡寻了个力气活，全家跟着搬。转学头一天，新学堂的先生让你站起来念课文，全班没有一个人认得你。中午别的娃三三两两结伴回家，你蹲在陌生的巷口，凭着来时数过的电线杆子，一根一根往回数。",
+    "outcomeText": "数到第七根的时候，你望见了自家晾在竹竿上的蓝布褂子，撒腿就跑。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_kite_debt",
+    "title": "两毛钱的风筝",
+    "ageRange": [
+      5,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "集市上竹骨纸面的小风筝卖两毛钱。你攥着衣角看了半天，爹把你拽走了。当晚你赌气不吃饭，半夜却听见院子里窸窸窣窣。第二天清早，院墙头挂着一只歪歪扭扭的蝌蚪风筝——爹用扎扫帚剩的竹篾和糊窗户的毛边纸，扎到后半夜。",
+    "outcomeText": "那风筝飞得不高也不稳，可全村的风筝里，只有它敢画上一只睁眼的老虎。",
+    "effects": {
+      "family": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_sick_delay",
+    "title": "拖不得的病",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "你咳嗽了半个月，娘先用土方子熬萝卜水，眼见压不住才背你去乡卫生所。大夫说要吊水，娘从贴身的布兜里掏出一个手绢包，一层层打开，毛票钢镚数了三遍。回家的路上，你趴在娘背上，听见她一路都在小声念叨：「快好了，快好了。」",
+    "outcomeText": "你的病好了，娘却咳嗽了一个冬天，她说是换季，别处不碍事。",
+    "effects": {
+      "constitution": 1,
+      "family": -1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_poor_meal_share",
+    "title": "饭桌上的推让",
+    "ageRange": [
+      3,
+      9
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "缸里的米见了底，娘把稠的盛给你，自己喝能照见人影的稀汤。你把碗推过去要分她一半，她拿筷子敲你的碗沿：「小孩子家喝稀的顶饿，快吃，吃完上学去。」你扒拉着碗底的米粒，一粒都没剩。",
+    "outcomeText": "那天夜里你偷偷听见，娘就着咸菜又喝了一碗稀的。",
+    "effects": {
+      "family": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_popsicle",
+    "title": "五分钱的冰棍",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "卖冰棍的老汉推着白木箱子走街串巷，木箱上盖着小棉被。你跑回家软磨硬泡，娘从铁盒子里数出五分钱。绿豆味的冰棍咬一口，凉气从牙根直窜到天灵盖，你舍不得大口吃，舔得比化得还慢。",
+    "outcomeText": "那年夏天你统共吃过三根冰棍，每一根的味道都记得清清楚楚。",
+    "effects": {
+      "luck": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_exam_noodle",
+    "title": "考砸那晚的面",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "算术考了五十九分，你把卷子折成豆腐块塞进书包最底下，一路盘算着怎么挨这顿打。爹看完卷子，半天没吭声，起身系上围裙给你煮了碗面，卧了个蛋：「吃。下次把错题一道道弄明白，比啥都强。」",
+    "outcomeText": "那碗面的热气糊了你一脸，你眼泪差点掉进碗里，硬是忍住了。",
+    "effects": {
+      "intelligence": 1,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_bookstore",
+    "title": "书店的下午",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "街口那家书铺你不买也让你白看，店主是个戴老花镜的瘦老先生。你蹲在书架最底下翻《七侠五义》的连环画，一蹲一下午，腿麻了就跪着。打烊时老先生敲敲柜台的玻璃：「娃，书别折角。明日再来，我给你留下册。」",
+    "outcomeText": "那个夏天你蹭完了四十八册连环画，老先生一回都没撵过你。",
+    "effects": {
+      "intelligence": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_alley_robbed",
+    "title": "巷口的那几个大孩子",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "巷口的三个大孩子堵住你要钱，你把兜里的一毛五分攥得死紧，还是被掰开手指抢走了。他们警告你不许告状。你在家门口站了很久，进门只说钱弄丢了，娘看了你一眼，没追问，只是当晚在巷口等了你一整晚。",
+    "outcomeText": "打那以后，放学路上总能远远望见娘抱着胳膊靠在电线杆子上的影子。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "heart": -1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_talkback_tears",
+    "title": "重话伤了娘的心",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "因为一顿没做的新裤子，你冲娘喊了句「人家的娘都会做」。她愣在灶台边，锅铲停在半空，背过身去好一会儿。你听见一声极轻的抽气。当晚她把你的旧裤子浆洗得干干净净，膝盖上的补丁绣成了一朵小小的梅花。",
+    "outcomeText": "你第二天低头走路，把那朵梅花遮得严严实实，比穿新裤子还怕人看见。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_bicycle_ride",
+    "title": "学骑二八大杠",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "爹把家里那辆二八大杠推到打谷场，在后座横着绑了根粗木棍。他在后面扶着车座教你，跑了一圈又一圈，汗湿了背心。你偷偷回头看他，发现他早撒了手，正站在场地中央冲你挥手笑。",
+    "outcomeText": "学会的那天你摔了七跤，膝盖青了三块，笑声却响遍整个打谷场。",
+    "effects": {
+      "constitution": 1,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_night_school_lamp",
+    "title": "一盏灯的两端",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "为省灯油，你写作业时娘从不点两盏灯，就着一盏坐在你旁边纳鞋底。针脚穿过千层底的声响「刺啦、刺啦」，跟你的笔尖声一个节奏。有时你抬头，她也抬头，娘俩对视一下，又各自低头。",
+    "outcomeText": "你后来读了许多书，再没有一页纸比那盏灯下的更亮。",
+    "effects": {
+      "intelligence": 1,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_sick_callus",
+    "title": "第一枚手上的茧",
+    "ageRange": [
+      8,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "学校勤工俭学，你跟着大孩子去砖窑搬了三天砖，挣了一块二毛钱。虎口磨出了水泡，破了，结成一层薄茧。爹用拇指搓了搓你手上的茧，没夸你，也没心疼，只把那块二毛钱原封不动还给你：「自己的力气换的钱，自己收好。」",
+    "outcomeText": "那是你头一回觉得，力气这东西是自己的，谁也拿不走。",
+    "effects": {
+      "constitution": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_rain_roof",
+    "title": "漏雨的屋顶",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "连下三天雨，屋里摆开了三个接水的搪瓷盆，叮叮咚咚像开了戏台。爹踩着梯子上房补瓦，娘在下面递瓦片。你和妹妹举着手电筒照，光柱晃来晃去，一家人扯着嗓子喊话，倒像过节。",
+    "outcomeText": "雨停后爹在院里就着阳光数瓦，嘴里念叨这回该铺严实了，能顶十年。",
+    "effects": {
+      "family": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_mid_first_honesty",
+    "title": "柜台多找的五分钱",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 3
+      },
+      "maxAttrs": {
+        "family": 5
+      }
+    },
+    "text": "供销社的售货员多找你五分钱。你走出二里地又折回去，把钱拍在柜台上。售货员愣了愣，笑骂一句「傻小子」，从糖罐里摸出两颗水果糖按进你手心：「不找你钱，这是奖你的。」",
+    "outcomeText": "两颗糖你吃了一颗，另一颗带回家给娘，糖纸是透明的橘黄色。",
+    "effects": {
+      "insight": 1,
+      "luck": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_birthday_alone",
+    "title": "堆成山的玩具与出差的书信",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "你六岁生日，茶几上堆满了崭新的玩具：铁皮火车、会眨眼的娃娃、装电池的冲锋号。爹在千里之外的城市出差，托人捎回来一封信，信里说「等忙完这阵，爹带你去坐真火车」。佣人阿姨做了长寿面，妈妈在电话那头说了很久的话，可你一整晚都提不起劲。",
+    "outcomeText": "玩具堆了一屋子，你最后抱着的是那封信，信纸上有淡淡的烟味，是你闻惯的爹的味道。",
+    "effects": {
+      "family": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_cram_class",
+    "title": "窗外的风筝",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "寒假排得满满当当：上午先生教算学，下午先生教外语，晚上还得练一个时辰的毛笔字。窗外麦场上孩童放着风筝，笑声隔着玻璃传进来，脆生生的。你描了一半的红字帖洇开一团墨——你的心早飞出去了。",
+    "outcomeText": "娘瞧见那团墨渍，替你把窗帘拉上了，嘴上却说：「心静自然凉，字要一横一竖写端正。」",
+    "effects": {
+      "intelligence": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_first_plane",
+    "title": "头一回坐大鸟",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "那年家里托关系弄到两张去省城的机票，爹带你去看海。飞机爬升时你整个人被压进椅背，耳朵嗡嗡响，然后云就在脚底下了——一大片一大片，像刚弹过的新棉絮。你把脸贴在舷窗上哈气，用手指画了个歪歪扭扭的「海」字。",
+    "outcomeText": "落地后你说的第一句话是：爹，原来天上面的云，走得比船还慢。",
+    "effects": {
+      "insight": 2,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_grandma_ask",
+    "title": "奶奶只问了一句",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "过年家宴，一圈亲戚轮着夸你：考了第几名、拿了什么奖、先生如何夸你。你规规矩矩答着话，椅子底下脚趾抠紧了鞋底。散席后，奶奶把你拉到廊下，往你兜里塞了块桂花糕，只问了一句：「娃，累不累？」",
+    "outcomeText": "你「哇」地一声哭出来，哭得比挨打还凶。奶奶拍着你的背说糕要趁凉吃，凉的不粘牙。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "cf_rich_family_fall",
+    "title": "一夜之间搬家",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 6,
+    "maxTimes": 1,
+    "tags": [
+      "childhood",
+      "family_fall"
+    ],
+    "flagsSet": [
+      "child_fallen"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "那年秋天来得比往年早。先是账房先生不来了，接着铺子挂上了「歇业」的木牌。爹娘关起门来说了一夜话，第二天你被告知要搬家。大宅子、后花园、满墙的书，全都要留下了。娘替你收拾行李，只装了两身换洗衣裳和你的书。",
+    "outcomeText": "搬去的新屋只有两间平房，但你把书在窗台上码得整整齐齐，像从前那样。",
+    "effects": {
+      "family": -3,
+      "insight": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_tutor_gift",
+    "title": "先生的一盒印泥",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "教书法的先生看出你写字有三分架子，年下结课，破例送你一盒朱砂印泥：「印泥贵，可你的字配上它不糟蹋。旁人我不送，你拿去使，使坏了再来讨。」你捧着那盒印泥回家，一路上走得比端着参汤还稳。",
+    "outcomeText": "那盒印泥你用了三年，朱砂见了底，盒底的刻款摸得发亮。",
+    "effects": {
+      "intelligence": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_servant_kindness",
+    "title": "灶房王婶的火",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "爹娘应酬多，家里饭点常常对不上。灶房的王婶总给你留着吃的：煨在灶膛边的红薯，盖着棉垫的粥碗。爹说她多事，她嘿嘿笑着照旧：「娃长身体，饿着肚子觉都睡不踏实。」你蹲在灶膛前添柴火，火光映得满脸暖烘烘的。",
+    "outcomeText": "后来王家婶子回乡养老，你送她到村口，学她平日的口气说了句：路上慢着点儿。",
+    "effects": {
+      "constitution": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_rich_score_not_money",
+    "title": "一百分与十块钱",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "conditions": {
+      "minAttrs": {
+        "family": 6
+      }
+    },
+    "text": "家里立过规矩：考一百分，赏一块钱。你攒到八张后，忽然对钱没兴趣了。那天你又考了一百分，爹照例掏钱，你却摇头。爹愣了半天，把钱收回去，起身去了里屋。出来时手里拿着一本封皮乌亮的《唐诗三百首》：「这个，比钱贵。」",
+    "outcomeText": "那本书的扉页有爹的题字，就一句：学问是自己的江山。",
+    "effects": {
+      "intelligence": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_lost_kitten",
+    "title": "找了三天的小猫",
+    "ageRange": [
+      4,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "家里那只狸花猫「团子」走丢了。你贴了半条街的寻猫启事——字是你自己写的，还画了猫胡子。三天里你翻了柴垛、钻了涵洞、蹲过每一个屋檐下。第三天傍晚，你听见自家灶房里有呼噜声，团子脏成了灰球，蹲在柴堆上舔爪子，跟没事猫一样。",
+    "outcomeText": "你抱着它哭了半天，它伸出肉垫拍了拍你的脸，像在说：瞧你那点出息。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_grandma_egg",
+    "title": "口袋里的热鸡蛋",
+    "ageRange": [
+      4,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "奶奶总在你上学前把你叫住，往你棉袄口袋里塞个滚烫的煮鸡蛋，一边塞一边念叨：「路上捂手，到了学屋再吃。」鸡蛋太烫，你隔着布兜把玩了一路。同窗都羡慕你家有母鸡，只有你知道，那是奶奶从自家牙缝里省出来的。",
+    "outcomeText": "那件棉袄早就穿不下了，可你至今记得，鸡蛋贴着掌心的那个温度。",
+    "effects": {
+      "family": 1,
+      "constitution": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_stranger_kindness",
+    "title": "陌生的善意",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "赶集那天你跟家里人走散了，人海茫茫，你站在戏台底下不敢哭。一个卖糖画的老婆婆放下摊子把你领到树下，给你做了个糖人，又托人捎信到你家。娘赶来时一把搂住你，老婆婆摆摆手走了，糖人钱也没要。",
+    "outcomeText": "那只糖公鸡你举了一路没舍得吃，最后化在手里，黏糊糊的，甜到心里。",
+    "effects": {
+      "luck": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_friend_betray",
+    "title": "被冤枉的下午",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "班里丢了钢笔，有人一口咬定是你拿的——就因为课间你去过讲台边。你急得满脸通红，百口莫辩。最要好的伙伴低着头，一句话也不替你说。后来钢笔在别人抽屉里找到了，可那个下午的委屈，像石子一样沉在心底。",
+    "outcomeText": "伙伴隔天给你捎来一把炒南瓜子赔不是。你收下了，可从那以后，你学会了遇事先把自己听明白。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "worldly": 1,
+      "heart": -1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_first_farewell",
+    "title": "第一次送别",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "住在你家隔壁的阿姐考去了府城的学堂。走的那天清晨，你把攒了半年的玻璃弹珠全数塞进她包袱——一共七颗，最圆的那颗里嵌着片小树叶。阿姐蹲下来揉揉你的头：「替我看着咱家那棵枣树，等结了枣，我就回来看你。」",
+    "outcomeText": "那年秋天枣树结的枣特别密，你一颗没摘，全留在了枝头上。",
+    "effects": {},
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_first_earned",
+    "title": "头一笔自己挣的钱",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "你跟着二叔家摘了两天绿豆，日头毒得很，豆荚扎手。结工钱时二叔给了你三毛钱，一张毛角票，票面软塌塌带着汗气。你捏着它一路小跑到供销社，给娘买了二两桃酥，给爹买了一盒火柴，剩下一分钱攥在手心，买了颗硬糖。",
+    "outcomeText": "娘咬了口桃酥直夸甜，你没告诉她，那颗硬糖其实是你留给自己的，含了一下午。",
+    "effects": {
+      "constitution": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_thunder_night",
+    "title": "打雷的夜晚",
+    "ageRange": [
+      3,
+      9
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "半夜炸雷一个接一个，你吓得光脚跑进爹娘屋里。娘往里挪了挪给你让出半边铺，爹打着哈欠说「男娃子也怕雷」，手上却把你往他们中间搂紧了些。雷声再响，你竟迷迷糊糊睡着了。",
+    "outcomeText": "第二天醒来你已回到自己屋里的床上，被子掖得整整齐齐。",
+    "effects": {
+      "family": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_first_harvest",
+    "title": "自家院子头一茬",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "你开春在院角埋下的几粒黄瓜籽，入夏竟真爬了秧。头一根黄瓜歪歪扭扭，顶花带刺。爹说你别急着摘，让它再长长。你偏不，摘下来用衣角蹭蹭就咬，脆得耳朵根都在响。那味道，是咸菜缸边上长不出来的新鲜。",
+    "outcomeText": "第二根黄瓜你孝敬了娘，第三根喂了兔子——它也该尝尝自家的收成。",
+    "effects": {
+      "constitution": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_school_prize",
+    "title": "先生发的奖票",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "学堂期末发榜，你的大楷得了头名。先生撕了张红纸，亲笔写了个「奖」字盖在你的习字上，当着全班的面压在讲台边晾墨。放学时你捧着那张红纸回家，脚步又快又轻，像揣着一炉火。",
+    "outcomeText": "娘把它端端正正贴在堂屋墙上，正对着进门的位置，来客一眼就能望见。",
+    "effects": {
+      "intelligence": 1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_grandpa_story",
+    "title": "爷爷的怀表与故事",
+    "ageRange": [
+      4,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "夏夜在院里乘凉，爷爷摇着蒲扇讲古：讲他年轻时挑着担子走过三府十八县，讲某年大旱井水见底，讲他怎么用一杆秤称出人心。讲到要紧处，他总要掏出那块黄铜怀表看一眼，表盖「啪嗒」一合：「不早了，睡去，明儿接着讲。」",
+    "outcomeText": "爷爷的故事没讲完的太多，后来你自己走了许多路，一路走，一路替他把故事续上。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_snowball_fight",
+    "title": "一场雪仗",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "下了整夜的雪，清晨的村道成了战场。你领着一队娃娃盘雪球，对面二狗子他们仗着人多。混战里你的棉帽被打飞，一粒雪珠子顺着后颈滑进衣裳。你反手一个「回马枪」，正中二狗子的鼻尖，两军阵前哄堂大笑。",
+    "outcomeText": "收兵时个个满头热气，娘拍打着你身上的雪骂「疯猴儿」，围裙上还沾着面粉。",
+    "effects": {
+      "constitution": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_fair_learning",
+    "title": "跟爹去赶集",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "爹去卖粮，捎上了你。集市上人声鼎沸，爹跟粮贩子一来一回地讲价，你蹲在扁担边听。眼见两个回合相持不下，爹忽然说「不卖了，挑回去」，粮贩子立马松口加了价。回家路上爹只教你一句：「货离了手，价就由不得你了。心里得有个准数。」",
+    "outcomeText": "那杆秤怎么抬是亏、怎么压是赚，你到今天都记得清清楚楚。",
+    "effects": {
+      "intelligence": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_firefly_summer",
+    "title": "装进瓶子的萤火",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "暑气最盛的夜晚，你和伙伴们举着空玻璃瓶在田埂上追萤火虫。银瓶里攒了七八颗「星星」，忽明忽暗。娘在院里喊你回家，你提着瓶子跑，萤火在瓶里一荡一荡。临睡前你把瓶子挂在床头，跟它们说了句悄悄话：明儿一早就放你们回去。",
+    "outcomeText": "夜里你醒来两回，都凑近看一眼那点绿莹莹的光，才放心睡去。",
+    "effects": {
+      "luck": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_flood_relief",
+    "title": "发水那年",
+    "ageRange": [
+      5,
+      12
+    ],
+    "weight": 6,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "大水漫进村子的那年你尚年幼。全家挤在高坡上的窝棚里，救济粮一户两升米。娘把米分成小份，顿顿熬稀的，锅底却总能多刮出半碗稠的推给你。爹去帮邻村堵决口，回来时裤腿上的泥浆结成了壳。",
+    "outcomeText": "水退后返家，堂屋墙上留下一道齐腰的水痕，那道印子比日子淡得慢。",
+    "effects": {
+      "constitution": 1,
+      "family": -1
+    },
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_teacher_visit",
+    "title": "先生踏雪家访",
+    "ageRange": [
+      7,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "大雪天，你的教书先生踏着雪来家访。娘手忙脚乱烧水，把家里仅剩的一把炒花生端出来。先生捧着粗瓷碗，跟你娘细说你上学堂的种种：字写得端正，就是胆子小，答问总压着声。末了他对你说：「学问要往外拿，别光往里装。」",
+    "outcomeText": "先生走后，娘把那包花生收起来，说要留着等你考了头名再吃。",
+    "effects": {
+      "intelligence": 1,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_broken_toy_fix",
+    "title": "爹的手艺",
+    "ageRange": [
+      4,
+      11
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "你心爱的木陀螺摔裂了一道缝，哭得直打嗝。爹接过来看了看，从工具箱里翻出鱼胶和细木粉，就着油灯捣鼓了半宿。天亮时陀螺好了，裂缝填得平平整整，比原先还结实，只在陀尖旁多了一小圈深色的胶线，像系了条腰带。",
+    "outcomeText": "那陀螺你抽到十几岁，转速稳得像有根看不见的线牵着。",
+    "effects": {
+      "family": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_first_market_sale",
+    "title": "卖凉粉的吆喝",
+    "ageRange": [
+      8,
+      12
+    ],
+    "weight": 8,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "text": "暑假里娘挑担卖凉粉，你自告奋勇帮忙吆喝。头几声细得像蚊子哼，练到晌午，你那嗓子「凉粉——酸辣凉粉——」竟真亮堂起来，招来了半条街的客人。娘在一旁抿嘴笑，多给你切了一大块，浇了双倍的辣子油。",
+    "outcomeText": "收摊回家的路上，娘说你这嗓子随她，将来准饿不着。",
+    "effects": {
+      "constitution": 1
+    },
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "common",
+    "once": true,
+    "id": "cf_gen_grandma_passing_early",
+    "title": "蒲扇停了",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 4,
+    "maxTimes": 1,
+    "tags": [
+      "childhood"
+    ],
+    "flagsSet": [
+      "grandma_gone"
+    ],
+    "conditions": {
+      "sinceFlags": {}
+    },
+    "text": "那年夏天，摇蒲扇的手渐渐没了力气。奶奶躺在竹床上，还是把你叫到跟前，往你手心塞了颗煮鸡蛋，温的：「路上捂手。」出殡那天你没怎么哭，只是攥着那颗蛋，走一路，攥一路，蛋壳上印满了你的手纹。",
+    "outcomeText": "后来每年夏天你都煮一颗鸡蛋，搁凉了才吃——奶奶说过，太烫的，伤胃。",
+    "effects": {
+      "insight": 1
+    },
+    "temperament": {
+      "heart": 1
+    }
+  }
+]

@@ -111,7 +111,7 @@ export default function StarfieldCanvas() {
 
   return (
     <div className="pointer-events-none fixed inset-0 z-0 overflow-hidden" aria-hidden="true">
-      <canvas ref={canvasRef} className="absolute inset-0" />
+      <canvas ref={canvasRef} className="starfield-bg absolute inset-0" />
       <svg
         className="absolute left-1/2 top-1/3 h-[720px] w-[720px] -translate-x-1/2 -translate-y-1/2 opacity-[0.13] sm:h-[980px] sm:w-[980px]"
         viewBox="0 0 600 600"

@@ -1,26 +1,27 @@
 import { useState } from 'react';
-import { Minus, Plus, RotateCcw, CornerDownLeft } from 'lucide-react';
-import {
-  ATTRIBUTE_META,
-  ATTRIBUTE_ORDER,
-  FREE_SINGLE_CAP,
-  FREE_TOTAL,
-  SOFT_CAP,
-  sumAttributes,
-} from '../../engine/attributes';
-import { useGameStore } from '../../store/useGameStore';
+import { Dices, Minus, Plus, RotateCcw, CornerDownLeft } from 'lucide-react';
+import { ATTRIBUTE_META, ATTRIBUTE_ORDER, SOFT_CAP, sumAttributes } from '../../engine/attributes';
+import { getAttributeCap, getFreePoolTotal } from '../../engine/attributes';
+import { TALENT_MAP, useGameStore } from '../../store/useGameStore';
 import type { Attributes } from '../../types';
 
 export default function AttributePanel({ finalAttributes }: { finalAttributes: Attributes }) {
   const bonus = useGameStore((s) => s.bonus);
   const changeBonus = useGameStore((s) => s.changeBonus);
   const resetBonus = useGameStore((s) => s.resetBonus);
+  const randomizeBonus = useGameStore((s) => s.randomizeBonus);
+  const selectedIds = useGameStore((s) => s.selectedTalents);
   const submitSeedInput = useGameStore((s) => s.submitSeedInput);
   const openDailyFateModal = useGameStore((s) => s.openDailyFateModal);
+  const showToast = useGameStore((s) => s.showToast);
   const [seedInput, setSeedInput] = useState('');
 
+  const talents = selectedIds.map((id) => TALENT_MAP[id]).filter(Boolean);
+  const freeTotal = getFreePoolTotal(talents);
+  const attrCap = getAttributeCap(talents);
+  const capBroken = attrCap > 10;
   const freeUsed = sumAttributes(bonus);
-  const freeLeft = FREE_TOTAL - freeUsed;
+  const freeLeft = freeTotal - freeUsed;
 
   const submitSeed = (value: string) => {
     if (!value.trim()) return;
@@ -33,17 +34,39 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-slate-300">
           自由加点
-          <span className="ml-2 text-[11px] text-slate-500">主界面看六维星盘 · 自由余点 <span className={`font-mono font-bold ${freeLeft > 0 ? 'text-gold-light' : 'text-slate-400'}`}>{freeLeft}</span> / {FREE_TOTAL}</span>
+          <span className="ml-2 text-[11px] text-slate-500">
+            自由余点 <span className={`font-mono font-bold ${freeLeft > 0 ? 'text-gold-light' : 'text-slate-400'}`}>{freeLeft}</span> / {freeTotal}
+          </span>
+          {capBroken && (
+            <span className="ml-2 rounded-md border border-gold/40 bg-gold/10 px-1.5 py-0.5 text-[11px] text-gold-light">
+              天赋破限中 · 单项上限 {attrCap}
+            </span>
+          )}
         </p>
-        <button
-          type="button"
-          onClick={resetBonus}
-          disabled={freeUsed === 0}
-          className="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-gold/40 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-40"
-        >
-          <RotateCcw className="h-3 w-3" />
-          重置加点
-        </button>
+        <div className="flex items-center gap-2">
+          <button
+            type="button"
+            onClick={() => {
+              randomizeBonus();
+              showToast('已随机分配自由属性（未超单项上限）', 'gold');
+            }}
+            disabled={freeLeft < 0}
+            title={`把 ${freeTotal} 点自由属性随机分配到六维（不超单项上限 ${attrCap}）`}
+            className="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-gold/40 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <Dices className="h-3 w-3" />
+            随机分配
+          </button>
+          <button
+            type="button"
+            onClick={resetBonus}
+            disabled={freeUsed === 0}
+            className="flex items-center gap-1 rounded-lg border border-slate-700/80 bg-slate-900/60 px-2.5 py-1 text-[11px] text-slate-300 transition hover:border-gold/40 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-40"
+          >
+            <RotateCcw className="h-3 w-3" />
+            重置加点
+          </button>
+        </div>
       </div>
 
       <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
@@ -52,7 +75,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
           const total = finalAttributes[key];
           const b = bonus[key];
           const canMinus = b > 0;
-          const canPlus = freeLeft > 0 && b < FREE_SINGLE_CAP;
+          const canPlus = freeLeft > 0 && total < attrCap;
           const overSoft = total >= SOFT_CAP;
 
           return (

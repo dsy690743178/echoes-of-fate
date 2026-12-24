@@ -546,6 +546,43 @@ export const TALENTS: TalentDef[] = [
     effects: { attributes: { constitution: -2 }, tags: ['curse', 'stillbirth'] },
     crossWorldKey: null,
   },
+  {
+    id: 't_chosen_one',
+    name: '天选之子',
+    rarity: 'rare',
+    description: '天运加身，命盘格外宽宥：开局自由分配点额外多五点，单项属性上限由十点提升至十五点。',
+    flavor: '旁人还在掂量十点怎么分，你的命盘先宽出了五寸。',
+    effects: { freePoints: 5, tags: ['chosen_one'] },
+    crossWorldKey: null,
+  },
+  {
+    id: 't_wisdom_root_epic',
+    name: '慧根',
+    rarity: 'epic',
+    description: '史诗慧根，天资近道：开局自由分配点额外多三点，单项属性上限由十点提升至十三点。',
+    flavor: '旁人讲三遍的道理，你只听半句就明白了。',
+    effects: { freePoints: 3, tags: ['wisdom_root'] },
+    crossWorldKey: null,
+  },
+  {
+    id: 't_wisdom_root_common',
+    name: '慧根',
+    rarity: 'common',
+    description: '普通慧根，灵窍初开：开局自由分配点额外多一点，单项属性上限由十点提升至十一点。',
+    flavor: '比人多听懂半句，脚下便宽出一步。',
+    effects: { freePoints: 1, tags: ['wisdom_root'] },
+    crossWorldKey: null,
+  },
+  {
+    id: 't_flaw_defect',
+    name: '缺陷',
+    rarity: 'common',
+    curse: true,
+    description: '命里带一道细小缺口（凶签）：开局可自由分配的点数减少一点，由十点变为九点，单项属性仍以十点为上限。',
+    flavor: '瓷胎上的一线细纹，盛水久了才看得分明。',
+    effects: { freePoints: -1 },
+    crossWorldKey: null,
+  },
 ];
 
 export const STILLBIRTH_TALENT_ID = 't_fading_lamp';

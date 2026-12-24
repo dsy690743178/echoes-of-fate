@@ -15,6 +15,7 @@ import type {
 } from '../types';
 import { createRng } from './rng';
 import { TALENT_MAP } from '../data/talents';
+import { ATTRIBUTE_ORDER, getAttributeCap } from './attributes';
 import {
   applyTemperamentDelta,
   buildInterludeSummary,
@@ -135,14 +136,16 @@ function matchConditionFlags(c: NonNullable<EventDef['conditions']>, run: SimRun
 }
 
 export function isEventEligible(ev: EventDef, run: SimRunState, age: number, ignoreCooldown = false): boolean {
+  if (ev.tags?.includes('chain_only')) return false;
   const isTempEvent = run.tempEvents.length > 0 && run.tempEvents.some((t) => t.id === ev.id);
   if (ev.world !== run.world && !isTempEvent) return false;
-  // 凡尘入道后切换为江湖仙途日常池：普通现代凡尘事件不再触发，异常伏笔事件不受影响
+  // 凡尘入道后切换为江湖仙途日常池：普通现代凡尘事件不再触发，异常伏笔与冒险入口事件不受影响
   if (
     run.world === 'mortal' &&
     run.flags.includes('entered_cultivation') &&
     !ev.anomalyTag &&
     !ev.id.startsWith('mx_') &&
+    !ev.tags?.includes('adventure_entry') &&
     !isTempEvent
   ) {
     return false;
@@ -244,7 +247,121 @@ function minRealmYearsForEvent(ev: EventDef): number {
 // 日常琐碎抉择降权：v1.0.3 为 0.25（抉择 39.37→23.79），v1.2.0 调至 0.195 使未入道平均抉择约 15.91 次（较 v1.1 的 23.23 再降约 31.5%）；里程碑与异常不降权
 const CHOICE_EVENT_WEIGHT_FACTOR = 0.195;
 
-function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentDef[]): number {
+const clampNum = (v: number, min: number, max: number) => Math.max(min, Math.min(max, v));
+
+// 纯函数：不消耗 nextRandom。六维对事件触发权重的参与感（正项高属性更易触发，负项低属性更易中招）
+export function computeAttrAffinityMult(ev: EventDef, run: SimRunState): number {
+  const explicit = ev.attrAffinity ?? {};
+  const hasExplicit = (k: AttributeKey) => typeof explicit[k] === 'number' && Number.isFinite(explicit[k]);
+  const attrValOf = (k: AttributeKey): number => {
+    const v = run.attributes[k];
+    if (typeof v === 'number') return v;
+    if (k === 'insight' && typeof run.attributes.comprehension === 'number') return run.attributes.comprehension;
+    if (k === 'luck' && typeof run.attributes.serendipity === 'number') return run.attributes.serendipity;
+    return 5;
+  };
+
+  const deltaByKey: Partial<Record<AttributeKey, number>> = {};
+  const addEff = (eff?: Partial<Record<string, number>>, scale = 1) => {
+    if (!eff) return;
+    for (const k of ATTRIBUTE_ORDER) {
+      const d = eff[k];
+      if (typeof d === 'number' && Number.isFinite(d)) deltaByKey[k] = (deltaByKey[k] ?? 0) + d * scale;
+    }
+  };
+  addEff(ev.effects);
+  if (ev.options && ev.options.length > 0) {
+    const optAcc: Partial<Record<AttributeKey, number>> = {};
+    for (const opt of ev.options) {
+      const one: Partial<Record<AttributeKey, number>> = { ...(opt.effects ?? {}) };
+      if (opt.outcomes && opt.outcomes.length > 0) {
+        for (const k of ATTRIBUTE_ORDER) one[k] = undefined;
+        const totalW = opt.outcomes.reduce((s, b) => s + (b.weight ?? 1), 0) || 1;
+        for (const br of opt.outcomes) {
+          const bw = (br.weight ?? 1) / totalW;
+          for (const k of ATTRIBUTE_ORDER) {
+            if (typeof br.effects?.[k] === 'number') one[k] = (one[k] ?? 0) + (br.effects![k] as number) * bw;
+          }
+        }
+      }
+      for (const k of ATTRIBUTE_ORDER) {
+        if (typeof one[k] === 'number') optAcc[k] = (optAcc[k] ?? 0) + (one[k] as number);
+      }
+    }
+    const cleanAcc: Partial<Record<AttributeKey, number>> = {};
+    for (const k of ATTRIBUTE_ORDER) if (typeof optAcc[k] === 'number') cleanAcc[k] = optAcc[k];
+    addEff(cleanAcc, 1 / ev.options.length);
+  }
+
+  const dimMult: Record<AttributeKey, number> = {
+    looks: 1,
+    intelligence: 1,
+    constitution: 1,
+    family: 1,
+    luck: 1,
+    insight: 1,
+  };
+
+  for (const k of ATTRIBUTE_ORDER) {
+    const val = attrValOf(k);
+    if (hasExplicit(k)) {
+      const a = explicit[k] as number;
+      dimMult[k] *= clampNum(1 + a * (val - 5) * 0.12, 0.35, 2.8);
+    } else {
+      const delta = deltaByKey[k] ?? 0;
+      if (delta !== 0) {
+        dimMult[k] *= clampNum(1 + delta * (val - 5) * 0.055, 0.4, 2.4);
+      }
+    }
+  }
+
+  const applyKeyword = (k: AttributeKey, coef: number, inverse = false) => {
+    if (hasExplicit(k)) return;
+    const val = attrValOf(k);
+    const factor = inverse ? 1 - (val - 5) * coef : 1 + (val - 5) * coef;
+    dimMult[k] *= clampNum(factor, 0.4, 2.0);
+  };
+
+  const typeText = `${ev.type ?? ''} ${ev.title ?? ''}`;
+  const tags = ev.tags ?? [];
+  const tagText = tags.join(' ');
+
+  if (/爱情|婚恋|情感|社交|表白|相亲|心动|情书|婚/.test(typeText)) applyKeyword('looks', 0.1);
+  if (/学业|教育|考试|科研|事业|考|学|论文|竞赛|方案/.test(typeText)) applyKeyword('intelligence', 0.1);
+
+  if (/健康|伤病|运动|冒险|意外|武道|锻炼|练武|比武/.test(typeText)) {
+    const conDelta = deltaByKey.constitution ?? 0;
+    const isNeg =
+      conDelta < 0 ||
+      (conDelta === 0 && (/意外|伤病|住院|手术|骨折|重病|急症|癌|车祸|跌落|中毒/.test(typeText) && !/运动|锻炼|健身|比武/.test(typeText)));
+    applyKeyword('constitution', 0.1, isNeg);
+  }
+
+  if (/财运|投资|商业|工作|经商|生意|家业|合伙/.test(typeText)) {
+    applyKeyword('family', 0.06);
+    applyKeyword('intelligence', 0.06);
+  }
+  if (/奇遇|机缘|运气|贵人|福缘/.test(typeText) || tags.includes('fortune') || tags.includes('curiosity')) {
+    applyKeyword('luck', 0.1);
+  }
+  if (
+    tags.includes('cult_entry') ||
+    tags.includes('cult_breakthrough') ||
+    tags.includes('adventure_entry') ||
+    ev.type === '修仙' ||
+    /感悟|悟道|突破|渡劫|冲关/.test(ev.title ?? '') ||
+    /insight_affinity/.test(tagText)
+  ) {
+    applyKeyword('insight', 0.1);
+    applyKeyword('luck', 0.1);
+  }
+
+  const total = ATTRIBUTE_ORDER.reduce((acc, k) => acc * dimMult[k], 1);
+  return clampNum(total, 0.35, 2.8);
+}
+
+export function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentDef[]): number {
+  if (ev.tags?.includes('chain_only')) return 0;
   let w = ev.weight;
   if (w <= 0) return 0;
   if (ev.options && ev.options.length > 0) {
@@ -261,9 +378,19 @@ function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentD
   if (tags.includes('study')) {
     w *= 1 + (cult ? (attrs.comprehension ?? 5) : (attrs.intelligence ?? 5)) * 0.015;
   }
-  if (tags.includes('inner_demon')) {
-    const karma = attrs.karma ?? 0;
-    w *= Math.min(4, 1 + Math.max(0, karma - 3) * 0.22);
+  if (tags.includes('inner_demon') || tags.includes('heart_demon')) {
+    const karma = attrs.karma ?? 6;
+    w *= Math.max(0.4, 1 - Math.max(0, karma - 6) * 0.06);
+  }
+  if (cult && (ev.type === '意外' || ev.type === '伤病') && (ev.deathChance ?? 0) > 0) {
+    const karma = attrs.karma ?? 6;
+    w *= Math.max(0.4, 1 - Math.max(0, karma - 6) * 0.04);
+  }
+
+  w *= computeAttrAffinityMult(ev, run);
+
+  if (tags.includes('childhood') && run.age >= 0 && run.age <= 12) {
+    w *= 1.8;
   }
 
   for (const t of preTalents ?? talentsOf(run)) {
@@ -310,17 +437,17 @@ const MORTAL_KEYS = new Set(['looks', 'intelligence', 'constitution', 'family', 
 
 function applyAttributeDeltas(run: SimRunState, delta: Partial<Record<string, number>>): Record<string, number> {
   const applied: Record<string, number> = {};
+  const mortalCap = getAttributeCap(talentsOf(run));
   for (const [k, d] of Object.entries(delta)) {
     if (typeof d !== 'number' || d === 0) continue;
     const before = run.attributes[k] ?? 0;
     let actual = d;
     if (run.world === 'mortal' && MORTAL_KEYS.has(k) && d > 0) {
-      // 软上限 8 后收益递减（小增幅失效，大增幅减半），10 为后天成长软顶
-      if (before >= 10) actual = 0;
-      else if (before >= 8) actual = d >= 2 ? 1 : 0;
-      if (before + actual > 10) actual = 10 - before;
+      if (before >= mortalCap) actual = 0;
+      else if (before >= 8 && before < 10) actual = d >= 2 ? 1 : 0;
+      else if (before >= mortalCap - 1 && mortalCap > 10) actual = Math.min(d, 1);
+      if (before + actual > mortalCap) actual = mortalCap - before;
     } else if (isCultivationRun(run) && XIU_SOFT_KEYS.has(k) && d > 0) {
-      // 修仙五维温和递减：30 以上涨幅减半，50 软顶，避免数千年修炼后数值溢出（业力另行在底部截断为非负）
       if (before >= 50) actual = 0;
       else if (before >= 30) actual = Math.max(1, Math.floor(d * 0.5));
       if (before + actual > 50) actual = 50 - before;
@@ -378,7 +505,8 @@ function computeEffectiveDeathChance(ctx: DeathContext, run: SimRunState): numbe
   let p = ctx.baseChance;
   if (ctx.deathType === 'tribulation') {
     const daoFactor = Math.min(2.4, Math.max(0.3, 1 + (5 - con) * 0.06));
-    const karmaFactor = Math.min(3.2, Math.max(0.5, 1 + Math.max(0, (run.attributes.karma ?? 0) - 3) * 0.09));
+    const karma = run.attributes.karma ?? 6;
+    const karmaFactor = karma >= 6 ? Math.max(0.45, 1 - (karma - 6) * 0.05) : 1;
     return Math.min(0.95, Math.max(0, ctx.baseChance * daoFactor * karmaFactor));
   }
   if (ctx.deathType !== 'anomaly') {
@@ -419,7 +547,7 @@ function tryDeathWaiver(run: SimRunState): string | null {
       const flag = `waiver_used_${t.id}`;
       if (!run.flags.includes(flag)) {
         run.flags.push(flag);
-        return `千钧一发之际，命格中的「${t.name}」骤然亮起微光，硬生生替你挡下了这场死劫。`;
+        return `千钧一发之际，命格里的「${t.name}」保了你一回——本该致命的一击偏了三分，你捡回一条命。`;
       }
     }
   }
@@ -435,17 +563,17 @@ function tryDeathWaiver(run: SimRunState): string | null {
 function defaultDeathText(deathType: string, age: number): string {
   switch (deathType) {
     case 'illness':
-      return `病痛终究没能熬过去。${age} 岁这年，你在亲友的注视或病房的寂静里闭上了眼睛。`;
+      return `${age} 岁这年病势转沉，药石无救，你在病榻上咽了最后一口气。`;
     case 'accident':
-      return `意外来得毫无预兆。${age} 岁的你没能从那场灾祸里走出来。`;
+      return `这场意外没能留下抢救的余地，你止步于 ${age} 岁。`;
     case 'tribulation':
-      return `天雷与心魔齐至，你的道基在轰鸣中寸寸崩塌。长生路上，你又化作了一抔黄土。`;
+      return `最后一道天雷落下时护体真元尽碎，道基崩塌，你止步于 ${age} 岁，连元婴都没能逃出来。`;
     case 'natural':
       return age >= 90
-        ? `你在一个阳光温和的午后安然睡去，再没醒来。${age} 岁，这一生平顺落笔。`
-        : `岁月走到了尽头，你在 ${age} 岁这年安静阖眼，化作尘世一缕轻烟。`;
+        ? `${age} 岁的午后你靠着藤椅睡下，呼吸渐渐停了，走得安详。`
+        : `${age} 岁这年油尽灯枯，你在榻上安静阖眼，家人守在旁边。`;
     default:
-      return `命运的弦在 ${age} 岁这年骤然绷断，世间再无你的足迹。`;
+      return `你没能熬过这一关，性命止于 ${age} 岁。`;
   }
 }
 
@@ -473,7 +601,9 @@ function initCultivationBase(run: SimRunState, startAge: number): boolean {
     comprehension: Math.max(2, Math.min(12, Math.round(2 + insight * 0.65))),
     daoHeart: Math.max(2, Math.min(10, Math.round(3 + con * 0.4))),
     serendipity: Math.max(2, Math.min(10, Math.round(2 + luck * 0.5))),
-    karma: darkSeed ? 6 : 2,
+    karma: darkSeed
+      ? Math.min(12, Math.max(4, Math.min(12, 3 + Math.round(con * 0.65))) + 2)
+      : Math.max(4, Math.min(12, 3 + Math.round(con * 0.65))),
   };
   run.realmYears = 0;
   run.cultivationStartAge = startAge;
@@ -750,8 +880,8 @@ function xiuxianLifespanEvent(run: SimRunState, age: number): EventDef | null {
   options.push({
     label: '无悲无喜，安然坐化于天地之间',
     deathChance: 1,
-    outcomeText: '你盘膝端正，将这一生修道的心得与恩怨尽数放下，气息如晨雾般温柔散去。',
-    deathText: '你在寿元尽头安然坐化，肉身化作漫天流萤散入云海。没有痛苦，也没有遗憾——长生一梦，你认真走过。',
+    outcomeText: '你遣散守关弟子，盘膝坐正，把经卷和随身法宝一一分派妥当，而后闭目坐化。',
+    deathText: '寿元耗尽，你于蒲团上坐化。弟子收敛遗骸时发现，你身边只留下一枚写满批注的玉简。',
     flagsSet: ['passed_peacefully'],
   });
 
@@ -764,7 +894,7 @@ function xiuxianLifespanEvent(run: SimRunState, age: number): EventDef | null {
     ageRange: [age, age],
     weight: 1,
     keyEvent: true,
-    text: `你感应到体内生机正在不可逆转地流失——当前寿元上限已至尽头。洞府外的灵泉还在流淌，而你这具躯壳的灯火只剩下最后一点微光。摆在你面前的只有两条路：拼尽最后一口气再搏一次长生，或者放下万缘，安然坐化。`,
+    text: `体内的生机一天弱过一天，寿元上限已近在眼前。洞府外的灵泉照常流淌，你数了数剩下的日子，把后路叫到跟前交代清楚。`,
     options,
     deathChance: 0.7,
     deathType: 'natural',
@@ -790,8 +920,8 @@ function infantMortalityCheck(run: SimRunState, age: number): EventDef | null {
   if (nextRandom(run) >= p) return null;
 
   let title = '朝露易晞';
-  let text = '你才来到人间不久，身子骨像初春刚冒尖的嫩芽。一场来势汹汹的弱症突然缠上来，你的小脸憋得青紫，哭声微弱得几乎听不见。';
-  let deathText = '襁褓中的啼哭在黎明前停住了。你像一滴朝露，还未来得及映见人间天光便消散在了风里。';
+  let text = '你落地才几天，奶都没吃上两口，一场急病就缠了上来。小脸烧得通红，哭声一天比一天弱，喂下去的米汤原样吐了出来。';
+  let deathText = '天快亮时，襁褓里的哭声停了。爹娘抱着那床小被子坐了一整夜，谁也没舍得撒手。';
   let deathType: EventDef['deathType'] = 'illness';
 
   if (age >= 3) {
@@ -799,23 +929,23 @@ function infantMortalityCheck(run: SimRunState, age: number): EventDef | null {
     if (variant === 0) {
       title = '戏溪无归';
       text = '午后趁大人不在，你跟着村里的顽童溜到溪边摸螺蛳。青石板上长满青苔，你脚下一滑，整个人栽进了深水里。';
-      deathText = '等大人顺着哭喊声跑到溪边，水面只剩一圈圈散开的涟漪。那年溪水看着不深，却把你的童声永远留在了水下。';
+      deathText = '等大人顺着哭喊声跑到溪边，水面已经看不见人了。捞上来时手里还攥着半只田螺，爹娘当场哭瘫在岸上。';
       deathType = 'accident';
     } else if (variant === 1) {
       title = '檐下塌木';
       text = '你在院角玩捉迷藏，钻进堆了多年的旧柴垛。连日阴雨泡松了横木，头顶一声闷响，狭小的天地骤然塌了下来。';
-      deathText = '邻人扒开湿沉的柴木时，你的手心里还攥着半截当宝贝玩的竹哨。家里满院的欢笑在这一天全白了。';
+      deathText = '邻人扒开湿沉的柴木把你抱出来时，人已经没气了。你手里还攥着半截当宝贝玩的竹哨，那一年的春联再没换过红的。';
       deathType = 'accident';
     } else {
       title = '急症抽风';
       text = '午后不过贪凉多吃了两块冷瓜果，傍晚便发起急热，继而四肢抽搐、牙关紧咬，郎中被差人冒雨去请，却怎么也赶不及了。';
-      deathText = '你小小的手在大人掌心里一点点凉下去。窗外的雨敲了一夜瓦檐，像谁压低了的哭声。';
+      deathText = '郎中赶到时摸了摸你的脉，摇了摇头。后半夜你在大人怀里断了气，雨下了一夜。';
       deathType = 'illness';
     }
   } else if (age >= 1) {
     title = '惊风夜急';
-    text = '入夜后你忽然啼哭不止，继而高热惊风、浑身抽搐，额头烫得灼手。父母抱着你一路小跑往医馆赶，夜色深得不见尽头。';
-    deathText = '医馆的灯笼刚在前头亮起，怀里的哭声却已经停了。那年你刚学会扶着桌角走路，蹒跚的几步成了留在人间的全部足迹。';
+    text = '入夜后你忽然啼哭不止，继而高热惊风、浑身抽搐，额头烫得灼手。父母抱着你连夜往医馆赶，鞋都跑掉了一只。';
+    deathText = '还没赶到医馆门口，怀里的哭声就停了。那年你刚学会扶着桌角走路，小鞋子摆在门槛边再没人穿。';
   }
 
   return {
@@ -860,16 +990,48 @@ function naturalDeathCheck(run: SimRunState, age: number): EventDef | null {
     weight: 1,
     text:
       age >= 85
-        ? '你坐在窗边的旧藤椅里，看夕阳把院子染成暖金色。一生的悲欢离合像潮水一样退远，只剩下前所未有的安宁。'
-        : '近来身体一日比一日沉了。你靠在枕上听着窗外的风声，心里那些放不下的名字，渐渐都变得温柔。',
+        ? '入秋以后你下床的次数越来越少，大半时间都躺在院里那张旧藤椅上晒太阳。儿孙轮流过来喂饭喂水，你认得出每一个人的脸，只是话说不连贯了。'
+        : '开春后身子骨眼见着垮下去，药一碗碗灌下去也不见起色。你让家里人把老相册拿出来，翻了几页便累了，阖上眼养神。',
     deathChance: 1,
     deathType: 'natural',
     deathText:
       age >= 90
-        ? `你在 ${age} 岁这年的一个黄昏安然离去。儿孙与旧友后来提起你，都说这辈子没白活。`
-        : `你在 ${age} 岁这年停止了呼吸。尘世的故事翻到了最后一页，唯有未尽的因果悄悄飘散。`,
+        ? `你在 ${age} 岁这年寿终正寝，走的时候儿孙都在床前。出殡那天街坊来了不少，都说老人家这一辈子走得体面。`
+        : `你在 ${age} 岁这年咽了气。灵堂设在堂屋，牌位上的名字是早就请人写好备下的。`,
     keyEvent: true,
   };
+}
+
+const SEVERE_TRAUMA_RE = /住院|手术|抢救|病危|昏迷|骨折|葬礼|去世|病逝|医院|养伤|重伤|不治|身亡/;
+const INAPT_AFTER_TRAUMA_RE = /旅游|远行|相亲|结婚|登山|婚宴|跳槽|创业|恋爱|婚礼|喜宴|蜜月|聚会|冒险/;
+const CALM_RECOVERY_RE = /静养|休养|康复|陪伴|家常|养病|照顾|照料|探望|养伤|卧床|清补/;
+
+function isSevereTraumaRecord(h: SimEventRecord): boolean {
+  if (h.died) return true;
+  if (SEVERE_TRAUMA_RE.test(h.title) || SEVERE_TRAUMA_RE.test(h.outcomeText ?? '')) return true;
+  return (h.effects?.constitution ?? 0) <= -3;
+}
+
+function isInaptAfterTrauma(ev: EventDef): boolean {
+  return INAPT_AFTER_TRAUMA_RE.test(ev.title ?? '') || INAPT_AFTER_TRAUMA_RE.test(ev.type ?? '');
+}
+
+function lastRecordAtAge(run: SimRunState, age: number): SimEventRecord | undefined {
+  for (let i = run.history.length - 1; i >= 0; i--) {
+    if (run.history[i].age === age) return run.history[i];
+  }
+  return undefined;
+}
+
+function hasSevereTraumaThisYear(run: SimRunState, age: number, queuedIds: string[]): boolean {
+  for (const h of run.history) {
+    if (h.age === age && isSevereTraumaRecord(h)) return true;
+  }
+  for (const id of queuedIds) {
+    const ev = getEventById(id, run.world, run);
+    if (ev && (SEVERE_TRAUMA_RE.test(ev.title) || SEVERE_TRAUMA_RE.test(ev.outcomeText ?? ''))) return true;
+  }
+  return false;
 }
 
 function buildYearQueue(run: SimRunState, age: number): string[] {
@@ -949,6 +1111,18 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
       candidates = pool.filter(
         (ev) => !ev.anomalyTag && !isOnceEvent(ev) && isEventEligible(ev, run, age, true) && !excludedThisYear.includes(ev.id),
       );
+    }
+    const traumaThisYear = hasSevereTraumaThisYear(run, age, queue);
+    if (traumaThisYear) {
+      candidates = candidates.filter((ev) => !isInaptAfterTrauma(ev));
+      const calmIds = new Set(
+        candidates
+          .filter((ev) => CALM_RECOVERY_RE.test(ev.title) || CALM_RECOVERY_RE.test(ev.type) || CALM_RECOVERY_RE.test(ev.text ?? ''))
+          .map((ev) => ev.id),
+      );
+      if (calmIds.size > 0) {
+        candidates = candidates.map((ev) => (calmIds.has(ev.id) ? { ...ev, weight: ev.weight * 4 } : ev));
+      }
     }
     const picked = pickWeighted(candidates, run);
     if (!picked) break;
@@ -1100,6 +1274,7 @@ function cloneRunDraft(run: SimRunState): SimRunState {
     history: [...run.history],
     tempEvents: [...run.tempEvents],
     yearQueue: [...run.yearQueue],
+    pendingChain: run.pendingChain ? [...run.pendingChain] : undefined,
     activeCard: run.activeCard ? { ...run.activeCard } : null,
     anomalies: [...run.anomalies],
     anomalyTags: [...run.anomalyTags],
@@ -1124,9 +1299,16 @@ function cloneRunDraft(run: SimRunState): SimRunState {
 export function resolveActiveChoice(runIn: SimRunState, optionIndex: number): SimRunState {
   const run = cloneRunDraft(runIn);
   if (!run.activeCard || run.activeCard.record || !run.alive) return run;
+  const visibleBefore = getVisibleOptions(run.activeCard.event, run);
+  const chosenOpt = visibleBefore[optionIndex] ?? visibleBefore[0];
   const rec = resolveCard(run, run.activeCard, optionIndex);
   run.activeCard.record = rec;
   pushHistory(run, rec);
+  if (chosenOpt?.chainEventId && run.alive && !rec.died) {
+    if (!run.pendingChain) run.pendingChain = [];
+    run.pendingChain.push(chosenOpt.chainEventId);
+    addFlags(run, ['chain_started']);
+  }
   return run;
 }
 
@@ -1141,15 +1323,33 @@ export function continueSim(runIn: SimRunState): SimRunState {
     run.activeCard.record = rec;
     pushHistory(run, rec);
   }
+  if (!run.alive) return run;
 
-  while (run.yearQueue.length > 0) {
-    const nextId = run.yearQueue.shift()!;
-    const ev = getEventById(nextId, run.world, run);
-    if (ev && isEventEligible(ev, run, run.age)) {
+  while (run.pendingChain && run.pendingChain.length > 0) {
+    const nextChainId = run.pendingChain.shift()!;
+    const ev = getEventById(nextChainId, run.world, run);
+    if (ev) {
       run.activeCard = makeActiveCard(run, ev);
       return run;
     }
   }
+
+  const popFromYearQueue = (): boolean => {
+    while (run.yearQueue.length > 0) {
+      const nextId = run.yearQueue.shift()!;
+      const ev = getEventById(nextId, run.world, run);
+      if (!ev) continue;
+      const lastH = lastRecordAtAge(run, run.age);
+      if (lastH && isSevereTraumaRecord(lastH) && isInaptAfterTrauma(ev)) continue;
+      if (isEventEligible(ev, run, run.age)) {
+        run.activeCard = makeActiveCard(run, ev);
+        return true;
+      }
+    }
+    return false;
+  };
+
+  if (popFromYearQueue()) return run;
 
   run.age += 1;
   run.realmYears = (run.realmYears ?? 0) + 1;
@@ -1164,14 +1364,7 @@ export function continueSim(runIn: SimRunState): SimRunState {
     }
   }
   run.yearQueue = buildYearQueue(run, run.age);
-  while (run.yearQueue.length > 0) {
-    const nextId = run.yearQueue.shift()!;
-    const ev = getEventById(nextId, run.world, run);
-    if (ev && isEventEligible(ev, run, run.age)) {
-      run.activeCard = makeActiveCard(run, ev);
-      return run;
-    }
-  }
+  if (popFromYearQueue()) return run;
   run.activeCard = null;
   return run;
 }
@@ -1185,9 +1378,7 @@ function autoPickOption(run: SimRunState, ev: EventDef): number {
     let s = 0;
     for (const [k, v] of Object.entries(eff ?? {})) {
       if (typeof v !== 'number') continue;
-      // 凡尘入道者业力越高心魔与雷劫越重，消除业力是正收益（纯修仙旧线公式保持不变）
-      if (k === 'karma' && run.world === 'mortal') s -= v;
-      else s += v;
+      s += v;
       if (k === 'constitution' && (run.attributes.constitution ?? 5) <= 3) s += v * 1.5;
     }
     return s;
@@ -1366,8 +1557,47 @@ export const ATTRIBUTE_LABEL_FALLBACK: Record<string, string> = {
   comprehension: '悟性',
   daoHeart: '道心',
   serendipity: '机缘',
-  karma: '业力',
+  karma: '根骨',
 };
+
+export function getPublicChoicePercent(
+  ev: EventDef,
+  optionIndex: number,
+  run: SimRunState,
+  stats?: Record<string, number>,
+): number {
+  const visible = getVisibleOptions(ev, run);
+  const n = visible.length > 0 ? visible.length : Math.max(1, ev.options?.length ?? 2);
+
+  if (stats && typeof stats === 'object') {
+    const numericEntries = Object.entries(stats).filter(([, v]) => typeof v === 'number' && Number.isFinite(v) && v >= 0);
+    const totalAll = numericEntries.reduce((s, [, v]) => s + v, 0);
+    if (totalAll >= 30) {
+      const counts: number[] = [];
+      for (let i = 0; i < n; i++) {
+        const v = stats[String(i)];
+        counts.push(typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : 0);
+      }
+      const total = counts.reduce((s, v) => s + v, 0);
+      if (total >= 30) {
+        const exact = counts.map((c) => (c / total) * 100);
+        const floors = exact.map((x) => Math.floor(x));
+        let rem = 100 - floors.reduce((s, x) => s + x, 0);
+        const order = exact
+          .map((x, i) => ({ i, frac: x - Math.floor(x) }))
+          .sort((a, b) => b.frac - a.frac || a.i - b.i);
+        for (let k = 0; k < order.length && rem > 0; k++, rem--) floors[order[k].i] += 1;
+        const idx = Math.max(0, Math.min(n - 1, optionIndex));
+        return floors[idx];
+      }
+    }
+  }
+
+  if (n <= 0 || optionIndex < 0 || optionIndex >= n) return 0;
+  const base = Math.floor(100 / n);
+  const rem = 100 - base * n;
+  return optionIndex < rem ? base + 1 : base;
+}
 
 export function getAttrLabel(key: string): string {
   const mortalLabels: Record<AttributeKey, string> = {

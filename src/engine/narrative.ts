@@ -94,9 +94,18 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
   const traitOf = (role: NpcRole) => getNpc(run, role)?.trait ?? '重情义';
   // 长辈统一以奶奶形象出现（与原「她自己」指代一致）；玩家自身称谓按真实性别动态生成，杜绝「爸爸/妈妈」斜杠模板
   const elderKin = '奶奶';
-  const selfParent = run.gender === 'female' ? '妈妈' : '爸爸';
-  const selfChild = run.gender === 'female' ? '闺女' : '儿子';
-  const selfTitle = run.gender === 'female' ? '妈' : '爸';
+  const isFemale = run.gender === 'female';
+  const isIntersex = run.gender === 'intersex';
+  const selfParent = isFemale ? '妈妈' : '爸爸';
+  const selfChild = isFemale ? '闺女' : '儿子';
+  const selfTitle = isFemale ? '妈' : '爸';
+  const spouseWord = isIntersex ? '爱人' : isFemale ? '丈夫' : '妻子';
+  const spouseShort = isIntersex ? '爱人' : isFemale ? '夫' : '妻';
+  const partnerWord = isIntersex ? '心上人' : isFemale ? '少年' : '姑娘';
+  const babyGender = isIntersex ? '特别的小娃娃' : isFemale ? '女娃' : '男娃';
+  const babyWord = isIntersex ? '特别的孩子' : isFemale ? '女孩' : '男孩';
+  const babyShort = isIntersex ? '特别的孩子' : isFemale ? '小女娃' : '小男娃';
+  const selfHeShe = isIntersex ? '这孩子' : isFemale ? '她' : '他';
   return text
     .replace(/\{npc_friend\}/g, friend)
     .replace(/\{npc_rival\}/g, rival)
@@ -108,10 +117,47 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
     .replace(/\{self_parent\}/g, selfParent)
     .replace(/\{self_child\}/g, selfChild)
     .replace(/\{self_title\}/g, selfTitle)
+    .replace(/\{spouse_word\}/g, spouseWord)
+    .replace(/\{spouse_short\}/g, spouseShort)
+    .replace(/\{partner_word\}/g, partnerWord)
+    .replace(/\{baby_gender\}/g, babyGender)
+    .replace(/\{baby_word\}/g, babyWord)
+    .replace(/\{\s*baby\s*\}/g, babyShort)
+    .replace(/\{self_he_she\}/g, selfHeShe)
     // 兜底：任何漏配的英文占位符一律替换为中文「故人」，绝不让大括号英文出现在玩家面前
-    .replace(/\{[a-zA-Z_][a-zA-Z0-9_]*\}/g, '故人')
+    .replace(/\{\s*[a-zA-Z_][a-zA-Z0-9_]*\s*\}/g, '故人')
     .replace(/太爷爷\/太奶奶/g, '祖辈老人')
     .replace(/爷爷你吃/g, '您尝尝');
+}
+
+function isRomanceEvent(ev: Pick<EventDef, 'type' | 'title' | 'tags'>): boolean {
+  const t = `${ev.type ?? ''} ${ev.title ?? ''} ${(ev.tags ?? []).join(' ')}`;
+  return /爱情|婚恋|情感|相亲|表白|恋爱|结婚|婚礼|姻缘|丈夫|妻子|老公|老婆|媳妇/.test(t);
+}
+
+// 只针对婚恋卡里写死玩家配偶身份的措辞做最小替换，不动路人代词
+export function personalizeGenderWording(text: string, run: SimRunState): string {
+  if (!text || run.gender === 'intersex') return text;
+  if (run.gender === 'female') {
+    return text
+      .replace(/你娶了她做媳妇/g, '你嫁给了他')
+      .replace(/你娶了她/g, '你嫁给了他')
+      .replace(/娶她为妻/g, '嫁给他为妻')
+      .replace(/迎娶了她/g, '嫁给了对方')
+      .replace(/把她娶进门/g, '嫁进他们家')
+      .replace(/娶进门/g, '过门成家')
+      .replace(/娶媳妇/g, '嫁人成家')
+      .replace(/你媳妇/g, '你丈夫')
+      .replace(/你的媳妇/g, '你的丈夫')
+      .replace(/你的妻子/g, '你的丈夫')
+      .replace(/你老婆/g, '你丈夫');
+  }
+  return text
+    .replace(/你嫁给了他/g, '你娶了她')
+    .replace(/你嫁给他/g, '你娶她')
+    .replace(/你丈夫/g, '你妻子')
+    .replace(/你的丈夫/g, '你的妻子')
+    .replace(/你老公/g, '你媳妇');
 }
 
 const BOX_ORIGIN_TEXT: Record<string, string> = {
@@ -205,16 +251,16 @@ const WILL_POS = [
   '你嘴上应承得痛快，转过身来，脚下走的仍是早先想好的那条路。',
 ];
 const WILL_NEG = [
-  '你不太喜欢争一时长短，换个角度一想，心里也就松快放下了。',
-  '你知道什么时候该顶上去，也知道什么时候不必硬拗——这份通透，让你省了许多内耗。',
+  '你不太喜欢争一时长短，别人多说两句，你摆摆手就去忙自己的事了。',
+  '什么时候该顶上去、什么时候犯不着硬碰硬，你分得清楚，也很少为此跟人红脸。',
 ];
 const WORLDLY_POS = [
-  '日子要有看得见摸得着的奔头，这是你心里最踏实的一条理。',
-  '你心里明镜似的：想要体面，就得一步步把筹码挣到自己手里。',
+  '对你来说，工钱按时发、存款月月涨，比什么好听的话都管用。',
+  '想要体面就得手里有本钱，这笔账你从年轻起就算得清楚。',
 ];
 const WORLDLY_NEG = [
-  '名利场上的热闹你没太往心里去，倒是傍晚吹进窗的凉风让你记了很久。',
-  '在你看来，钱够花、觉够睡、心里不慌，就是顶好的光景了。',
+  '评职称、抢功劳这些事你没太上心，下班铃一响，你总是头一个收拾东西回家的。',
+  '在你看来，手里有点余钱、晚上睡得着觉，日子就算过得去。',
 ];
 
 const LOW_INT_TAILS = [
@@ -240,29 +286,58 @@ function isPlainMortalEvent(ev: EventDef): boolean {
 
 function marketFinaleBody(run: SimRunState): string {
   if (run.flags.includes('m_route_home')) {
-    return '你守了一辈子的临街小铺，后来成了这条街远近闻名的小店。如今铺子里掌针的已是晚辈或徒弟，你每天上午踱过去喝壶茶，摸一摸那台上了油的老缝纫机。旁人聊起这条街几十年的变迁都绕不开你的名字，你只笑着摆手——当年娘在缝纫机旁给你缝裤边的那盏灯，到今天好像还没熄。';
+    return '这间临街小铺你守了三十多年，从踩缝纫机改裤脚干到帮人缝被子、换拉链。如今铺子里掌针的是侄女，你每天早上还是习惯过来坐半个钟头，擦一擦那台老缝纫机。门口那条街拆了一半、翻新了一半，老主顾进来还是喊你当年的小名。';
   }
   if (run.flags.includes('m_route_south')) {
-    return '你在南边闯过的那些年有赚有赔，后来把生意交给了年轻人，带着老伴回到了老家的小院。当年下火车时的车站早已扩建得你快认不出，你偶尔会翻出那张南下的旧车票根看看——这一生最值钱的不是存折上的数字，是当年敢背着一套缝纫工具上车的胆气，和眼前这一院子的晚风。';
+    return '你在南边干了十九年，从流水线上的车工熬到自己的档口，赔过一回大的，后来慢慢又挣了回来。五十岁那年你把档口盘给徒弟，带着攒下的钱回了老家县城，买了套离菜市场近的房子。当年那张南下的硬座车票还夹在存折里，票面字迹早磨花了。';
   }
-  return '老厂的牌子早换新了，但厂史纪念墙上还挂着你的老照片。逢年过节，带过的徒弟们轮流拎着水果上门来看你，进门喊一声「师父」。你泡上最好的茶听他们聊厂里的新机器、新年轻人——铁饭碗的时代过去了，可你手里的手艺和做人的口碑，谁也没能拿走。';
+  return '老厂五年前彻底关了，下岗名单上你是倒数第二批。后来你在菜市场后街支了个修电器的小摊，电扇、电饭煲、旧电视都修，价钱收得公道。逢年过节，当年车间里带过的几个徒弟会拎着酒菜过来，在你那张油腻的小方桌上喝到半夜。';
 }
 
 function wuxiaFinaleBody(run: SimRunState): string {
   if (run.flags.includes('w_escort')) {
-    return '长风镖局的镖旗如今在南北十九座州府都能看见，新入行的趟子手提起老总镖头三个字都要肃然起敬。交印那天你只把贴身藏了半辈子的那半截暗青剑穗留了下来，夜里常摆在灯下看——半生走镖护过千金之财，也救过无名之人，临到老来最让你心安的，是当年接住了那条风雪夜里的命。';
+    return '你在长风镖局走了二十六年镖，最后十年做了总镖头。四十八岁那年冬天走最后一趟西路，左肩中了一镖，回来就把镖旗交给大徒弟了。如今你住在镖局后院，每天教趟子手扎马步、认路引。走镖那几年攒下的腰伤一到阴天就疼，可南北十九条道上你走过的每一处地名，张口就来。';
   }
   if (run.flags.includes('w_sect')) {
-    return '你在洗剑池畔教了半辈子剑，门下弟子如今遍布江湖：有成了一派掌门的，也有回乡开武馆过平凡日子的。每年重阳后山摆酒，各地赶回来的弟子围满一桌，一声声「师父」喊得你耳热。剑谱里未必每一式都记着你的名字，可你常说的「先做人再握剑」，已经流进了下一代人的剑里。';
+    return '你在洗剑池畔教了二十四年剑。门下出师的四十七个弟子里，有三个在府城开了武馆，两个入了六扇门当差，其余的回乡种田做买卖。你教徒弟头一条规矩从没改过：剑出鞘前先想清楚，这一剑是不是非出不可。';
   }
-  return '你没做过天下盟主，名字也未必写进过兵器谱第一页，可城南那几条街的老街坊提起你，都会沏上最热的一壶茶。铁拳武馆门口的旧牌匾还是当年那三个字，穷苦人家的孩子来学拳依旧不收束脩。你坐在门槛上看夕阳落满青石板路——江湖人一辈子追名逐利，你走了一条最慢的路，却把日子过成了别人心里最暖的去处。';
+  return '你没去过洛阳争什么盟主，一辈子就在城南铁拳武馆教拳。穷人家的孩子来学，米粮随拿多少算多少，实在交不起就留下扫地抵。城里混混打架都得绕开武馆这条街——不是怕你名号大，是街面上大半店铺的老板小时候都挨过你的戒尺。';
 }
+
+const BIRTH_GENDER_LINES: Record<'male' | 'female' | 'intersex', string[]> = {
+  male: [
+    '接生婆把你洗干净裹进小被里，笑着朝外头报喜：是个小男娃，嗓门亮，腿脚蹬得有劲。',
+    '折腾了大半夜，屋里总算传出响亮的啼哭——添了个小男娃，你爹搓着手在门口转了好几圈才敢进来抱。',
+    '是个小男娃。你娘累得睁不开眼，还要侧过头看一眼，伸手碰了碰你攥紧的小拳头。',
+  ],
+  female: [
+    '接生婆把你洗干净裹进小被里，笑着朝外头报喜：是个小女娃，眉眼齐整，哭起来脆生生的。',
+    '折腾了大半夜，屋里总算传出啼哭——添了个小女娃，你爹搓着手在门口转了好几圈才敢进来抱。',
+    '是个小女娃。你娘累得睁不开眼，还要侧过头看一眼，伸手碰了碰你攥紧的小拳头。',
+  ],
+  intersex: [
+    '是个特别的孩子。接生婆愣了一下又仔细看了看，轻声跟你爹娘说身子骨看着结实，你爹只说平安生下来就好。',
+    '爹娘抱过你看了半晌，知道这孩子天生与旁人有些不一样。你娘把你往怀里拢了拢，说先平平安安养大再说。',
+    '是个天生有些特别的小娃娃。接生婆压低声音交代了几句，你爹摆摆手只问了一句：能吃能睡就好，别的以后再说。',
+  ],
+};
 
 export function personalizeEventBody(ev: EventDef, run: SimRunState): string {
   if (ev.id === 'mx_entry_box_resonance') return boxResonanceText(run);
   if (ev.id === 'm_line_finale') return marketFinaleBody(run);
   if (ev.id === 'w_line_finale') return wuxiaFinaleBody(run);
   let text = renderNpcTokens(ev.text, run);
+  if (ev.world === 'mortal' && !ev.anomalyTag && isRomanceEvent(ev)) {
+    text = personalizeGenderWording(text, run);
+  }
+  if (run.age === 0 && ev.world === 'mortal' && !ev.anomalyTag) {
+    if (!/男娃|女娃|男孩|女孩|小子|小姑娘|小闺女/.test(text)) {
+      const pool = BIRTH_GENDER_LINES[run.gender] ?? BIRTH_GENDER_LINES.male;
+      const r = createRng(`${run.seed}:birth-gender:${ev.id}`)();
+      const line = pool[Math.floor(r * pool.length) % pool.length];
+      text = text ? `${text}${line}` : line;
+    }
+  }
   // 低智力的正文轻点缀：12 岁往后才添加（幼儿听不懂话只因年幼），写成自然叙事句不加括号
   if (run.age >= 12 && isPlainMortalEvent(ev) && (run.attributes.intelligence ?? 5) <= 2 && ev.options && ev.ageRange[1] >= 12) {
     const r = createRng(`${run.seed}:body-lowint:${ev.id}`)();
@@ -275,6 +350,9 @@ export function personalizeEventBody(ev: EventDef, run: SimRunState): string {
 
 export function personalizeOutcomeText(baseText: string, ev: EventDef, run: SimRunState, allowFlourish: boolean): string {
   let text = renderNpcTokens(baseText, run);
+  if (ev.world === 'mortal' && !ev.anomalyTag && isRomanceEvent(ev)) {
+    text = personalizeGenderWording(text, run);
+  }
   // 12 岁以前的童年岁月保持纯粹童真描述，不提前挂成人式性情/低智评语，让人物有成长弧线
   if (!text || !allowFlourish || run.age < 12) return text;
   if (ev.anomalyTag || ev.id.startsWith('mx_') || ev.tags?.includes('box_origin') || ev.npcRole) return text;
@@ -322,16 +400,26 @@ export function buildInterludeSummary(
   const t = temperamentSummary(run);
   const temperSentence =
     t === '纯真未定'
-      ? '你的心性还像一张慢慢晕开的宣纸，在晨昏冷暖里一寸寸染上属于自己的颜色。'
-      : `身边与你熟稔的人都说，你如今越发是个${t}的人。`;
+      ? '旁人对你的评价还不固定，有人说你老实，也有人觉得你有主见。'
+      : `相熟的人提起你，都说你是个${t}的人。`;
+  const variant = Math.floor(createRng(`${run.seed}:interlude:${startAge}:${endAge}`)() * 3);
   if (frags.length === 0) {
-    return `从 ${startAge} 岁到 ${endAge} 岁，这 ${span} 年像窗前移过的日影，一晃就到了 ${endAge} 岁。晨起暮落，柴米油盐，寻常日子被你过得有声有色。${temperSentence}再抬眼时，新的关口已经到了面前。`;
+    if (variant === 0) {
+      return `从 ${startAge} 岁到 ${endAge} 岁，这 ${span} 年多是吃饭睡觉、跑腿干活、逢年过节走亲访友的平常日子，没摊上什么大灾，也没撞上什么横财。${temperSentence}转眼已到 ${endAge} 岁，前头又有新的事找上门来。`;
+    }
+    if (variant === 1) {
+      return `${startAge} 到 ${endAge} 岁这几年过得平平顺顺，存折没多出一大截，也没欠下一屁股债。${temperSentence}日子翻到了 ${endAge} 岁这一页，新的麻烦已经在路上了。`;
+    }
+    return `一晃到了 ${endAge} 岁。从 ${startAge} 岁算起的这 ${span} 年里，最大的花销是家里添的几件物件，最大的乐子是逢年过节那几顿团圆饭。${temperSentence}这不，没等你歇口气，新的事又来了。`;
   }
-  const fragText =
-    frags.length === 1
-      ? `${frags[0]}还历历在目`
-      : `${frags.slice(0, -1).join('、')}，还有${frags[frags.length - 1]}，都还能想起几分当时的光景`;
-  return `从 ${startAge} 岁到 ${endAge} 岁，岁月像溪水流过卵石——${fragText}。更多来不及细写的晨昏，都悄悄收进了你的眼底。${temperSentence}而此刻，新的关口已到了面前。`;
+  const fragList = frags.length === 1 ? frags[0] : `${frags.slice(0, -1).join('、')}和${frags[frags.length - 1]}`;
+  if (variant === 0) {
+    return `${startAge} 岁到 ${endAge} 岁这 ${span} 年间，值得记上一笔的有${fragList}，其余日子就是上班下学、柴米油盐地过下来了。${temperSentence}到了 ${endAge} 岁，又有新的事摆到了面前。`;
+  }
+  if (variant === 1) {
+    return `回头数这 ${span} 年（${startAge} 至 ${endAge} 岁），旁人记得最清楚的还是${fragList}。剩下的大多是重复了上千遍的日常。${temperSentence}新的一道坎已经横在眼前。`;
+  }
+  return `${startAge} 岁往后这几年，你主要忙的是${fragList}。账本上进出相抵，人也从 ${startAge} 岁长到了 ${endAge} 岁。${temperSentence}眼下一桩新事等着拿主意。`;
 }
 
 // 当前进行中的未完结母题/伏笔，给出不剧透结果的悬念提示
@@ -343,10 +431,10 @@ export function activeMysteryHint(run: SimRunState): string | null {
     return '小时候得来的那只旧木匣，近来夜里偶尔像有月光在木头里面轻轻晃……';
   }
   if (run.flags.includes('m_stall_seed') && !run.flags.includes('m_line_done')) {
-    return '家里这门小生意的起落像一根线，一头牵着你的从前，另一头不知要牵你到什么地方去。';
+    return '家里那门小生意最近货源不稳，爹娘吃饭时总商量这摊子往后还要不要接着做。';
   }
   if (run.flags.includes('w_blade_seed') && !run.flags.includes('w_line_done')) {
-    return '江湖上的风声一阵紧过一阵，当年教你握刀/握剑的那个人说过的话，你最近常想起。';
+    return '城里近来外乡人多了，茶楼里都在传北边镖局和门派起了冲突，当年教你使兵刃的人叮嘱过的话又在你耳边响起。';
   }
   if (run.flags.includes('met_mentor')) {
     const m = getNpc(run, 'mentor');

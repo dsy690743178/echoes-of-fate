@@ -46,6 +46,7 @@ export interface TalentEffect {
   attributes?: Partial<SimAttributes>;
   eventWeight?: Record<string, number>;
   tags?: string[];
+  freePoints?: number; // 增减开局可自由分配点数（正数同时打破单项 10 点上限，负数只扣点不破上限）
 }
 
 export interface TalentDef {
@@ -106,6 +107,7 @@ export interface EventOption {
   deathType?: EventDef['deathType'];
   deathText?: string;
   outcomes?: EventOutcomeBranch[];
+  chainEventId?: string; // 选定该项后立即接续的后续剧情链事件 ID（多步连续抉择，不触发跨年）
 }
 
 export interface EventDef {
@@ -140,6 +142,7 @@ export interface EventDef {
   deathChance?: number;
   deathType?: 'illness' | 'accident' | 'natural' | 'calamity' | 'anomaly' | 'tribulation';
   deathText?: string;
+  attrAffinity?: Partial<Record<AttributeKey, number>>; // 六维对事件触发权重的显式亲和方向与强度（-1..1，缺省按类型/效果推导）
 }
 
 export interface SimEventRecord {
@@ -204,6 +207,7 @@ export interface SimRunState {
   innateSalt?: number;
   originSnapshot?: LifeOriginSnapshot;
   fateSource?: FateSourceCard | null;
+  pendingChain?: string[]; // 待接续的剧情链事件队列（优先级高于普通年份队列且不受普通随机池过滤）
   temperament?: TemperamentMap;
   timelineMarks?: Record<string, number>;
   npcs?: NpcState[];

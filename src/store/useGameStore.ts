@@ -1,7 +1,13 @@
 import { create } from 'zustand';
 import { persist } from 'zustand/middleware';
 import type { AttributeKey, Attributes, MetaState } from '../types';
-import { FREE_SINGLE_CAP, FREE_TOTAL, createZeroAttributes, rollInnateAttributes, sumAttributes } from '../engine/attributes';
+import {
+  createZeroAttributes,
+  getAttributeCap,
+  getFreePoolTotal,
+  rollInnateAttributes,
+  sumAttributes,
+} from '../engine/attributes';
 import { createRng, getDailySeedCode, getTodayKey } from '../engine/rng';
 import { DRAW_POOL_WEIGHTS, DRAWABLE_TALENTS, STILLBIRTH_TALENT_ID, TALENT_MAP, TALENTS } from '../data/talents';
 import { playChime, playClick, playDraw, playRareChime } from '../utils/sound';
@@ -39,6 +45,14 @@ import {
 
 export type ModalKind = 'achievements' | 'talents' | 'box' | 'launch' | 'archive' | 'fate' | null;
 export type PageView = 'home' | 'sim' | 'summary';
+export type ReadingDetail = 'concise' | 'full';
+export type ThemeMode = 'dark' | 'light';
+export type FxKind = 'firework' | 'immortal' | 'thunder' | 'breakthrough' | 'lotus' | 'sword' | 'moon';
+export interface FxTrigger {
+  id: number;
+  kind: FxKind;
+  text?: string;
+}
 
 export const XIUXIAN_BOX_CAUSALITY = 120;
 export const XIUXIAN_BOX_MARKS = 3;
@@ -60,7 +74,9 @@ interface GameStore {
   soundEnabled: boolean;
   devMode: boolean;
   devUnlockOpen: boolean;
-  readingLarge: boolean;
+  readingDetail: ReadingDetail;
+  themeMode: ThemeMode;
+  fxTrigger: FxTrigger | null;
   meta: MetaState;
   activeModal: ModalKind;
   fateModalData: FateModalData | null;
@@ -80,7 +96,10 @@ interface GameStore {
   setView: (v: PageView) => void;
   setDevMode: (v: boolean) => void;
   setDevUnlockOpen: (open: boolean) => void;
-  toggleReadingLarge: () => void;
+  toggleReadingDetail: () => void;
+  toggleThemeMode: () => void;
+  triggerFx: (kind: FxKind, text?: string) => void;
+  clearFx: () => void;
   abandonCurrentLife: () => void;
   startSimulation: (world?: WorldId, force?: boolean) => void;
   replaySameSeed: () => void;
@@ -108,6 +127,7 @@ interface GameStore {
   openDailyFateModal: () => void;
   changeBonus: (key: AttributeKey, delta: number) => void;
   autoFillBonus: () => void;
+  randomizeBonus: () => void;
   resetBonus: () => void;
   draftPick: (id: string) => void;
   draftReroll: () => void;
@@ -298,7 +318,8 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     fragments: { ...defaults.fragments, ...(metaIn?.fragments ?? {}) },
   };
   const seed = typeof raw.seed === 'string' && raw.seed.trim() ? raw.seed.trim().toUpperCase() : INITIAL_SEED;
-  const innateSalt = Math.max(0, Math.floor(Number(raw.innateSalt ?? 0) || 0));
+  // v1.4.0：innateSalt 语义改为「本世已重掷次数（0 或 1）」，旧档 salt>1 一律视为已用掉本次机会
+  const innateSalt = Math.max(0, Math.min(1, Math.floor(Number(raw.innateSalt ?? 0) || 0)));
 
   const innateCandidate = raw.innate as Attributes | undefined;
   const innate =
@@ -378,6 +399,8 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     meta,
     lastRunStart: (raw.lastRunStart as LastRunStartCfg | null | undefined) ?? null,
     recentLives: Array.isArray(raw.recentLives) ? (raw.recentLives as RecentLifeRecord[]) : [],
+    readingDetail: raw.readingDetail === 'full' ? 'full' : 'concise',
+    themeMode: raw.themeMode === 'light' ? 'light' : 'dark',
   };
 }
 
@@ -410,7 +433,8 @@ export const useGameStore = create<GameStore>()(
       soundEnabled: true,
       devMode: false,
       devUnlockOpen: false,
-      readingLarge: false,
+      readingDetail: 'concise',
+      themeMode: 'dark',
       meta: defaultMeta(),
       activeModal: null,
       fateModalData: null,
@@ -427,17 +451,43 @@ export const useGameStore = create<GameStore>()(
       slotsRevision: 0,
       archiveTick: 0,
 
-      setView: (v) => set({ view: v }),
+      // 结算完毕回到主命盘：本世用过的天生重掷机会自动恢复（预览与下一局开局 100% 一致）
+      setView: (v) => {
+        const s = get();
+        if (v === 'home' && s.sim?.settled && s.innateSalt > 0) {
+          set({
+            view: v,
+            innateSalt: 0,
+            innate: innateForSeedAndSalt(s.seed, 0),
+          });
+          return;
+        }
+        set({ view: v });
+      },
       setDevUnlockOpen: (open) => set({ devUnlockOpen: open }),
       setDevMode: (v) => {
         set({ devMode: v });
         get().showToast(v ? '开发者模式已开启：速览此生等测试工具已显示' : '开发者模式已关闭', 'spirit');
       },
-      toggleReadingLarge: () => {
-        const next = !get().readingLarge;
-        set({ readingLarge: next });
-        get().showToast(next ? '已切换至大字阅读模式' : '已切换至标准字号', 'gold');
+      toggleReadingDetail: () => {
+        const next = get().readingDetail === 'concise' ? 'full' : 'concise';
+        set({ readingDetail: next });
+        get().showToast(next === 'full' ? '已展开详尽批注' : '已收起批注，页面更清爽', 'gold');
       },
+      toggleThemeMode: () => {
+        const next = get().themeMode === 'dark' ? 'light' : 'dark';
+        set({ themeMode: next });
+        get().showToast(next === 'light' ? '已切换至明亮配色' : '已切换至暗夜配色', 'spirit');
+      },
+      fxTrigger: null,
+      triggerFx: (kind, text) => {
+        const now = Date.now();
+        const prev = get().fxTrigger;
+        // 同类特效 800ms 冷却防连发刷屏
+        if (prev && prev.kind === kind && now - prev.id < 800) return;
+        set({ fxTrigger: { id: now, kind, text } });
+      },
+      clearFx: () => set({ fxTrigger: null }),
 
       abandonCurrentLife: () => {
         const s = get();
@@ -779,11 +829,14 @@ export const useGameStore = create<GameStore>()(
         playChime(next);
       },
 
-      // v1.2.0：重掷天生只重投先天六维，不碰命签、不动已选天赋、不洗候选池（杜绝刷传说天赋漏洞）
+      // v1.4.0：天生重掷一世限一次（innateSalt 0→1），刷新与中途放弃均不恢复，完整结算回命盘才重置
       rerollInnate: () => {
         const s = get();
-        const nextSalt = s.innateSalt + 1;
-        set({ innate: innateForSeedAndSalt(s.seed, nextSalt), innateSalt: nextSalt });
+        if (s.innateSalt >= 1) {
+          s.showToast('本世天生已重掷过一次，完整走完这一世入轮回后方可再掷', 'gold');
+          return;
+        }
+        set({ innate: innateForSeedAndSalt(s.seed, 1), innateSalt: 1 });
         playClick(s.soundEnabled);
       },
 
@@ -807,7 +860,7 @@ export const useGameStore = create<GameStore>()(
 
       applyInnateSalt: (rawSalt) => {
         const s = get();
-        const salt = Math.max(0, Math.min(99999, Math.floor(Number(rawSalt) || 0)));
+        const salt = Math.max(0, Math.min(1, Math.floor(Number(rawSalt) || 0)));
         set({ innateSalt: salt, innate: innateForSeedAndSalt(s.seed, salt) });
       },
 
@@ -970,14 +1023,22 @@ export const useGameStore = create<GameStore>()(
       },
 
       changeBonus: (key, delta) => {
-        const { bonus, soundEnabled } = get();
+        const s = get();
+        const { bonus, soundEnabled } = s;
+        const talents = s.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
+        const freeTotal = getFreePoolTotal(talents);
+        const cap = getAttributeCap(talents);
         const used = sumAttributes(bonus);
+        const freeLeft = freeTotal - used;
+        const currentFinal = computeFinalAttributes(s.innate, bonus, talents)[key];
         const nextVal = bonus[key] + delta;
         if (delta > 0) {
-          if (used >= FREE_TOTAL || nextVal > FREE_SINGLE_CAP) {
-            if (nextVal > FREE_SINGLE_CAP) {
-              get().showToast(`单项自由分配已达上限 ${FREE_SINGLE_CAP} 点（软上限 8）`, 'gold');
-            }
+          if (freeLeft < delta) {
+            s.showToast(`可分配自由点不足（本局上限池 ${freeTotal} 点）`, 'gold');
+            return;
+          }
+          if (currentFinal >= cap) {
+            s.showToast(`该项已达本局属性上限 ${cap} 点（由天赋决定）`, 'gold');
             return;
           }
         } else if (nextVal < 0 || bonus[key] <= 0) {
@@ -987,15 +1048,43 @@ export const useGameStore = create<GameStore>()(
         playClick(soundEnabled);
       },
 
-      autoFillBonus: () => {
-        const next: Attributes = { ...get().bonus };
+      randomizeBonus: () => {
+        const s = get();
+        const talents = s.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
+        const freeTotal = getFreePoolTotal(talents);
+        const cap = getAttributeCap(talents);
+        const base = computeFinalAttributes(s.innate, createZeroAttributes(), talents);
         const keys: AttributeKey[] = ['looks', 'intelligence', 'constitution', 'family', 'luck', 'insight'];
-        let used = sumAttributes(next);
+        const next = createZeroAttributes();
+        let used = 0;
         let guard = 0;
-        while (used < FREE_TOTAL && guard < 120) {
+        while (used < freeTotal && guard < 400) {
+          const k = keys[Math.floor(Math.random() * keys.length)];
+          if (base[k] + next[k] < cap) {
+            next[k] += 1;
+            used += 1;
+          }
+          guard += 1;
+        }
+        set({ bonus: next });
+        s.showToast(`已随机分配 ${used} 点自由属性（未超单项上限）`, 'gold');
+        playClick(s.soundEnabled);
+      },
+
+      autoFillBonus: () => {
+        const s = get();
+        const talents = s.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
+        const freeTotal = getFreePoolTotal(talents);
+        const cap = getAttributeCap(talents);
+        const base = computeFinalAttributes(s.innate, createZeroAttributes(), talents);
+        const next = createZeroAttributes();
+        const keys: AttributeKey[] = ['looks', 'intelligence', 'constitution', 'family', 'luck', 'insight'];
+        let used = 0;
+        let guard = 0;
+        while (used < freeTotal && guard < 400) {
           for (const k of keys) {
-            if (used >= FREE_TOTAL) break;
-            if (next[k] < FREE_SINGLE_CAP) {
+            if (used >= freeTotal) break;
+            if (base[k] + next[k] < cap) {
               next[k] += 1;
               used += 1;
             }
@@ -1003,7 +1092,7 @@ export const useGameStore = create<GameStore>()(
           guard += 1;
         }
         set({ bonus: next });
-        playClick(get().soundEnabled);
+        playClick(s.soundEnabled);
       },
 
       resetBonus: () => {
@@ -1166,7 +1255,8 @@ export const useGameStore = create<GameStore>()(
         meta: state.meta,
         soundEnabled: state.soundEnabled,
         devMode: state.devMode,
-        readingLarge: state.readingLarge,
+        readingDetail: state.readingDetail,
+        themeMode: state.themeMode,
         recentLives: state.recentLives,
         sim: state.sim,
         lastRunStart: state.lastRunStart,
@@ -1189,7 +1279,8 @@ export const useGameStore = create<GameStore>()(
           ...normalized,
           soundEnabled: obj.soundEnabled ?? true,
           devMode: obj.devMode ?? false,
-          readingLarge: obj.readingLarge ?? false,
+          readingDetail: obj.readingDetail === 'full' ? 'full' : 'concise',
+          themeMode: obj.themeMode === 'light' ? 'light' : 'dark',
         } as GameStore;
       },
     },

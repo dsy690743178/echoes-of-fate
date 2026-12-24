@@ -7,10 +7,11 @@ import {
   ChevronRight,
   FastForward,
   Home,
+  Moon,
   Pause,
   Play,
   SkipForward,
-  Type,
+  Sun,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -77,8 +78,10 @@ export default function SimPage() {
   const simFastForward = useGameStore((s) => s.simFastForward);
   const simNarrativeFastForward = useGameStore((s) => s.simNarrativeFastForward);
   const devMode = useGameStore((s) => s.devMode);
-  const readingLarge = useGameStore((s) => s.readingLarge);
-  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
+  const themeMode = useGameStore((s) => s.themeMode);
+  const toggleThemeMode = useGameStore((s) => s.toggleThemeMode);
   const simRetreat = useGameStore((s) => s.simRetreat);
   const settleCurrentLife = useGameStore((s) => s.settleCurrentLife);
 
@@ -290,11 +293,19 @@ export default function SimPage() {
           </span>
           <button
             type="button"
-            onClick={toggleReadingLarge}
-            title={readingLarge ? '当前大字阅读，点击切回标准字号' : '切换大字阅读'}
-            className={`flex h-9 items-center gap-1 rounded-lg border px-2 text-xs transition ${readingLarge ? 'border-gold/45 bg-gold/15 text-gold-light' : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-gold-light'}`}
+            onClick={toggleReadingDetail}
+            title={readingDetail === 'full' ? '当前详尽批注，点击收起' : '当前简洁阅读，点击展开批注'}
+            className={`flex h-9 items-center gap-1 rounded-lg border px-2 text-xs transition ${readingDetail === 'full' ? 'border-gold/45 bg-gold/15 text-gold-light' : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-gold-light'}`}
           >
-            <Type className="h-3.5 w-3.5" />
+            {readingDetail === 'full' ? '详' : '简'}
+          </button>
+          <button
+            type="button"
+            onClick={toggleThemeMode}
+            title={themeMode === 'light' ? '当前明亮配色，点击切回暗夜' : '切换明亮配色'}
+            className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-gold-light"
+          >
+            {themeMode === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
           </button>
           <button
             type="button"

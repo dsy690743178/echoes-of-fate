@@ -1,0 +1,1118 @@
+[
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_entry_secret_realm",
+    "title": "云雾后的石门",
+    "ageRange": [
+      16,
+      60
+    ],
+    "weight": 9,
+    "maxTimes": 1,
+    "tags": [
+      "adventure_entry",
+      "cultivation_chain"
+    ],
+    "conditions": {
+      "flagsRequired": [
+        "entered_cultivation"
+      ]
+    },
+    "text": "入山采药那日，谷底忽起大雾。雾散时，一面爬满藤萝的古石门立在你眼前，门缝里透出幽幽的清辉，隐约有钟声自门内传来，一声一声，敲得人心头发热。你认得这方位——县志里写过，前朝有修士在此坐化，洞府封山，再无人寻见。",
+    "options": [
+      {
+        "label": "拔开藤萝，冒险深入秘境核心",
+        "chainEventId": "chain_secret_deep_2"
+      },
+      {
+        "label": "只在门外石阶处小心搜寻",
+        "chainEventId": "chain_secret_edge_2"
+      },
+      {
+        "label": "机缘虽好，性命更重，转身退出",
+        "chainEventId": "chain_secret_leave_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_entry_wild_cave",
+    "title": "荒山野洞的凉风",
+    "ageRange": [
+      15,
+      45
+    ],
+    "weight": 9,
+    "maxTimes": 1,
+    "tags": [
+      "adventure_entry"
+    ],
+    "text": "进山砍柴遇了急雨，你躲进半山一处野洞。洞不深，风却从里头往外吹，带着一股说不出的凉意，吹得火把忽明忽暗。借着火光，你看见洞壁尽头有人工凿出的台阶，一级一级，拐进黑处。石阶边散落着几枚锈得发绿的铜钱，样式古怪，不似本朝通宝。",
+    "options": [
+      {
+        "label": "举火把顺石阶探进去",
+        "chainEventId": "chain_cave_deep_2"
+      },
+      {
+        "label": "只在洞口翻捡一番，不往深处去",
+        "chainEventId": "chain_cave_edge_end"
+      },
+      {
+        "label": "雨也停了，砍柴要紧，转身下山",
+        "chainEventId": "chain_cave_leave_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_entry_rain_temple",
+    "title": "破庙夜雨遇故人",
+    "ageRange": [
+      14,
+      55
+    ],
+    "weight": 9,
+    "maxTimes": 1,
+    "tags": [
+      "adventure_entry"
+    ],
+    "text": "赶夜路遇了暴雨，你投进山脚一座破庙。庙里先有一人：青布衣裳沾着泥血，怀里抱一柄裹了布的长条物件，靠在佛像脚边闭目养神。听见你的脚步，他眼皮一抬，声音哑得像磨过刀石：「借个火，不问来路。」你瞧见他的手一直按在那物件上，虎口全是老茧。",
+    "options": [
+      {
+        "label": "生火分干粮，替他包扎伤口",
+        "chainEventId": "chain_temple_heal_2"
+      },
+      {
+        "label": "守在庙门一侧，留个心眼盘问来历",
+        "chainEventId": "chain_temple_watch_2"
+      },
+      {
+        "label": "雨大是非多，换去别处避雨",
+        "chainEventId": "chain_temple_leave_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "市井",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_entry_old_friend_business",
+    "title": "老友的半吊钱",
+    "ageRange": [
+      18,
+      55
+    ],
+    "weight": 9,
+    "maxTimes": 1,
+    "tags": [
+      "adventure_entry"
+    ],
+    "text": "多年不联系的旧识忽然登门，搓着手在堂屋里坐了半晌才开口：他相中了一条南来的商路，本钱凑得七七八八，独独差最后一段。他把家底报了个明白，末了说：「我知道这数目不小。你若肯入伙，利钱按股算；你若不肯，就当我没来过。」他婆娘在家等着抓药的钱，这话他没说，你看得出来。",
+    "options": [
+      {
+        "label": "倾力出资，与他共闯这条商路",
+        "chainEventId": "chain_business_allin_2"
+      },
+      {
+        "label": "借他一半，助他过关，不担风险",
+        "chainEventId": "chain_business_half_2"
+      },
+      {
+        "label": "婉言推却，留他吃顿饭再送客",
+        "chainEventId": "chain_business_refuse_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_entry_attic_box",
+    "title": "阁楼木匣的锁孔",
+    "ageRange": [
+      6,
+      14
+    ],
+    "weight": 10,
+    "maxTimes": 1,
+    "tags": [
+      "adventure_entry"
+    ],
+    "text": "大扫除时你在阁楼角落里翻出一只黑木匣，雕着缠枝纹，锁孔是梅花形的。娘说那是曾祖母的遗物，钥匙早不知去向，「留着也是个念想」。你把匣子捧到光下，晃了晃，里头有细碎的响动，像玉片相碰。锁孔边缘有几道新鲜的划痕——这匣子，近来也有人对过它。",
+    "options": [
+      {
+        "label": "翻遍老宅，寻那把梅花钥匙",
+        "chainEventId": "chain_box_key_2"
+      },
+      {
+        "label": "请教族里最年长的三爷爷",
+        "chainEventId": "chain_box_elder_2"
+      },
+      {
+        "label": "把匣子放回原处，守着这个念想",
+        "chainEventId": "chain_box_leave_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_deep_2",
+    "title": "石门后的药圃",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "text": "石门在你掌下无声滑开，雾气如水般退去。门后竟是一座药圃：畦垄齐整，灵草丛生，叶尖凝着露珠也似的微光。圃中央卧一头石兽似的古妖，通体如墨玉，睡息之间，满圃灵草随之伏仰。它睁眼扫了你一眼，尾巴拍了拍地面，算是许你停留——但药圃深处的丹房，它盘踞着不让路。",
+    "options": [
+      {
+        "label": "斗胆绕过古妖，直取丹房",
+        "chainEventId": "chain_secret_core_3"
+      },
+      {
+        "label": "俯身采撷外围灵草，见好就收",
+        "chainEventId": "chain_secret_harvest_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_core_3",
+    "title": "丹房取宝",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "text": "丹房石台上，一柄古剑横陈，剑身如秋水；旁边玉盒半启，隐有药香。你伸手之际，梁上忽然垂下三条铁链，链头铜铃无风自响——是前朝修士留下的护宝机关。铃声催动，四壁符文明灭，古妖在圃中低低吼了一声，似在警示，又似在催你快选。",
+    "options": [
+      {
+        "label": "拼着受一记机关，剑与玉盒都拿下",
+        "chainEventId": "chain_secret_grab_end"
+      },
+      {
+        "label": "只取玉盒，不碰古剑，速退",
+        "chainEventId": "chain_secret_box_end"
+      },
+      {
+        "label": "机关已动，空手急退保命",
+        "chainEventId": "chain_secret_retreat_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_edge_2",
+    "title": "石阶上的收获",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "text": "你沿着门外石阶细细搜寻。阶缝里长着几株品相极好的灵草，石阶第三级侧面刻着一行小字：「进此门者，忘来时路。」你把字默念一遍，只觉舌根发苦。阶顶一块碎碑，碑文剥落大半，依稀可辨「坐化」「封山」字样。",
+    "options": [
+      {
+        "label": "灵草已然够本，抄录碑文后离去",
+        "chainEventId": "chain_secret_stele_end"
+      },
+      {
+        "label": "既已至此，不如推门一探",
+        "chainEventId": "chain_secret_deep_2"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_harvest_end",
+    "title": "满载而归",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "outcomeText": "你只采了外围三株灵草，古妖目送你出门，尾巴又拍了拍地。回程雾又起了，你回头望，石门已隐入白茫茫里，仿佛从未来过。三株灵草入药，气血滋补，根骨似乎都清亮了几分——有些机缘，不贪，才拿得稳。",
+    "effects": {
+      "karma": 2,
+      "constitution": 1
+    },
+    "flagsSet": [
+      "chain_secret_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_grab_end",
+    "title": "剑与玉盒",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "outcomeText": "你横下心，一手按剑一手抄盒，铁链当头砸落的刹那，那头古妖竟扑进来替你挡了一记——链铃炸响，符文尽灭。你带伤退出石门，肩头火辣辣地疼，怀中古剑嗡鸣不止。养伤三月，落下一道疤；可自那以后，你的根骨仿佛被灵泉洗过一遍，道途陡然开阔。代价与机缘，你都收下了。",
+    "effects": {
+      "karma": 3,
+      "constitution": -1
+    },
+    "flagsSet": [
+      "chain_secret_done",
+      "secret_sword_gained"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_box_end",
+    "title": "玉盒里的丹丸",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "outcomeText": "你只取玉盒，退出丹房时机关链铃在身后次第停歇。盒中一粒丹丸，蜡封犹在。你依着圃中石碑残文所言服下，一夜之间气血奔涌如潮。古妖送你到门口，鼻息喷在你后颈，温热的。此行无伤无险，得了实实惠惠的一场造化。",
+    "effects": {
+      "karma": 2,
+      "constitution": 2
+    },
+    "flagsSet": [
+      "chain_secret_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_retreat_end",
+    "title": "空手而退",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "outcomeText": "符文催动的一瞬你果断撒手，贴壁翻出门外。石门在身后阖拢，雾起雾散，什么都没留下。你坐在谷底喘了半晌，笑自己胆子到底不够大，转念又想：命还在，来日方长。这一遭虽空手，胆气倒是磨出来一些。",
+    "effects": {
+      "daoHeart": 1
+    },
+    "flagsSet": [
+      "chain_secret_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_stele_end",
+    "title": "碑文两句",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "outcomeText": "你把碎碑上的字一笔一笔拓下来，连同阶缝里的灵草一并收好。回家后参详那两句碑文月余，似有所悟：修道路上，进有进的胆气，止有止的清醒。那几株灵草炼入药膳，根骨悄悄壮实了一层。",
+    "effects": {
+      "karma": 1,
+      "comprehension": 1
+    },
+    "flagsSet": [
+      "chain_secret_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_secret_leave_end",
+    "title": "雾散人安",
+    "ageRange": [
+      16,
+      60
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_secret_realm"
+    ],
+    "outcomeText": "你退开百步再回头，石门已在雾中没了踪影。当夜你在山神庙落脚，梦见那面石门开了又合，有人隔雾朝你拱手。醒来时枕边不知何时多了一枚温润的鹅卵石，青得像谷底的天。或许有些机缘，记住就已是全部。",
+    "effects": {
+      "daoHeart": 1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "chain_secret_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_cave_deep_2",
+    "title": "洞中石室",
+    "ageRange": [
+      15,
+      45
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_wild_cave"
+    ],
+    "text": "石阶尽处是一间干燥的石室，火光照亮四壁：壁上凿着拙朴的拳脚图谱，共十八式，起手式旁刻着两个字「力耕」。石室角落一副人骨盘坐，骨前供着半袋早已朽成灰的米。这位前辈，到死都守着这套耕夫的拳。",
+    "options": [
+      {
+        "label": "对着图谱，一式一式学下来",
+        "chainEventId": "chain_cave_learn_end"
+      },
+      {
+        "label": "只拓印两式，取骨前铜钱为敬，退出",
+        "chainEventId": "chain_cave_coin_end"
+      },
+      {
+        "label": "心中发怵，对着人骨拜了三拜退出",
+        "chainEventId": "chain_cave_bow_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_cave_learn_end",
+    "title": "十八式力耕拳",
+    "ageRange": [
+      15,
+      45
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_wild_cave"
+    ],
+    "outcomeText": "你在洞中住了七日，饿了嚼干粮，渴了接洞顶水珠，十八式学全了才下山。这拳法本是耕夫的架势，锄地、扬场、担水，招招来自力气活，练到深处，筋骨如同老树的根，一节一节扎进土里。此后经年你晨起练拳，风雨不辍，身子骨比旁人多扛了许多风霜。",
+    "effects": {
+      "constitution": 2
+    },
+    "flagsSet": [
+      "chain_cave_done",
+      "learned_force_fist"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_cave_coin_end",
+    "title": "两枚古钱",
+    "ageRange": [
+      15,
+      45
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_wild_cave"
+    ],
+    "outcomeText": "你拓下起手两式，把洞口捡的古铜钱放了两枚在人骨前，权当拜师的束脩。后来你照着那两式日日比划，虽只得皮毛，扛柴挑水倒也轻松不少。至于那两枚前朝古钱，你一直贴身带着，遇到懂行的说能换二两银，你没换。",
+    "effects": {
+      "constitution": 1,
+      "family": 1
+    },
+    "flagsSet": [
+      "chain_cave_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_cave_bow_end",
+    "title": "三拜而退",
+    "ageRange": [
+      15,
+      45
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_wild_cave"
+    ],
+    "outcomeText": "你对着人骨端端正正磕了三个头，退回洞口时雨已经停了。日头从云缝里漏下来，照见洞口野茶树开了一树细白的花。你折了两枝带回家插瓶。那套拳法到底没有学，可你记住了壁上那两个字——力耕。力气的事，从来不亏人。",
+    "effects": {
+      "insight": 1
+    },
+    "flagsSet": [
+      "chain_cave_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_cave_edge_end",
+    "title": "洞口的铜钱",
+    "ageRange": [
+      15,
+      45
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_wild_cave"
+    ],
+    "outcomeText": "你只在洞口翻捡，得了三枚绿锈古钱，雨停便下山了。后来你把古钱串了绳，给妹妹做了个毽子，踢起来叮叮当当。深一步的造化没去取，可一家人围炉看妹妹踢毽子的那晚，笑声也是真的。",
+    "effects": {
+      "family": 1
+    },
+    "flagsSet": [
+      "chain_cave_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_cave_leave_end",
+    "title": "柴担不误",
+    "ageRange": [
+      15,
+      45
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_wild_cave"
+    ],
+    "outcomeText": "你背着砍好的柴下了山，一路盘算那面石阶的来历，到底没再回去。柴卖了三十文，割了二斤肉。家里锅里炖上肉的时候，你在想：山里的事，山自己会记得。日后的日子证明你没想错——那座山后来塌了半边，是五年后的事了。",
+    "effects": {
+      "family": 1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "chain_cave_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_heal_2",
+    "title": "灯下裹伤",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "text": "你把干粮分他一半，又撕了衣摆替他裹伤。伤口在三寸处，入肉不深却泛着乌青——是有名的淬毒暗器。他看着你忙活，忽然道：「我这条命，眼下有一半是你的。布底下是柄剑，跟着我背了十九年。」火堆噼啪响了一声，他咳了两下，笑意里带着血腥气。",
+    "options": [
+      {
+        "label": "天亮送他下山，寻大夫解毒",
+        "chainEventId": "chain_temple_doctor_end"
+      },
+      {
+        "label": "问他剑的来历，听一段江湖旧事",
+        "chainEventId": "chain_temple_story_3"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_story_3",
+    "title": "十九年前的一场约",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "text": "他靠着佛像讲完一段旧事：十九年前他为师门讨还公道，胜负已分，恩怨却没算清，从此背着这柄剑走南闯北，等一个当年的对头出来见最后一面。「如今他先走了，病死的。我这剑，没了去处。」他把布裹的剑推到你面前，「你若不嫌弃，替我背着。别学我用它，就当，替我看看太平年月。」",
+    "options": [
+      {
+        "label": "郑重接剑，许他此生不滥用",
+        "chainEventId": "chain_temple_sword_end"
+      },
+      {
+        "label": "婉辞：此物太重，寻常人背不动",
+        "chainEventId": "chain_temple_decline_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_sword_end",
+    "title": "背剑的人",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "outcomeText": "你接过剑的一瞬，他整个人松了下来，像卸下了千斤担。天亮时他没能撑到山下，走时面朝庙门，眉头是平的。你把他葬在庙后松树下，立了块无字碑。那柄剑你背了半生，剑穗磨断了三次，从没出过鞘——江湖后来传说「背剑的无名人」，说此人不争，无人能争。你只是每年清明，多烧一份纸。",
+    "effects": {
+      "constitution": -1,
+      "daoHeart": 2
+    },
+    "flagsSet": [
+      "chain_temple_done",
+      "sword_kept"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_decline_end",
+    "title": "剑有剑的去处",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "outcomeText": "你摇头说此物太重，寻常人背不动。他怔了怔，仰头大笑，咳出一口血沫：「好，好，都说我痴，你倒清醒。」当夜他抱着剑睡去，再没醒。你把他葬在庙后，剑随了棺。此后每过此地遇雨，你都进去添一炷香。有缘得见一段江湖，无缘担它，也未必是憾。",
+    "effects": {
+      "insight": 1,
+      "daoHeart": 1
+    },
+    "flagsSet": [
+      "chain_temple_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_doctor_end",
+    "title": "三十里求药",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "outcomeText": "天蒙蒙亮你就动身，三十里泥路跑到镇上请了大夫。毒去了七分，人虚得像纸。他在药铺将养半月，临走前把盘缠硬塞给你，又留了个名字：「他年若有人拿旧事寻衅，报这个名字，江湖上总还有几个人认账。」你把他送到官道口。萍水相逢，救的却是一条实打实的命。",
+    "effects": {
+      "constitution": -1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "chain_temple_done",
+      "sword_master_friend"
+    ],
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_watch_2",
+    "title": "庙门一侧",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "text": "你没凑近，靠着庙门生了堆小火，正对着他。两人隔着一座庙对望半宿。他先笑了：「防我？」你也不瞒：「夜里、破庙、带血的陌生人——防人是本分。」他点点头，从怀里摸出半块干饼掰开，隔空抛给你：「那年也有人这样防我，后来成了我拜把子的兄长。」话锋一转，他忽然压低声音，「实不相瞒，后头有人追我。你留在这儿，恐怕沾上麻烦。」",
+    "options": [
+      {
+        "label": "麻烦也认了，同守到天亮",
+        "chainEventId": "chain_temple_watch_end"
+      },
+      {
+        "label": "各自行路，就此别过",
+        "chainEventId": "chain_temple_part_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_watch_end",
+    "title": "一夜守门人",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "outcomeText": "后半夜追兵果然到了，四个人，四条短棍。他们要进庙拿人，你横起烧火棍守在门槛。对峙了半炷香，那青衣人从你身后站起来，只说了一句「我自己跟你们走」，又回头对你抱了抱拳，「兄弟，这场雨借得好。」后来你辗转听闻他活着出来了，旧怨两清。你守了一夜的门，守回一个朋友。",
+    "effects": {
+      "luck": 1
+    },
+    "flagsSet": [
+      "chain_temple_done",
+      "sword_master_friend"
+    ],
+    "temperament": {
+      "will": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_part_end",
+    "title": "各自赶路",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "outcomeText": "你抱拳告辞，雨里各自东西。走出五里回头望，破庙那点火光还亮着。你到底没卷进江湖恩怨，一身干净。只是多年后偶尔想起，那晚的火光总在心里晃一晃——人这一生，守本分是安，见死不救是凉，个中分寸，只有自己夜里掂量。",
+    "effects": {
+      "daoHeart": 1
+    },
+    "flagsSet": [
+      "chain_temple_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "江湖",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_temple_leave_end",
+    "title": "另觅避处",
+    "ageRange": [
+      14,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_rain_temple"
+    ],
+    "outcomeText": "你转身冒雨离了破庙，在二里外的岩檐下熬到天亮，着凉病了一场。后来听说那庙里当夜走了刀兵，具体情形无人说得清。你病愈后照旧过日子，只是每回路过那座山脚，脚步总会慢上半拍。",
+    "effects": {
+      "constitution": -1,
+      "insight": 1
+    },
+    "flagsSet": [
+      "chain_temple_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "市井",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_business_allin_2",
+    "title": "商路之上",
+    "ageRange": [
+      18,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_old_business"
+    ],
+    "text": "你把家底拨了一半与他。货船南下，一去两月。第两个月头上，码头上捎回口信：货到了，行情却变了——同货的商行挤了三家，价被压得狠。捎信人说老友正僵在码头，是咬牙贱卖回本，还是押着货等下一拨行情，全在一念之间。口信里问：你那份本钱，是抽回来，还是再添一把火？",
+    "options": [
+      {
+        "label": "信他到底，添钱押货等行情",
+        "chainEventId": "chain_business_wait_end"
+      },
+      {
+        "label": "回信：随行就市，落袋为安",
+        "chainEventId": "chain_business_sell_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "市井",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_business_wait_end",
+    "title": "三倍利",
+    "ageRange": [
+      18,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_old_business"
+    ],
+    "outcomeText": "你在回信里只写了四个字：听你安排。老友押着货又守了一个月，行情翻上来，那一船货卖出三倍利。分账那日他亲自把钱送到你家，往桌上放了一封红封：「本钱之外，这一封，谢你那四个字。」商路此后年年走通，你们两家的情分，比利钱厚。",
+    "effects": {
+      "family": 3
+    },
+    "flagsSet": [
+      "chain_business_done",
+      "business_trust"
+    ],
+    "temperament": {
+      "worldly": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "市井",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_business_sell_end",
+    "title": "落袋为安",
+    "ageRange": [
+      18,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_old_business"
+    ],
+    "outcomeText": "老友依言贱卖，本钱收回，利钱微薄。他把你的那份分文不少送来，饭桌上喝了两盅，只说：「你求稳，稳给你。只是可惜了那一船好货。」后来行情果然翻了，他没提，你也没问。钱落了袋，是实的；那点可惜，也是真的。世上的账，从来两本。",
+    "effects": {
+      "family": 1
+    },
+    "flagsSet": [
+      "chain_business_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "市井",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_business_half_2",
+    "title": "一半的交情",
+    "ageRange": [
+      18,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_old_business"
+    ],
+    "outcomeText": "你借出一半，立了字据，言明不问输赢。老友拿钱那天，在你家门口深深作了一揖。三个月后他上门还钱，添了两成利，另提了两斤好茶。买卖成没成他没细说，你也没细问。字据你当他的面烧了，他捏着茶没吭声，眼睛倒有点红。有些交情，借一半，反而全。",
+    "effects": {
+      "family": 2
+    },
+    "flagsSet": [
+      "chain_business_done",
+      "friend_kept"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "市井",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_business_refuse_end",
+    "title": "一顿送行饭",
+    "ageRange": [
+      18,
+      55
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_old_business"
+    ],
+    "outcomeText": "你婉言推了，留他吃了顿饭。他也没劝，扒完两碗饭起身，说「改日再看你」。那年年底听说商路走了通，老友发了家；也听说有一段路上遇了风浪，亏得本钱厚，撑住了。你合上门想了想：不担那个险，也就不担那个险里的福与祸。日子太平，没什么不好。",
+    "effects": {
+      "insight": 1
+    },
+    "flagsSet": [
+      "chain_business_done"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_key_2",
+    "title": "梅花钥匙",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "text": "你翻遍老宅：米缸底、房梁上、井台砖缝，最后在柴房墙洞里摸到一把小铜钥匙，柄上錾着一朵梅花，跟锁孔严丝合缝。开匣的一瞬你愣住了：满满一匣山查红果，晒得半干——是曾祖母生前最拿手的蜜饯果子。匣底压着张字条，字迹娟秀：「留给家里最小的娃。甜的东西，要传下去。」",
+    "options": [
+      {
+        "label": "把果子分给全家尝一口",
+        "chainEventId": "chain_box_share_end"
+      },
+      {
+        "label": "照着字条，学着做新的一匣",
+        "chainEventId": "chain_box_learn_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_share_end",
+    "title": "一匣传家的甜",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "outcomeText": "红果分到每人手里只剩两三颗，娘尝了一口，眼圈忽然就红了：「跟曾祖母做的一个味。」那晚一家人围坐着，把一匣旧年的甜吃了个干净。木匣从此归你收着，你往里放了张全家福的字据——你发愿，年年学做一匣，传给家里最小的娃。",
+    "effects": {
+      "family": 2
+    },
+    "flagsSet": [
+      "chain_box_done",
+      "family_sweet_heirloom"
+    ],
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_learn_end",
+    "title": "新的一匣",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "outcomeText": "你缠着娘讨了方子，学熬蜜饯。头两锅熬糊了，第三锅成了型。你把新果子装进木匣，学着曾祖母的口气也写了张字条放进去：「留给家里最小的娃。」娘看见了，没说话，转身把你的小手攥进她掌心里焐着。旧年的甜接上了新年的手，一门四代，就系在一只木匣上。",
+    "effects": {
+      "family": 2,
+      "insight": 1
+    },
+    "flagsSet": [
+      "chain_box_done",
+      "family_sweet_heirloom"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_elder_2",
+    "title": "三爷爷的旧话",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "text": "三爷爷眯着眼端详那朵梅花锁孔，忽然一拍大腿：「这是你曾祖母陪嫁的物件！里头锁着她的蜜饯方子——当年一整条街的娃都馋她那口。」老人絮絮讲起旧事，又叹：「钥匙啊，她走前给了守寡的大姑奶奶，说两家总得有一家记着这口甜。」",
+    "options": [
+      {
+        "label": "登门拜访大姑奶奶讨这口甜",
+        "chainEventId": "chain_box_aunt_end"
+      },
+      {
+        "label": "听罢旧事，把匣子好好收着",
+        "chainEventId": "chain_box_keep_end"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_aunt_end",
+    "title": "两家的甜",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "outcomeText": "大姑奶奶翻出钥匙那日，笑着抹了回泪：「她到底还是盼着这口甜别断。」两家合开了一匣旧果，又按方子新熬了一锅。从此年下做蜜饯成了两家共同的事，炉火边总留着最小的娃打下手。方子在，甜就在；甜在，两家就亲。",
+    "effects": {
+      "family": 2
+    },
+    "flagsSet": [
+      "chain_box_done",
+      "family_sweet_heirloom"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_keep_end",
+    "title": "守着念想",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "outcomeText": "你把木匣擦净，端端正正收进自己柜顶。娘问锁着什么，你说锁着一段没人记得全的旧事。后来你偶尔取下来摇一摇，听里头细碎的响动。有些念想不必打开——匣子没开，曾祖母的手艺和那段年月，反而一直在。",
+    "effects": {
+      "insight": 1
+    },
+    "flagsSet": [
+      "chain_box_done"
+    ],
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "家族",
+    "rarity": "rare",
+    "once": true,
+    "id": "chain_box_leave_end",
+    "title": "原处的念想",
+    "ageRange": [
+      6,
+      14
+    ],
+    "maxTimes": 1,
+    "tags": [
+      "chain_only",
+      "chain_attic_box"
+    ],
+    "outcomeText": "你把木匣放回原处，拍了拍匣盖上的灰。那几道新鲜的划痕你没跟娘提——左右是谁碰过它，都是家里人在惦记它。转身下楼时，阁楼的光从气窗斜进来，照得浮尘一粒一粒，安安静静。有些东西待在原处，就是它最好的去处。",
+    "effects": {},
+    "flagsSet": [
+      "chain_box_done"
+    ],
+    "temperament": {
+      "heart": 1
+    }
+  }
+]

@@ -19,6 +19,14 @@
     background-attachment: fixed;
   }
 
+  /* ============ 简/详阅读（data-detail）：详模式放行批注与长注释 ============ */
+  html[data-detail='concise'] .detail-note {
+    display: none;
+  }
+  html[data-detail='full'] .reading-body {
+    line-height: 2.05;
+  }
+
   ::selection {
     background: rgba(212, 175, 55, 0.3);
     color: #fff8dc;
@@ -90,15 +98,445 @@
     text-rendering: optimizeLegibility;
   }
 
-  [data-reading='large'] .reading-body {
-    font-size: 1.125rem !important;
-    line-height: 2.05 !important;
-  }
-
   @media (max-width: 640px) {
-    [data-reading='large'] .reading-body {
-      font-size: 1.0625rem !important;
-      line-height: 1.98 !important;
+    .reading-body {
+      line-height: 1.98;
     }
+  }
+}
+
+/* ==========================================================================
+   设备自适应基准字号（替代手动字号开关）：全部 rem 随 html 字号流式缩放
+   ========================================================================== */
+html {
+  font-size: 16px;
+}
+@media (max-width: 640px) {
+  html {
+    font-size: 15.5px;
+  }
+}
+@media (max-width: 400px) {
+  html {
+    font-size: 15px;
+  }
+}
+@media (min-width: 1600px) {
+  html {
+    font-size: 17px;
+  }
+}
+@media (min-width: 2000px) {
+  html {
+    font-size: 18px;
+  }
+}
+
+/* ==========================================================================
+   明亮主题（暖玉宣纸 · 深墨靛蓝 · 深金棕 · 深碧青）
+   由 document.documentElement.dataset.theme = 'light' 驱动
+   ========================================================================== */
+
+html[data-theme='light'],
+:root[data-theme='light'] {
+  background-color: #f5f0e4 !important;
+  color: #1f2a3a !important;
+  color-scheme: light;
+}
+
+html[data-theme='light'] body,
+html[data-theme='light'] #root {
+  background-color: #f5f0e4 !important;
+  color: #1f2a3a !important;
+}
+
+html[data-theme='light'] body {
+  background-image:
+    radial-gradient(ellipse 75% 48% at 16% 0%, rgba(212, 175, 55, 0.16), transparent 62%),
+    radial-gradient(ellipse 60% 45% at 88% 12%, rgba(13, 114, 117, 0.1), transparent 66%),
+    radial-gradient(ellipse 70% 50% at 50% 100%, rgba(180, 132, 62, 0.1), transparent 70%),
+    linear-gradient(180deg, #f7f2e7 0%, #f5f0e4 48%, #efe8d8 100%) !important;
+  background-attachment: fixed;
+}
+
+html[data-theme='light'] ::selection {
+  background: rgba(212, 175, 55, 0.3);
+  color: #1f2a3a;
+}
+
+html[data-theme='light']::-webkit-scrollbar,
+html[data-theme='light'] ::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+html[data-theme='light']::-webkit-scrollbar-track,
+html[data-theme='light'] ::-webkit-scrollbar-track {
+  background: rgba(233, 224, 205, 0.75);
+}
+html[data-theme='light']::-webkit-scrollbar-thumb,
+html[data-theme='light'] ::-webkit-scrollbar-thumb {
+  background: rgba(138, 106, 48, 0.32);
+  border-radius: 999px;
+}
+html[data-theme='light']::-webkit-scrollbar-thumb:hover,
+html[data-theme='light'] ::-webkit-scrollbar-thumb:hover {
+  background: rgba(138, 106, 48, 0.5);
+}
+
+/* 背景星场在宣纸底色上降低存在感，保证阅读舒适 */
+html[data-theme='light'] .starfield-bg {
+  opacity: 0.18 !important;
+}
+
+/* 深色底容器与卡片统一转为暖白半透明 */
+html[data-theme='light'] [class*='bg-slate-950'] {
+  background-color: rgba(255, 253, 247, 0.82);
+}
+html[data-theme='light'] [class*='bg-slate-900'] {
+  background-color: rgba(246, 241, 230, 0.88);
+}
+html[data-theme='light'] [class*='bg-slate-800'] {
+  background-color: rgba(130, 105, 60, 0.14);
+}
+html[data-theme='light'] [class*='bg-slate-700'] {
+  background-color: rgba(130, 105, 60, 0.22);
+}
+html[data-theme='light'] [class*='bg-obsidian'],
+html[data-theme='light'] [class*='bg-indigoDeep'] {
+  background-color: rgba(246, 241, 230, 0.9);
+}
+html[data-theme='light'] [class*='bg-black/70'],
+html[data-theme='light'] [class*='bg-black/80'] {
+  background-color: rgba(52, 42, 26, 0.36) !important;
+}
+html[data-theme='light'] [class*='bg-white/'] {
+  background-color: rgba(138, 106, 48, 0.055);
+}
+
+/* 彩色深色徽章底色转为浅彩宣纸底 */
+html[data-theme='light'] [class*='bg-purple-950'],
+html[data-theme='light'] [class*='bg-violet-950'] {
+  background-color: rgba(244, 236, 252, 0.88);
+}
+html[data-theme='light'] [class*='bg-rose-950'],
+html[data-theme='light'] [class*='bg-red-950'] {
+  background-color: rgba(253, 236, 238, 0.9);
+}
+
+/* 渐变中的深色端点与写死深色 hex 背景替换为暖纸色 */
+html[data-theme='light'] [class*='from-slate-900'],
+html[data-theme='light'] [class*='via-slate-900'],
+html[data-theme='light'] [class*='to-slate-900'],
+html[data-theme='light'] [class*='from-slate-950'],
+html[data-theme='light'] [class*='via-slate-950'],
+html[data-theme='light'] [class*='to-slate-950'] {
+  --tw-gradient-from: rgba(255, 252, 244, 0.88) var(--tw-gradient-from-position);
+  --tw-gradient-to: rgba(255, 252, 244, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to);
+}
+html[data-theme='light'] [class*='via-slate-900'],
+html[data-theme='light'] [class*='via-slate-950'] {
+  --tw-gradient-to: rgba(239, 232, 216, 0) var(--tw-gradient-to-position);
+  --tw-gradient-stops: var(--tw-gradient-from), rgba(248, 243, 232, 0.9) var(--tw-gradient-via-position), var(--tw-gradient-to);
+}
+html[data-theme='light'] [class*='to-slate-900'],
+html[data-theme='light'] [class*='to-slate-950'] {
+  --tw-gradient-to: rgba(240, 233, 218, 0.92) var(--tw-gradient-to-position);
+}
+
+html[data-theme='light'] [role='dialog'],
+html[data-theme='light'] [class*='from-[#121830]'],
+html[data-theme='light'] [class*='via-[#0d1124]'],
+html[data-theme='light'] [class*='to-[#090c19]'] {
+  background-image: linear-gradient(180deg, #fdfaf2 0%, #f7f1e3 100%);
+  box-shadow: 0 24px 70px -20px rgba(82, 60, 24, 0.32);
+}
+
+html[data-theme='light'] [class*='from-[#19122c]'],
+html[data-theme='light'] [class*='via-[#0f1020]'],
+html[data-theme='light'] [class*='to-[#0b0b18]'] {
+  background-image: linear-gradient(180deg, rgba(250, 246, 255, 0.94) 0%, rgba(243, 237, 251, 0.94) 100%);
+}
+html[data-theme='light'] [class*='from-[#1a1528]'],
+html[data-theme='light'] [class*='via-[#101322]'],
+html[data-theme='light'] [class*='to-[#0b0c17]'] {
+  background-image: linear-gradient(180deg, rgba(253, 247, 241, 0.95) 0%, rgba(249, 239, 233, 0.95) 100%);
+}
+html[data-theme='light'] [class*='via-[#0b0f20]'],
+html[data-theme='light'] [class*='to-[#0b0c1a]'] {
+  background-image: linear-gradient(180deg, rgba(255, 252, 244, 0.9) 0%, rgba(244, 237, 224, 0.92) 100%);
+}
+html[data-theme='light'] [class*='bg-[#0b0f1e]'] {
+  background-color: rgba(251, 247, 237, 0.94) !important;
+  box-shadow: 0 -10px 30px -12px rgba(96, 72, 28, 0.18) !important;
+}
+
+/* 顶部轻提示 Toast 在亮底改宣纸胶囊 */
+html[data-theme='light'] [class*='bg-[#17112e]'],
+html[data-theme='light'] [class*='bg-[#1c170c]'],
+html[data-theme='light'] [class*='bg-[#0d1f24]'] {
+  background-color: rgba(255, 251, 241, 0.95) !important;
+  box-shadow: 0 10px 30px -10px rgba(86, 62, 24, 0.25) !important;
+}
+
+/* 文字颜色映射：深墨蓝主文、深金棕点缀、深碧青辅色 */
+html[data-theme='light'] body {
+  color: #1f2a3a;
+}
+html[data-theme='light'] .text-slate-50,
+html[data-theme='light'] [class*='text-slate-50'],
+html[data-theme='light'] .text-slate-100,
+html[data-theme='light'] [class*='text-slate-100'],
+html[data-theme='light'] .text-slate-200,
+html[data-theme='light'] [class*='text-slate-200'] {
+  color: #1e293b;
+}
+html[data-theme='light'] .text-slate-300,
+html[data-theme='light'] [class*='text-slate-300'] {
+  color: #334155;
+}
+html[data-theme='light'] .text-slate-400,
+html[data-theme='light'] [class*='text-slate-400'] {
+  color: #546273;
+}
+html[data-theme='light'] .text-slate-500,
+html[data-theme='light'] [class*='text-slate-500'] {
+  color: #64748b;
+}
+html[data-theme='light'] [class*='text-slate-600'] {
+  color: #7c7264;
+}
+html[data-theme='light'] [class*='placeholder:text-slate-']::placeholder {
+  color: #8a7f6d !important;
+}
+html[data-theme='light'] .text-gold-light,
+html[data-theme='light'] [class*='text-gold-light'] {
+  color: #8a5f0f;
+}
+html[data-theme='light'] .text-gold-dim,
+html[data-theme='light'] [class*='text-gold-dim'],
+html[data-theme='light'] .text-gold,
+html[data-theme='light'] [class*='text-gold/'] {
+  color: #8a5c10;
+}
+html[data-theme='light'] [class*='text-gold/2'],
+html[data-theme='light'] [class*='text-gold/3'] {
+  color: rgba(138, 92, 16, 0.55);
+}
+html[data-theme='light'] .text-spirit,
+html[data-theme='light'] [class*='text-spirit'] {
+  color: #0e7378;
+}
+html[data-theme='light'] .text-spirit-dim,
+html[data-theme='light'] [class*='text-spirit-dim'] {
+  color: #0d7275;
+}
+
+html[data-theme='light'] [class*='text-purple-100'],
+html[data-theme='light'] [class*='text-purple-200'],
+html[data-theme='light'] [class*='text-purple-300'],
+html[data-theme='light'] [class*='text-violet-200'],
+html[data-theme='light'] [class*='text-violet-300'],
+html[data-theme='light'] [class*='text-crimsonViolet'] {
+  color: #6d28d9;
+}
+html[data-theme='light'] [class*='text-rose-100'],
+html[data-theme='light'] [class*='text-rose-200'],
+html[data-theme='light'] [class*='text-rose-300'],
+html[data-theme='light'] [class*='text-red-200'],
+html[data-theme='light'] [class*='text-red-300'] {
+  color: #be123c;
+}
+html[data-theme='light'] [class*='text-amber-50'],
+html[data-theme='light'] [class*='text-amber-100'],
+html[data-theme='light'] [class*='text-amber-200'],
+html[data-theme='light'] [class*='text-amber-300'] {
+  color: #92400e;
+}
+html[data-theme='light'] [class*='text-emerald-100'],
+html[data-theme='light'] [class*='text-emerald-200'],
+html[data-theme='light'] [class*='text-emerald-300'],
+html[data-theme='light'] [class*='text-emerald-400'] {
+  color: #047857;
+}
+html[data-theme='light'] [class*='text-cyan-200'],
+html[data-theme='light'] [class*='text-cyan-300'],
+html[data-theme='light'] [class*='text-sky-200'],
+html[data-theme='light'] [class*='text-sky-300'] {
+  color: #0e7490;
+}
+html[data-theme='light'] .hover\:text-white:hover,
+html[data-theme='light'] [class*='hover:text-white']:hover,
+html[data-theme='light'] [class*='hover:text-slate-200']:hover {
+  color: #8a5c10 !important;
+}
+html[data-theme='light'] [class*='hover:text-gold-light']:hover {
+  color: #7c530a !important;
+}
+html[data-theme='light'] [class*='hover:text-rose']:hover {
+  color: #9f1239 !important;
+}
+html[data-theme='light'] [class*='hover:text-purple']:hover {
+  color: #6d28d9 !important;
+}
+
+/* 边框映射：冷灰/白边改暖金棕细边 */
+html[data-theme='light'] [class*='border-slate-700'],
+html[data-theme='light'] [class*='border-slate-600'],
+html[data-theme='light'] [class*='border-slate-800'],
+html[data-theme='light'] [class*='border-white'] {
+  border-color: rgba(130, 105, 60, 0.25);
+}
+html[data-theme='light'] [class*='border-gold'] {
+  border-color: rgba(178, 130, 38, 0.3);
+}
+html[data-theme='light'] [class*='border-spirit'] {
+  border-color: rgba(13, 114, 117, 0.26);
+}
+html[data-theme='light'] [class*='hover:border-gold']:hover {
+  border-color: rgba(164, 114, 24, 0.55) !important;
+}
+html[data-theme='light'] [class*='hover:border-spirit']:hover {
+  border-color: rgba(13, 114, 117, 0.45) !important;
+}
+
+/* 悬停反馈保留并适配浅色底 */
+html[data-theme='light'] [class*='hover:bg-gold']:hover {
+  background-color: rgba(212, 175, 55, 0.16) !important;
+}
+html[data-theme='light'] [class*='hover:bg-spirit']:hover {
+  background-color: rgba(13, 114, 117, 0.12) !important;
+}
+html[data-theme='light'] [class*='hover:bg-purple']:hover {
+  background-color: rgba(124, 58, 237, 0.1) !important;
+}
+html[data-theme='light'] [class*='hover:bg-rose']:hover {
+  background-color: rgba(225, 29, 72, 0.1) !important;
+}
+
+/* 表单控件：白底深字清晰可读 */
+html[data-theme='light'] input:not([type='range']):not([type='checkbox']):not([type='radio']),
+html[data-theme='light'] textarea,
+html[data-theme='light'] select {
+  background-color: rgba(255, 254, 250, 0.96) !important;
+  color: #1f2a3a !important;
+  border-color: rgba(138, 108, 52, 0.34) !important;
+}
+html[data-theme='light'] input::placeholder,
+html[data-theme='light'] textarea::placeholder {
+  color: #8a7f6d !important;
+}
+html[data-theme='light'] input:focus,
+html[data-theme='light'] textarea:focus,
+html[data-theme='light'] select:focus {
+  border-color: rgba(164, 114, 24, 0.6) !important;
+  box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.14);
+}
+
+/* 核心组件：暖白玉玻璃卡、深金棕渐变字、亮金按钮与朱红印章 */
+html[data-theme='light'] .glass-panel {
+  background-color: rgba(255, 252, 245, 0.8) !important;
+  border-color: rgba(178, 134, 52, 0.25) !important;
+  background-image:
+    linear-gradient(135deg, rgba(255, 255, 255, 0.42) 0%, rgba(255, 251, 240, 0.12) 60%, rgba(232, 216, 180, 0.16) 100%);
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.88),
+    0 12px 32px -16px rgba(92, 66, 24, 0.2),
+    0 2px 8px -4px rgba(92, 66, 24, 0.08) !important;
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+}
+
+html[data-theme='light'] .gold-text {
+  background: linear-gradient(135deg, #9c6d12 0%, #7c5108 48%, #a57618 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent !important;
+  -webkit-text-fill-color: transparent !important;
+}
+
+html[data-theme='light'] .btn-gold {
+  background: linear-gradient(135deg, #f7dd8c 0%, #e3b93d 54%, #c69624 100%) !important;
+  color: #241804 !important;
+  box-shadow:
+    0 6px 22px -6px rgba(180, 130, 24, 0.48),
+    inset 0 1px 0 rgba(255, 255, 255, 0.68) !important;
+}
+html[data-theme='light'] .btn-gold *,
+html[data-theme='light'] .btn-gold:hover,
+html[data-theme='light'] .btn-gold:active {
+  color: #241804 !important;
+}
+html[data-theme='light'] .btn-gold:hover {
+  background: linear-gradient(135deg, #fbe69f 0%, #ebc24e 54%, #cfa02c 100%) !important;
+  box-shadow:
+    0 10px 28px -6px rgba(180, 130, 24, 0.58),
+    inset 0 1px 0 rgba(255, 255, 255, 0.75) !important;
+}
+html[data-theme='light'] .btn-gold[disabled] {
+  opacity: 0.55;
+}
+
+html[data-theme='light'] .seal-stamp {
+  background: linear-gradient(145deg, #a82226, #831417) !important;
+  box-shadow:
+    inset 0 0 0 1.5px rgba(255, 220, 178, 0.5),
+    0 6px 18px -6px rgba(169, 29, 34, 0.45) !important;
+}
+html[data-theme='light'] .seal-stamp,
+html[data-theme='light'] .seal-stamp * {
+  color: #fff6e8 !important;
+  -webkit-text-fill-color: #fff6e8 !important;
+}
+
+/* ==========================================================================
+   全局场景特效层（SceneFxOverlay）标题横幅动画
+   ========================================================================== */
+
+@keyframes fx-banner-in-out {
+  0% {
+    opacity: 0;
+    transform: translateY(12px) scale(0.95);
+    letter-spacing: 0.32em;
+  }
+  14% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    letter-spacing: 0.22em;
+  }
+  80% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-8px) scale(1.02);
+  }
+}
+
+@keyframes fx-banner-fade-only {
+  0% {
+    opacity: 0;
+  }
+  18% {
+    opacity: 1;
+  }
+  78% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+
+.fx-banner-animate {
+  animation-name: fx-banner-in-out;
+  animation-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  animation-fill-mode: both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-banner-animate {
+    animation-name: fx-banner-fade-only;
   }
 }

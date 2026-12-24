@@ -1,4 +1,4 @@
-import { Award, ScrollText, Type, Volume2, VolumeX } from 'lucide-react';
+import { Award, ListTree, Moon, ScrollText, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { playClick } from '../../utils/sound';
 
@@ -6,8 +6,10 @@ export default function TopBar() {
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const toggleSound = useGameStore((s) => s.toggleSound);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
-  const readingLarge = useGameStore((s) => s.readingLarge);
-  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
+  const themeMode = useGameStore((s) => s.themeMode);
+  const toggleThemeMode = useGameStore((s) => s.toggleThemeMode);
 
   const openModal = (m: 'achievements' | 'talents') => {
     playClick(soundEnabled);
@@ -38,16 +40,27 @@ export default function TopBar() {
         <nav className="flex flex-wrap items-center gap-2">
           <button
             type="button"
-            onClick={toggleReadingLarge}
-            title={readingLarge ? '当前：大字阅读 · 点击切回标准字号' : '当前：标准字号 · 点击切换大字阅读'}
+            onClick={toggleReadingDetail}
+            title={readingDetail === 'full' ? '当前：详尽批注 · 点击收起解释性小字' : '当前：简洁阅读 · 点击展开批注'}
             className={`flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs transition ${
-              readingLarge
+              readingDetail === 'full'
                 ? 'border-gold/45 bg-gold/15 text-gold-light'
                 : 'border-slate-700 bg-slate-900/60 text-slate-200 hover:text-gold-light'
             }`}
           >
-            <Type className="h-4 w-4" />
-            <span>{readingLarge ? '大字' : '字号'}</span>
+            <ListTree className="h-4 w-4" />
+            <span>{readingDetail === 'full' ? '详' : '简'}</span>
+          </button>
+
+          <button
+            type="button"
+            onClick={toggleThemeMode}
+            aria-label={themeMode === 'light' ? '切换暗夜配色' : '切换明亮配色'}
+            title={themeMode === 'light' ? '当前：明亮配色' : '当前：暗夜配色'}
+            className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
+          >
+            {themeMode === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            <span className="hidden sm:inline">{themeMode === 'light' ? '暗夜' : '明亮'}</span>
           </button>
 
           <button

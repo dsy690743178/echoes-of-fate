@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState } from 'react';
-import { Archive, BookOpen, Copy, Download, FolderOpen, RotateCcw, Save, ScrollText, Trash2, Type, Upload } from 'lucide-react';
+import { Archive, BookOpen, Copy, Download, FolderOpen, RotateCcw, Save, ScrollText, Trash2, Upload } from 'lucide-react';
 import Modal from './Modal';
 import { useGameStore } from '../../store/useGameStore';
 import {
@@ -43,8 +43,8 @@ export default function ArchiveModal() {
   const exportRecoveryCodeText = useGameStore((s) => s.exportRecoveryCodeText);
   const importSaveText = useGameStore((s) => s.importSaveText);
   const showToast = useGameStore((s) => s.showToast);
-  const readingLarge = useGameStore((s) => s.readingLarge);
-  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
 
   const [tab, setTab] = useState<TabKey>('lives');
   const [lives, setLives] = useState<ArchiveLife[]>([]);
@@ -205,12 +205,11 @@ export default function ArchiveModal() {
         </div>
         <button
           type="button"
-          onClick={toggleReadingLarge}
-          className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs transition ${readingLarge ? 'border-gold/40 bg-gold/15 text-gold-light' : 'border-slate-700 text-slate-300 hover:text-white'}`}
-          title="切换标准/大字阅读（不影响游戏与分享卡）"
+          onClick={toggleReadingDetail}
+          className={`flex items-center gap-1 rounded-lg border px-2.5 py-1.5 text-xs transition ${readingDetail === 'full' ? 'border-gold/40 bg-gold/15 text-gold-light' : 'border-slate-700 text-slate-300 hover:text-white'}`}
+          title="切换简洁/详尽阅读（不影响游戏与分享卡）"
         >
-          <Type className="h-3.5 w-3.5" />
-          {readingLarge ? '大字中' : '标准字'}
+          {readingDetail === 'full' ? '详' : '简'}
         </button>
       </div>
 

@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import StarfieldCanvas from './components/background/StarfieldCanvas';
+import SceneFxOverlay from './components/effects/SceneFxOverlay';
 import ToastHost from './components/layout/ToastHost';
 import TopBar from './components/layout/TopBar';
 import HomePage from './pages/HomePage';
@@ -24,9 +25,14 @@ export default function App() {
   const activeModal = useGameStore((s) => s.activeModal);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
   const setDevMode = useGameStore((s) => s.setDevMode);
-  const readingLarge = useGameStore((s) => s.readingLarge);
+  const themeMode = useGameStore((s) => s.themeMode);
+  const readingDetail = useGameStore((s) => s.readingDetail);
 
   const footerTap = useRef({ count: 0, last: 0 });
+
+  useEffect(() => {
+    document.documentElement.dataset.theme = themeMode;
+  }, [themeMode]);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -81,8 +87,9 @@ export default function App() {
   const profile = deriveDestinyProfile(innate, finalAttributes, selectedTalents);
 
   return (
-    <div className="relative min-h-screen w-full" data-reading={readingLarge ? 'large' : 'normal'}>
+    <div className="relative min-h-screen w-full" data-theme={themeMode} data-detail={readingDetail}>
       <StarfieldCanvas />
+      <SceneFxOverlay />
 
       {view === 'home' && (
         <>
@@ -106,10 +113,10 @@ export default function App() {
         <button
           type="button"
           onClick={handleVersionTap}
-          title="命途回响 v1.3.1"
+          title="命途回响 v1.4.0"
           className="rounded-lg px-3 py-1.5 transition hover:text-gold-light"
         >
-          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.3.1</span>
+          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.4.0</span>
           <span className="mx-2 text-gold/30">◆</span>
           原创人生推演与多维叙事
         </button>

@@ -23,7 +23,7 @@ import { getGenderMeta } from '../types';
 import { getCultivationRealmLabel } from '../engine/verdict';
 import { GENRE_META, temperamentSummary } from '../engine/narrative';
 import { randomSeedCode } from '../engine/rng';
-import { BookOpen, Type } from 'lucide-react';
+import { BookOpen } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
 import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../utils/fatePost';
@@ -44,8 +44,8 @@ export default function SummaryPage() {
   const applySeed = useGameStore((s) => s.applySeed);
   const setView = useGameStore((s) => s.setView);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
-  const readingLarge = useGameStore((s) => s.readingLarge);
-  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
   const showToast = useGameStore((s) => s.showToast);
 
   const [aiEpitaph, setAiEpitaph] = useState<string | null>(null);
@@ -339,12 +339,11 @@ export default function SummaryPage() {
               </p>
               <button
                 type="button"
-                onClick={toggleReadingLarge}
-                title="切换标准/大字阅读判词（不影响分享卡）"
-                className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition ${readingLarge ? 'border-gold/45 bg-gold/15 text-gold-light' : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-white'}`}
+                onClick={toggleReadingDetail}
+                title="切换简洁/详尽阅读（不影响分享卡）"
+                className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition ${readingDetail === 'full' ? 'border-gold/45 bg-gold/15 text-gold-light' : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-white'}`}
               >
-                <Type className="h-3 w-3" />
-                {readingLarge ? '大字中' : '字号'}
+                {readingDetail === 'full' ? '详' : '简'}
               </button>
             </div>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">

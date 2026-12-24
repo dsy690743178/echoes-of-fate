@@ -83,24 +83,38 @@ export function sumAttributes(attrs: Attributes): number {
   return ATTRIBUTE_ORDER.reduce((acc, k) => acc + attrs[k], 0);
 }
 
+export function getTalentFreeDelta(talents: TalentDef[]): number {
+  return (talents ?? []).reduce((sum, t) => sum + (t?.effects?.freePoints ?? 0), 0);
+}
+
+export function getFreePoolTotal(talents: TalentDef[]): number {
+  return Math.max(4, FREE_TOTAL + getTalentFreeDelta(talents));
+}
+
+export function getAttributeCap(talents: TalentDef[]): number {
+  return Math.max(10, getFreePoolTotal(talents));
+}
+
 export function computeFinalAttributes(
   innate: Attributes,
   bonus: Attributes,
   talents: TalentDef[],
 ): Attributes {
+  const list = talents ?? [];
   const final = createZeroAttributes();
   for (const k of ATTRIBUTE_ORDER) {
-    final[k] = innate[k] + bonus[k];
+    final[k] = (innate[k] ?? 0) + (bonus?.[k] ?? 0);
   }
-  for (const t of talents) {
-    if (!t.effects.attributes) continue;
+  for (const t of list) {
+    if (!t?.effects?.attributes) continue;
     for (const k of ATTRIBUTE_ORDER) {
       const delta = t.effects.attributes[k];
       if (delta) final[k] += delta;
     }
   }
+  const cap = getAttributeCap(list);
   for (const k of ATTRIBUTE_ORDER) {
-    final[k] = Math.max(0, final[k]);
+    final[k] = Math.min(cap, Math.max(0, final[k]));
   }
   return final;
 }
@@ -112,14 +126,33 @@ export interface DestinyProfile {
   tags: { label: string; tone: 'gold' | 'spirit' | 'violet' }[];
 }
 
-const HIGH_TITLES: Record<AttributeKey, { name: string; sub: string; line: string }> = {
-  looks: { name: '芝兰映月', sub: '六维之首 · 姿容出众', line: '容色出众，人情往来间常遇善意与青睐。' },
-  intelligence: { name: '文昌照夜', sub: '六维之首 · 聪慧早显', line: '心思缜密，学业与技艺之事更易登堂入室。' },
-  constitution: { name: '松柏凌霜', sub: '六维之首 · 根基深厚', line: '根基扎实，漫漫岁月里的风雨较难将你击倒。' },
-  family: { name: '钟鸣鼎食', sub: '六维之首 · 门第有荫', line: '起点自有荫庇，许多关口有资源为你铺路。' },
-  luck: { name: '吉星入垣', sub: '六维之首 · 气运加身', line: '山穷水尽处，往往藏着意想不到的柳暗花明。' },
-  insight: { name: '灵台星现', sub: '六维之首 · 灵台通透', line: '灵窍通透，更容易触类旁通，窥见玄妙门径。' },
+const INITIAL_DESTINY_MAP: Record<AttributeKey, { name: string; sub: string; line: string }> = {
+  looks: { name: '芝兰映月', sub: '初始命格 · 倾国之姿', line: '容貌出众，人间春色先入眼。' },
+  intelligence: { name: '文昌照夜', sub: '初始命格 · 智多星之象', line: '思维敏锐，读书谋事自有锋芒' },
+  constitution: { name: '松柏凌霜', sub: '初始命格 · 钢筋铁骨', line: '气血充盈，经得起风霜磋磨' },
+  family: { name: '钟鸣鼎食', sub: '初始命格 · 门庭有荫', line: '生来有依仗，世事多从容' },
+  luck: { name: '吉星入垣', sub: '初始命格 · 洪福之命', line: '常逢柳暗花明，险处自有转机' },
+  insight: { name: '灵台星现', sub: '初始命格 · 灵慧天成', line: '灵窍通透，一点即通，近道之人' },
 };
+
+const FLOURISH_TABLE: { key: AttributeKey; short: string; detail: string }[] = [
+  { key: 'looks', short: '颜值即正义', detail: '容貌已至人间极致——世人见你三分先心软，出门处处逢绿灯。' },
+  { key: 'intelligence', short: '智多星之象', detail: '智计无双，难题到你面前总能另辟蹊径。' },
+  { key: 'constitution', short: '气血如龙之象', detail: '体魄雄浑如龙象，寻常病痛近不得身。' },
+  { key: 'family', short: '富贵盈门之象', detail: '资财丰沛至极，想要什么平台都能自己搭。' },
+  { key: 'luck', short: '洪福齐天之象', detail: '气运旺到离谱，走路都能捡到别人求不来的机缘。' },
+  { key: 'insight', short: '灵心慧性之象', detail: '悟性超凡入圣，旁人苦参十年的关窍你一看便透。' },
+];
+
+export function computeFlourishNotes(finalAttrs: Attributes, cap: number): string[] {
+  const out: string[] = [];
+  for (const item of FLOURISH_TABLE) {
+    if ((finalAttrs[item.key] ?? 0) >= cap) {
+      out.push(`${item.short}：${item.detail}`);
+    }
+  }
+  return out;
+}
 
 const LOW_WARNINGS: Record<AttributeKey, string> = {
   looks: '容貌素朴，人缘更需靠性情与真心经营。',
@@ -135,72 +168,69 @@ export function deriveDestinyProfile(
   final: Attributes,
   talents: TalentDef[],
 ): DestinyProfile {
+  const list = (talents ?? []).filter(Boolean);
+  const cap = getAttributeCap(list);
+  const flourishNotes = computeFlourishNotes(final, cap);
+  const flourishTags: DestinyProfile['tags'] = flourishNotes.map((note) => ({
+    label: note.split('：')[0],
+    tone: 'gold',
+  }));
+
+  let baseProfile: DestinyProfile;
   if (isHexagonInnate(innate)) {
-    return {
+    baseProfile = {
       name: '六边形战士',
-      subtitle: '六棱同辉 · 无缺之命',
-      lines: [
-        '不偏不倚，无缺无漏。世人穷尽一生只为补一块短板，你生来六面皆圆。',
-        '命盘像一枚被月光磨匀的六面晶石——往后的路不在补短板，而在于你心甘情愿为哪一件事偏心。',
-      ],
+      subtitle: '初始命格 · 六棱同辉',
+      lines: ['六维齐整无缺，先天十二点不偏不倚。'],
       tags: [
         { label: '六边形战士', tone: 'gold' },
         { label: '六维无缺', tone: 'spirit' },
       ],
     };
-  }
-  const innateSorted = [...ATTRIBUTE_ORDER].sort((a, b) => final[b] - final[a]);
-  const top = innateSorted[0];
-  const bottom = innateSorted[innateSorted.length - 1];
-  const topVal = final[top];
-  const secondVal = final[innateSorted[1]];
-
-  let name = '命盘初悬';
-  let subtitle = '六维气机尚在酝酿，拨动星盘可窥一二倾向。';
-  const lines: string[] = [];
-  const tags: DestinyProfile['tags'] = [];
-
-  if (topVal >= 4 && topVal - final[bottom] >= 2) {
-    name = HIGH_TITLES[top].name;
-    subtitle = HIGH_TITLES[top].sub;
-    if (topVal - secondVal <= 1) {
-      const second = HIGH_TITLES[innateSorted[1]];
-      subtitle = `兼具「${second.name}」之象`;
-      lines.push(`${second.line}`);
-    }
-    lines.unshift(HIGH_TITLES[top].line);
   } else {
-    name = '潜龙在渊';
-    subtitle = '六维均衡含蓄，后发之命更看际遇。';
-    lines.push('各项指标尚无偏颇，前路开阔，全看后天抉择与际遇。');
+    const sorted = [...ATTRIBUTE_ORDER].sort(
+      (a, b) => (innate[b] ?? 0) - (innate[a] ?? 0) || ATTRIBUTE_ORDER.indexOf(a) - ATTRIBUTE_ORDER.indexOf(b),
+    );
+    const top = sorted[0];
+    const bottom = sorted[sorted.length - 1];
+    const def = INITIAL_DESTINY_MAP[top];
+    const lines = [def.line];
+    if (top !== bottom && (innate[bottom] ?? 0) <= 1) lines.push(LOW_WARNINGS[bottom]);
+    const baseTags: DestinyProfile['tags'] = [{ label: def.name, tone: 'spirit' }];
+    if (innate.luck >= 4 && innate.intelligence >= 4) baseTags.push({ label: '巧思逢时', tone: 'spirit' });
+    baseProfile = { name: def.name, subtitle: def.sub, lines, tags: baseTags };
   }
 
-  if (final[bottom] <= 2) {
-    lines.push(LOW_WARNINGS[bottom]);
-  }
+  const lines = [...baseProfile.lines];
+  lines.push(...flourishNotes);
 
+  let bestDeltaKey: AttributeKey | null = null;
+  let bestDelta = 0;
   for (const k of ATTRIBUTE_ORDER) {
-    if (final[k] >= SOFT_CAP) {
-      tags.push({ label: ATTRIBUTE_META[k].softCapNote, tone: 'gold' });
+    const diff = (final[k] ?? 0) - (innate[k] ?? 0);
+    if (diff > bestDelta) {
+      bestDelta = diff;
+      bestDeltaKey = k;
     }
   }
-  if (final.insight >= 7) {
-    tags.push({ label: '仙缘微显', tone: 'spirit' });
+  if (bestDeltaKey && bestDelta >= 3 && (final[bestDeltaKey] ?? 0) >= 7) {
+    lines.push(`后天着力补养「${ATTRIBUTE_META[bestDeltaKey].label}」见成效，此项已至 ${final[bestDeltaKey]} 点，只添风采不改本命。`);
   }
-  const crossCount = talents.filter((t) => t.crossWorldKey).length;
-  if (crossCount >= 2) {
-    tags.push({ label: '旧梦萦回', tone: 'violet' });
-  } else if (talents.some((t) => t.crossWorldKey === 'soul_echo')) {
-    tags.push({ label: '魂灯微曳', tone: 'violet' });
-  }
-  if (innate.luck >= 4 && innate.intelligence >= 4) {
-    tags.push({ label: '巧思逢时', tone: 'spirit' });
+
+  const extraTags: DestinyProfile['tags'] = [];
+  const crossCount = list.filter((t) => t.crossWorldKey).length;
+  if (crossCount >= 2) extraTags.push({ label: '旧梦萦回', tone: 'violet' });
+  else if (list.some((t) => t.crossWorldKey === 'soul_echo')) extraTags.push({ label: '魂灯微曳', tone: 'violet' });
+
+  const tags: DestinyProfile['tags'] = [];
+  for (const tag of [...flourishTags, ...baseProfile.tags, ...extraTags]) {
+    if (!tags.some((t) => t.label === tag.label)) tags.push(tag);
   }
 
   return {
-    name,
-    subtitle,
-    lines: lines.slice(0, 2),
-    tags: tags.slice(0, 5),
+    name: baseProfile.name,
+    subtitle: baseProfile.subtitle,
+    lines: lines.slice(0, 8),
+    tags: tags.slice(0, 7),
   };
 }

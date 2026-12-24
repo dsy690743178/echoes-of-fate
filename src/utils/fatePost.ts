@@ -18,6 +18,7 @@ const POST_TALENT_TABLE: string[] = [
   't_all_return', 't_three_lives', 't_spring_heart', 't_time_rebeller', 't_box_guest', 't_star_observer',
   't_leaky_roof', 't_willow_frail', 't_dull_mirror', 't_rough_countenance', 't_solitary_star', 't_wealth_leak',
   't_inner_knot', 't_frost_blight', 't_fading_lamp',
+  't_chosen_one', 't_wisdom_root_epic', 't_wisdom_root_common', 't_flaw_defect',
 ];
 
 export interface FatePost {
@@ -200,7 +201,7 @@ export function decodeFatePost(rawToken: string): FatePost | null {
     return {
       v: 1,
       seed,
-      innateSalt: clampInt(obj.ir, 0, 99999),
+      innateSalt: clampInt(obj.ir, 0, 1),
       bonus: sanitizeBonus(bObj),
       talents: sanitizeTalents(obj.t),
       bless: obj.bl === 1,
@@ -221,7 +222,7 @@ export function buildFatePostFromSim(sim: SimRunState, verdict: LifeVerdict, ext
   return {
     v: 1,
     seed: sim.seed,
-    innateSalt: sim.innateSalt ?? sim.originSnapshot?.innateSalt ?? 0,
+    innateSalt: clampInt(sim.innateSalt ?? sim.originSnapshot?.innateSalt ?? 0, 0, 1),
     bonus,
     talents: [...sim.talentIds],
     bless: sim.flags.includes('box_immortal_blessing') || (sim.originSnapshot?.extraFlags ?? []).includes('box_immortal_blessing'),
@@ -251,7 +252,7 @@ export function buildFatePostFull(
   return {
     v: 1,
     seed: seed.trim().toUpperCase(),
-    innateSalt: Math.max(0, Math.floor(innateSalt || 0)),
+    innateSalt: clampInt(innateSalt || 0, 0, 1),
     bonus: sanitizeBonus(bonus),
     talents: sanitizeTalents(talentIds),
     bless: Boolean(bless),
@@ -303,7 +304,7 @@ export function parseFateInput(rawInput: string): FateInputResult {
       if (spSeed) {
         const seed = cleanSeedToken(spSeed);
         if (seed) {
-          const ir = clampInt(u.searchParams.get('ir'), 0, 99999);
+          const ir = clampInt(u.searchParams.get('ir'), 0, 1);
           return { ok: true, kind: 'seed', seed, salt: ir };
         }
       }
@@ -314,7 +315,7 @@ export function parseFateInput(rawInput: string): FateInputResult {
     if (qSeed) {
       const seed = cleanSeedToken(qSeed[1]);
       const qIr = str.match(/[?&]ir=(\d+)/i);
-      if (seed) return { ok: true, kind: 'seed', seed, salt: qIr ? clampInt(qIr[1], 0, 99999) : 0 };
+      if (seed) return { ok: true, kind: 'seed', seed, salt: qIr ? clampInt(qIr[1], 0, 1) : 0 };
     }
   }
 
