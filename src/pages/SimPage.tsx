@@ -8,6 +8,7 @@ import {
   FastForward,
   Home,
   Moon,
+  Orbit,
   Pause,
   Play,
   SkipForward,
@@ -24,7 +25,7 @@ import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { getGenderMeta, type SimAttributes } from '../types';
-import { GENRE_META, activeMysteryHint, chapterForAge, temperamentSummary } from '../engine/narrative';
+import { activeMysteryHint, chapterForAge, temperamentSummary } from '../engine/narrative';
 
 const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
 const XIUXIAN_LABELS: Record<string, string> = {
@@ -82,7 +83,6 @@ export default function SimPage() {
   const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
   const themeMode = useGameStore((s) => s.themeMode);
   const toggleThemeMode = useGameStore((s) => s.toggleThemeMode);
-  const simRetreat = useGameStore((s) => s.simRetreat);
   const settleCurrentLife = useGameStore((s) => s.settleCurrentLife);
 
   const [autoPlay, setAutoPlay] = useState(false);
@@ -213,7 +213,6 @@ export default function SimPage() {
 
   const stageText = isCultivation ? xiuxianRealmLabel(sim.attributes, sim.flags) : mortalStageLabel(sim.age);
   const genderMeta = getGenderMeta(sim.gender);
-  const genreMeta = GENRE_META[sim.genre ?? 'classic'];
   const currentChapter = chapterForAge(sim.age);
   const temperText = temperamentSummary(sim);
   const mysteryHint = sim.alive && !isCultivation ? activeMysteryHint(sim) : null;
@@ -271,14 +270,7 @@ export default function SimPage() {
                 凡尘入道
               </span>
             )}
-            {!isCultivation && sim.genre && sim.genre !== 'classic' && (
-              <span
-                title={`${genreMeta.subtitle} · ${genreMeta.tagLine}`}
-                className="hidden rounded-full border border-gold/30 bg-gold/[0.06] px-2.5 py-0.5 text-xs text-gold-light/90 md:inline"
-              >
-                {genreMeta.label}卷
-              </span>
-            )}
+            {/* 需求4：隐藏题材卷标（江湖/市井等），保持神秘感，不在推演页直接点破 */}
           </div>
           {isXiuxian && rootTier && (
             <span className="hidden rounded-md border border-spirit/30 bg-spirit/5 px-2 py-0.5 text-xs text-spirit md:inline">
@@ -302,10 +294,16 @@ export default function SimPage() {
           <button
             type="button"
             onClick={toggleThemeMode}
-            title={themeMode === 'light' ? '当前明亮配色，点击切回暗夜' : '切换明亮配色'}
+            title={
+              themeMode === 'auto'
+                ? '当前自动配色（按系统时间）'
+                : themeMode === 'light'
+                  ? '当前明亮，点击切回暗夜'
+                  : '当前暗夜，点击切回自动'
+            }
             className="flex h-9 w-9 items-center justify-center rounded-lg border border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-gold-light"
           >
-            {themeMode === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
+            {themeMode === 'auto' ? <Orbit className="h-3.5 w-3.5" /> : themeMode === 'light' ? <Moon className="h-3.5 w-3.5" /> : <Sun className="h-3.5 w-3.5" />}
           </button>
           <button
             type="button"
@@ -533,34 +531,7 @@ export default function SimPage() {
 
           {sim.alive && (
             <>
-              {isCultivation && (
-                <>
-                  <button
-                    type="button"
-                    disabled={isChoicePending}
-                    title={isChoicePending ? '请先定夺当前抉择，再入定闭关' : '闭关十载，遇关键抉择自动停下'}
-                    onClick={() => {
-                      setAutoPlay(false);
-                      simRetreat(10);
-                    }}
-                    className="rounded-xl border border-spirit/40 bg-spirit/10 px-2.5 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    闭关十载
-                  </button>
-                  <button
-                    type="button"
-                    disabled={isChoicePending}
-                    title={isChoicePending ? '请先定夺当前抉择，再入定闭关' : '闭关一甲子，遇关键抉择自动停下'}
-                    onClick={() => {
-                      setAutoPlay(false);
-                      simRetreat(60);
-                    }}
-                    className="rounded-xl border border-spirit/30 bg-spirit/[0.06] px-2.5 py-2.5 text-xs text-spirit/90 transition hover:bg-spirit/15 disabled:cursor-not-allowed disabled:opacity-40"
-                  >
-                    闭关一甲子
-                  </button>
-                </>
-              )}
+              {/* 需求5：取消闭关十载/闭关一甲子快捷按钮模块 */}
               <button
                 type="button"
                 onClick={() => setAutoPlay((prev) => !prev)}

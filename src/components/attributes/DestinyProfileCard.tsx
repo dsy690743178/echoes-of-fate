@@ -1,25 +1,29 @@
 import { Sparkles } from 'lucide-react';
 import { motion } from 'framer-motion';
 import type { DestinyProfile } from '../../engine/attributes';
+import { useGameStore } from '../../store/useGameStore';
 
 export default function DestinyProfileCard({ profile }: { profile: DestinyProfile }) {
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
   return (
     <div className="relative overflow-hidden rounded-xl border border-gold/25 bg-gradient-to-br from-gold/[0.08] via-slate-900/40 to-spirit/[0.06] p-4">
-      <div className="pointer-events-none absolute right-3 top-2 font-serif text-6xl leading-none text-gold/[0.06]">命</div>
       <div className="flex items-center justify-between gap-2">
         <div className="flex shrink-0 items-center gap-2 whitespace-nowrap text-xs tracking-widest text-gold/80">
           <Sparkles className="h-3.5 w-3.5 shrink-0" />
           命格倾向
         </div>
-        <motion.span
-          key={profile.subtitle}
-          initial={{ opacity: 0, y: 4 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="min-w-0 truncate text-right text-[11px] text-slate-400"
-          title={profile.subtitle}
-        >
-          {profile.subtitle}
-        </motion.span>
+        {!conciseMode && (
+          <motion.span
+            key={profile.subtitle}
+            initial={{ opacity: 0, y: 4 }}
+            animate={{ opacity: 1, y: 0 }}
+            className="min-w-0 truncate text-right text-[11px] text-slate-400"
+            title={profile.subtitle}
+          >
+            {profile.subtitle}
+          </motion.span>
+        )}
       </div>
 
       <motion.div
@@ -31,13 +35,15 @@ export default function DestinyProfileCard({ profile }: { profile: DestinyProfil
         {profile.name}
       </motion.div>
 
-      <div className="mt-2 space-y-1 text-xs leading-relaxed text-slate-300">
-        {profile.lines.map((line, i) => (
-          <p key={i}>{line}</p>
-        ))}
-      </div>
+      {!conciseMode && (
+        <div className="mt-2 space-y-1 text-xs leading-relaxed text-slate-300">
+          {profile.lines.map((line, i) => (
+            <p key={i}>{line}</p>
+          ))}
+        </div>
+      )}
 
-      {profile.tags.length > 0 && (
+      {!conciseMode && profile.tags.length > 0 && (
         <div className="mt-3 flex flex-wrap gap-1.5">
           {profile.tags.map((tag) => (
             <span

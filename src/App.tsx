@@ -15,7 +15,7 @@ import FatePostModal from './components/modals/FatePostModal';
 import DevUnlockModal from './components/modals/DevUnlockModal';
 import { parseFateInput } from './utils/fatePost';
 import { computeFinalAttributes, deriveDestinyProfile } from './engine/attributes';
-import { TALENT_MAP, useGameStore } from './store/useGameStore';
+import { resolveThemeByTime, TALENT_MAP, useGameStore } from './store/useGameStore';
 
 export default function App() {
   const view = useGameStore((s) => s.view);
@@ -30,9 +30,12 @@ export default function App() {
 
   const footerTap = useRef({ count: 0, last: 0 });
 
+  // 需求2：auto 模式按系统时间解析出实际明暗（17:30–05:30 暗夜）；手动 dark/light 不随时间变
+  const resolvedTheme = themeMode === 'auto' ? resolveThemeByTime(new Date()) : themeMode;
+
   useEffect(() => {
-    document.documentElement.dataset.theme = themeMode;
-  }, [themeMode]);
+    document.documentElement.dataset.theme = resolvedTheme;
+  }, [resolvedTheme]);
 
   useEffect(() => {
     const url = new URL(window.location.href);
@@ -87,7 +90,7 @@ export default function App() {
   const profile = deriveDestinyProfile(innate, finalAttributes, selectedTalents);
 
   return (
-    <div className="relative min-h-screen w-full" data-theme={themeMode} data-detail={readingDetail}>
+    <div className="relative min-h-screen w-full" data-theme={resolvedTheme} data-detail={readingDetail}>
       <StarfieldCanvas />
       <SceneFxOverlay />
 

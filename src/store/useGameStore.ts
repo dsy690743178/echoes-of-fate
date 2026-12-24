@@ -29,6 +29,7 @@ import {
 } from '../engine/simEngine';
 import { computeLifeVerdict, type LifeVerdict } from '../engine/verdict';
 import { evaluateRunAchievements, evaluateTalentUnlocks } from '../engine/achievements';
+import { playSceneFxSound, type SceneFxKind } from '../utils/fxSound';
 import {
   buildArchiveLife,
   createRecoveryCode,
@@ -46,7 +47,17 @@ import {
 export type ModalKind = 'achievements' | 'talents' | 'box' | 'launch' | 'archive' | 'fate' | null;
 export type PageView = 'home' | 'sim' | 'summary';
 export type ReadingDetail = 'concise' | 'full';
-export type ThemeMode = 'dark' | 'light';
+export type ThemeMode = 'auto' | 'dark' | 'light';
+
+/** 需求2：按系统时间判明暗——17:30 至次日 5:30 为暗夜，其余明亮 */
+export function resolveThemeByTime(now = new Date()): 'dark' | 'light' {
+  const h = now.getHours();
+  const m = now.getMinutes();
+  const minutes = h * 60 + m;
+  const nightStart = 17 * 60 + 30; // 17:30
+  const nightEnd = 5 * 60 + 30; // 次日 05:30
+  return minutes >= nightStart || minutes < nightEnd ? 'dark' : 'light';
+}
 export type FxKind = 'firework' | 'immortal' | 'thunder' | 'breakthrough' | 'lotus' | 'sword' | 'moon';
 export interface FxTrigger {
   id: number;
@@ -400,8 +411,25 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     lastRunStart: (raw.lastRunStart as LastRunStartCfg | null | undefined) ?? null,
     recentLives: Array.isArray(raw.recentLives) ? (raw.recentLives as RecentLifeRecord[]) : [],
     readingDetail: raw.readingDetail === 'full' ? 'full' : 'concise',
-    themeMode: raw.themeMode === 'light' ? 'light' : 'dark',
+    themeMode: raw.themeMode === 'auto' || raw.themeMode === 'light' || raw.themeMode === 'dark' ? raw.themeMode : 'auto',
   };
+}
+
+/**
+ * 需求6：关键节点特效检测——对比推演前后 flag 集合，命中关键里程碑则触发对应全屏特效与音律。
+ * 返回触发的 kind（若无则 null）。由 store 推演 action 在 set() 后消费。
+ */
+function detectKeyNodeFx(before: SimRunState | null, after: SimRunState): SceneFxKind | null {
+  const beforeFlags = new Set(before?.flags ?? []);
+  const afterFlags = new Set(after.flags ?? []);
+  const added = [...afterFlags].filter((f) => !beforeFlags.has(f));
+  if (added.includes('ascended')) return 'immortal';
+  if (added.includes('entered_cultivation')) return 'moon';
+  if (added.some((f) => f.startsWith('realm_') && f !== 'realm_mortal')) return 'breakthrough';
+  if (added.some((f) => f.startsWith('chain_') && f.endsWith('_done'))) return 'lotus';
+  if (added.includes('chain_secret_done') || added.includes('chain_cave_done')) return 'sword';
+  if (added.includes('chain_temple_done')) return 'firework';
+  return null;
 }
 
 function trajectoryFingerprint(sim: SimRunState): string {
@@ -434,7 +462,7 @@ export const useGameStore = create<GameStore>()(
       devMode: false,
       devUnlockOpen: false,
       readingDetail: 'concise',
-      themeMode: 'dark',
+      themeMode: 'auto',
       meta: defaultMeta(),
       activeModal: null,
       fateModalData: null,
@@ -475,9 +503,12 @@ export const useGameStore = create<GameStore>()(
         get().showToast(next === 'full' ? '已展开详尽批注' : '已收起批注，页面更清爽', 'gold');
       },
       toggleThemeMode: () => {
-        const next = get().themeMode === 'dark' ? 'light' : 'dark';
+        // 三态循环：auto(随系统时间) -> dark -> light -> auto
+        const cur = get().themeMode;
+        const next = cur === 'auto' ? 'dark' : cur === 'dark' ? 'light' : 'auto';
         set({ themeMode: next });
-        get().showToast(next === 'light' ? '已切换至明亮配色' : '已切换至暗夜配色', 'spirit');
+        const label = next === 'auto' ? '自动（按系统时间：17:30–05:30 暗夜）' : next === 'light' ? '明亮配色' : '暗夜配色';
+        get().showToast(`配色模式：${label}`, 'spirit');
       },
       fxTrigger: null,
       triggerFx: (kind, text) => {
@@ -650,6 +681,12 @@ export const useGameStore = create<GameStore>()(
         const rec = next.activeCard?.record;
         if (rec?.died) playDraw(soundEnabled);
         else playClick(soundEnabled);
+        // 需求6：关键节点特效
+        const fx = detectKeyNodeFx(sim, next);
+        if (fx) {
+          playSceneFxSound(fx);
+          get().triggerFx(fx);
+        }
         set({ sim: { ...next, lastInterlude: undefined } });
       },
 
@@ -659,6 +696,11 @@ export const useGameStore = create<GameStore>()(
         if (sim.activeCard && !sim.activeCard.record) return;
         const next = continueSim(sim);
         playClick(soundEnabled);
+        const fx = detectKeyNodeFx(sim, next);
+        if (fx) {
+          playSceneFxSound(fx);
+          get().triggerFx(fx);
+        }
         set({ sim: { ...next, lastInterlude: undefined } });
       },
 
@@ -667,6 +709,11 @@ export const useGameStore = create<GameStore>()(
         const { sim } = get();
         if (!sim || !sim.alive || sim.settled) return;
         const next = manualStep(sim);
+        const fx = detectKeyNodeFx(sim, next);
+        if (fx) {
+          playSceneFxSound(fx);
+          get().triggerFx(fx);
+        }
         set({ sim: { ...next, lastInterlude: undefined } });
       },
 
@@ -1280,7 +1327,7 @@ export const useGameStore = create<GameStore>()(
           soundEnabled: obj.soundEnabled ?? true,
           devMode: obj.devMode ?? false,
           readingDetail: obj.readingDetail === 'full' ? 'full' : 'concise',
-          themeMode: obj.themeMode === 'light' ? 'light' : 'dark',
+          themeMode: obj.themeMode === 'auto' || obj.themeMode === 'light' || obj.themeMode === 'dark' ? obj.themeMode : 'auto',
         } as GameStore;
       },
     },

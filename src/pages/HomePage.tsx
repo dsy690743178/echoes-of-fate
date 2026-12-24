@@ -17,6 +17,7 @@ export default function HomePage() {
   const setView = useGameStore((s) => s.setView);
   const abandonCurrentLife = useGameStore((s) => s.abandonCurrentLife);
   const showToast = useGameStore((s) => s.showToast);
+  const readingDetail = useGameStore((s) => s.readingDetail);
   const [confirmDiscard, setConfirmDiscard] = useState(false);
 
   const selectedTalents = useMemo(
@@ -33,6 +34,8 @@ export default function HomePage() {
   );
 
   const hasUnfinished = Boolean(sim && (sim.alive || !lastVerdict));
+  // 需求1：精简模式下只保留核心操作区（属性/天赋/推演），隐藏侧边栏与说明文字
+  const conciseMode = readingDetail === 'concise';
 
   return (
     <main className="relative z-10 mx-auto w-full max-w-[1440px] flex-1 px-3 py-4 sm:px-6 sm:py-5">
@@ -84,8 +87,8 @@ export default function HomePage() {
         </div>
       )}
 
-      <div className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="order-1 space-y-4 sm:space-y-5 lg:order-2 lg:col-span-9">
+      <div className={`grid grid-cols-1 gap-5 ${conciseMode ? '' : 'lg:grid-cols-12'}`}>
+        <div className={`space-y-4 sm:space-y-5 ${conciseMode ? 'mx-auto w-full max-w-3xl' : 'order-1 sm:order-2 lg:col-span-9'}`}>
           <AstrolabePanel finalAttributes={finalAttributes} profile={profile} />
           <AttributePanel finalAttributes={finalAttributes} />
 
@@ -96,9 +99,11 @@ export default function HomePage() {
           <LaunchBanner finalAttributes={finalAttributes} profile={profile} />
         </div>
 
-        <div className="order-2 lg:order-1 lg:col-span-3">
-          <SidebarInfo />
-        </div>
+        {!conciseMode && (
+          <div className="order-2 lg:order-1 lg:col-span-3">
+            <SidebarInfo />
+          </div>
+        )}
       </div>
     </main>
   );

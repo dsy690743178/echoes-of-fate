@@ -17,7 +17,9 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
   const innateSalt = useGameStore((s) => s.innateSalt);
   const innate = useGameStore((s) => s.innate);
   const rerollInnate = useGameStore((s) => s.rerollInnate);
+  const readingDetail = useGameStore((s) => s.readingDetail);
   const hexagon = isHexagonInnate(innate);
+  const conciseMode = readingDetail === 'concise';
 
   return (
     <section className="glass-panel flex flex-col p-5 sm:p-6">
@@ -46,9 +48,11 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
       </div>
 
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        <p className="max-w-xl text-xs leading-relaxed text-slate-300">
-          天生十二点已定基，自由十点任你书。重掷天生只换先天六维，<span className="text-gold-light">不改命签、不动已选天赋</span>。
-        </p>
+        {!conciseMode && (
+          <p className="max-w-xl text-xs leading-relaxed text-slate-300">
+            天生十二点已定基，自由十点任你书。重掷天生只换先天六维，<span className="text-gold-light">不改命签、不动已选天赋</span>。
+          </p>
+        )}
         <button
           type="button"
           onClick={rerollInnate}

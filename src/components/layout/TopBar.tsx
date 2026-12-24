@@ -1,4 +1,4 @@
-import { Award, ListTree, Moon, ScrollText, Sun, Volume2, VolumeX } from 'lucide-react';
+import { Award, ListTree, Moon, Orbit, ScrollText, Sun, Volume2, VolumeX } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { playClick } from '../../utils/sound';
 
@@ -55,12 +55,18 @@ export default function TopBar() {
           <button
             type="button"
             onClick={toggleThemeMode}
-            aria-label={themeMode === 'light' ? '切换暗夜配色' : '切换明亮配色'}
-            title={themeMode === 'light' ? '当前：明亮配色' : '当前：暗夜配色'}
+            aria-label="切换配色模式（自动/暗夜/明亮）"
+            title={
+              themeMode === 'auto'
+                ? '当前：自动（按系统时间 17:30–05:30 暗夜）'
+                : themeMode === 'light'
+                  ? '当前：明亮配色'
+                  : '当前：暗夜配色'
+            }
             className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
           >
-            {themeMode === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            <span className="hidden sm:inline">{themeMode === 'light' ? '暗夜' : '明亮'}</span>
+            {themeMode === 'auto' ? <Orbit className="h-4 w-4" /> : themeMode === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
+            <span className="hidden sm:inline">{themeMode === 'auto' ? '自动' : themeMode === 'light' ? '暗夜' : '明亮'}</span>
           </button>
 
           <button
