@@ -26,6 +26,22 @@ export type AnomalyTag = 'box' | 'coin' | 'dream' | 'mirror' | 'door';
 
 export type CrossWorldKey = 'deja_vu' | 'old_dream' | 'lost_memory' | 'relic_pick' | 'soul_echo';
 
+export type LifeGenre = 'classic' | 'market' | 'wuxia';
+
+export type TemperamentKey = 'heart' | 'nerve' | 'will' | 'worldly';
+
+export type TemperamentMap = Partial<Record<TemperamentKey, number>>;
+
+export type NpcRole = 'friend' | 'rival' | 'mentor';
+
+export interface NpcState {
+  role: NpcRole;
+  name: string;
+  trait: string;
+  bond: number;
+  ageOffset: number;
+}
+
 export interface TalentEffect {
   attributes?: Partial<SimAttributes>;
   eventWeight?: Record<string, number>;
@@ -56,6 +72,8 @@ export interface EventCondition {
   flags?: string[];
   flagsAny?: string[];
   notFlags?: string[];
+  // 距离某时间锚点（如 first_child_age）经过的年数范围，用于亲属共同成长等逻辑
+  sinceFlags?: Record<string, { min?: number; max?: number }>;
 }
 
 export interface EventOutcomeBranch {
@@ -65,6 +83,9 @@ export interface EventOutcomeBranch {
   effects?: Partial<SimAttributes>;
   flagsSet?: string[];
   flagsRemove?: string[];
+  temperament?: TemperamentMap;
+  npcRole?: NpcRole;
+  npcBond?: number;
   deathChance?: number;
   deathType?: EventDef['deathType'];
   deathText?: string;
@@ -75,6 +96,9 @@ export interface EventOption {
   effects?: Partial<SimAttributes>;
   flagsSet?: string[];
   flagsRemove?: string[];
+  temperament?: TemperamentMap;
+  npcRole?: NpcRole;
+  npcBond?: number;
   conditions?: EventCondition;
   talentTags?: string[]; // 持有带对应标签的天赋时出现隐藏选项
   outcomeText?: string;
@@ -104,10 +128,15 @@ export interface EventDef {
   anomalyTag?: AnomalyTag | null;
   unlockHint?: WorldId;
   keyEvent?: boolean;
+  genre?: LifeGenre;
+  npcRole?: NpcRole;
   text: string;
   effects?: Partial<SimAttributes>;
   options?: EventOption[];
   outcomeText?: string;
+  // 无选项叙事卡的多次情境变体（重复触发时用 seed 确定性换段原创文案，避免复读）
+  altTexts?: string[];
+  altOutcomes?: string[];
   deathChance?: number;
   deathType?: 'illness' | 'accident' | 'natural' | 'calamity' | 'anomaly' | 'tribulation';
   deathText?: string;
@@ -146,6 +175,15 @@ export interface SimRunState {
   age: number;
   realmYears: number;
   cultivationStartAge?: number;
+  genre?: LifeGenre;
+  innateSalt?: number;
+  temperament?: TemperamentMap;
+  timelineMarks?: Record<string, number>;
+  npcs?: NpcState[];
+  endedByChoice?: boolean;
+  settled?: boolean;
+  keyHistory?: SimEventRecord[];
+  lastInterlude?: string;
   attributes: SimAttributes;
   talentIds: string[];
   flags: string[];

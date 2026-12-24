@@ -390,8 +390,7 @@
             "deathChance": 0.25,
             "deathText": "冲击天关失败，灵力逆冲丹田。你在剧烈的反噬中道基崩碎，肉身与元神一同归于寂灭。"
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "服下早先炼好的灵丹药力冲关（消耗丹药）",
@@ -772,7 +771,7 @@
             "effects": {
               "daoHeart": 1
             },
-            "deathChance": 0.04
+            "deathChance": 0
           }
         ]
       },
@@ -794,7 +793,7 @@
               "daoHeart": -1,
               "karma": 1
             },
-            "deathChance": 0.08
+            "deathChance": 0
           }
         ]
       }
@@ -1064,8 +1063,7 @@
             "deathChance": 0.32,
             "deathText": "冲击天关失败，灵力逆冲丹田。你在剧烈的反噬中道基崩碎，肉身与元神一同归于寂灭。"
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "请宗门长老布下聚灵护法大阵相助",
@@ -1090,7 +1088,8 @@
             "flagsRemove": [
               "ready_core",
               "realm_foundation"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 20,
@@ -1104,10 +1103,10 @@
             "flagsRemove": [
               "ready_core",
               "realm_foundation"
-            ]
+            ],
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.02
+        ]
       },
       {
         "label": "继续温养道台，不急于一时",
@@ -1286,7 +1285,7 @@
             "effects": {
               "daoHeart": 2
             },
-            "deathChance": 0.1
+            "deathChance": 0
           }
         ]
       },
@@ -1312,7 +1311,7 @@
               "daoHeart": -2,
               "karma": 3
             },
-            "deathChance": 0.16
+            "deathChance": 0
           }
         ]
       }
@@ -1374,8 +1373,7 @@
             "deathChance": 0.38,
             "deathText": "冲击天关失败，灵力逆冲丹田。你在剧烈的反噬中道基崩碎，肉身与元神一同归于寂灭。"
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "祭出珍藏的九转金丹护住元神（消耗金丹）",
@@ -1400,7 +1398,8 @@
               "ready_nascent",
               "realm_core",
               "has_golden_pill"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 15,
@@ -1411,10 +1410,10 @@
             "flagsRemove": [
               "ready_nascent",
               "has_golden_pill"
-            ]
+            ],
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.02
+        ]
       },
       {
         "label": "暂缓碎丹，继续打磨元神强度",
@@ -1549,8 +1548,7 @@
             ],
             "deathChance": 0
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "借护心古镜/宗门底蕴定住心神",
@@ -1574,17 +1572,18 @@
             "flagsRemove": [
               "ready_soul",
               "realm_nascent"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 22,
             "text": "神魂有惊无险退回体内，闭关静养数年即可再次尝试。",
             "effects": {
               "daoHeart": 1
-            }
+            },
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.03
+        ]
       }
     ],
     "deathChance": 0
@@ -1685,7 +1684,7 @@
             "effects": {
               "daoHeart": 2
             },
-            "deathChance": 0.1
+            "deathChance": 0
           }
         ]
       },
@@ -1778,7 +1777,7 @@
               "daoHeart": -3,
               "karma": 4
             },
-            "deathChance": 0.12
+            "deathChance": 0
           }
         ],
         "flagsSet": [
@@ -1852,19 +1851,21 @@
             "effects": {
               "daoHeart": -6,
               "karma": 6
-            }
+            },
+            "deathChance": 0
           },
           {
             "weight": 40,
-            "text": "你彻底沉迷于权势幻梦不肯醒来，神魂与肉身灵力剧烈冲突，走火入魔！",
+            "text": "心魔与幻境一齐反噬，你在识海里掀起惊涛骇浪。你死死抓着最后一缕清明不放，灵力在体内冲撞撕扯——能否从这场大梦里醒过来，全看这一念之间。",
             "effects": {
               "daoHeart": -10
             },
-            "deathChance": 0.4
+            "deathChance": 0.4,
+            "deathType": "tribulation",
+            "deathText": "你沉醉在幻梦的王座上再也没有醒来。心魔吞尽了最后一寸神魂，洞府中的肉身化作点点散光，归于天外虚空。"
           }
         ],
-        "deathType": "tribulation",
-        "deathChance": 0.2
+        "deathType": "tribulation"
       }
     ],
     "deathText": "心魔反噬，神魂俱灭。你死在自己的欲望织成的温柔乡里，道基寸寸崩解。"
@@ -1956,8 +1957,7 @@
             ],
             "deathChance": 0
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "稳守肉身根本，徐徐化解虚空乱流",
@@ -1981,17 +1981,18 @@
             "flagsRemove": [
               "ready_fusion",
               "realm_soul"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 22,
             "text": "炼化过半时灵力不济，只得中断，闭关补足元气再说。",
             "effects": {
               "daoHeart": 2
-            }
+            },
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.04
+        ]
       }
     ],
     "deathChance": 0
@@ -2082,8 +2083,7 @@
             ],
             "deathChance": 0
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "以浑厚悟性梳理乱流，徐徐合道",
@@ -2108,17 +2108,18 @@
             "flagsRemove": [
               "ready_void",
               "realm_fusion"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 20,
             "text": "灵力接续稍差一线，只能先行退守，改日再来。",
             "effects": {
               "daoHeart": 2
-            }
+            },
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.05
+        ]
       }
     ],
     "deathChance": 0
@@ -2209,8 +2210,7 @@
             ],
             "deathChance": 0
           }
-        ],
-        "deathChance": 0
+        ]
       },
       {
         "label": "以深厚积累化解法则重压",
@@ -2234,17 +2234,18 @@
             "flagsRemove": [
               "ready_mahayana",
               "realm_void"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 20,
             "text": "尚差一丝火候，你主动收束气息退出洗礼范围，来日再试。",
             "effects": {
               "comprehension": 2
-            }
+            },
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.05
+        ]
       }
     ],
     "deathChance": 0
@@ -2425,7 +2426,6 @@
             "deathText": "渡劫失败，雷海焚身。所有护道法宝化作齑粉，你的神魂在紫霄神雷中化作漫天光尘。"
           }
         ],
-        "deathChance": 0,
         "conditions": {
           "flagsAny": [
             "life_artifact",
@@ -2462,8 +2462,7 @@
             "deathChance": 1,
             "deathText": "渡劫失败，雷海焚身。你的身躯与神魂在最后一道紫霄神雷中化作漫天光尘，天地间只余一声悠远的叹息。"
           }
-        ],
-        "deathChance": 0
+        ]
       }
     ],
     "deathType": "tribulation",
@@ -2813,7 +2812,7 @@
             "effects": {
               "daoHeart": 1
             },
-            "deathChance": 0.08
+            "deathChance": 0
           }
         ]
       },
@@ -2886,11 +2885,13 @@
           },
           {
             "weight": 45,
-            "text": "业力与心魔里应外合，冲击得你经脉逆乱，一口心头血喷在蒲团上！",
+            "text": "业力与心魔里应外合，冲击得你经脉逆乱，一口心头血喷在蒲团上——周身气机顿时溃散，你咬紧舌尖强守灵台，能否压下这场反噬全看这一线定力！",
             "effects": {
               "daoHeart": -4
             },
-            "deathChance": 0.12
+            "deathChance": 0.12,
+            "deathType": "tribulation",
+            "deathText": "业力与心魔在同一路径上决了堤。你苦守的最后一念灵台终究被冲垮，道基寸寸崩裂，在山巅的雷云余音里坐化。"
           }
         ]
       }
@@ -3048,7 +3049,7 @@
             "effects": {
               "daoHeart": 1
             },
-            "deathChance": 0.08
+            "deathChance": 0
           }
         ]
       },

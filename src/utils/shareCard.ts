@@ -166,7 +166,7 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
   ctx.fillText(
     isXiuxian
       ? `${genderMeta.short} · 道号 ${computeDaoName(sim.seed)}  ·  终境 ${getCultivationRealmLabel(sim)}  ·  ${sim.age} 载`
-      : `${genderMeta.label}  ·  享年 ${sim.age} 岁  ·  历经 ${sim.totalEvents ?? sim.history.length} 段际遇`,
+      : `${genderMeta.label}  ·  ${sim.endedByChoice || sim.alive ? `收于 ${sim.age} 岁（留白）` : `享年 ${sim.age} 岁`}  ·  历经 ${sim.totalEvents ?? sim.history.length} 段际遇`,
     76,
     404,
   );

@@ -19,9 +19,18 @@ function fnvHash(str: string): string {
 }
 
 function buildMessages(kind: string, payload: Record<string, unknown>, variant: number) {
+  const ctxText = `${String(payload.pathLabel ?? '')}|${String(payload.genreLabel ?? '')}|${String(payload.type ?? '')}`;
+  const styleRule = /年代市井|年代烟火/.test(ctxText)
+    ? '文风为年代市井写实散文：朴素温暖、有市井烟火与时代生活质感，严禁使用修仙法术等玄幻词。'
+    : /江湖武侠|武侠江湖/.test(ctxText)
+      ? '文风为中式武侠侠义小说：快意恩仇、剑胆琴心、简练有风骨，以武道侠义为主，不写飞升修仙法术。'
+      : /凡尘入道|修仙|仙门/.test(ctxText) || kind === 'daoName'
+        ? '文风为东方玄幻仙途叙事：含蓄唯美、有画面感，用语高级而不堆砌。'
+        : '文风为新中式人生叙事：含蓄细腻、有人间烟火与岁月况味，不凭空添加玄幻修仙或神鬼桥段。';
+
   const baseRule =
-    '你是东方玄幻与新中式人生叙事游戏的文案写手。文风含蓄、唯美、有画面感，用语高级而不堆砌。' +
-    '严禁提及“人生重开模拟器”或任何现有游戏、小说IP名称；严禁政治敏感、色情低俗、血腥细节、违法内容；' +
+    `你是新中式人生叙事游戏的文案写手。${styleRule}` +
+    '严禁提及任何现有游戏、小说IP名称；严禁政治敏感、色情低俗、血腥细节、违法内容；' +
     '严禁提及DLC、后续开放、版本计划或开发进度。只输出正文，不要解释、不要加引号、不要写“判词：”前缀。';
 
   if (kind === 'daoName') {
@@ -36,7 +45,12 @@ function buildMessages(kind: string, payload: Record<string, unknown>, variant: 
 
   if (kind === 'epitaph') {
     return [
-      { role: 'system', content: baseRule + ' 人生判词要求 70 到 120 个汉字，2 到 3 句，概括一生起落与心境，像古籍扉页上的题词。' },
+      {
+        role: 'system',
+        content:
+          baseRule +
+          ' 人生判词要求 70 到 120 个汉字，2 到 3 句，概括一生起落、抉择回响与性格心境，像古籍扉页或小说卷末的题词。若素材给出 temperament 性情特征与 NPC 羁绊，请自然融入，避免写成放之四海皆准的套话。',
+      },
       {
         role: 'user',
         content: `请根据这位角色的此生经历写一段人生判词（可与上一版立意不同）：${JSON.stringify(payload).slice(0, 1200)}`,
@@ -49,7 +63,7 @@ function buildMessages(kind: string, payload: Record<string, unknown>, variant: 
       role: 'system',
       content:
         baseRule +
-        ' 任务是将给定的事件描述润色得更有文学画面感，但必须严格保留原意、视角（第二人称“你”）与所有事实结果，字数与原文相近（不超过原文1.3倍），不得添加具体属性数值或奖励承诺。输出 40 到 120 字的一段话。',
+        ' 任务是将给定的事件描述润色得更有文学画面感，但必须严格保留原意、视角（第二人称“你”）、人物姓名与所有事实结果，字数与原文相近（不超过原文1.3倍），不得添加具体属性数值或奖励承诺。输出 40 到 120 字的一段话。',
     },
     {
       role: 'user',
@@ -125,7 +139,7 @@ export async function onRequestPost(context: { request: Request; env: Env }): Pr
       return new Response(JSON.stringify({ ok: false, fallback: true }), { status: 400, headers: jsonHeaders });
     }
 
-    const PROMPT_VERSION = 2;
+    const PROMPT_VERSION = 3;
     const bodyHash = fnvHash(JSON.stringify({ v: PROMPT_VERSION, kind, payload, variant }));
     const url = new URL(request.url);
     const cacheKey = new Request(`${url.origin}${url.pathname}?ck=${bodyHash}`, { method: 'GET' });

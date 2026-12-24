@@ -10,6 +10,7 @@ import {
   Pause,
   Play,
   SkipForward,
+  Type,
   Volume2,
   VolumeX,
 } from 'lucide-react';
@@ -22,6 +23,7 @@ import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { getGenderMeta, type SimAttributes } from '../types';
+import { GENRE_META, activeMysteryHint, chapterForAge, temperamentSummary } from '../engine/narrative';
 
 const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
 const XIUXIAN_LABELS: Record<string, string> = {
@@ -73,6 +75,10 @@ export default function SimPage() {
   const simContinue = useGameStore((s) => s.simContinue);
   const simAutoStep = useGameStore((s) => s.simAutoStep);
   const simFastForward = useGameStore((s) => s.simFastForward);
+  const simNarrativeFastForward = useGameStore((s) => s.simNarrativeFastForward);
+  const devMode = useGameStore((s) => s.devMode);
+  const readingLarge = useGameStore((s) => s.readingLarge);
+  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
   const simRetreat = useGameStore((s) => s.simRetreat);
   const settleCurrentLife = useGameStore((s) => s.settleCurrentLife);
   const autoDecide = useGameStore((s) => s.autoDecide);
@@ -234,6 +240,10 @@ export default function SimPage() {
 
   const stageText = isCultivation ? xiuxianRealmLabel(sim.attributes, sim.flags) : mortalStageLabel(sim.age);
   const genderMeta = getGenderMeta(sim.gender);
+  const genreMeta = GENRE_META[sim.genre ?? 'classic'];
+  const currentChapter = chapterForAge(sim.age);
+  const temperText = temperamentSummary(sim);
+  const mysteryHint = sim.alive && !isCultivation ? activeMysteryHint(sim) : null;
   const rootLabelFlag = sim.flags.find((f) => f.startsWith('spirit_root_label_'));
   const rootTier = rootLabelFlag ? rootLabelFlag.replace('spirit_root_label_', '') : null;
 
@@ -288,6 +298,14 @@ export default function SimPage() {
                 凡尘入道
               </span>
             )}
+            {!isCultivation && sim.genre && sim.genre !== 'classic' && (
+              <span
+                title={`${genreMeta.subtitle} · ${genreMeta.tagLine}`}
+                className="hidden rounded-full border border-gold/30 bg-gold/[0.06] px-2.5 py-0.5 text-xs text-gold-light/90 md:inline"
+              >
+                {genreMeta.label}卷
+              </span>
+            )}
           </div>
           {isXiuxian && rootTier && (
             <span className="hidden rounded-md border border-spirit/30 bg-spirit/5 px-2 py-0.5 text-xs text-spirit md:inline">
@@ -300,6 +318,14 @@ export default function SimPage() {
           <span className="hidden rounded-md border border-gold/15 bg-slate-950/40 px-2.5 py-1 font-mono text-xs text-slate-400 sm:inline">
             命签 #{sim.seed}
           </span>
+          <button
+            type="button"
+            onClick={toggleReadingLarge}
+            title={readingLarge ? '当前大字阅读，点击切回标准字号' : '切换大字阅读'}
+            className={`flex h-9 items-center gap-1 rounded-lg border px-2 text-xs transition ${readingLarge ? 'border-gold/45 bg-gold/15 text-gold-light' : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-gold-light'}`}
+          >
+            <Type className="h-3.5 w-3.5" />
+          </button>
           <button
             type="button"
             onClick={toggleSound}
@@ -320,6 +346,17 @@ export default function SimPage() {
       </header>
 
       {/* 实时属性数值条（带增减飘标） */}
+      <div className="mt-3 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs text-slate-300">
+        <span className="font-serif font-medium tracking-widest text-gold-light">
+          {currentChapter.numeral} · {currentChapter.title}
+        </span>
+        <span className="text-slate-400">{currentChapter.motto}</span>
+        <span className="text-slate-600">|</span>
+        <span>
+          性情 · <span className="text-slate-200">{temperText}</span>
+        </span>
+      </div>
+
       <div className={`mt-3 grid grid-cols-3 gap-2 sm:gap-2.5 ${isCultivation ? 'sm:grid-cols-5' : 'sm:grid-cols-6'}`}>
         {keys.map((k) => {
           const val = sim.attributes[k] ?? 0;
@@ -423,6 +460,13 @@ export default function SimPage() {
         </div>
 
         <div className="order-1 flex flex-col lg:order-2 lg:col-span-9">
+          {sim.lastInterlude && (
+            <div className="mb-3 rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/[0.07] via-slate-900/75 to-spirit/[0.05] px-4 py-3 shadow-sm">
+              <p className="font-serif text-xs font-semibold tracking-[0.22em] text-gold-light">岁月掠影 · 翻过一页</p>
+              <p className="reading-body mt-1 text-sm text-slate-200">{sim.lastInterlude}</p>
+            </div>
+          )}
+
           <div className="flex-1">
             <AnimatePresence mode="wait">
               {activeCard ? (
@@ -435,11 +479,18 @@ export default function SimPage() {
             </AnimatePresence>
           </div>
 
+          {mysteryHint && (
+            <p className="mt-3 rounded-xl border border-purple-400/20 bg-purple-500/[0.04] px-3.5 py-2.5 text-xs italic leading-relaxed text-purple-200/85">
+              命途余音：{mysteryHint}
+            </p>
+          )}
+
           {sim.alive && (
-            <div className="mt-4 flex items-center justify-between text-xs text-slate-500">
-              <span>已走过 {sim.totalEvents ?? sim.history.length} 段际遇 · 每个抉择都会写入此生因果</span>
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
+              <span>已走过 {sim.totalEvents ?? sim.history.length} 段际遇 · 每个抉择都会写入此生因果与性情</span>
               <button
                 type="button"
+                title="主动在此处搁笔，此世将以「留白」卷结算并收进人生卷宗（不会重复结算）"
                 onClick={() => {
                   if (!confirmEnd) {
                     setConfirmEnd(true);
@@ -449,9 +500,9 @@ export default function SimPage() {
                     settleCurrentLife();
                   }
                 }}
-                className={`transition ${confirmEnd ? 'text-gold-light underline' : 'text-slate-500 hover:text-slate-300'}`}
+                className={`transition ${confirmEnd ? 'text-gold-light underline' : 'text-slate-400 hover:text-slate-200'}`}
               >
-                {confirmEnd ? '再次点击确认提前收笔' : '提前落幕此世'}
+                {confirmEnd ? '再点确认：以「留白」收笔' : '在此收笔（留白）'}
               </button>
             </div>
           )}
@@ -571,21 +622,38 @@ export default function SimPage() {
 
               <button
                 type="button"
+                disabled={isChoicePending}
+                title={isChoicePending ? '请先定夺当前抉择，再翻向下一页' : '岁月快进：推进到下一折、下一处关键剧情或抉择关口即停，并写下「岁月掠影」'}
                 onClick={() => {
                   setAutoPlay(false);
-                  simFastForward();
-                  const cur = useGameStore.getState().sim;
-                  setResumeAfterChoice(cur?.alive && !useGameStore.getState().autoDecide && hasPendingChoice(cur) ? 'fast' : null);
+                  setResumeAfterChoice(null);
+                  simNarrativeFastForward();
                 }}
-                title={autoDecide ? '以你的命格自动抉择，直接推演至此生终点' : '快速推演至下一处抉择点暂停，选完后自动继续速览'}
-                className="flex items-center gap-1 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-2.5 text-xs text-spirit transition hover:bg-spirit/20 sm:gap-1.5 sm:px-3.5"
+                className="flex items-center gap-1 rounded-xl border border-gold/40 bg-gold/10 px-3 py-2.5 text-xs font-medium text-gold-light transition hover:bg-gold/20 disabled:cursor-not-allowed disabled:opacity-40 sm:gap-1.5 sm:px-3.5"
               >
-                <SkipForward className="h-3.5 w-3.5" />
-                速览此生
+                <FastForward className="h-3.5 w-3.5" />
+                岁月快进
               </button>
 
+              {devMode && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setAutoPlay(false);
+                    simFastForward();
+                    const cur = useGameStore.getState().sim;
+                    setResumeAfterChoice(cur?.alive && !useGameStore.getState().autoDecide && hasPendingChoice(cur) ? 'fast' : null);
+                  }}
+                  title="开发者测试工具：一键推演至人生终点（普通玩家默认不显示）"
+                  className="flex items-center gap-1 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-2.5 text-xs text-spirit transition hover:bg-spirit/20 sm:gap-1.5 sm:px-3.5"
+                >
+                  <SkipForward className="h-3.5 w-3.5" />
+                  速览此生（测试）
+                </button>
+              )}
+
               <label
-                title="勾选后，自动推演与速览此生都会替你选择选项；取消勾选则遇到抉择点暂停，由你亲自定夺"
+                title="勾选后，自动推演会替你选择选项；取消勾选则遇到抉择点暂停，由你亲自定夺"
                 className={`flex cursor-pointer select-none items-center gap-1.5 rounded-xl border px-2.5 py-2 text-xs transition ${
                   autoDecide
                     ? 'border-gold/35 bg-gold/[0.08] text-gold-light'
@@ -645,7 +713,7 @@ export default function SimPage() {
           <div className="space-y-4">
             <div>
               <p className="text-xs font-medium tracking-widest text-slate-400">当时情景</p>
-              <p className="mt-1.5 rounded-2xl border border-white/[0.07] bg-slate-950/50 p-4 font-serif text-base leading-[1.95] text-slate-100 sm:text-lg">
+              <p className="reading-body mt-1.5 rounded-2xl border border-white/[0.07] bg-slate-950/50 p-4 font-serif text-base text-slate-100 sm:text-lg">
                 {reviewRecord.text}
               </p>
             </div>
@@ -662,7 +730,7 @@ export default function SimPage() {
             <div>
               <p className="text-xs font-medium tracking-widest text-slate-400">{reviewRecord.died ? '人生终章' : '当年回响'}</p>
               <p
-                className={`mt-1.5 rounded-2xl border p-4 font-serif text-base leading-[1.9] ${
+                className={`reading-body mt-1.5 rounded-2xl border p-4 font-serif text-base ${
                   reviewRecord.died
                     ? 'border-gold/40 bg-gold/[0.07] text-amber-50'
                     : reviewRecord.anomalyTag

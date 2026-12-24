@@ -14,7 +14,7 @@ export const ATTRIBUTE_META: Record<
   insight: { label: '悟性', hint: '学习速度、领悟与仙缘', color: '#3ec6c0', softCapNote: '慧根天成' },
 };
 
-export const INNATE_TOTAL = 10;
+export const INNATE_TOTAL = 12;
 export const FREE_TOTAL = 10;
 export const INNATE_SINGLE_CAP = 5;
 export const FREE_SINGLE_CAP = 8;
@@ -24,13 +24,56 @@ export function createZeroAttributes(): Attributes {
   return { looks: 0, intelligence: 0, constitution: 0, family: 0, luck: 0, insight: 0 };
 }
 
+export function isHexagonInnate(innate: Attributes): boolean {
+  return ATTRIBUTE_ORDER.every((k) => (innate[k] ?? 0) >= 2);
+}
+
+// 天生 12 点：每维先保底 1 点（共 6 点），余下 6 点按人设原型分配；约 4.5% 彩蛋 + 自然分布共同形成 ~5% 的六边形「2,2,2,2,2,2」
 export function rollInnateAttributes(rand: () => number): Attributes {
+  if (rand() < 0.03) {
+    return { looks: 2, intelligence: 2, constitution: 2, family: 2, luck: 2, insight: 2 };
+  }
   const result = createZeroAttributes();
-  let remaining = INNATE_TOTAL;
+  for (const k of ATTRIBUTE_ORDER) result[k] = 1;
+
+  const mode = rand();
+  const focalCount = rand() < 0.55 ? 1 : 2;
+  const focals = new Set<AttributeKey>();
+  while (focals.size < focalCount) {
+    focals.add(ATTRIBUTE_ORDER[Math.floor(rand() * ATTRIBUTE_ORDER.length)]);
+  }
+
+  let remaining = INNATE_TOTAL - 6;
   while (remaining > 0) {
     const candidates = ATTRIBUTE_ORDER.filter((k) => result[k] < INNATE_SINGLE_CAP);
-    const pick = candidates[Math.floor(rand() * candidates.length)];
-    result[pick] += 1;
+    if (candidates.length === 0) break;
+    let picked: AttributeKey = candidates[candidates.length - 1];
+    if (mode < 0.62) {
+      // 偏科天骄：主打属性获得高权重，形成有长板有短板的鲜明命盘
+      const weighted = candidates.map((k) => ({ k, w: focals.has(k) ? 5 : 1 }));
+      const total = weighted.reduce((s, x) => s + x.w, 0);
+      let r = rand() * total;
+      for (const item of weighted) {
+        r -= item.w;
+        if (r <= 0) {
+          picked = item.k;
+          break;
+        }
+      }
+    } else {
+      // 烟火均衡：偏向当前较低维度，减少 0 蛋与极端怪盘
+      const weighted = candidates.map((k) => ({ k, w: Math.max(1, 7 - result[k] * 2) }));
+      const total = weighted.reduce((s, x) => s + x.w, 0);
+      let r = rand() * total;
+      for (const item of weighted) {
+        r -= item.w;
+        if (r <= 0) {
+          picked = item.k;
+          break;
+        }
+      }
+    }
+    result[picked] += 1;
     remaining -= 1;
   }
   return result;
@@ -92,6 +135,20 @@ export function deriveDestinyProfile(
   final: Attributes,
   talents: TalentDef[],
 ): DestinyProfile {
+  if (isHexagonInnate(innate)) {
+    return {
+      name: '六边形战士',
+      subtitle: '六棱同辉 · 无缺之命',
+      lines: [
+        '不偏不倚，无缺无漏。世人穷尽一生只为补一块短板，你生来六面皆圆。',
+        '命盘像一枚被月光磨匀的六面晶石——往后的路不在补短板，而在于你心甘情愿为哪一件事偏心。',
+      ],
+      tags: [
+        { label: '六边形战士', tone: 'gold' },
+        { label: '六维无缺', tone: 'spirit' },
+      ],
+    };
+  }
   const innateSorted = [...ATTRIBUTE_ORDER].sort((a, b) => final[b] - final[a]);
   const top = innateSorted[0];
   const bottom = innateSorted[innateSorted.length - 1];

@@ -1,0 +1,1717 @@
+[
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_box_origin_attic",
+    "title": "阁楼里的朽木小匣",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 1.2,
+    "tags": [
+      "box_origin"
+    ],
+    "flagsSet": [
+      "box_origin_attic",
+      "seen_box_origin"
+    ],
+    "flagsForbidden": [
+      "seen_box_origin"
+    ],
+    "text": "爷爷在世时总说，阁楼那只裂了缝、锁扣早锈死的旧木匣是咱家「压在箱底的念想」。爹娘没当真，只拿它装过旧纽扣和作废的粮票。你小时候爬上去翻过一次，盒盖纹丝不动，只闻到一股淡淡的陈年檀香。",
+    "outcomeText": "这桩小事很快就淹没在贪玩和作业里，只是那只木盒的模样，你在心里偷偷记了很多年。",
+    "effects": {
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_box_origin_rice",
+    "title": "买电饭煲送的木盒子",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 1.2,
+    "tags": [
+      "box_origin"
+    ],
+    "flagsSet": [
+      "box_origin_rice",
+      "seen_box_origin"
+    ],
+    "flagsForbidden": [
+      "seen_box_origin"
+    ],
+    "text": "那年家里换了台崭新的电饭煲，纸箱里除了饭勺和说明书，还多搭了一只巴掌大的朽木小盒——像是工厂打包时串了货。娘嫌它土气又打不开，随手搁在橱柜顶上「回头装花椒」。后来花椒也没装成，它就在橱柜顶落了好几年灰，只你偶尔踩着凳子看它一眼。",
+    "outcomeText": "这桩小事很快就淹没在贪玩和作业里，只是那只木盒的模样，你在心里偷偷记了很多年。",
+    "effects": {
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_box_origin_mentor",
+    "title": "收书老人留下的木匣",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 1.2,
+    "tags": [
+      "box_origin"
+    ],
+    "flagsSet": [
+      "box_origin_mentor",
+      "seen_box_origin"
+    ],
+    "flagsForbidden": [
+      "seen_box_origin"
+    ],
+    "text": "村里来了个走街串巷收旧书的老先生，临走时看见你蹲在门槛上翻连环画，从挑子底下摸出一只掉漆的小木匣塞到你怀里：「这物件跟了我半生没遇上认主的人，跟你投眼缘，别拿去换糖吃。」爹娘追出去想给钱，巷口只剩下夕照，先生早走远了。",
+    "outcomeText": "这桩小事很快就淹没在贪玩和作业里，只是那只木盒的模样，你在心里偷偷记了很多年。",
+    "effects": {
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_box_origin_stall",
+    "title": "庙会三块钱的旧木盒",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 1.2,
+    "tags": [
+      "box_origin"
+    ],
+    "flagsSet": [
+      "box_origin_stall",
+      "seen_box_origin"
+    ],
+    "flagsForbidden": [
+      "seen_box_origin"
+    ],
+    "text": "跟爹娘逛庙会时，你在旧货摊最底层看见一只巴掌大的木盒，盒盖上刻着一轮弯月，标价三块钱。你掏出攒了半年的硬币把它买下来，回家拿锤子敲了敲也打不开，最后只好拿麻绳缠了一圈，用来装你最宝贝的七颗玻璃弹珠。",
+    "outcomeText": "这桩小事很快就淹没在贪玩和作业里，只是那只木盒的模样，你在心里偷偷记了很多年。",
+    "effects": {
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_box_origin_found",
+    "title": "老宅墙根挖出的木函",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 1.2,
+    "tags": [
+      "box_origin"
+    ],
+    "flagsSet": [
+      "box_origin_found",
+      "seen_box_origin"
+    ],
+    "flagsForbidden": [
+      "seen_box_origin"
+    ],
+    "text": "家里翻修老院墙那年，你蹲在墙根挖土玩，铁锹「当」的一声碰到了硬东西——油纸层层裹着一只小小的木函。爹擦了擦泥说是以前人家埋的针线盒，见你喜欢就随手给了你。油纸底下那朵莲花似的纹路，你拿指甲抠了好久也没抠掉。",
+    "outcomeText": "这桩小事很快就淹没在贪玩和作业里，只是那只木盒的模样，你在心里偷偷记了很多年。",
+    "effects": {
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "童年",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_box_origin_dream",
+    "title": "梦里有人放下木匣",
+    "ageRange": [
+      4,
+      10
+    ],
+    "weight": 1.2,
+    "tags": [
+      "box_origin"
+    ],
+    "flagsSet": [
+      "box_origin_dream",
+      "seen_box_origin"
+    ],
+    "flagsForbidden": [
+      "seen_box_origin"
+    ],
+    "text": "那晚你做了个特别清楚的梦：天上月亮大得像铜盆，一个穿灰布长衫的人把一只小木盒轻轻放在你的枕头边，说「先替你收着」。醒来时你摸了摸枕头，木盒自然是没有的，只是枕巾上留着一缕极淡的檀香味，好几天都没散。",
+    "outcomeText": "这桩小事很快就淹没在贪玩和作业里，只是那只木盒的模样，你在心里偷偷记了很多年。",
+    "effects": {
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_finger_math",
+    "title": "掰手指找零钱",
+    "ageRange": [
+      6,
+      14
+    ],
+    "weight": 4,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "娘给你五块钱让你去巷口打酱油、买半斤盐，老板娘问你要不要再来袋醋。你站在柜台前掰着手指头算了半天，严肃地告诉人家：「再加一袋醋，我的手指头就不够用了。」",
+    "outcomeText": "老板娘笑得直不起腰，还是按五块钱给你算得清清楚楚，临走多塞给你两颗水果糖。你一路攥着糖跑回家，觉得自己碰上顶好的好人了。",
+    "effects": {
+      "luck": 1,
+      "looks": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_thirty_reads",
+    "title": "念了三十遍的那篇课文",
+    "ageRange": [
+      7,
+      15
+    ],
+    "weight": 4,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "同桌把新学的课文念三遍就能背，你却总是合上书就卡住前半句。你不服气也不着急，每天放学蹲在门槛上，对着夕阳一字一句念，一直念到门槛外的鸡都听得直打瞌睡。",
+    "outcomeText": "学期末老师搞突击抽查，专挑半个学期前的冷门段落——前面几个背得飞快的学生全卡了壳，轮到你时，你站起来一个字不落地背完了全篇。全班安静了两秒，老师带头鼓了掌。",
+    "effects": {
+      "intelligence": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_crosstalk_dumpling",
+    "title": "传话传成的饺子宴",
+    "ageRange": [
+      16,
+      55
+    ],
+    "weight": 4,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "楼下张婶托你挨门捎话：「今天下午三点，大家记得去交水费。」你爬到六楼记住了三个字「三、水、饺」，兴冲冲地挨层通知：「张婶说了，下午三点，全楼吃水饺！」",
+    "outcomeText": "下午三点，三楼拎面的、五楼剁馅的、二楼拿醋的全在楼下碰了头。弄明白是场乌龙后，大家笑得直拍大腿，干脆把饺子皮汇在一起，真在院子里支起桌子热热闹闹包了一顿百家饺子。",
+    "effects": {
+      "family": 1,
+      "luck": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_scam_logic",
+    "title": "骗子没吵过你的逻辑",
+    "ageRange": [
+      25,
+      80
+    ],
+    "weight": 4.5,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "你接到一个压低嗓子的陌生电话，对方说：「你孙子在我手上，赶紧转五万块钱过来，别报警！」你愣了愣，认认真真地回想了一下。",
+    "options": [
+      {
+        "label": "老实告诉对方家里的真实情况",
+        "outcomeText": "你在电话这头特别诚恳地说：「同志，我孙子今年才上幼儿园中班，正坐在我旁边吃苹果呢。你是不是打错电话啦？隔壁王大爷他孙子前两天刚出国，你要不打给他问问？」电话那头沉默了足足十秒钟，随即「啪」地挂断了。你把这事当笑话讲给儿子听，儿子给你竖了个大拇指。",
+        "effects": {
+          "luck": 2,
+          "intelligence": 1
+        }
+      },
+      {
+        "label": "觉得不对劲，直接挂电话去楼下问明白人",
+        "outcomeText": "你把电话挂了，穿上鞋下楼找社区民警问。民警一查说你遇上了典型的电信诈骗，当场夸你警惕性高，还请你帮他在小区里贴了张反诈宣传单。",
+        "effects": {
+          "luck": 2,
+          "insight": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_take_literal",
+    "title": "把客套话当真的人",
+    "ageRange": [
+      18,
+      42
+    ],
+    "weight": 3.5,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "饭局上领导客气地说了一句「小王这人实在，以后有不懂的多多受累」，旁边人都在笑着打圆场，只有你站起身来，郑重其事地点头：「行，以后您有什么活儿尽管分给我。」",
+    "outcomeText": "满桌人都笑了，领导却真把手上最碎最杂但最练基本功的一本账交给了你。你不会走捷径，一页页啃了两个月，反倒把全部门的流程摸得比谁都透——年底评优，老李头把票投给了你。",
+    "effects": {
+      "intelligence": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_furniture_manual",
+    "title": "装反了的那把椅子",
+    "ageRange": [
+      18,
+      55
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "网购的椅子送到家，说明书上画着一堆小箭头和圆圈。你看不太懂那些符号，干脆把零件全摊在地板上，凭着自己的感觉一件件往上拼。",
+    "outcomeText": "忙活到半夜，椅背装在了侧面，扶手一高一低。你坐上去试了试——嘿，左边靠着腰右边搭着胳膊，竟意外地贴合你的坐姿！朋友来做客问这椅子哪买的，你得意地说：「全球就这一把，大师定制款。」",
+    "effects": {
+      "looks": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": false,
+    "id": "v_lowint_street_route",
+    "title": "只认歪脖子树的活地图",
+    "ageRange": [
+      20,
+      75
+    ],
+    "weight": 3,
+    "maxTimes": 2,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "你记不住东南西北，别人给你画箭头地图你也犯晕。但你认标志物最有一套：「看见剃头铺门口的红灯左拐」「瞅见那棵被雷劈过的槐树右拐」——一条路线走上两遍，闭着眼都不会错。",
+    "outcomeText": "同事跟着手机导航在商圈地下停车场绕了四十分钟，你打个电话三言两语就把人领到了出口：「看见那根画着黄鸭子柱子没？往鸭子屁股指的方向开！」从此大家出门不认导航，都认你。",
+    "effects": {
+      "intelligence": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": false,
+    "id": "v_lowint_slow_learning",
+    "title": "一道题磨透胜过十道题",
+    "ageRange": [
+      13,
+      22
+    ],
+    "weight": 3.5,
+    "maxTimes": 2,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "补习班老师一下午讲了十五种解题套路，你在底下听得脑袋发胀，笔尖在本子上洇出一团团墨点。",
+    "options": [
+      {
+        "label": "不追新套路，把最基础的那一种吃透",
+        "outcomeText": "你放弃记那些花哨名字，只把最基础的一种解法从头抄到尾，把每一步为什么这样算弄懂了为止。别人的笔记密密麻麻，你的本子只写了薄薄三页——可期末遇到变式题时，别人看着眼熟叫不出名字，你一步一步稳稳解了出来。",
+        "effects": {
+          "intelligence": 2,
+          "insight": 1
+        }
+      },
+      {
+        "label": "硬着头皮把十五种全抄下来",
+        "outcomeText": "你把笔记本写得满满当当，回去翻的时候却像看天书。考场上看着眼熟的题型还是想不起对应哪一招，急出一头汗——好在你把基础公式写在了第一页，靠着最基本的那几步也捞回了一半分。",
+        "effects": {
+          "intelligence": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_honest_work",
+    "title": "数错了两遍，却没人舍得责怪",
+    "ageRange": [
+      18,
+      48
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "清点货物时你把两箱相同的编号数成了两样，报表交到组长桌上时，你自己先看出来不对了，脸红得像个番茄，主动跑去找组长认错。",
+    "outcomeText": "组长看着你那副恨不得钻地缝的实诚模样，一句重话也没说出来：「数错能改，肯认错的现在可不好找。」他陪你重新点了一遍，临走还教你怎么用算盘式的笨法子对数——往后整层楼盘点都爱叫上你，因为知道你报出来的数绝不掺假。",
+    "effects": {
+      "luck": 1,
+      "intelligence": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_simple_health",
+    "title": "糊涂一点，反倒睡得香",
+    "ageRange": [
+      50,
+      90
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "同龄人聚在一起聊股票、聊儿女学区房、聊保健品的分子式，你听了两句就听不懂了，也不硬凑，端着茶杯到阳台上晒晒太阳。",
+    "outcomeText": "那些五花八门的昂贵保健品推销找你说了三回，你只听懂了「一天吃十几粒」这一句，摆摆手说「吃不下这么多药」，省下一大笔冤枉钱。早睡早起、粗茶淡饭，年底社区体检你的几项指标倒比天天操心的人还稳当。",
+    "effects": {
+      "constitution": 2,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowint_poem_literal",
+    "title": "「举头望明月」的认真",
+    "ageRange": [
+      6,
+      12
+    ],
+    "weight": 2.5,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "老师讲《静夜思》，问大家「疑是地上霜」为什么诗人会看岔。全班都在背标准答案「月光皎洁如霜」，你举手站起来，特别认真地回答：「因为他刚才躺着，看东西是反的。」",
+    "outcomeText": "老师愣了一下，低头看见课本插图上诗人半卧在床榻上的样子，忍不住笑了：「你看得比大家仔细。」那天放学你蹦蹦跳跳回家，觉得自己帮李白把一个大秘密说明白了。",
+    "effects": {
+      "looks": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": false,
+    "id": "v_lowint_taste_straight",
+    "title": "你说「好吃」的时候最动人",
+    "ageRange": [
+      20,
+      65
+    ],
+    "weight": 2.5,
+    "maxTimes": 2,
+    "conditions": {
+      "maxAttrs": {
+        "intelligence": 2
+      }
+    },
+    "text": "朋友新学了一道拿手菜请你来尝，满桌子人都在点评火候、刀工和摆盘，轮到你时你想了半天，憋出三个字：「真好吃。」说完怕不够诚恳，又连扒了两大碗米饭。",
+    "outcomeText": "朋友笑得眼睛弯成了月牙，一边给你添菜一边说「还是你实在，听他们夸十句都不如看你多吃一碗饭舒坦」。一顿饭的工夫，你在朋友心里留下的位置比所有点评家都高。",
+    "effects": {
+      "family": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": false,
+    "id": "v_lowcon_window_clouds",
+    "title": "窗边的云比别人的慢",
+    "ageRange": [
+      8,
+      75
+    ],
+    "weight": 3.5,
+    "maxTimes": 2,
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "别人疯跑打闹的年纪，你跑两步就容易喘，常常被爸妈按在家里歇着。久了你也自得其乐——窗台外那棵树的叶子怎么变黄的、对面楼顶的猫几点来晒太阳，你比谁都清楚。",
+    "outcomeText": "你看东西的眼光越来越细，能把别人视而不见的一片云、一阵雨声说得活灵活现。病弱的身子没让你看见更大的世界，却让你把眼前这一方小天地看了个通透。",
+    "effects": {
+      "insight": 2,
+      "looks": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowcon_slow_walk",
+    "title": "走不快的人最先闻到桂花香",
+    "ageRange": [
+      15,
+      85
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "跟你一起出门的人总是走几步就要停下来等你。你开始还有点不好意思，后来干脆大大方方地说：「急什么，前面那个路口你也跑不到头。」",
+    "outcomeText": "停下来的工夫，你拉着他拐进旁边一条从没走过的小巷，里头有户人家墙头探出的桂花正香得醉人，阿婆在巷口摆的手工糕点一块钱两块。朋友感慨：跟你出来一趟，倒像是头一回认真逛过这座城。",
+    "effects": {
+      "constitution": 1,
+      "luck": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowcon_health_craft",
+    "title": "把养身过成一门手艺",
+    "ageRange": [
+      24,
+      85
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "身体底子薄，别人熬夜通宵不当回事，你熬一晚第二天就头晕眼花。没办法，你只能老老实实地研究怎么把一日三餐和作息调理舒服。",
+    "outcomeText": "几年下来，什么时节喝什么汤、泡脚的水温多少最合适、办公室久坐怎么不靠咖啡提神，你成了一本行走的「养生小册子」。办公室谁有个头疼脑热不爱吃药都爱先来问你，连你的身体也在一点点温水慢炖里稳住了根基。",
+    "effects": {
+      "constitution": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowcon_gentle_pet",
+    "title": "连楼下的小猫都爱挨着你",
+    "ageRange": [
+      10,
+      80
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "小区里那只最警惕的流浪狸花猫谁都不让摸，却偏偏喜欢蹲在你脚边。因为你动作轻、说话轻，坐下就不乱动，连呼吸都比旁人缓慢匀净。",
+    "outcomeText": "每天黄昏你在长椅上坐一刻钟，猫就在旁边眯一刻钟。邻居路过都笑你俩像一对老相识——你心里那点因为体弱生出的烦躁，也在猫呼噜呼噜的声音里化了。",
+    "effects": {
+      "luck": 2,
+      "constitution": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowcon_steady_hand",
+    "title": "手稳是因为心先静了",
+    "ageRange": [
+      14,
+      65
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "constitution": 2
+      }
+    },
+    "text": "干不了重体力活，家里人便让你坐下来学点不费力气的事：穿针、打磨小木件、沏一壶不烫嘴的茶。",
+    "outcomeText": "你性子慢，手也跟着稳。别人十分钟干完的粗活你半小时只做一件，可挑不出一点毛刺。老匠人看了都点头：「力气大的人很多，心能静成这样的不多。」这门慢手艺后来成了你最拿得出手的本事。",
+    "effects": {
+      "intelligence": 1,
+      "insight": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowfam_bottle_book",
+    "title": "攒瓶子换来的那本课外书",
+    "ageRange": [
+      7,
+      15
+    ],
+    "weight": 3.5,
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "书店橱窗里那本带插图的课外书要十二块钱，相当于家里好几天的菜钱。你没跟爹娘开口，放学后把同学们喝完扔掉的饮料瓶一个个捡起来收进蛇皮袋，攒了两星期。",
+    "outcomeText": "废品站大爷给你多算了五毛钱，你攥着一把零钱跑进书店买下那本书。书角被你包上了旧挂历纸，翻了几十遍还是平平整整——这是你人生里第一件完全靠自己挣来的心爱之物。",
+    "effects": {
+      "intelligence": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowfam_padded_coat",
+    "title": "一件棉袄里的接力",
+    "ageRange": [
+      6,
+      14
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "冬天的棉袄是家里大孩子穿小了改一改给你穿的，袖口补了一块颜色深一点的布。你一开始怕同学笑话，总把手缩在袖子里。",
+    "outcomeText": "同桌看见了，伸手摸了摸那块补丁说：「这针脚比我妈缝的还整齐。」你忽然就不觉得补丁难看了。那年冬天风特别大，可你穿着这件带着家里人温度的棉袄，一次也没觉得冷。",
+    "effects": {
+      "luck": 1,
+      "constitution": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowfam_market_end",
+    "title": "收摊前的「论堆卖」",
+    "ageRange": [
+      8,
+      18
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "傍晚菜市场快收摊时，菜农会把卖剩下的青菜堆成一小堆「论堆卖」，比早上便宜一半还多。你跟着大人去得多了，练就了一双火眼金睛——哪堆只是蔫了叶子剥开新鲜，哪堆是已经烂根，你一眼就看得出来。",
+    "outcomeText": "你家晚饭的桌上常能翻出便宜又鲜灵的时令菜。隔壁家境好些的小孩嫌菜叶子不好看，你却知道把最嫩的心留给做饭的人，把日子精打细算地过得有滋有味。",
+    "effects": {
+      "intelligence": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowfam_self_respect",
+    "title": "不接嗟来之食，接真诚援手",
+    "ageRange": [
+      15,
+      32
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "亲戚聚会时有人带着怜悯的口气说「这孩子怪可怜的，给块压岁钱买点好吃的」，把钱直接往你兜里塞，眼睛却看着满桌其他人。",
+    "options": [
+      {
+        "label": "挺直腰板说「谢谢叔叔，我不缺零花钱」",
+        "outcomeText": "你把兜里的手拿出来，礼貌地笑了笑拒绝，转身去帮厨房里忙活的娘端盘子。娘后来私下把你搂进怀里，什么都没说，只往你碗里多夹了两块红烧肉——那晚你睡得特别踏实，腰杆一直是直的。",
+        "effects": {
+          "looks": 1,
+          "luck": 1
+        }
+      },
+      {
+        "label": "大方收下，回来换成书努力学习",
+        "outcomeText": "你没有跟钱过不去，道了声谢就平静收下了。回屋后你把那几张钱压进书里，心里暗暗记了一笔账：不是记恨谁，是记着将来要靠自己的本事把日子过起来，让家人也能挺直腰板说话。",
+        "effects": {
+          "intelligence": 1,
+          "luck": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowfam_shared_table",
+    "title": "半桌借来的年夜饭",
+    "ageRange": [
+      10,
+      22
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "family": 2
+      }
+    },
+    "text": "那年家里实在紧巴，除夕只简单炒了两个素菜。隔壁阿姨端着一盘刚出锅的热饺子敲门进来，对门大叔提来一瓶自家酿的米酒，楼下的小孩扒着门框送来一副红纸春联。",
+    "outcomeText": "小小的一张桌子很快拼出了四邻八舍的心意。你娘嘴上说着「不好意思总麻烦大家」，眼角却亮晶晶的。你在那样的灯光下长大，很早就明白一件事：家底薄的人家，靠的是邻里之间互相拉一把才暖起来的。",
+    "effects": {
+      "family": 1,
+      "luck": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowlook_voice_radio",
+    "title": "声音先替你去见了人",
+    "ageRange": [
+      12,
+      35
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "looks": 2
+      }
+    },
+    "text": "合影时你总是习惯往后站一点。可班级/单位搞活动缺人念旁白时，你随口读了一段稿子，屋里原本嘈杂的说话声竟一点点静了下来。",
+    "outcomeText": "你的嗓音低沉温润，咬字有一种不急不缓的笃定。后来凡是广播稿、年会旁白、有声笔记，大家都点名找你——很多人夸完你才想起说「哎呀，以前怎么没发现你声音这么好听」。",
+    "effects": {
+      "looks": 1,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowlook_humor_table",
+    "title": "饭桌上你最会接梗",
+    "ageRange": [
+      16,
+      60
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "looks": 2
+      }
+    },
+    "text": "你不属于第一眼让人惊艳的长相，但你有个本事：再冷再尴尬的场子，你三两句自嘲就能把大家逗得哈哈大笑，而且从不拿别人的短处开玩笑。",
+    "outcomeText": "朋友们聚餐都爱挨着你坐，说跟你吃饭胃口好、心里松快。到后来大家介绍你时都不说别的，只说「这是我最聊得来的朋友」——这句评价，比多少句客套的「好看」都长久。",
+    "effects": {
+      "luck": 2,
+      "intelligence": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowlook_trust_face",
+    "title": "一张让人放心的脸",
+    "ageRange": [
+      25,
+      75
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "looks": 2
+      }
+    },
+    "text": "陌生的售货员收银差了三块钱，急着去找零翻账本，你也没走，笑着站在旁边等；楼下小孩摔破了膝盖，第一个跑来找你，也不找那些打扮得亮闪闪的年轻人。",
+    "outcomeText": "你大概长了一张天生让人不设防的脸——眼神正、笑容实、看着就像个靠得住的老好人。这份不求回报的信任给你招来过不少实打实的善缘，连做生意的老街坊都乐意把老客户介绍给你。",
+    "effects": {
+      "luck": 2,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_lowlook_second_glance",
+    "title": "耐看的人像茶",
+    "ageRange": [
+      20,
+      65
+    ],
+    "weight": 3,
+    "conditions": {
+      "maxAttrs": {
+        "looks": 2
+      }
+    },
+    "text": "有人初见你只觉得相貌普通，可共事或相处半年之后再提起你，用的词却变成了「周正」「干净」「越看越顺眼」。",
+    "outcomeText": "你把衣领洗得平整，指甲修得干净，笑起来眼角的弧度让人安心。原来皮囊的新鲜感只能留三秒，而一个人给人的舒服劲儿，是每天都要见、日日加分的。",
+    "effects": {
+      "looks": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "common",
+    "once": true,
+    "id": "v_npc_mentor_meet",
+    "title": "旧书摊前多看你一眼的人",
+    "ageRange": [
+      14,
+      28
+    ],
+    "weight": 12,
+    "npcRole": "mentor",
+    "tags": [
+      "npc_first_meet"
+    ],
+    "text": "你在旧书摊前翻一本边角卷起的老书，身后忽然有人开口：「那一页夹在里头，你自己找找。」你回头，是个叫 {npc_mentor} 的中年人，性子 {npc_mentor_trait}。他随手替你指出书页里夹着的一张泛黄的旧批注纸条，那上面的几句话你站在路边看了很久。",
+    "outcomeText": "临走时他问了你名字，你只记得他的那双眼睛很亮，像早把你心里那点小疑惑看穿了。你没想过，这次擦肩会在往后许多年里一次次回到你脑海里。",
+    "effects": {
+      "insight": 2
+    },
+    "flagsSet": [
+      "met_mentor"
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "友情",
+    "rarity": "common",
+    "once": true,
+    "id": "v_npc_friend_rain",
+    "title": "{npc_friend} 那把歪了的伞",
+    "ageRange": [
+      8,
+      24
+    ],
+    "weight": 4,
+    "npcRole": "friend",
+    "text": "放学时突降暴雨，你正犹豫怎么跑回家，{npc_friend} 从雨里钻出来——他带了伞，但个子小，伞大半都斜在你头顶，他自己半边肩膀淋得透湿。",
+    "options": [
+      {
+        "label": "把伞往他那边推一推，两个人挨着走",
+        "outcomeText": "你把伞柄硬往中间扳，自己胳膊淋了半截也不吭声。两个人挤在一把伞下深一脚浅一脚往回走，溅起的水花打湿了裤脚，你们却笑得一路停不下来。",
+        "effects": {
+          "constitution": -1,
+          "luck": 1
+        },
+        "npcBond": 5,
+        "temperament": {
+          "heart": 2
+        }
+      },
+      {
+        "label": "「你先遮我！」由着他护送你",
+        "outcomeText": "你乐呵呵地享受他的照顾，到了家门口才想起来连句谢谢都没好好说。他摆摆手跑回雨里，背影湿透了一大片。",
+        "effects": {
+          "luck": 1
+        },
+        "npcBond": -2,
+        "temperament": {
+          "heart": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "友情",
+    "rarity": "common",
+    "once": true,
+    "id": "v_npc_friend_secret",
+    "title": "{npc_friend} 悄悄告诉你的秘密",
+    "ageRange": [
+      11,
+      25
+    ],
+    "weight": 3.5,
+    "npcRole": "friend",
+    "text": "{npc_friend} 把你拉到操场角落/巷子拐角，左右看看没人，红着脸把一件藏在心里很久的秘密告诉你，末了小声叮嘱：「我只跟你一个人说了，你可别跟别人讲。」",
+    "options": [
+      {
+        "label": "郑重答应下来，这个秘密烂在肚子里",
+        "outcomeText": "从那天起你把这个秘密守得严严实实。有一次饭桌上别人拿话套你，你故意岔开话题把话题绕开了。后来 {npc_friend} 知道了这事，看你的眼神比从前多了几分笃定——有些信任，就是那一次守住换来的。",
+        "effects": {
+          "insight": 1
+        },
+        "npcBond": 8,
+        "temperament": {
+          "heart": 2,
+          "will": 1
+        }
+      },
+      {
+        "label": "转头当新鲜事讲给了别的玩伴",
+        "outcomeText": "没过两天，那件事就在小圈子里传开了，虽说没人抓得到你把柄，可 {npc_friend} 很快就猜到了源头。他没有当面跟你吵，只是再有什么心里话，不再找你说。你们还一起玩，只是中间隔了一层薄薄的纸。",
+        "effects": {
+          "luck": -1
+        },
+        "npcBond": -9,
+        "temperament": {
+          "heart": -2
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "友情",
+    "rarity": "common",
+    "once": true,
+    "id": "v_npc_friend_lend",
+    "title": "{npc_friend} 开口借的那笔钱",
+    "ageRange": [
+      20,
+      38
+    ],
+    "weight": 3.5,
+    "npcRole": "friend",
+    "text": "{npc_friend} 约你在小面馆坐下，面吃了一小半才吞吞吐吐开口：他家里/手上最近周转不开，想找你借一笔不算小的钱应急，问能不能帮衬一把。",
+    "options": [
+      {
+        "label": "尽力帮他周转，欠条都不用急着打",
+        "outcomeText": "你把自己攒下的一部分积蓄转给了他，只说「先拿去把眼前的事办了，不够再跟我说」。他眼圈有点红，低头吃了两大口面才缓过来。之后很多年你们谁都没主动提这张欠条，可你心里多了一桩放不下的牵挂。",
+        "effects": {
+          "family": -2
+        },
+        "npcBond": 10,
+        "temperament": {
+          "heart": 3
+        },
+        "npcRole": "friend",
+        "flagsSet": [
+          "lent_to_friend"
+        ]
+      },
+      {
+        "label": "「我自己手头也紧，先帮你想想别的办法」",
+        "outcomeText": "你没有直接掏钱，而是帮他一起梳理账单、问了两个靠谱的借贷渠道，又替他跑了一趟腿。他理解你的难处，只是那晚分手时，两个人并肩走了一段，话比从前少了一点。",
+        "effects": {
+          "insight": 1
+        },
+        "npcBond": -2,
+        "temperament": {
+          "nerve": -1,
+          "worldly": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "情缘",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_npc_friend_repay",
+    "title": "多年后登门还钱的人",
+    "ageRange": [
+      26,
+      62
+    ],
+    "weight": 95,
+    "npcRole": "friend",
+    "flagsRequired": [
+      "lent_to_friend"
+    ],
+    "flagsForbidden": [
+      "friend_debt_done"
+    ],
+    "flagsSet": [
+      "friend_debt_done"
+    ],
+    "text": "一个周末的下午，门铃响了。门外站着手提沉甸甸果篮和两条烟/茶的 {npc_friend}，比当年胖了一点，眼角也有了细纹。他把一个厚厚的信封轻轻推到你面前：「当年那笔钱，连本带利我都记着呢。今天先把钱还上，再好好请你喝一顿——那年要不是你，我真过不去那个坎。」",
+    "outcomeText": "你留他吃了一顿家常饭，两个人从当年的面馆聊到这些年的奔波，酒过三巡，聊起少年时的傻事都笑出了眼泪。原来有些善意借出去的时候没想着回报，兜兜转转许多年，它会变成一份比钱重得多的情分，回到你身边。",
+    "effects": {
+      "family": 2,
+      "luck": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "竞争",
+    "rarity": "common",
+    "once": true,
+    "id": "v_npc_rival_contest",
+    "title": "非要跟你争一口气的 {npc_rival}",
+    "ageRange": [
+      12,
+      28
+    ],
+    "weight": 3.8,
+    "npcRole": "rival",
+    "text": "{npc_rival} 从小就爱跟你较劲——比成绩、比手艺、比谁跑得快。这回他又当着众人的面下了战书，说你肯定不敢跟他比试这一回。人群里的目光一下子聚到了你们俩身上。",
+    "options": [
+      {
+        "label": "接下战书，当面把本事亮出来",
+        "outcomeText": "你站出来那一刻其实也有点紧张，可你不愿意认这个怂。一番较量下来互有胜负（或者你险胜半筹），围观的人叫好声一片。{npc_rival} 输了嘴硬了几句，临走却把一颗水果糖扔给你：「下回接着比！」——你们就这么结下了一段说不清是敌是友的缘分。",
+        "effects": {
+          "insight": 1,
+          "looks": 1
+        },
+        "npcBond": 4,
+        "temperament": {
+          "nerve": 2,
+          "will": 1
+        }
+      },
+      {
+        "label": "「我没空陪你逞能」，转身就走",
+        "outcomeText": "你根本不吃他这套激将法，抬脚就走。身后传来他得意的嘘声，你没回头——你没跟他争这一时口舌，却在心里把对他的较劲记下了一笔。",
+        "effects": {
+          "insight": 1
+        },
+        "npcBond": -3,
+        "temperament": {
+          "will": 1,
+          "nerve": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "人情",
+    "rarity": "common",
+    "once": true,
+    "id": "v_npc_rival_help",
+    "title": "宿敌托人捎来的一句求助",
+    "ageRange": [
+      24,
+      50
+    ],
+    "weight": 3.2,
+    "npcRole": "rival",
+    "text": "{npc_rival} 在外头遇上了一件棘手的麻烦事——并不是你们同一个圈子，消息辗转好几个人才传到你耳朵里。以你们的交情，他拉不下脸亲自来求你，但你听得出来，他这回是真遇上了难处。",
+    "options": [
+      {
+        "label": "过去的较劲先放放，悄悄帮他一把",
+        "outcomeText": "你托中间人递了一句话：「让他来找我吧，别的不提。」他找来的那天两个人都挺别扭，事情办完他憋了半天才说了一句「欠你个人情」。可就是从那天起，你们再见面时，空气里那种剑拔弩张的味道淡了许多。",
+        "effects": {
+          "luck": -1,
+          "intelligence": 1
+        },
+        "npcBond": 14,
+        "temperament": {
+          "heart": 3
+        }
+      },
+      {
+        "label": "「各人有各人的难处，我不掺和」",
+        "outcomeText": "你没有伸手，理由也很正当——你跟他非亲非故，还有旧账在前。消息后来传到他耳朵里，他没说什么，只是再碰见你时，彼此的眼神都绕开了半寸。",
+        "effects": {
+          "family": 1
+        },
+        "npcBond": -5,
+        "temperament": {
+          "heart": -1,
+          "worldly": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "重逢",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_npc_rival_reunion",
+    "title": "白头发碰杯，一笑泯恩仇",
+    "ageRange": [
+      46,
+      82
+    ],
+    "weight": 3.5,
+    "npcRole": "rival",
+    "text": "多年没见的 {npc_rival} 在一次红白喜事/老街拆迁的聚会上又坐在了你对面。他头发白了一半，举杯的手不再像年轻时那样抖着要跟你比大小。他给你满上一杯，叹了口气说：「当年要不是你处处压着我/跟我争，我哪有今天这点不服输的劲头。」",
+    "outcomeText": "你跟他碰了一下杯，谁也没提当年具体是谁赢得多。半生的较量到了这个年纪，回头一看竟像是一场互相成全的陪练。散场时他拍了拍你的肩膀，说了句「保重」，那两个字比年轻时任何一句狠话都重。",
+    "effects": {
+      "constitution": 1,
+      "insight": 1,
+      "luck": 1
+    },
+    "npcBond": 12,
+    "temperament": {
+      "heart": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "点拨",
+    "rarity": "common",
+    "once": false,
+    "id": "v_npc_mentor_advice",
+    "title": "{npc_mentor} 的几句提点",
+    "ageRange": [
+      16,
+      70
+    ],
+    "weight": 4.5,
+    "maxTimes": 3,
+    "npcRole": "mentor",
+    "flagsRequired": [
+      "met_mentor"
+    ],
+    "text": "你带着最近心里绕不开的一件烦心事去找 {npc_mentor}。他听完没有急着安慰你，只慢条斯理地泡了壶茶，把你话里最钻牛角尖的那一处指了出来。",
+    "outcomeText": "「路不是只有别人画好的那一条，人也不是非要活成别人夸的那个样子。」——他这句话说得淡，你走出他院子的时候，心里那团堵了好多天的结，忽然松了一半。",
+    "effects": {
+      "insight": 2,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "传承",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_npc_mentor_gift",
+    "title": "引路人箱底的一件旧物",
+    "ageRange": [
+      24,
+      62
+    ],
+    "weight": 3.5,
+    "npcRole": "mentor",
+    "flagsRequired": [
+      "met_mentor"
+    ],
+    "text": "{npc_mentor} 搬家/整理书房时把你叫去，指着角落一只旧木箱说：「这些都是我年轻时攒下的东西，留着占地方，你挑一件用得上的拿走吧。」",
+    "options": [
+      {
+        "label": "挑那本写满批注的旧笔记",
+        "outcomeText": "你翻开那本边角磨毛的笔记，里面密密麻麻写满了前人走过的弯路和心得——这是比书店里任何新书都值钱的东西。你把笔记抱在怀里，认真鞠了一躬。",
+        "effects": {
+          "intelligence": 2,
+          "insight": 1
+        },
+        "npcBond": 8,
+        "temperament": {
+          "will": 1
+        }
+      },
+      {
+        "label": "只拿那把他用旧了的普通工具/旧钢笔，把宝贝留给更需要的晚辈",
+        "outcomeText": "你只挑了一样最不起眼、却带着他手泽温度的小物件。他看了你一眼，欣慰地点点头：「不贪心的人，路走得长。」后来他又单独把一份更重要的东西留给了你。",
+        "effects": {
+          "luck": 2,
+          "looks": 1
+        },
+        "npcBond": 12,
+        "temperament": {
+          "heart": 2,
+          "worldly": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "晚年",
+    "rarity": "common",
+    "once": false,
+    "id": "v_npc_friend_late_sun",
+    "title": "老槐树下翻旧照片",
+    "ageRange": [
+      50,
+      90
+    ],
+    "weight": 4,
+    "maxTimes": 2,
+    "npcRole": "friend",
+    "text": "一个阳光很好的下午，{npc_friend} 揣着一个旧相册来你家串门。他找出了你们年轻时的合影，照片已经泛黄，上头的人穿着过时的衣服，笑得没心没肺。",
+    "outcomeText": "你们为照片上谁当年更傻争论了半个小时，笑着笑着又安静了一会儿。他说：「这些年老朋友越来越少，还能坐在一起说过去的事，真好。」你给他续上热茶，觉得这一生有些弯路没白走，有些情分也没白守。",
+    "effects": {
+      "constitution": 1,
+      "luck": 2
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "事业",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_study_thesis",
+    "title": "深夜台灯下的论证稿",
+    "ageRange": [
+      21,
+      52
+    ],
+    "weight": 5,
+    "flagsRequired": [
+      "path_study"
+    ],
+    "text": "你手头研究/负责的一个课题已经卡了三个月，翻遍文献也找不到那把钥匙。又是一个没有应酬的夜晚，台灯把你的影子拉得很长。",
+    "outcomeText": "凌晨两点，你在两本看似毫不相干的书的夹缝里忽然看到了共通的那条线。那一瞬间头皮发麻的兴奋让你睡意全无，抓起笔连写了六页推导——第二天拿给同行看时，对方盯着看了很久说：「这个角度，行内还没人这么写过。」",
+    "effects": {
+      "intelligence": 2,
+      "insight": 1,
+      "luck": 1
+    },
+    "weightByFlag": {
+      "temper_stubborn": 2.2,
+      "temper_cautious": 1.4
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "情缘",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_study_lecture",
+    "title": "被请回母校讲一堂课",
+    "ageRange": [
+      30,
+      60
+    ],
+    "weight": 4.5,
+    "flagsRequired": [
+      "path_study"
+    ],
+    "text": "当年带过你的老系主任辗转联系到你，说学院想请一位从这条路一路走过来的人给学生们讲一堂「不照着课本念」的课。你推辞了两次，最终还是答应了。",
+    "outcomeText": "站在熟悉的阶梯教室里，看着下面一张张年轻的脸，你把自己的弯路、失败和真正管用的笨办法都原原本本讲给他们听。下课铃响后，十几个学生围在讲台边不肯走，你忽然想起当年的自己——原来走过的弯路，真的能变成后来人的灯。",
+    "effects": {
+      "luck": 2,
+      "looks": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "选择",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_study_doubt",
+    "title": "「读那么多书有什么用」",
+    "ageRange": [
+      24,
+      42
+    ],
+    "weight": 3.5,
+    "flagsRequired": [
+      "path_study"
+    ],
+    "text": "一次家庭聚会或老友饭局上，混得风生水起的熟人端着酒杯笑你：「你读书念了那么多年，挣的还没我开店一年多吧？读那么多书有什么用？」桌上霎时安静了。",
+    "options": [
+      {
+        "label": "笑笑说「各人有各人的活法」，不往心里去",
+        "outcomeText": "你没有急着自证，只替他添了杯茶，把话题转到了近况上。回家的路上你一点也不气恼——读书给你的底气从来不是吵架吵赢谁，而是你知道自己在做什么，并且做得甘之如饴。",
+        "effects": {
+          "insight": 1
+        },
+        "temperament": {
+          "will": 1,
+          "worldly": -1
+        }
+      },
+      {
+        "label": "认真跟他算一笔「看不见的收益」",
+        "outcomeText": "你跟他讲了去年你靠专业知识替家里避开的那一个大坑，又讲了思维习惯让你在陌生领域里少走的弯路。他听得一愣一愣，最后挠头说「还真没从这个角度想过」——你心里也痛快，不是争赢了面子，是把道理讲明白了。",
+        "effects": {
+          "luck": 1
+        },
+        "temperament": {
+          "nerve": 1,
+          "will": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_study_mentor_letter",
+    "title": "一封亲笔写的推荐信",
+    "ageRange": [
+      23,
+      42
+    ],
+    "weight": 5,
+    "flagsRequired": [
+      "path_study"
+    ],
+    "text": "你争取一个难得机会时需要一封有分量的推荐，抱着试一试的心态去拜访多年前的一位师长。老先生听完你这些年的成绩，戴上老花镜，没有用打印模板，而是拿出钢笔一笔一画写了一页纸。",
+    "outcomeText": "信里他写了一句：「此人最可贵处不在聪明，而在坐得住冷板凳。」这封信后来替你敲开了一扇原本对你关着的门。你知道，门是自己这些年一寸寸凿开的，而那只推你一把的手，来自你多年前没有糊弄过的每一个日子。",
+    "effects": {
+      "luck": 2,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "事业",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_biz_first_deal",
+    "title": "谈下来的第一张订单",
+    "ageRange": [
+      20,
+      48
+    ],
+    "weight": 5,
+    "flagsRequired": [
+      "path_business"
+    ],
+    "text": "为了拿下那个潜在客户，你前后跑了五趟，方案改了七版。对方老板最后把你叫到办公室，把合同往桌上一放，看似漫不经心地问：「我凭什么选你，不选报价更低的第二家？」",
+    "options": [
+      {
+        "label": "「我敢把售后责任写进合同里」",
+        "outcomeText": "你没跟他打价格战，而是把你能兜底的每一条责任掰开揉碎讲清楚。他盯着你看了半分钟，拿起笔签了字：「冲你敢说这话，我试你一回。」第一笔回款到账那天，你请团队/家人吃了顿像样的饭——生意的门道，你算是真正摸到第一环了。",
+        "effects": {
+          "family": 2,
+          "luck": 1
+        },
+        "temperament": {
+          "nerve": 2
+        }
+      },
+      {
+        "label": "「价格上我再让一步，咱们交个长久朋友」",
+        "outcomeText": "你让了三个点的利，换取对方把第一笔预付款当场付了。钱不算多，可这笔现金流让你撑过了最难的一个月。只是老板看你让得爽快，后来又试探着想压一回价——你明白了，让步能换机会，但底线得自己守住。",
+        "effects": {
+          "family": 1
+        },
+        "temperament": {
+          "worldly": 1,
+          "nerve": 0
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "事业",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_biz_partner_split",
+    "title": "合伙人之间的那道分歧",
+    "ageRange": [
+      26,
+      55
+    ],
+    "weight": 5,
+    "flagsRequired": [
+      "path_business"
+    ],
+    "text": "跟你一起做事的伙伴想在今年大举扩张，账上刚回拢的钱全砸进去搏一个更大的盘子；你却觉得根基还没打牢，想先把步子收一收。",
+    "options": [
+      {
+        "label": "据理力争，宁可红脸也不盲目冒进",
+        "outcomeText": "你拿出账本把最坏情况下的现金流缺口一项项摆给他看。两个人吵了一下午，最后他冷静下来，同意先拿一半的钱试小步扩张。半年后行情突然收紧，那些当初嘲笑你保守的同行倒了一片，你们的小店/小厂稳稳活了下来。",
+        "effects": {
+          "intelligence": 1,
+          "luck": 1
+        },
+        "temperament": {
+          "nerve": -1,
+          "will": 2
+        }
+      },
+      {
+        "label": "「要么搏一把，输了算我的」",
+        "outcomeText": "你把身家押上去跟他一起干了。那几个月你每天睁开眼第一件事就是看账户流水，压力大得头发掉了一把。好在风口踩准了，盘子滚大了一圈——只是你也暗暗告诫自己，下回不能总靠赌命活着。",
+        "effects": {
+          "family": 3,
+          "luck": -1
+        },
+        "temperament": {
+          "nerve": 3,
+          "worldly": 2
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "事业",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_biz_receivables",
+    "title": "年底要不回来的那笔货款",
+    "ageRange": [
+      28,
+      58
+    ],
+    "weight": 4.5,
+    "flagsRequired": [
+      "path_business"
+    ],
+    "text": "年关将近，一笔拖欠了四个月的大额货款还没影儿，工人工资和供应商的钱都在等你发。对方负责人电话里客客气气，却一拖再拖。",
+    "options": [
+      {
+        "label": "亲自带上合同坐到他公司楼下等",
+        "outcomeText": "你在他公司会客室足足坐了两天，不吵也不闹，茶水喝完自己续，来了客人你礼貌起身让座。第三天下午他顶不住了，走财务流程先给你结了七成。钱到账时天已经黑了，你在回程的车上靠着车窗睡了一路。",
+        "effects": {
+          "constitution": -1,
+          "family": 2
+        },
+        "temperament": {
+          "will": 2,
+          "nerve": 1
+        }
+      },
+      {
+        "label": "找他上游的熟人从侧面施压",
+        "outcomeText": "你找了位跟对方相熟的中间人打了声招呼，又表明「再不结清后面合作免谈」。对方顾忌圈子里的名声，主动打来电话分期结清了欠款——生意场上讲情面，但有时候立规矩才最管用。",
+        "effects": {
+          "luck": 1,
+          "family": 1
+        },
+        "temperament": {
+          "nerve": 1,
+          "heart": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "机缘",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_route_biz_windfall",
+    "title": "风口上的那阵风",
+    "ageRange": [
+      24,
+      50
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "path_business"
+    ],
+    "text": "市场风向突然一转，你所在行当里蹦出两个闻所未闻的新玩法。老一辈人看不懂直摇头，年轻人却已经撸起袖子冲了进去。",
+    "options": [
+      {
+        "label": "小步快跑，拿小部分资金试新赛道",
+        "outcomeText": "你划出一块亏光了也不伤筋动骨的资金去试新路子。前两个月亏了点，第三个月忽然摸到门道，新业务增长的速度把你过去的旧摊子都比了下去——机会永远偏爱先看清楚再下水的人。",
+        "effects": {
+          "luck": 2,
+          "family": 2
+        },
+        "temperament": {
+          "nerve": 1
+        }
+      },
+      {
+        "label": "守住老本行，只把新工具拿来提效",
+        "outcomeText": "你不急着换赛道，而是把新冒出来的工具和方法嵌进自己做了多年的老生意里。没想到看起来最不激进的做法，反倒让你把老客户粘性做得更牢，省下的成本全是纯利。",
+        "effects": {
+          "family": 2,
+          "intelligence": 1
+        },
+        "temperament": {
+          "nerve": -1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_steady_craft",
+    "title": "单位里的那把「老尺子」",
+    "ageRange": [
+      26,
+      55
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "path_steady"
+    ],
+    "text": "单位里人来人往换了好几茬领导，年轻人都嫌你做事慢、不加班表现。可有一套老档案里查不到的细节规矩，全单位只有你讲得清来龙去脉。",
+    "outcomeText": "一次上级来查一项多年旧账，新人翻得满头大汗也理不顺，你只用半小时就把来龙去脉说得清清楚楚，连原始凭证在哪一格第几本都分毫不差。领导当众表扬了你，年底评先进给了你一个实至名归的名额——慢功夫不一定耀眼，却最经得起查。",
+    "effects": {
+      "luck": 2,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "情感",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_steady_colleague",
+    "title": "三十年的老同事退休宴",
+    "ageRange": [
+      40,
+      68
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "path_steady"
+    ],
+    "text": "跟你一起进单位的老同事今天正式退休。大家没搞大排场，就在单位旁边那家开了三十年的小馆子里订了两桌。",
+    "outcomeText": "酒喝到一半，老同事端着杯子走到你面前说：「这些年厂里风风雨雨，升升降降，到头来还是你这样的老伙计坐在这儿最让我踏实。」你笑着跟他碰了一杯，眼角有点热——安稳不是没出息，安稳本身就是一种把根扎进土里的力量。",
+    "effects": {
+      "luck": 2,
+      "constitution": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "偶遇",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_wander_road",
+    "title": "长途车上的同路人",
+    "ageRange": [
+      20,
+      60
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "path_wander"
+    ],
+    "text": "在一次跨省长途车/绿皮火车的硬座上，你旁边坐了一个背着旧帆布包、刚从藏区/海边徒步回来的旅人。聊到兴起，他翻出一本盖满各地邮戳的小本子给你看。",
+    "outcomeText": "下车时你们互留了联系方式，临别他说了一句让你记了很多年的话：「人这一辈子别总用同一年的眼光看自己。」那趟旅程回来后，你看工作、看城市的眼光都不太一样了。",
+    "effects": {
+      "insight": 2,
+      "luck": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "手艺",
+    "rarity": "common",
+    "once": true,
+    "id": "v_route_art_masterpiece",
+    "title": "陌生人留言里的那句话",
+    "ageRange": [
+      22,
+      65
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "path_art"
+    ],
+    "text": "你做了很久的一件作品/写的一篇文字/做的一门手艺，一直不温不火。某天夜里你照常更新/开店，临睡前收到一条陌生私信。",
+    "outcomeText": "那个人写了一大段话，说他在最难过的一年每天看你的作品/吃你做的点心，是这点东西让他觉得日子还能过下去。你坐在屏幕前看了三遍，忽然鼻子一酸——原来你以为无人问津的坚持，早就在某个你看不见的角落替谁挡过风。",
+    "effects": {
+      "luck": 2,
+      "looks": 1,
+      "insight": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "人缘",
+    "rarity": "common",
+    "once": false,
+    "id": "v_temper_kind_name",
+    "title": "街坊口中的「那个厚道人」",
+    "ageRange": [
+      24,
+      78
+    ],
+    "weight": 4.5,
+    "maxTimes": 2,
+    "flagsRequired": [
+      "temper_kind"
+    ],
+    "text": "这些年你在为人处世上的厚道渐渐有了名气。楼道灯泡坏了有人第一个喊你帮忙看，街坊介绍个正经生意/好手艺活也总爱带上你——大家都说「交给他，放心」。",
+    "outcomeText": "好人缘并不是谁也没亏待过你，而是你吃过的那些小亏，兜兜转转都变成了别人对你的信任。你慢慢发现，这张由口碑织起来的网，在你真正需要帮衬的时候，比什么关系都结实。",
+    "effects": {
+      "luck": 2,
+      "family": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "关口",
+    "rarity": "rare",
+    "once": true,
+    "id": "v_temper_bold_bet",
+    "title": "旁人不敢接的那块烫手山芋",
+    "ageRange": [
+      20,
+      52
+    ],
+    "weight": 4.5,
+    "flagsRequired": [
+      "temper_bold"
+    ],
+    "text": "摆在你面前的是一个风险很大但回报也惊人的机会：做成了少奋斗好几年，做砸了得掉层皮。周围所有人都劝你「别当出头鸟」，可你心里那股跃跃欲试的劲儿怎么也压不住。",
+    "options": [
+      {
+        "label": "既然看准了，就担起这份风险上",
+        "outcomes": [
+          {
+            "weight": 58,
+            "text": "你把能想到的漏洞提前补了三层，然后一咬牙推了上去。过程波折得像坐过山车，有好几次你自己都捏了一把冷汗——但终局落定那天，你站在结果面前，长长舒了一口气：这一把，赌赢了！",
+            "tone": "good",
+            "effects": {
+              "family": 3,
+              "looks": 1,
+              "luck": 1
+            }
+          },
+          {
+            "weight": 42,
+            "text": "局势变化比你预料的更猛，尽管你咬牙补救，还是亏进去了一笔真金白银，还落了个「爱逞能」的闲话。休整了两个多月你才缓过劲——胆识给你开过门，也让你记住了门后的风有多硬。",
+            "effects": {
+              "family": -2,
+              "constitution": -1
+            }
+          }
+        ]
+      },
+      {
+        "label": "胆量不是莽撞，这次先忍一手",
+        "outcomeText": "你破天荒压住了心里的火，把手收回来静观了两个多月。那边果然闹出了一场不小的风波，你没赚到那份横财，但也一滴血没流。你笑了笑：原来敢冲是胆子，能忍住不上也是。",
+        "effects": {
+          "luck": 1,
+          "insight": 1
+        }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "警醒",
+    "rarity": "common",
+    "once": true,
+    "id": "v_temper_cautious_ledger",
+    "title": "合同最后一页的小字",
+    "ageRange": [
+      22,
+      68
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "temper_cautious"
+    ],
+    "text": "一份别人拍着胸脯保证「绝对没问题、今天不签就没机会」的协议递到你面前，对方催得很急。你习惯成自然地掏出自己的老花镜/眼镜，从头开始逐字逐句看最后几页。",
+    "outcomeText": "就在倒数第二页的条款缝隙里，你揪出了一个小得几乎没人注意的附加条件——真要签了，后面要搭上三倍违约的麻烦。你把那一页指给对方看，对方脸上的笑容僵了一下，支支吾吾说回去改。你那晚睡得特别香，庆幸自己这么多年一直没丢掉谨慎。",
+    "effects": {
+      "luck": 2,
+      "intelligence": 1
+    }
+  },
+  {
+    "world": "mortal",
+    "type": "心事",
+    "rarity": "common",
+    "once": true,
+    "id": "v_temper_cold_quiet_room",
+    "title": "算盘打精了，屋子却静了",
+    "ageRange": [
+      35,
+      80
+    ],
+    "weight": 4,
+    "flagsRequired": [
+      "temper_cold"
+    ],
+    "text": "年关时候你坐在客厅里核这一年的账：哪笔钱花得值、哪个人情不该应、哪顿饭吃得不划算，算得清清楚楚。算完抬头一看，窗外有邻居家的孩子在放小烟花，笑声隔窗传进来，客厅里只有冰箱低低的嗡鸣。",
+    "options": [
+      {
+        "label": "拨通一个很久没联系的号码，约对方吃顿饭",
+        "outcomeText": "电话拨出去响了三声才接，那头先是一愣，随即传来的声音一下子把你拉回了二十年前。你们找了一家小馆子聊到很晚——原来人情这笔账，光算收益算不出利息。那天回家你睡得比往年年关都沉。",
+        "effects": {
+          "luck": 2
+        },
+        "temperament": {
+          "heart": 3
+        },
+        "npcRole": "friend",
+        "npcBond": 6
+      },
+      {
+        "label": "把灯关了一盏，给自己泡壶热茶守岁",
+        "outcomeText": "你没有觉得有什么不对，自由清静本就是你选来的日子。你泡了壶好茶，翻了几页闲书，听着远处的零响，一个人也把这年过完了。只是放下书的时候，屋里确实太静了一点。",
+        "effects": {
+          "insight": 1,
+          "luck": 1
+        },
+        "temperament": {
+          "will": 1
+        }
+      }
+    ]
+  }
+]

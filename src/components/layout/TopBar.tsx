@@ -1,4 +1,4 @@
-import { Award, MoonStar, ScrollText, Volume2, VolumeX } from 'lucide-react';
+import { Award, ScrollText, Type, Volume2, VolumeX } from 'lucide-react';
 import { useGameStore } from '../../store/useGameStore';
 import { playClick } from '../../utils/sound';
 
@@ -6,8 +6,10 @@ export default function TopBar() {
   const soundEnabled = useGameStore((s) => s.soundEnabled);
   const toggleSound = useGameStore((s) => s.toggleSound);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
+  const readingLarge = useGameStore((s) => s.readingLarge);
+  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
 
-  const openModal = (m: 'achievements' | 'talents' | 'box') => {
+  const openModal = (m: 'achievements' | 'talents') => {
     playClick(soundEnabled);
     setActiveModal(m);
   };
@@ -24,9 +26,9 @@ export default function TopBar() {
               <h1 className="font-serif text-2xl font-bold tracking-[0.16em] gold-text sm:text-3xl">命途回响</h1>
               <span className="font-serif text-base tracking-[0.2em] text-spirit sm:text-lg">月光宝盒</span>
             </div>
-            <p className="mt-0.5 text-[11px] tracking-[0.28em] text-slate-400 sm:text-xs">
+            <p className="mt-0.5 text-xs tracking-[0.24em] text-slate-400">
               一掷因果 · 照见命途
-              <span className="ml-2 hidden font-mono text-[10px] tracking-widest text-slate-500 md:inline">
+              <span className="ml-2 hidden whitespace-nowrap font-mono text-[10px] tracking-widest text-slate-400 lg:inline">
                 ECHOES OF FATE
               </span>
             </p>
@@ -34,6 +36,20 @@ export default function TopBar() {
         </div>
 
         <nav className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={toggleReadingLarge}
+            title={readingLarge ? '当前：大字阅读 · 点击切回标准字号' : '当前：标准字号 · 点击切换大字阅读'}
+            className={`flex h-10 items-center gap-1.5 rounded-xl border px-3 text-xs transition ${
+              readingLarge
+                ? 'border-gold/45 bg-gold/15 text-gold-light'
+                : 'border-slate-700 bg-slate-900/60 text-slate-200 hover:text-gold-light'
+            }`}
+          >
+            <Type className="h-4 w-4" />
+            <span>{readingLarge ? '大字' : '字号'}</span>
+          </button>
+
           <button
             type="button"
             onClick={toggleSound}
@@ -65,15 +81,6 @@ export default function TopBar() {
           >
             <Award className="h-4 w-4 text-gold/80" />
             成就图鉴
-          </button>
-
-          <button
-            type="button"
-            onClick={() => openModal('box')}
-            className="flex h-10 items-center gap-1.5 rounded-xl border border-spirit/40 bg-gradient-to-r from-spirit/15 to-purple-500/15 px-3.5 text-xs font-medium text-spirit shadow-[0_0_18px_-8px_rgba(62,198,192,0.5)] transition hover:from-spirit/25 hover:to-purple-500/25"
-          >
-            <MoonStar className="h-4 w-4" />
-            月光宝盒
           </button>
         </nav>
       </div>

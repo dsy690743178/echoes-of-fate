@@ -2,6 +2,8 @@ import type {
   ActiveSimCard,
   AttributeKey,
   Gender,
+  LifeGenre,
+  NpcRole,
   SimAttributes,
   EventDef,
   EventOption,
@@ -12,6 +14,14 @@ import type {
 } from '../types';
 import { createRng } from './rng';
 import { TALENT_MAP } from '../data/talents';
+import {
+  applyTemperamentDelta,
+  buildInterludeSummary,
+  generateNpcs,
+  genreForSeed,
+  personalizeEventBody,
+  personalizeOutcomeText,
+} from './narrative';
 
 export const ANOMALY_BASE_CHANCE = 0.0016; // 0.16%/年，处于 README 0.1%–1% 区间，保证普通人生不被诡异感冲淡
 export const MAX_ANOMALIES_PER_LIFE = 3;
@@ -104,6 +114,21 @@ function matchConditionFlags(c: NonNullable<EventDef['conditions']>, run: SimRun
   if (c.flags && !c.flags.every((f) => run.flags.includes(f))) return false;
   if (c.notFlags && c.notFlags.some((f) => run.flags.includes(f))) return false;
   if (c.flagsAny && !c.flagsAny.some((f) => run.flags.includes(f))) return false;
+  if (c.sinceFlags) {
+    for (const [markKey, range] of Object.entries(c.sinceFlags)) {
+      let markAge = run.timelineMarks?.[markKey];
+      if (markAge === undefined) {
+        // 旧存档兼容：缺少时间锚点但已有对应人生标记时给出保守推算
+        if (markKey === 'first_child_age' && run.flags.includes('children')) markAge = Math.min(run.age, 30);
+        else if (markKey === 'first_marriage_age' && run.flags.includes('married')) markAge = run.age - 5;
+        else if (markKey === 'career_start_age' && run.flags.includes('career_started')) markAge = run.age - 5;
+      }
+      if (markAge === undefined) return false;
+      const elapsed = run.age - markAge;
+      if (range.min !== undefined && elapsed < range.min) return false;
+      if (range.max !== undefined && elapsed > range.max) return false;
+    }
+  }
   return true;
 }
 
@@ -119,6 +144,12 @@ export function isEventEligible(ev: EventDef, run: SimRunState, age: number, ign
     !isTempEvent
   ) {
     return false;
+  }
+  // 题材子池分流：标记了 genre 的事件只在对应人生题材触发；未标 genre 的通用凡尘事件所有题材共享
+  if (run.world === 'mortal' && ev.genre && (run.genre ?? 'classic') !== ev.genre) return false;
+  if (ev.npcRole) {
+    if (!run.npcs?.some((n) => n.role === ev.npcRole)) return false;
+    if (ev.npcRole === 'mentor' && !ev.tags?.includes('npc_first_meet') && !run.flags.includes('met_mentor')) return false;
   }
   if (age < ev.ageRange[0] || age > ev.ageRange[1]) return false;
   if (isOnceEvent(ev) && run.seenEventIds.includes(ev.id)) return false;
@@ -208,8 +239,8 @@ function minRealmYearsForEvent(ev: EventDef): number {
   return req;
 }
 
-// 日常抉择事件降权：实测每局平均抉择次数由 39.37 降至约 23.8（降幅约 40%），保底里程碑与异常事件不受影响
-const CHOICE_EVENT_WEIGHT_FACTOR = 0.25;
+// 日常琐碎抉择降权：v1.0.3 为 0.25（抉择 39.37→23.79），v1.2.0 调至 0.195 使未入道平均抉择约 15.91 次（较 v1.1 的 23.23 再降约 31.5%）；里程碑与异常不降权
+const CHOICE_EVENT_WEIGHT_FACTOR = 0.195;
 
 function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentDef[]): number {
   let w = ev.weight;
@@ -248,6 +279,11 @@ function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: TalentD
       if (run.flags.includes(flag)) w *= mult;
     }
   }
+  // 题材浓度：当前人生题材专属事件权重上浮，让此生题材色彩鲜明又与通用人生自然混排
+  if (ev.genre && ev.genre === (run.genre ?? 'classic')) w *= 7.0;
+  // 仙缘在各题材中的自然倾向：经典凡尘维持原仙缘率，年代市井偏人间烟火，江湖武侠以武道侠义为主、仙缘极稀
+  if (tags.includes('cult_entry') && run.genre === 'wuxia') w *= 0.25;
+  if (tags.includes('cult_entry') && run.genre === 'market') w *= 0.5;
   return w;
 }
 
@@ -311,7 +347,14 @@ function addFlags(run: SimRunState, flags?: string[]): string[] {
     }
   }
   if (flags.includes('married')) {
-    run.flags = run.flags.filter((f) => f !== 'unmarried' && f !== 'in_relationship');
+    run.flags = run.flags.filter((f) => !['unmarried', 'in_relationship', 'divorced', 'widowed'].includes(f));
+  }
+  if (flags.includes('divorced')) {
+    run.flags = run.flags.filter((f) => f !== 'married' && f !== 'in_relationship');
+  }
+  // 父母丧亡后同步移除「长辈渐老」候选标记，杜绝办完葬礼又触发父母病危/衰老
+  if (flags.includes('parent_loss')) {
+    run.flags = run.flags.filter((f) => f !== 'parent_loss_candidate');
   }
   return added;
 }
@@ -445,6 +488,15 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   let chosenDeathType = ev.deathType;
   let deathTextCustom = ev.deathText;
   let chosenOptionLabel: string | undefined;
+  let branchTone: string | undefined;
+  const temperDelta: Record<string, number> = {};
+  let npcBondDelta = 0;
+  let npcRoleDelta: NpcRole | undefined;
+  const addTemper = (src?: Record<string, number>) => {
+    for (const [k, v] of Object.entries(src ?? {})) {
+      if (typeof v === 'number') temperDelta[k] = (temperDelta[k] ?? 0) + v;
+    }
+  };
 
   if (optionIdx !== undefined && ev.options && ev.options.length > 0) {
     const visible = getVisibleOptions(ev, run);
@@ -453,6 +505,9 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
       chosenOptionLabel = opt.label;
       flagsSet = [...flagsSet, ...(opt.flagsSet ?? [])];
       flagsRemove = [...flagsRemove, ...(opt.flagsRemove ?? [])];
+      addTemper(opt.temperament);
+      if (opt.npcBond) npcBondDelta += opt.npcBond;
+      if (opt.npcRole) npcRoleDelta = opt.npcRole;
       if (opt.deathText) deathTextCustom = opt.deathText;
       if (opt.deathType) chosenDeathType = opt.deathType;
       if (opt.outcomes && opt.outcomes.length > 0) {
@@ -477,7 +532,12 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
         effects = branch.effects ?? opt.effects ?? {};
         flagsSet = [...flagsSet, ...(branch.flagsSet ?? [])];
         flagsRemove = [...flagsRemove, ...(branch.flagsRemove ?? [])];
-        baseDeathChance = branch.deathChance ?? opt.deathChance ?? ev.deathChance ?? 0;
+        // v1.2.0 修复：outcomes 分支绝不继承外层选项 deathChance，防止「手术成功分支」被外层 8% 死亡率砸中
+        baseDeathChance = branch.deathChance ?? 0;
+        branchTone = branch.tone;
+        addTemper(branch.temperament);
+        if (branch.npcBond) npcBondDelta += branch.npcBond;
+        if (branch.npcRole) npcRoleDelta = branch.npcRole;
         if (branch.deathType) chosenDeathType = branch.deathType;
         if (branch.deathText) deathTextCustom = branch.deathText;
       } else {
@@ -495,6 +555,28 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   removeFlags(run, flagsRemove);
   const appliedEffects = applyAttributeDeltas(run, effects);
   const addedFlags = addFlags(run, flagsSet);
+  applyTemperamentDelta(run, temperDelta);
+
+  if (npcBondDelta !== 0 || npcRoleDelta) {
+    const targetRole = npcRoleDelta ?? ev.npcRole;
+    if (targetRole && run.npcs) {
+      run.npcs = run.npcs.map((n) =>
+        n.role === targetRole ? { ...n, bond: Math.max(-30, Math.min(30, n.bond + npcBondDelta)) } : n,
+      );
+    }
+  }
+
+  run.timelineMarks = { ...(run.timelineMarks ?? {}) };
+  if (addedFlags.includes('children') && run.timelineMarks.first_child_age === undefined) {
+    run.timelineMarks.first_child_age = card.age;
+  }
+  if (addedFlags.includes('married') && run.timelineMarks.first_marriage_age === undefined) {
+    run.timelineMarks.first_marriage_age = card.age;
+  }
+  if (addedFlags.includes('career_started') && run.timelineMarks.career_start_age === undefined) {
+    run.timelineMarks.career_start_age = card.age;
+  }
+
   if (geniusOnEntry) addedFlags.push(...addFlags(run, ['cultivation_genius']));
   if (addedFlags.some((f) => f.startsWith('realm_') && f !== 'realm_mortal')) {
     run.realmYears = 0;
@@ -528,7 +610,21 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     }
   }
 
-  let fullText = ev.text;
+  // 重大手术/大病救治成功（或护命豁免）当年不再追加其他无关致死事件，避免「上午手术成功、下午横祸暴毙」
+  const RECOVERY_SAFE_EVENTS = new Set([
+    'm_m_major_surgery',
+    'm_e_heart_bypass',
+    'm_crisis_chain_2',
+    'm_crisis_chain_3',
+    'm_crisis_first_acute',
+  ]);
+  if ((!died || Boolean(waiverText)) && RECOVERY_SAFE_EVENTS.has(ev.id)) {
+    run.yearQueue = [];
+  }
+
+  outcomeText = personalizeOutcomeText(outcomeText, ev, run, branchTone !== 'bad' && !died);
+
+  let fullText = card.event.text;
   if (run.talentIds.includes('t_deja_vu') && !ev.anomalyTag && effectiveDeath === 0) {
     if (createRng(`${run.seed}:dv:${card.age}:${ev.id}`)() < 0.06) {
       fullText += '\n（某个瞬间，你觉得这句话仿佛在哪儿听过。）';
@@ -864,10 +960,28 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
 function pushHistory(run: SimRunState, rec: SimEventRecord) {
   run.history.push(rec);
   if (run.history.length > 500) run.history.splice(0, run.history.length - 500);
+  if (rec.key || rec.flagsAdded.some((f) => f === 'entered_cultivation' || f === 'ascended')) {
+    const kh = run.keyHistory ?? (run.keyHistory = []);
+    kh.push(rec);
+    if (kh.length > 400) kh.splice(0, kh.length - 400);
+  }
 }
 
 function makeActiveCard(run: SimRunState, ev: EventDef): ActiveSimCard {
-  const card: ActiveSimCard = { event: ev, age: run.age };
+  let source = ev;
+  // 无选项多情境变体：一生可重复触发但换段原创文案；8 年内刚触发过优先顺延到下一段防连续复读
+  if (!ev.options?.length && ev.altTexts && ev.altTexts.length > 0 && !ev.anomalyTag) {
+    const texts = [ev.text, ...ev.altTexts];
+    const outs = [ev.outcomeText ?? '', ...(ev.altOutcomes ?? [])];
+    const r = createRng(`${run.seed}:variant:${ev.id}:${run.age}:${run.realmYears ?? 0}`)();
+    let idx = Math.floor(r * texts.length) % texts.length;
+    const lastAge = run.lastSeenAge[ev.id];
+    if (lastAge !== undefined && run.age - lastAge < 8) idx = (idx + 1) % texts.length;
+    source = { ...ev, text: texts[idx], outcomeText: outs[idx] || ev.outcomeText };
+  }
+  const bodyText = personalizeEventBody(source, run);
+  const cardEvent = bodyText !== source.text ? { ...source, text: bodyText } : source;
+  const card: ActiveSimCard = { event: cardEvent, age: run.age };
   const hasChoices = ev.options && ev.options.length > 0;
   if (!hasChoices) {
     const rec = resolveCard(run, card);
@@ -884,15 +998,25 @@ export interface CreateSimConfig {
   startAttributes: SimAttributes;
   startAge?: number;
   extraFlags?: string[];
+  genre?: LifeGenre;
+  innateSalt?: number;
 }
 
 export function createSimRun(config: CreateSimConfig): SimRunState {
   const startAge = config.startAge ?? 0;
   const gender = genderForSeed(config.seed);
+  const genre: LifeGenre = config.genre ?? (config.world === 'mortal' ? genreForSeed(config.seed) : 'classic');
   const run: SimRunState = {
     seed: config.seed,
     world: config.world,
     gender,
+    genre,
+    innateSalt: config.innateSalt ?? 0,
+    settled: false,
+    temperament: {},
+    timelineMarks: {},
+    npcs: config.world === 'mortal' ? generateNpcs(config.seed) : undefined,
+    keyHistory: [],
     age: startAge,
     realmYears: 0,
     attributes: { ...config.startAttributes },
@@ -955,6 +1079,10 @@ function cloneRunDraft(run: SimRunState): SimRunState {
     anomalies: [...run.anomalies],
     anomalyTags: [...run.anomalyTags],
     achievements: [...run.achievements],
+    temperament: { ...(run.temperament ?? {}) },
+    timelineMarks: { ...(run.timelineMarks ?? {}) },
+    npcs: run.npcs?.map((n) => ({ ...n })),
+    keyHistory: run.keyHistory ? [...run.keyHistory] : undefined,
   };
 }
 
@@ -1118,6 +1246,72 @@ export function simulateFullLife(run: SimRunState, maxSteps = 4000): SimRunState
     cur = autoStep(cur);
   }
   return cur;
+}
+
+export interface NarrativeFastForwardResult {
+  run: SimRunState;
+  summary: string;
+  stopReason: string | null;
+}
+
+// 「岁月快进」：推进到下一折/下一处关键剧情关口即停，并生成快进期间的「岁月掠影」旁白（面向玩家的小说式推进）
+export function fastForwardNarrative(
+  runIn: SimRunState,
+  maxYears = 4,
+  autoDecide = true,
+): NarrativeFastForwardResult {
+  let cur = runIn;
+  const startAge = runIn.age;
+  const startChapter = chapterIndexOfAge(runIn.age);
+  const stepsCap = maxYears * 10 + 40;
+  let stopReason: string | null = null;
+
+  for (let i = 0; i < stepsCap; i++) {
+    if (!cur.alive) {
+      stopReason = cur.flags.includes('ascended') ? 'ascended' : 'died';
+      break;
+    }
+    if (cur.activeCard && cur.activeCard.event.anomalyTag) {
+      stopReason = 'anomaly';
+      break;
+    }
+    if (cur.age - startAge >= 1 && chapterIndexOfAge(cur.age) !== startChapter) {
+      stopReason = 'chapter';
+      break;
+    }
+    if (cur.activeCard && !cur.activeCard.record) {
+      const ev = cur.activeCard.event;
+      const isKeyChoice =
+        ev.rarity !== 'common' ||
+        ev.keyEvent ||
+        Boolean(ev.npcRole) ||
+        ev.tags?.includes('cult_entry') ||
+        ev.tags?.includes('cult_breakthrough') ||
+        Boolean(ev.genre && (ev.weight ?? 0) >= 90);
+      if (hasPendingChoice(cur) && (!autoDecide || isKeyChoice)) {
+        stopReason = 'key_choice';
+        break;
+      }
+    }
+    if (cur.age - startAge >= maxYears) {
+      stopReason = 'years';
+      break;
+    }
+    cur = autoStep(cur);
+  }
+
+  if (!stopReason) stopReason = 'years';
+  const spanRecords = cur.history.filter((h) => h.age >= startAge && h.age <= cur.age);
+  const summary = buildInterludeSummary(startAge, cur.age, spanRecords, cur);
+  return { run: { ...cur, lastInterlude: summary }, summary, stopReason };
+}
+
+function chapterIndexOfAge(age: number): number {
+  if (age <= 12) return 1;
+  if (age <= 18) return 2;
+  if (age <= 30) return 3;
+  if (age <= 52) return 4;
+  return 5;
 }
 
 export function hasPendingChoice(run: SimRunState | null | undefined): boolean {

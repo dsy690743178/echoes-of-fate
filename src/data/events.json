@@ -223,7 +223,8 @@
             "text": "天亮前烧退了，你的体质像被锻打了一遍，反而结实了许多。",
             "effects": {
               "constitution": 2
-            }
+            },
+            "deathChance": 0
           },
           {
             "weight": 30,
@@ -234,10 +235,10 @@
             },
             "flagsSet": [
               "weak_lung"
-            ]
+            ],
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.06
+        ]
       },
       {
         "label": "冒雨送去诊所输液",
@@ -246,7 +247,7 @@
           "family": -1
         },
         "outcomeText": "母亲抱着你在雨里跑了三条街，药水一滴一滴流进血管，你在她怀里睡得安稳。",
-        "deathChance": 0.01
+        "deathChance": 0
       }
     ]
   },
@@ -811,7 +812,7 @@
             "flagsSet": [
               "fracture_history"
             ],
-            "deathChance": 0.01
+            "deathChance": 0
           }
         ]
       },
@@ -1750,7 +1751,13 @@
               "entered_university"
             ]
           }
-        ]
+        ],
+        "flagsSet": [
+          "path_study"
+        ],
+        "temperament": {
+          "will": 2
+        }
       },
       {
         "label": "不复读，先去读大专学门手艺",
@@ -1760,9 +1767,13 @@
           "family": -1
         },
         "flagsSet": [
-          "vocational_college"
+          "vocational_college",
+          "path_skill"
         ],
-        "outcomeText": "你选了一所技术学院的机械/设计专业。路不止一条，你想早点靠自己站起来。"
+        "outcomeText": "你选了一所技术学院的机械/设计专业。路不止一条，你想早点靠自己站起来。",
+        "temperament": {
+          "will": 0
+        }
       },
       {
         "label": "直接步入社会闯荡",
@@ -1772,9 +1783,14 @@
         },
         "flagsSet": [
           "work_early",
-          "self_made"
+          "self_made",
+          "path_business"
         ],
-        "outcomeText": "你揣着几百块钱南下去了工厂/门店做学徒。社会的课本比学校厚重得多。"
+        "outcomeText": "你揣着几百块钱南下去了工厂/门店做学徒。社会的课本比学校厚重得多。",
+        "temperament": {
+          "nerve": 1,
+          "worldly": 1
+        }
       }
     ]
   },
@@ -1880,7 +1896,13 @@
               "insight": 1
             }
           }
-        ]
+        ],
+        "flagsSet": [
+          "path_study"
+        ],
+        "temperament": {
+          "will": 1
+        }
       },
       {
         "label": "我更想去社团和企业实习",
@@ -1888,7 +1910,13 @@
           "looks": 1,
           "luck": 1
         },
-        "outcomeText": "你在学生会外联部拉到了人生中第一笔五千块赞助，口才和脸皮都厚了不少。"
+        "outcomeText": "你在学生会外联部拉到了人生中第一笔五千块赞助，口才和脸皮都厚了不少。",
+        "flagsSet": [
+          "path_business"
+        ],
+        "temperament": {
+          "nerve": 1
+        }
       }
     ]
   },
@@ -1966,14 +1994,25 @@
               "intelligence": 1
             }
           }
-        ]
+        ],
+        "flagsSet": [
+          "path_business"
+        ],
+        "temperament": {
+          "nerve": 2,
+          "worldly": 1
+        }
       },
       {
         "label": "把项目经验写进简历就好",
         "effects": {
           "intelligence": 2
         },
-        "outcomeText": "你很清楚学生项目的短板，拿它当跳板而不是赌场。毕业时这份经历帮你进了大公司。"
+        "outcomeText": "你很清楚学生项目的短板，拿它当跳板而不是赌场。毕业时这份经历帮你进了大公司。",
+        "flagsSet": [
+          "path_career"
+        ],
+        "temperament": {}
       }
     ]
   },
@@ -2029,7 +2068,13 @@
               "career_started"
             ]
           }
-        ]
+        ],
+        "flagsSet": [
+          "path_study"
+        ],
+        "temperament": {
+          "will": 1
+        }
       },
       {
         "label": "校招进入知名企业",
@@ -2044,9 +2089,13 @@
         },
         "flagsSet": [
           "elite_career",
-          "career_started"
+          "career_started",
+          "path_career"
         ],
-        "outcomeText": "你凭借亮眼的履历拿到了大厂/行业头部企业的 offer，月薪过万，成为家里的骄傲。"
+        "outcomeText": "你凭借亮眼的履历拿到了大厂/行业头部企业的 offer，月薪过万，成为家里的骄傲。",
+        "temperament": {
+          "worldly": 1
+        }
       },
       {
         "label": "备考公务员/事业编",
@@ -2076,7 +2125,13 @@
               "career_started"
             ]
           }
-        ]
+        ],
+        "flagsSet": [
+          "path_steady"
+        ],
+        "temperament": {
+          "nerve": -1
+        }
       },
       {
         "label": "背上行囊去间隔年旅行",
@@ -2087,9 +2142,14 @@
         },
         "flagsSet": [
           "wandering",
-          "career_started"
+          "career_started",
+          "path_wander"
         ],
-        "outcomeText": "你用半年时间在西部骑行、在海边民宿做义工，看见了山川湖海，也看清了自己想要什么。"
+        "outcomeText": "你用半年时间在西部骑行、在海边民宿做义工，看见了山川湖海，也看清了自己想要什么。",
+        "temperament": {
+          "worldly": -1,
+          "nerve": 1
+        }
       }
     ]
   },
@@ -2198,7 +2258,12 @@
         ],
         "outcomeText": "你准时关上电脑去夜跑，看见晚霞染红了半边天。生活还有别的部分。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 0.5,
+      "path_study": 1.4,
+      "path_career": 2.2
+    }
   },
   {
     "id": "m_y_career_mentor",
@@ -2234,7 +2299,12 @@
       "elite_career",
       "mentor_blessing"
     ],
-    "outcomeText": "有人带路和没人带路，职场上完全是两种风景。你一年内连升两级。"
+    "outcomeText": "有人带路和没人带路，职场上完全是两种风景。你一年内连升两级。",
+    "weightByFlag": {
+      "path_study": 2,
+      "path_career": 2,
+      "path_business": 1.6
+    }
   },
   {
     "id": "m_y_layoff_wave",
@@ -2304,7 +2374,12 @@
         ],
         "outcomeText": "老家院子里的饭菜香治愈了你的焦虑。你发现生活换个节奏，未必是坏事。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 0.7,
+      "path_steady": 0.4,
+      "path_career": 1.3
+    }
   },
   {
     "id": "m_y_ai_wave",
@@ -2405,7 +2480,13 @@
               "self_made"
             ]
           }
-        ]
+        ],
+        "flagsSet": [
+          "path_business"
+        ],
+        "temperament": {
+          "worldly": 1
+        }
       },
       {
         "label": "拍短视频记录摆摊日常",
@@ -2414,7 +2495,13 @@
           "intelligence": 1,
           "luck": 1
         },
-        "outcomeText": "你的摆摊 vlog 意外小火了一把，虽然钱没多赚多少，却认识了一帮天南海北的网友。"
+        "outcomeText": "你的摆摊 vlog 意外小火了一把，虽然钱没多赚多少，却认识了一帮天南海北的网友。",
+        "flagsSet": [
+          "path_art"
+        ],
+        "temperament": {
+          "nerve": 1
+        }
       }
     ]
   },
@@ -2458,22 +2545,23 @@
             "flagsSet": [
               "wealthy",
               "windfall_rich"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 75,
             "tone": "bad",
-            "text": "平台跑路了，你不仅赔光了存款，还背上了信用卡欠款。那天下班你在天桥上站了很久。",
+            "text": "平台跑路了，你不仅赔光了存款，还背上了信用卡欠款。那天下班你在天桥上来回走了十几趟，晚风吹得脸生疼，最后攥紧那张还款单回了出租屋——天亮以后，日子还得一分一分重新挣。",
             "effects": {
               "family": -5,
               "insight": 2
             },
             "flagsSet": [
               "bankrupt"
-            ]
+            ],
+            "deathChance": 0
           }
-        ],
-        "deathChance": 0.01
+        ]
       }
     ],
     "once": true,
@@ -2599,7 +2687,12 @@
               "first_love"
             ]
           }
-        ]
+        ],
+        "flagsSet": [],
+        "temperament": {
+          "nerve": 1,
+          "heart": 1
+        }
       },
       {
         "label": "有些缘分放在心里就好",
@@ -2610,7 +2703,11 @@
         "flagsSet": [
           "quiet_heart"
         ],
-        "outcomeText": "你在回去的地铁上笑了一下。有些美好，像夏夜的晚风，吹过就够了。"
+        "outcomeText": "你在回去的地铁上笑了一下。有些美好，像夏夜的晚风，吹过就够了。",
+        "temperament": {
+          "heart": 1,
+          "nerve": -1
+        }
       }
     ],
     "once": false,
@@ -2670,7 +2767,11 @@
         "outcomeText": "你被母亲念叨了一晚上“太不给人面子”，但呼吸到自由的空气，你觉得值。"
       }
     ],
-    "maxTimes": 2
+    "maxTimes": 2,
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_y_propose_marry",
@@ -2884,7 +2985,12 @@
     },
     "flagsSet": [
       "own_house"
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 1.5,
+      "path_steady": 1.5,
+      "path_wander": 0.3
+    }
   },
   {
     "id": "m_y_health_check_nodule",
@@ -3029,7 +3135,7 @@
             "flagsSet": [
               "heroic"
             ],
-            "deathChance": 0.06
+            "deathChance": 0
           }
         ]
       },
@@ -3064,6 +3170,10 @@
       "insight": 2,
       "looks": 1,
       "luck": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -3116,7 +3226,11 @@
         },
         "outcomeText": "你把报名退了，周末去公园搭帐篷晒太阳。你觉得自己还没准备好用健康换证书。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_study": 2.6,
+      "path_career": 1.6
+    }
   },
   {
     "id": "m_y_volunteer_rural",
@@ -3144,7 +3258,11 @@
     "flagsSet": [
       "charity_soul",
       "good_karma"
-    ]
+    ],
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_m_promote_exec",
@@ -3200,7 +3318,12 @@
         ],
         "outcomeText": "你更喜欢钻研具体问题，而不是周旋于复杂的汇报和人事。每天准时下班的感觉真好。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_career": 3.5,
+      "path_study": 1.8,
+      "path_business": 0.4
+    }
   },
   {
     "id": "m_m_self_business",
@@ -3279,7 +3402,11 @@
         },
         "outcomeText": "你婉拒了合伙邀约。这个年纪，肩上扛着一家老小的安稳，稳字当头。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 4,
+      "path_steady": 0.3
+    }
   },
   {
     "id": "m_m_tycoon_deal",
@@ -3397,7 +3524,11 @@
     "flagsSet": [
       "scientist",
       "famous"
-    ]
+    ],
+    "weightByFlag": {
+      "path_study": 4.5,
+      "path_business": 0.4
+    }
   },
   {
     "id": "m_m_doctor_heal",
@@ -3434,7 +3565,13 @@
     "flagsSet": [
       "doctor",
       "good_karma"
-    ]
+    ],
+    "weightByFlag": {
+      "path_study": 1.8,
+      "path_career": 1.5,
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_m_child_exam_pressure",
@@ -3443,8 +3580,8 @@
     "type": "家庭",
     "rarity": "common",
     "ageRange": [
-      38,
-      52
+      33,
+      64
     ],
     "weight": 11,
     "tags": [
@@ -3493,7 +3630,19 @@
           }
         ]
       }
-    ]
+    ],
+    "conditions": {
+      "sinceFlags": {
+        "first_child_age": {
+          "min": 11,
+          "max": 18
+        }
+      }
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_m_parents_aging",
@@ -3542,7 +3691,11 @@
     ],
     "flagsSet": [
       "parent_loss_candidate"
-    ]
+    ],
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_m_parent_funeral",
@@ -3568,6 +3721,9 @@
     "flagsSet": [
       "parent_loss",
       "bereaved"
+    ],
+    "flagsForbidden": [
+      "parent_loss"
     ]
   },
   {
@@ -3635,6 +3791,9 @@
         ],
         "outcomeText": "一家人在患难时刻拧成了一股绳。你在轮班间隙趴在长椅上补觉，觉得身后还有兄弟姐妹靠着，真好。"
       }
+    ],
+    "flagsForbidden": [
+      "parent_loss"
     ]
   },
   {
@@ -3712,12 +3871,13 @@
               "constitution": 2,
               "luck": 2,
               "insight": 2
-            }
+            },
+            "deathChance": 0
           },
           {
             "weight": 22,
             "tone": "bad",
-            "text": "术后出现了严重的感染并发症，你在 ICU 里与死神搏斗了数日，最终被医护人员硬生生抢救了回来。",
+            "text": "术后出现了严重的感染并发症，你在 ICU 里昏迷了数日。监护仪上的曲线几度往下沉，又被医护人员的抢救一次次拉回来——这一关能不能迈过去，悬在了最细的一根线上。",
             "effects": {
               "constitution": -2,
               "insight": 2
@@ -3725,10 +3885,11 @@
             "flagsSet": [
               "chronic"
             ],
-            "deathChance": 0.14
+            "deathChance": 0.16,
+            "deathType": "illness",
+            "deathText": "术后的感染像野火一样烧穿了最后的防线。器官在连日的衰竭里逐一停下了运转，你在无菌病房里安静地离开了人世，床头还放着手术前家人削好没来得及吃的苹果。"
           }
-        ],
-        "deathChance": 0.08
+        ]
       },
       {
         "label": "害怕风险，选择保守治疗",
@@ -3741,21 +3902,23 @@
             },
             "flagsSet": [
               "chronic"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 50,
-            "text": "病灶继续恶化，半年后被迫紧急手术，遭了更大的罪。",
+            "text": "病灶继续恶化，半年后你被迫紧急入院手术。二次抢救比预想中凶险得多，术后几天你的体温一直降不下来，医生把家属叫去谈了两次话。",
             "effects": {
               "constitution": -3
             },
             "flagsSet": [
               "chronic"
             ],
-            "deathChance": 0.18
+            "deathChance": 0.12,
+            "deathType": "illness",
+            "deathText": "拖延太久的病灶终究没能被二次手术挽回。你在术后第三天的清晨停止了呼吸，留给家人的是药费单背面没写完的半句叮嘱。"
           }
-        ],
-        "deathChance": 0.06
+        ]
       }
     ]
   },
@@ -3785,20 +3948,22 @@
             "effects": {
               "luck": 1,
               "constitution": -1
-            }
+            },
+            "deathChance": 0
           },
           {
             "weight": 25,
-            "text": "剧烈撞击造成了严重内伤，你被急救车呼啸着送往医院抢救。",
+            "text": "剧烈撞击造成了严重的内伤，你被急救车呼啸着送往医院抢救。医生打开急救灯的那一瞬，你心里还在想早上出门时没喝完的那半碗粥。",
             "effects": {
               "constitution": -4
             },
-            "deathChance": 0.22
+            "deathChance": 0.18,
+            "deathType": "accident",
+            "deathText": "猛烈的撞击夺走了你最要紧的那口气。你在急救室的灯光下停止了心跳，手刹旁还挂着出门前刚买的热包子，已经凉透了。"
           }
         ]
       }
-    ],
-    "deathChance": 0.05
+    ]
   },
   {
     "id": "m_m_flood_escape",
@@ -3839,11 +4004,13 @@
           },
           {
             "weight": 40,
-            "text": "地下室的配电箱漏电，你涉水的瞬间浑身剧烈抽搐，被路人紧急拉出来时已经意识模糊……",
+            "text": "地下室的配电箱漏电，你涉水的那一瞬间只觉浑身猛地一麻，眼前一黑就失去了知觉。路人冒着危险把你拖出水面时，你的心跳已经弱得几乎摸不着——急救人员正在拼命按压。",
             "effects": {
               "constitution": -5
             },
-            "deathChance": 0.35
+            "deathChance": 0.32,
+            "deathType": "accident",
+            "deathText": "漏电夺走了你最后的心跳。急救人员在积水的楼道里抢救了四十分钟，最终无奈地直起身，摇了摇头。楼道口那盏坏了半个月的灯，那晚再没亮起。"
           }
         ]
       }
@@ -3921,7 +4088,11 @@
         },
         "outcomeText": "你帮忙联系了靠谱的施工队压低了报价，桥也顺利修了起来。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_m_pick_up_paintbrush",
@@ -3976,6 +4147,10 @@
       "constitution": 2,
       "looks": 1,
       "luck": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -4037,7 +4212,12 @@
         ],
         "outcomeText": "看到台下年轻人像当年的自己一样眼睛里冒光，你觉得这份传承比升职加薪更有意义。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 2.2,
+      "path_art": 2.5,
+      "path_wander": 2
+    }
   },
   {
     "id": "m_m_midlife_romance_date",
@@ -4142,7 +4322,11 @@
         },
         "outcomeText": "白纸黑字把账算清楚，虽然少了几分热络，但避免了日后扯皮的麻烦。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "temper_kind": 1,
+      "temper_cold": 1.1
+    }
   },
   {
     "id": "m_m_life_coach_read",
@@ -4214,7 +4398,7 @@
             "effects": {
               "constitution": -3
             },
-            "deathChance": 0.12
+            "deathChance": 0
           }
         ]
       },
@@ -4248,6 +4432,10 @@
       "constitution": 1,
       "luck": 2,
       "looks": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -4279,7 +4467,11 @@
     },
     "flagsSet": [
       "financial_free"
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 2,
+      "path_steady": 1.5
+    }
   },
   {
     "id": "m_m_betrayal_partner",
@@ -4332,7 +4524,11 @@
           }
         ]
       }
-    ]
+    ],
+    "weightByFlag": {
+      "temper_kind": 0.85,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_e_retirement_ceremony",
@@ -4401,15 +4597,27 @@
       "divorced_grand"
     ],
     "once": true,
-    "text": "子女把刚学会走路的小娃娃带到你跟前。小家伙摇摇晃晃扑进你怀里，奶声奶气地喊了一声，你的心瞬间化成了一汪春水。",
-    "outcomeText": "你翻出压箱底的零食和玩具，每天最盼望的就是听见楼道里那串细碎的小脚步声。",
+    "text": "子女带着小辈回来看你。小家伙一进门就摇摇晃晃扑过来抱住你的腿，睁着圆溜溜的眼睛仰脸喊你，把你一颗心都喊化了。满屋子都是孩子的笑声，你忙着从糖罐里掏糖果，嘴角的笑就没停过。",
+    "outcomeText": "你翻出压箱底的点心和玩具，哄得小家伙直往你怀里钻。小辈傍晚把孩子接走时，你还站在门口看了好一会儿，心里盘算着下个周末早点买他们爱吃的菜。",
     "effects": {
       "luck": 2,
       "constitution": 1
     },
     "flagsSet": [
       "grandparent"
-    ]
+    ],
+    "conditions": {
+      "sinceFlags": {
+        "first_child_age": {
+          "min": 28,
+          "max": 75
+        }
+      }
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_e_grandkids_tired",
@@ -4478,6 +4686,10 @@
     "effects": {
       "constitution": 2,
       "looks": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -4609,7 +4821,11 @@
     "flagsSet": [
       "charity_soul",
       "good_karma"
-    ]
+    ],
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_e_seaside_move",
@@ -4709,11 +4925,12 @@
               "constitution": 1,
               "luck": 2,
               "insight": 2
-            }
+            },
+            "deathChance": 0
           },
           {
             "weight": 25,
-            "text": "术中一度出现室颤，医生电击除颤数次才把你的心律拉回来。你住了一个月 ICU，劫后余生。",
+            "text": "术中一度出现室颤，监护仪拉出刺耳的长鸣。医生连续电击除颤，又在术后几天反复调整用药——你的心律在危险线上来回拉锯，这一关过得惊心动魄。",
             "effects": {
               "constitution": -2,
               "luck": 1
@@ -4721,10 +4938,11 @@
             "flagsSet": [
               "chronic"
             ],
-            "deathChance": 0.18
+            "deathChance": 0.14,
+            "deathType": "illness",
+            "deathText": "电除颤没能再把心跳拉回规律的节拍。最后一次按压之后，心电监护仪上的绿线缓缓拉直，你停在了一场没能走完的春天前。"
           }
-        ],
-        "deathChance": 0.08
+        ]
       },
       {
         "label": "心口疼缓缓就好，不想折腾",
@@ -4737,18 +4955,20 @@
             },
             "flagsSet": [
               "chronic"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 45,
-            "text": "凌晨三点，大面积心肌梗死再次发作，你在昏睡中再也没有醒来……",
+            "text": "凌晨三点，胸口像被一块巨石死死压住，冷汗浸透了枕头。你想伸手去够床头的药，胳膊却怎么也抬不起来——眼前的东西正在一点点变暗。",
             "effects": {
               "constitution": -10
             },
-            "deathChance": 0.55
+            "deathChance": 0.55,
+            "deathType": "illness",
+            "deathText": "凌晨三点的大面积心肌梗死没有再给你第二次呼救的机会。你在昏睡中安静地离去，窗外的天还没亮。"
           }
-        ],
-        "deathChance": 0.12
+        ]
       }
     ]
   },
@@ -4779,23 +4999,25 @@
             "effects": {
               "constitution": -1,
               "luck": 1
-            }
+            },
+            "deathChance": 0
           },
           {
             "weight": 30,
-            "text": "髋部骨折让你在床上躺了大半年，虽然子女尽心伺候，但你的精气神一下子垮了下来。",
+            "text": "髋部骨折让你在床上躺了大半年。卧床太久诱发了反复的高烧和肺部感染，子女轮流在床边守着，老人的精气神在这几场烧里一点点往下耗。",
             "effects": {
               "constitution": -3
             },
             "flagsSet": [
               "bedridden_risk"
             ],
-            "deathChance": 0.08
+            "deathChance": 0.1,
+            "deathType": "illness",
+            "deathText": "卧床引来的那场肺部感染终究还是压垮了你。最后一个下午你没有发烧，只是很安静地看着窗外，睡过去就再没有醒来。"
           }
         ]
       }
-    ],
-    "deathChance": 0.03
+    ]
   },
   {
     "id": "m_e_hundred_birthday",
@@ -4887,11 +5109,23 @@
       "children"
     ],
     "text": "周末孙辈回来陪你下象棋。小家伙棋艺突飞猛进，学会了用“马后炮”算计你这个老棋王。你故意露出个破绽，让他高兴地蹦起来。",
-    "outcomeText": "让他赢了棋，可小家伙却转身从兜里掏出一颗草莓软糖塞给你：“爷爷你吃，这个最甜。”",
+    "outcomeText": "你故意露了个破绽让他赢了棋，小家伙得意地扬起眉毛，转身从兜里掏出一颗草莓软糖塞到你手心：「您吃，甜的！下回我再教您两招。」",
     "effects": {
       "intelligence": 1,
       "insight": 1,
       "luck": 1
+    },
+    "conditions": {
+      "sinceFlags": {
+        "first_child_age": {
+          "min": 30,
+          "max": 78
+        }
+      }
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -4978,6 +5212,10 @@
       "constitution": 1,
       "looks": 1,
       "luck": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -6299,11 +6537,12 @@
             },
             "flagsSet": [
               "crisis_2"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 28,
-            "text": "这次虽然保住了性命，但身体元气大伤，需要长期服药调养。",
+            "text": "换药后的几天里病情几度反扑，医生连下了两次病危通知。你靠着一口气在 ICU 里撑到了天亮，可感染的浪头还没退干净，接下来四十八小时仍是要命的一关。",
             "effects": {
               "constitution": -2,
               "insight": 2
@@ -6312,37 +6551,41 @@
               "crisis_2",
               "chronic"
             ],
-            "deathChance": 0.12
+            "deathChance": 0.14,
+            "deathType": "illness",
+            "deathText": "两番病危通知之后，身体终究没能扛过第三次反扑。你在亲人们握着的温热手心里闭上了眼睛，这次的劫数到此为止。"
           }
-        ],
-        "deathChance": 0.1
+        ]
       },
       {
         "label": "身心俱疲，想放弃治疗",
         "outcomes": [
           {
             "weight": 45,
-            "text": "看着家人在病床前红肿的眼睛，你最终还是舍不得走，答应医生再试一次方案。奇迹般地挺了过来。",
+            "text": "看着家人在病床前红肿的眼睛，你最终还是舍不得走，答应医生再试一次方案。药推进血管后你发起了剧烈的反应，高烧和寒战把你折腾得死去活来，命暂时吊住了，危险期却还没过去。",
             "effects": {
               "insight": 2
             },
             "flagsSet": [
               "crisis_2"
-            ]
+            ],
+            "deathChance": 0.08,
+            "deathType": "illness",
+            "deathText": "迟来一步的方案终究没能压住凶猛的病势。你在答应家人「再试一次」的第三天凌晨，安安静静地停了呼吸。"
           },
           {
             "weight": 55,
-            "text": "延误了最佳治疗时机，病情急剧恶化，最终没能抢救回来。",
+            "text": "治疗耽搁了太久，病灶像决了堤一样在体内蔓延。你被紧急推进急诊抢救室，头顶的红灯亮了整整一夜，门外的脚步声来来回回没有停过。",
             "effects": {
               "constitution": -5
             },
-            "deathChance": 0.38
+            "deathChance": 0.38,
+            "deathType": "illness",
+            "deathText": "延误了最佳治疗时机，病情急剧恶化，尽管抢救了一夜，你还是没能从手术室的门里再走出来。"
           }
-        ],
-        "deathChance": 0.2
+        ]
       }
-    ],
-    "deathChance": 0.08
+    ]
   },
   {
     "id": "m_crisis_chain_3",
@@ -6383,11 +6626,12 @@
             },
             "flagsSet": [
               "crisis_3"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 32,
-            "text": "在 ICU 里抢救了七天七夜，你终于恢复了自主呼吸，只是这次醒来后身体再也回不到从前。",
+            "text": "你在 ICU 里抢救了七天七夜，几度陷入最深的昏迷。呼吸机替你托着呼吸，你在一片白茫茫的意识边缘走了很远的路——能不能真正醒过来，就看这几天的造化了。",
             "effects": {
               "constitution": -2,
               "insight": 2
@@ -6395,13 +6639,13 @@
             "flagsSet": [
               "crisis_3"
             ],
-            "deathChance": 0.2
+            "deathChance": 0.22,
+            "deathType": "illness",
+            "deathText": "七天七夜的抢救之后，你还是停在了那片白茫茫的梦境里没有回来。仪器的声音在清晨归于平直，守在门外的亲人终于哭出了声。"
           }
-        ],
-        "deathChance": 0.16
+        ]
       }
-    ],
-    "deathChance": 0.14
+    ]
   },
   {
     "id": "m_crisis_first_acute",
@@ -6437,11 +6681,12 @@
             },
             "flagsSet": [
               "crisis_1"
-            ]
+            ],
+            "deathChance": 0
           },
           {
             "weight": 24,
-            "text": "抢救持续了六个小时才稳住病情，但留下了需要长期调理的底子。",
+            "text": "抢救持续了六个小时，你的血压两度掉到警戒线以下。天亮时分监护仪上的数字总算稳住了最凶险的一阵，但医生仍让你留在重症观察室——这一关还得再熬几天才算数。",
             "effects": {
               "constitution": -2,
               "insight": 1
@@ -6450,13 +6695,13 @@
               "crisis_1",
               "chronic"
             ],
-            "deathChance": 0.15
+            "deathChance": 0.12,
+            "deathType": "illness",
+            "deathText": "清晨刚稳定下来的生命体征在午后又骤然垮了下去。这一次的急症来得太猛，你终究没能跨过这道坎。"
           }
-        ],
-        "deathChance": 0.09
+        ]
       }
-    ],
-    "deathChance": 0.08
+    ]
   },
   {
     "id": "m_e_sunrise_taichi",
@@ -6542,6 +6787,10 @@
       "looks": 1,
       "constitution": 1,
       "luck": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -6565,6 +6814,10 @@
     "effects": {
       "insight": 2,
       "luck": 1
+    },
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
     }
   },
   {
@@ -6637,7 +6890,7 @@
     "type": "家庭",
     "rarity": "common",
     "ageRange": [
-      72,
+      68,
       108
     ],
     "weight": 8,
@@ -6645,11 +6898,19 @@
     "flagsRequired": [
       "children"
     ],
-    "text": "家里的晚辈搀着你去公园看菊花展，小辈推着婴儿车问你：“太爷爷/太奶奶，这个菊花像不像绣球？”",
-    "outcomeText": "你眯着眼笑着摸了摸小娃娃的头，岁月在这一刻温柔得没有一丝棱角。",
+    "text": "周末晚辈们一齐来看你，孙辈牵着刚会跑的重孙在院子里追蝴蝶，小娃娃奶声奶气地指着天上的风筝，围着你问这问那。满院子的笑声把你这一辈子的清静都照亮了。",
+    "outcomeText": "你眯着眼笑着摸了摸小娃娃的头，又往晚辈兜里塞了两把自己炒的花生。岁月在这一刻温柔得没有一丝棱角。",
     "effects": {
       "insight": 2,
       "luck": 2
+    },
+    "conditions": {
+      "sinceFlags": {
+        "first_child_age": {
+          "min": 46,
+          "max": 88
+        }
+      }
     }
   },
   {
@@ -6750,7 +7011,11 @@
         "outcomeText": "你们保持着舒服的距离来往。有些缘分急不得，让时间去回答。"
       }
     ],
-    "maxTimes": 2
+    "maxTimes": 2,
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_u_second_chapter_love",
@@ -6811,7 +7076,11 @@
         "outcomeText": "你很喜欢现在的生活秩序，不愿轻易打破。独处不等于孤独。"
       }
     ],
-    "maxTimes": 2
+    "maxTimes": 2,
+    "weightByFlag": {
+      "temper_kind": 1.5,
+      "temper_cold": 0.8
+    }
   },
   {
     "id": "m_u_midlife_propose",
@@ -7311,7 +7580,11 @@
         },
         "outcomeText": "长辈替你填上了窟窿，饭桌上那句恨铁不成钢的叹息，比亏钱更让你脸热。"
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_business": 3,
+      "path_steady": 0.3
+    }
   },
   {
     "id": "m_dmg_midlife_oar_break",
@@ -7371,7 +7644,12 @@
           }
         ]
       }
-    ]
+    ],
+    "weightByFlag": {
+      "path_career": 2.2,
+      "path_business": 1.5,
+      "path_steady": 0.6
+    }
   },
   {
     "id": "m_dmg_white_candle_rain",
@@ -7489,11 +7767,13 @@
           {
             "weight": 45,
             "tone": "bad",
-            "text": "家里实在揭不开锅，爹娘含泪把你放在了邻县一座育婴堂的木盆里。可连日风雪交加，路途寒彻，襁褓里的气息越来越弱……",
+            "text": "家里实在熬不过去，爹娘把你紧紧裹在旧棉被里放在炕角，连夜冒雪去敲邻村郎中的门。风雪太大，你小小的身子在炕上烧得滚烫又发冷，气息一度弱得几乎感觉不到……",
             "effects": {
               "constitution": -2
             },
-            "deathChance": 0.92
+            "deathChance": 0.92,
+            "deathType": "illness",
+            "deathText": "风雪封住了去请大夫的路。天快亮时，襁褓里的呼吸终于停了。爹娘抱着渐渐冷下去的小身子，坐在那盏熄灭的油灯前一句话也说不出来。"
           }
         ]
       }
@@ -7532,12 +7812,14 @@
           {
             "weight": 38,
             "tone": "bad",
-            "text": "你人小腿短，慌乱中狠狠摔在青石巷面上，大狗借势扑咬上来，直到邻居抡着铁锹赶来才松口……",
+            "text": "你人小腿短，慌乱中狠狠摔在青石巷面上，大狗借势扑咬上来。邻居虽抡着铁锹拼命把你抢下来，腿上的咬伤却深见了骨头，人当场就昏了过去，伤口血流不止。",
             "effects": {
               "constitution": -3,
               "looks": -1
             },
-            "deathChance": 0.16
+            "deathChance": 0.16,
+            "deathType": "accident",
+            "deathText": "被恶犬撕咬造成的重伤最终引发了大出血。尽管邻居把你背进了镇卫生院，你还是因为失血过多，在半路永远地闭上了眼睛。"
           }
         ]
       },
@@ -7561,7 +7843,7 @@
               "constitution": -3,
               "looks": -2
             },
-            "deathChance": 0.09
+            "deathChance": 0
           }
         ]
       },
@@ -7580,11 +7862,13 @@
           {
             "weight": 32,
             "tone": "bad",
-            "text": "恶犬毫不留情地扑咬下来，等大人闻声赶到时你已经满身是血，小小的身子软软地垂着……",
+            "text": "恶犬毫不留情地扑咬下来，大人闻声赶到时你已满脸是血、哭声微弱，小小的身子瘫软在泥水里——能不能救回来，连见多识广的老郎中都不敢打包票。",
             "effects": {
               "constitution": -4
             },
-            "deathChance": 0.2
+            "deathChance": 0.2,
+            "deathType": "accident",
+            "deathText": "那场恶犬伤人夺走了你还没来得及展开的童年。巷口后来立了拴狗的石桩，村里老人路过时总会叹一口气，说那孩子要是再喊晚一步……不，那天已经喊得太晚了。"
           }
         ]
       }
@@ -7630,11 +7914,13 @@
           {
             "weight": 34,
             "tone": "bad",
-            "text": "黑乎乎的符水下肚，你呛咳得喘不上气，随即抽搐不止。等家人慌了神再去找大夫，已经回天乏术……",
+            "text": "黑乎乎的符水下肚，你呛咳得小脸发紫，随即抽搐不止。家人这才慌了神，连夜冒雨往镇卫生院跑——路上每一分钟都像一年那么长，大夫赶来看过后只说：能不能退烧，得看你自己能不能扛过这一关。",
             "effects": {
               "constitution": -3
             },
-            "deathChance": 0.55
+            "deathChance": 0.55,
+            "deathType": "illness",
+            "deathText": "偏方耽搁了高热救治的时机，惊厥一次次抽走了你幼小的力气。天亮时，你烧得滚烫的小身子终于凉了下去，桌上还剩半碗没喂完的香灰水。"
           }
         ]
       },
@@ -7653,11 +7939,13 @@
           {
             "weight": 22,
             "tone": "bad",
-            "text": "高烧在厚厚的棉被下越烧越凶，孩子渐渐连抽搐都没了力气，呼吸一点点微弱下去。",
+            "text": "高烧在厚棉被下越烧越凶，你渐渐连抽搐的力气都没了，呼吸微弱得时断时续。娘摸着你滚烫的额头，手抖得连水碗都端不稳，爹冲到门口扯开嗓子喊大夫的名字。",
             "effects": {
               "constitution": -3
             },
-            "deathChance": 0.5
+            "deathChance": 0.5,
+            "deathType": "illness",
+            "deathText": "高热惊厥最终带走了那个还没学会叫全爹娘名字的孩子。院里的那棵枣树第二年春天照样开花，只是树下少了一个跌跌撞撞的小身影。"
           }
         ]
       }

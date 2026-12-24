@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Award, CalendarClock, Coins, History, Sparkles } from 'lucide-react';
+import { Award, BookOpen, CalendarClock, Coins, History, Sparkles } from 'lucide-react';
 import { ACHIEVEMENTS, RECENT_LIVES_MOCK } from '../../data/achievements';
 import { getDailySeedCode, getTodayKey } from '../../engine/rng';
 import { useGameStore } from '../../store/useGameStore';
@@ -74,8 +74,27 @@ export default function SidebarInfo() {
         </p>
       </section>
 
-      {/* 月光宝盒入口 */}
+      {/* 月光宝盒入口（保留主界面大入口卡） */}
       <MoonlightBoxCard />
+
+      {/* 人生卷宗与本地存档 */}
+      <button
+        type="button"
+        onClick={() => setActiveModal('archive')}
+        className="glass-panel w-full p-4 text-left transition hover:border-gold/40"
+      >
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <BookOpen className="h-4 w-4 text-gold" />
+            <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">人生卷宗</h3>
+          </div>
+          <span className="rounded-md border border-spirit/30 bg-spirit/10 px-2 py-0.5 text-[11px] text-spirit">本地留存</span>
+        </div>
+        <p className="mt-2 text-xs leading-relaxed text-slate-300">
+          3 个存档位 · 全世时间轴回溯 · 小说连读与存档导出
+        </p>
+        <p className="mt-1 text-[11px] text-slate-400">不联网、不注册，人生自动收进本地卷宗库</p>
+      </button>
 
       {/* 成就进度 */}
       <button

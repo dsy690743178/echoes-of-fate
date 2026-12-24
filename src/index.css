@@ -82,4 +82,23 @@
     writing-mode: vertical-rl;
     letter-spacing: 0.35em;
   }
+
+  .reading-body {
+    font-family: 'Noto Serif SC', 'Source Han Serif SC', 'Songti SC', 'STSong', 'SimSun', serif;
+    line-height: 1.95;
+    letter-spacing: 0.018em;
+    text-rendering: optimizeLegibility;
+  }
+
+  [data-reading='large'] .reading-body {
+    font-size: 1.125rem !important;
+    line-height: 2.05 !important;
+  }
+
+  @media (max-width: 640px) {
+    [data-reading='large'] .reading-body {
+      font-size: 1.0625rem !important;
+      line-height: 1.98 !important;
+    }
+  }
 }

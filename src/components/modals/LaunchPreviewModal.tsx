@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Copy, Play, ScrollText } from 'lucide-react';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER, sumAttributes, type DestinyProfile } from '../../engine/attributes';
 import { createRng } from '../../engine/rng';
+import { GENRE_META, genreForSeed } from '../../engine/narrative';
 import { RARITY_META } from '../../data/talents';
 import type { Attributes } from '../../types';
 import { TALENT_MAP, useGameStore } from '../../store/useGameStore';
@@ -23,6 +24,7 @@ interface LaunchPreviewModalProps {
 
 export default function LaunchPreviewModal({ open, onClose, finalAttributes, profile }: LaunchPreviewModalProps) {
   const seed = useGameStore((s) => s.seed);
+  const innateSalt = useGameStore((s) => s.innateSalt);
   const selected = useGameStore((s) => s.selectedTalents);
   const showToast = useGameStore((s) => s.showToast);
   const startSimulation = useGameStore((s) => s.startSimulation);
@@ -39,11 +41,13 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
 
   const talents = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
   const prologue = PROLOGUES[Math.floor(createRng(`${seed}:prologue`)() * PROLOGUES.length)];
+  const lifeGenre = genreForSeed(seed);
+  const genreMeta = GENRE_META[lifeGenre];
 
   const copyFateCard = async () => {
     const attrText = ATTRIBUTE_ORDER.map((k) => `${ATTRIBUTE_META[k].label}${finalAttributes[k]}`).join(' ');
-    const link = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(seed)}`;
-    const text = `【命途回响：月光宝盒】命签 #${seed}\n命格：${profile.name}\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n同签挑战：${link}\n——一掷因果，照见命途。`;
+    const link = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(seed)}${innateSalt > 0 ? `&ir=${innateSalt}` : ''}`;
+    const text = `【命途回响：月光宝盒】命签 #${seed}\n命格：${profile.name}\n命卷：${genreMeta.label}（${genreMeta.subtitle}）\n六维：${attrText}\n天赋：${talents.map((t) => t.name).join('、')}\n同签挑战：${link}\n——一掷因果，照见命途。`;
     try {
       await navigator.clipboard.writeText(text);
       showToast('命签卷文已复制，可与同签之人比试命途', 'gold');
@@ -79,6 +83,13 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
         <p className="mt-4 rounded-xl border-l-2 border-gold/50 bg-slate-950/40 px-3.5 py-2.5 font-serif text-sm leading-relaxed text-slate-200">
           {prologue}
         </p>
+        <div className="mt-3 rounded-xl border border-gold/20 bg-gradient-to-r from-gold/[0.06] to-transparent px-3.5 py-2.5">
+          <div className="flex flex-wrap items-center justify-between gap-2">
+            <p className="font-serif text-xs font-semibold tracking-widest text-gold-light">此生命卷 · {genreMeta.label}</p>
+            <span className="text-[11px] text-gold-light/75">{genreMeta.subtitle}</span>
+          </div>
+          <p className="mt-1 text-xs leading-relaxed text-slate-300">{genreMeta.tagLine}</p>
+        </div>
         <p className="mt-2.5 rounded-xl border border-spirit/20 bg-spirit/[0.05] px-3.5 py-2 text-[11px] leading-relaxed text-slate-300">
           仙缘已融入凡尘：16 岁前后可能照见仙缘（悟性、体质、福缘出众者更易被看中），入道者自淬体修起。
           {xiuxianUnlocked && (

@@ -10,7 +10,7 @@
       6,
       15
     ],
-    "weight": 0.27,
+    "weight": 0.43,
     "keyEvent": true,
     "tags": [
       "cult_entry",
@@ -103,7 +103,7 @@
       6,
       15
     ],
-    "weight": 0.19,
+    "weight": 0.3,
     "keyEvent": true,
     "tags": [
       "cult_entry"
@@ -163,7 +163,7 @@
       8,
       15
     ],
-    "weight": 0.31,
+    "weight": 0.5,
     "keyEvent": true,
     "tags": [
       "cult_entry",
@@ -227,7 +227,7 @@
       16,
       25
     ],
-    "weight": 0.55,
+    "weight": 0.88,
     "keyEvent": true,
     "tags": [
       "cult_entry"
@@ -295,7 +295,7 @@
       16,
       30
     ],
-    "weight": 0.51,
+    "weight": 0.82,
     "keyEvent": true,
     "tags": [
       "cult_entry"
@@ -366,7 +366,7 @@
       16,
       35
     ],
-    "weight": 0.34,
+    "weight": 0.54,
     "keyEvent": true,
     "tags": [
       "cult_entry",
@@ -429,7 +429,7 @@
       10,
       18
     ],
-    "weight": 0.19,
+    "weight": 0.3,
     "keyEvent": true,
     "tags": [
       "cult_entry"
@@ -500,7 +500,7 @@
       14,
       26
     ],
-    "weight": 0.36,
+    "weight": 0.58,
     "keyEvent": true,
     "tags": [
       "cult_entry"
@@ -576,7 +576,7 @@
       15,
       17
     ],
-    "weight": 0.47,
+    "weight": 0.75,
     "keyEvent": true,
     "tags": [
       "cult_entry"

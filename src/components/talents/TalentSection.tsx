@@ -12,7 +12,6 @@ export default function TalentSection() {
   const draftPick = useGameStore((s) => s.draftPick);
   const draftReroll = useGameStore((s) => s.draftReroll);
   const draftUndo = useGameStore((s) => s.draftUndo);
-  const clearTalents = useGameStore((s) => s.clearTalents);
 
   const selectedDefs = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
   const draftDefs = draftCurrent.candidates.map((id) => TALENT_MAP[id]).filter(Boolean);
@@ -38,18 +37,9 @@ export default function TalentSection() {
           <span className="text-xs text-slate-300">
             携带命格 <span className="font-mono font-bold text-gold-light">{selected.length}</span> / 3
             {selected.length > 0 && (
-              <span className="ml-2 hidden text-[11px] text-slate-500 sm:inline">点击最后一枚已选星签也可回退</span>
+              <span className="ml-2 hidden text-[11px] text-slate-400 sm:inline">只可逐轮择签与回退，命签不变池子不变</span>
             )}
           </span>
-          {selected.length > 0 && (
-            <button
-              type="button"
-              onClick={clearTalents}
-              className="text-[11px] text-slate-400 transition hover:text-gold-light"
-            >
-              全部重择
-            </button>
-          )}
         </div>
         <div className="grid grid-cols-3 gap-2">
           {[0, 1, 2].map((slot) => {
@@ -133,8 +123,8 @@ export default function TalentSection() {
           </div>
         </div>
 
-        <p className="mt-2 text-[11px] leading-relaxed text-slate-500">
-          三选一连续择三次，可回退重选。候选池混有「凶签」坏天赋，也可能刷出「劫命 · 早夭」签（降生即可能夭折）。
+        <p className="mt-2 text-xs leading-relaxed text-slate-400">
+          三选一连续择三次，可回退重选；每轮换批限 1 次，回退不返还换批次数。重掷天生只换先天六维，不会改变命签与天赋池。
         </p>
 
         {selected.length < 3 ? (
@@ -162,7 +152,7 @@ export default function TalentSection() {
         ) : (
           <div className="mt-4 rounded-xl border border-spirit/25 bg-spirit/[0.05] px-4 py-5 text-center">
             <p className="font-serif text-sm font-medium tracking-widest text-spirit">三签皆已入命，命盘已定</p>
-            <p className="mt-1.5 text-[11px] text-slate-500">
+            <p className="mt-1.5 text-xs text-slate-400">
               天赋展示已收起 · 可下拉点击「推演这一生」启程；如需调整，点上方最后一枚星签或「回退上一择」
             </p>
           </div>

@@ -21,6 +21,9 @@ import { RARITY_META } from '../data/talents';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
 import { getGenderMeta } from '../types';
 import { getCultivationRealmLabel } from '../engine/verdict';
+import { GENRE_META, temperamentSummary } from '../engine/narrative';
+import { randomSeedCode } from '../engine/rng';
+import { BookOpen, Type } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
 import { computeDaoName } from '../utils/daoNameHelper';
@@ -36,8 +39,11 @@ export default function SummaryPage() {
   const newlyTalents = useGameStore((s) => s.newlyTalents);
   const worldJustUnlocked = useGameStore((s) => s.worldJustUnlocked);
   const replaySameSeed = useGameStore((s) => s.replaySameSeed);
-  const rerollInnate = useGameStore((s) => s.rerollInnate);
+  const applySeed = useGameStore((s) => s.applySeed);
   const setView = useGameStore((s) => s.setView);
+  const setActiveModal = useGameStore((s) => s.setActiveModal);
+  const readingLarge = useGameStore((s) => s.readingLarge);
+  const toggleReadingLarge = useGameStore((s) => s.toggleReadingLarge);
   const showToast = useGameStore((s) => s.showToast);
 
   const [aiEpitaph, setAiEpitaph] = useState<string | null>(null);
@@ -53,8 +59,11 @@ export default function SummaryPage() {
 
   const shareLink = useMemo(() => {
     if (!sim || typeof window === 'undefined') return '';
-    return `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(sim.seed)}`;
+    const base = `${window.location.origin}${window.location.pathname}?seed=${encodeURIComponent(sim.seed)}`;
+    return (sim.innateSalt ?? 0) > 0 ? `${base}&ir=${sim.innateSalt}` : base;
   }, [sim]);
+
+  const endedByChoice = Boolean(sim?.endedByChoice || (sim && sim.alive));
 
   const isWeChat = typeof navigator !== 'undefined' && /MicroMessenger/i.test(navigator.userAgent);
 
@@ -74,6 +83,8 @@ export default function SummaryPage() {
         world: sim.world,
         pathLabel:
           sim.world === 'xiuxian' ? '仙门直入修仙' : sim.flags.includes('entered_cultivation') ? '凡尘入道（自淬体修至仙途）' : '凡尘人间',
+        genreLabel: sim.world === 'xiuxian' ? '修仙' : sim.flags.includes('entered_cultivation') ? '凡尘入道' : GENRE_META[sim.genre ?? 'classic'].label,
+        temperament: temperamentSummary(sim),
         gender: getGenderMeta(sim.gender).label,
         evaluation: verdict.evaluation,
         title: verdict.title,
@@ -151,7 +162,10 @@ export default function SummaryPage() {
   const daoName = aiDaoName ?? computeDaoName(sim.seed);
 
   const copySummary = async () => {
-    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${genderMeta.label}｜${isCultivation ? `道号 ${daoName} · 终境 ${realmDisplay} · 仙寿 ${sim.age} 载` : `享年 ${sim.age} 岁`}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${aiEpitaph ?? verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
+    const ageText = isCultivation
+      ? endedByChoice ? `仙途 ${sim.age} 载 · 留白收笔` : `仙寿 ${sim.age} 载`
+      : endedByChoice ? `收于 ${sim.age} 岁 · 人生留白` : `享年 ${sim.age} 岁`;
+    const text = `【命途回响：月光宝盒】${verdict.title} · ${verdict.evaluation}\n命签 #${sim.seed}｜${genderMeta.label}｜${isCultivation ? `道号 ${daoName} · 终境 ${realmDisplay} · ${ageText}` : ageText}\n天赋：${sim.talentIds.map((id) => TALENT_MAP[id]?.name ?? id).join('、')}\n判词：${aiEpitaph ?? verdict.epitaph}${verdict.anomalyEnding ? '\n【命途异常，因果未散】' : ''}`;
     try {
       await navigator.clipboard.writeText(text);
       showToast('此生判词已复制，可分享给你的同路人', 'gold');
@@ -181,7 +195,7 @@ export default function SummaryPage() {
 
   const shareTextShort = useMemo(() => {
     if (!sim || !verdict) return '';
-    return `【命途回响：月光宝盒】我这一世获评「${verdict.evaluation}」《${verdict.title}》，${getGenderMeta(sim.gender).short}命，${sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : sim.flags.includes('entered_cultivation') ? `凡尘入道，仙寿 ${sim.age} 载` : `享年 ${sim.age} 岁`}（命签 #${sim.seed}）。换你来活这一世，会比我的命途更好吗？`;
+    return `【命途回响：月光宝盒】我这一世获评「${verdict.evaluation}」《${verdict.title}》，${getGenderMeta(sim.gender).short}命，${sim.world === 'xiuxian' ? `仙寿 ${sim.age} 载` : sim.flags.includes('entered_cultivation') ? `凡尘入道，仙寿 ${sim.age} 载` : endedByChoice ? `在 ${sim.age} 岁主动收笔留白` : `享年 ${sim.age} 岁`}（命签 #${sim.seed}）。换你来活这一世，会比我的命途更好吗？`;
   }, [sim, verdict]);
 
   const copyShareLink = async () => {
@@ -252,7 +266,7 @@ export default function SummaryPage() {
   };
 
   const goNextMortalLife = () => {
-    rerollInnate();
+    applySeed(randomSeedCode());
     setView('home');
   };
 
@@ -271,9 +285,20 @@ export default function SummaryPage() {
         <div className="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-gold/[0.08] blur-3xl" />
         <div className="relative flex flex-col justify-between gap-6 md:flex-row md:items-center">
           <div className="flex-1">
-            <p className="font-mono text-xs tracking-[0.3em] text-spirit">
-              {isXiuxian ? '修仙残卷 · 仙途结算' : isCultivation ? '凡尘入道 · 仙途结算' : '凡尘人间 · 此生结算'} <span className="ml-2 text-slate-500">命签 #{sim.seed}</span>
-            </p>
+            <div className="flex flex-wrap items-center justify-between gap-2">
+              <p className="font-mono text-xs tracking-[0.3em] text-spirit">
+                {isXiuxian ? '修仙残卷 · 仙途结算' : isCultivation ? '凡尘入道 · 仙途结算' : '凡尘人间 · 此生结算'} <span className="ml-2 text-slate-500">命签 #{sim.seed}</span>
+              </p>
+              <button
+                type="button"
+                onClick={toggleReadingLarge}
+                title="切换标准/大字阅读判词（不影响分享卡）"
+                className={`flex items-center gap-1 rounded-lg border px-2.5 py-1 text-xs transition ${readingLarge ? 'border-gold/45 bg-gold/15 text-gold-light' : 'border-slate-700/80 bg-slate-900/60 text-slate-300 hover:text-white'}`}
+              >
+                <Type className="h-3 w-3" />
+                {readingLarge ? '大字中' : '字号'}
+              </button>
+            </div>
             <div className="mt-3 flex flex-wrap items-baseline gap-x-5 gap-y-2">
               <h1 className="font-serif text-4xl font-bold tracking-[0.2em] gold-text sm:text-6xl">{verdict.evaluation}</h1>
               <span className="font-serif text-xl text-slate-200 sm:text-2xl">《{verdict.title}》</span>
@@ -295,11 +320,11 @@ export default function SummaryPage() {
                   <span className="text-slate-600">|</span>
                   <span>终境 · {realmDisplay}</span>
                   <span className="text-slate-600">|</span>
-                  <span>仙寿 {sim.age} 载</span>
+                  <span>{endedByChoice ? `仙途 ${sim.age} 载` : `仙寿 ${sim.age} 载`}</span>
                 </>
               ) : (
                 <>
-                  <span>享年 {sim.age} 岁</span>
+                  <span>{endedByChoice ? `收于 ${sim.age} 岁（主动留白）` : `享年 ${sim.age} 岁`}</span>
                   <span className="text-slate-600">|</span>
                   <span>人生评分 {verdict.score}</span>
                 </>
@@ -693,6 +718,14 @@ export default function SummaryPage() {
           className="rounded-2xl border border-gold/40 bg-gold/10 px-6 py-4 text-sm font-medium text-gold-light transition hover:bg-gold/20"
         >
           同命签重活一次
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveModal('archive')}
+          className="flex items-center gap-2 rounded-2xl border border-spirit/35 bg-spirit/10 px-6 py-4 text-sm text-spirit transition hover:bg-spirit/20"
+        >
+          <BookOpen className="h-4 w-4" />
+          人生卷宗 · 回看此生
         </button>
         <button
           type="button"

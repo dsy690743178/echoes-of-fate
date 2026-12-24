@@ -37,7 +37,8 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
     setAiPolished(null);
     if (!canPolish) return;
     let cancelled = false;
-    void fetchAiEnhance('polish', { title: ev.title, text: ev.text, type: ev.type }).then((res) => {
+    const genreLabel = ev.genre === 'wuxia' ? '武侠江湖' : ev.genre === 'market' ? '年代市井' : '';
+    void fetchAiEnhance('polish', { title: ev.title, text: ev.text, type: ev.type, genreLabel }).then((res) => {
       if (!cancelled && res) setAiPolished(res);
     });
     return () => {
@@ -157,7 +158,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           灵笔润色
         </motion.div>
       )}
-      <div className="relative mt-2 min-h-[72px] whitespace-pre-line font-serif text-[15px] leading-[1.95] text-slate-100 sm:text-base">
+      <div className="reading-body relative mt-2 min-h-[72px] whitespace-pre-line font-serif text-[16px] text-slate-100 sm:text-[17px]">
         {aiPolished ?? display}
         {!done && !aiPolished && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-gold/70 align-middle" />}
       </div>
@@ -226,7 +227,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           )}
 
           {record.outcomeText && (
-            <p className="font-serif text-[15px] leading-[1.9] text-slate-200 sm:text-base">{record.outcomeText}</p>
+            <p className="reading-body font-serif text-[15px] text-slate-200 sm:text-[16px]">{record.outcomeText}</p>
           )}
 
           {/* 属性增减反馈徽章 */}

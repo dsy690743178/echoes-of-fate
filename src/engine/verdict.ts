@@ -1,4 +1,5 @@
 import type { SimEventRecord, SimRunState } from '../types';
+import { temperamentSummary } from './narrative';
 
 function pickDistinctKeyEvents(history: SimEventRecord[]): SimEventRecord[] {
   const seenIds = new Set<string>();
@@ -23,6 +24,18 @@ export interface LifeVerdict {
   keyEvents: SimEventRecord[];
   anomalyEnding: boolean; // 命途异常，因果未散
   clues: string[]; // 收集到的伏笔线索文本
+  repeatReduced?: boolean; // 同命签同抉择轨迹重复重演时奖励衰减标记（仅作提示，不污染判词）
+}
+
+function buildPersonalityAndNpcLines(run: SimRunState): string[] {
+  const out: string[] = [];
+  if (run.age >= 12) out.push(`你这一生${temperamentSummary(run)}，每一次抉择落笔时，其实都是你心里的自己在替你做主。`);
+  const friend = run.npcs?.find((n) => n.role === 'friend');
+  const rival = run.npcs?.find((n) => n.role === 'rival');
+  if (friend && friend.bond >= 14) out.push(`多年风雨散场后，老友 ${friend.name} 仍是那个愿意坐下来陪你喝一碗热茶的人。`);
+  else if (friend && friend.bond <= -12) out.push(`老友 ${friend.name} 的名字后来被你收进了心底最角落，有些路走岔了，就再没并肩过。`);
+  if (rival && rival.bond >= 14) out.push(`就连当年事事与你较劲的 ${rival.name}，到了最后也成了你最念旧的那位老对手。`);
+  return out.slice(0, 2);
 }
 
 export function getHighestRealmFlag(flags: string[]): string {
@@ -133,8 +146,15 @@ function computeMortalCultivationVerdict(run: SimRunState): LifeVerdict {
     }
   }
 
+  if (run.endedByChoice || run.alive) {
+    evaluation = '留白';
+    title = '仙途搁笔卷';
+    outcomeLine = `你从淬体修至${realmLabel}之境，于 ${run.age} 岁这一年主动停下了剑与经卷——仙途漫漫，这一页暂收于你自选的一处风景。`;
+  }
+
   const lines = [startLine, outcomeLine];
   if (highlights.length > 0) lines.push(highlights.slice(0, 2).join('；') + '。');
+  lines.push(...buildPersonalityAndNpcLines(run).slice(0, 1));
   if (anomalyEnding) {
     lines.push(anomalyDied ? '只是最后一刻，你听见虚空中传来一声轻笑：命途异常，因果未散。' : '那些无法解释的瞬间没有随你散去——命途异常，因果未散。');
   }
@@ -193,9 +213,11 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   const anomalyDied = run.deathType === 'anomaly' || run.flags.includes('fate_unmoored');
   const anomalyEnding = anomalyDied || run.anomalies.length >= 2;
 
+  const endedByChoice = Boolean(run.endedByChoice || run.alive);
   let evaluation = '平凡';
   const eliteFlags = run.flags.includes('top_school') || run.flags.includes('tycoon') || run.flags.includes('famous');
-  if (run.age < 12) evaluation = '夭折';
+  if (endedByChoice) evaluation = '留白';
+  else if (run.age < 12) evaluation = '夭折';
   else if (diedEarly && diedInSuffering) evaluation = '悲惨';
   else if (run.flags.includes('centenarian') || (run.age >= 100 && eliteFlags) || score >= 218 || (run.flags.includes('tycoon') && run.flags.includes('top_school'))) evaluation = '天选';
   else if (score >= 202 || run.flags.includes('great_fortune') || run.age >= 92 || (eliteFlags && run.age >= 70 && score >= 178)) evaluation = '传奇';
@@ -221,8 +243,14 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
     else title = '淬体问仙记';
   }
 
+  if (endedByChoice) {
+    title = score >= 175 ? '山河未竟卷' : '人间未竟卷';
+  }
+
   const lines: string[] = [];
-  if (run.age >= 85) {
+  if (endedByChoice) {
+    lines.push(`这一卷在你 ${run.age} 岁那年由你亲手搁下了笔——故事不必处处都有句点，停在烟火尚浓的地方，也是你给自己选的一种收束。`);
+  } else if (run.age >= 85) {
     lines.push(`你在人间停留了 ${run.age} 个春秋，把皱纹走成了年轮，把故事讲给了晚风。`);
   } else if (run.age >= 50) {
     lines.push(`人生过半载有余，你在 ${run.age} 岁停下了脚步，留下的脚印深浅不一，却都真切。`);
@@ -256,6 +284,16 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
   if (run.flags.includes('married') && run.flags.includes('children')) highlights.push('也曾有人与你立黄昏，有人为你温粥暖');
   if (run.flags.includes('recluse')) highlights.push('山风与明月做过你最久远的知己');
   if (con >= 8 && run.age >= 80) highlights.push('一副好筋骨陪你扛过了大半生的风霜');
+  if (run.flags.includes('m_line_done') && !run.flags.includes('entered_cultivation')) {
+    if (run.flags.includes('m_route_home')) highlights.push('你守住了一间临街小铺，也守住了一条街几十年的针线灯火');
+    else if (run.flags.includes('m_route_south')) highlights.push('你曾背着一套手艺南下闯荡，风雨半生又把故事带回了故里炊烟');
+    else highlights.push('你在轰鸣的老车间里熬过青春，把手艺与口碑传给了后来的人');
+  }
+  if (run.flags.includes('w_line_done') && !run.flags.includes('entered_cultivation')) {
+    if (run.flags.includes('w_escort')) highlights.push('你扛起过长风镖旗，走南闯北护过千金与故人');
+    else if (run.flags.includes('w_sect')) highlights.push('你在洗剑池畔练剑半生，把剑心与侠义传给了后来人');
+    else highlights.push('你没争天下虚名，却护住了城南几条街的人间烟火');
+  }
 
   if (highlights.length > 0) {
     lines.push(highlights.slice(0, 2).join('；') + '。');
@@ -284,6 +322,10 @@ export function computeLifeVerdict(run: SimRunState): LifeVerdict {
     }
   }
   if (run.flags.includes('saw_deja_vu')) clueLines.push('你死过一次，但记忆没有清空——至少残留了一点影子。');
+
+  const innerLines = buildPersonalityAndNpcLines(run);
+  const insertAt = lines.length > 2 ? 2 : lines.length;
+  lines.splice(insertAt, 0, ...innerLines);
 
   if (anomalyDied) {
     lines.push('只是最后一刻，你听见虚空中传来一声轻笑：命途异常，因果未散。');
