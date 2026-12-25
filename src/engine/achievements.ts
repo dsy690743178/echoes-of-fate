@@ -11,7 +11,11 @@ export function isXiuxianPeakReached(run: SimRunState): boolean {
   return highestRealm >= REALM_POWER.realm_nascent;
 }
 
-export function evaluateRunAchievements(run: SimRunState, meta: MetaState): string[] {
+export interface SettleDelta {
+  fragmentGains?: MetaState['fragments'];
+}
+
+export function evaluateRunAchievements(run: SimRunState, meta: MetaState, settle?: SettleDelta): string[] {
   const owned = new Set(meta.achievements);
   const unlocked: string[] = [];
   const check = (id: string, cond: boolean) => {
@@ -23,6 +27,14 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState): stri
   const movedCount = run.flags.filter((f) => f.startsWith('moved_')).length;
   const hasCrossTalent = run.talentIds.some((id) => Boolean(TALENT_MAP[id]?.crossWorldKey));
   const died = run.deathText !== null || !run.alive;
+  // meta 为结算前快照：把本世的死亡、轮回与残片掉落一并计入，避免阈值延迟一世
+  const deathsAfter = (meta.totalDeaths ?? 0) + (died ? 1 : 0);
+  const livesAfter = (meta.livesLived ?? 0) + 1;
+  const frags = {
+    boxFragment: (meta.fragments?.boxFragment ?? 0) + (settle?.fragmentGains?.boxFragment ?? 0),
+    oldCoin: (meta.fragments?.oldCoin ?? 0) + (settle?.fragmentGains?.oldCoin ?? 0),
+    dreamEcho: (meta.fragments?.dreamEcho ?? 0) + (settle?.fragmentGains?.dreamEcho ?? 0),
+  };
 
   check('a_age_80', isMortal && run.age >= 80);
   check('a_top_school', isMortal && run.flags.includes('top_school'));
@@ -31,18 +43,18 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState): stri
   check('a_survive_three', isMortal && run.flags.includes('crisis_3'));
   check('a_nomad', isMortal && ((movedCount >= 2 && run.flags.includes('wandering')) || movedCount >= 3));
 
-  check('a_first_light', run.anomalies.length >= 1 || meta.fragments.boxFragment > 0 || meta.fragments.oldCoin > 0 || meta.fragments.dreamEcho > 0);
+  check('a_first_light', run.anomalies.length >= 1 || frags.boxFragment > 0 || frags.oldCoin > 0 || frags.dreamEcho > 0);
   check(
     'a_deja_cycle',
-    run.flags.includes('saw_deja_vu') || run.flags.includes('lost_memory_dream') || run.talentIds.includes('t_deja_vu') || (meta.totalDeaths ?? 0) >= 3,
+    run.flags.includes('saw_deja_vu') || run.flags.includes('lost_memory_dream') || run.talentIds.includes('t_deja_vu') || deathsAfter >= 3,
   );
 
   check('a_xiuxian_peak', isXiuxianPeakReached(run));
   check('a_fly_up', (isXiuxian || run.flags.includes('entered_cultivation')) && run.flags.includes('ascended'));
 
-  check('a_secret_box', run.anomalyTags.includes('box') || meta.fragments.boxFragment > 0);
-  check('a_secret_coin', run.anomalyTags.includes('coin') || meta.fragments.oldCoin > 0);
-  check('a_secret_memory', died && (hasCrossTalent || run.flags.includes('soul_echo_used')) || (meta.totalDeaths ?? 0) >= 5);
+  check('a_secret_box', run.anomalyTags.includes('box') || frags.boxFragment > 0);
+  check('a_secret_coin', run.anomalyTags.includes('coin') || frags.oldCoin > 0);
+  check('a_secret_memory', (died && (hasCrossTalent || run.flags.includes('soul_echo_used'))) || deathsAfter >= 5);
 
   // 凡尘人生线
   const isCult = isXiuxian || run.flags.includes('entered_cultivation');
@@ -63,10 +75,10 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState): stri
     isMortal && run.age >= 80 && run.flags.includes('golden_marriage') && (run.flags.includes('grandparent') || run.flags.includes('own_house')),
   );
 
-  // 跨周目与事件链（注意此处 meta 为结算前 meta，故累加当前这一世）
-  check('a_lives_ten', (meta.livesLived ?? 0) + 1 >= 10);
-  check('a_lives_thirty', (meta.livesLived ?? 0) + 1 >= 30);
-  check('a_deaths_ten', (meta.totalDeaths ?? 0) + (run.deathText ? 1 : 0) >= 10);
+  // 跨周目与事件链
+  check('a_lives_ten', livesAfter >= 10);
+  check('a_lives_thirty', livesAfter >= 30);
+  check('a_deaths_ten', deathsAfter >= 10);
   check('a_anomaly_three', run.anomalies.length >= 3 || run.anomalyTags.length >= 3);
   check('a_chain_secret', run.flags.includes('secret_sword_gained') || run.flags.includes('chain_secret_done'));
   check('a_chain_cave', run.flags.includes('chain_cave_done'));

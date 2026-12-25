@@ -675,11 +675,11 @@ export default function SimPage() {
               )}
             </div>
 
-            {Object.keys(reviewRecord.effects ?? {}).length > 0 && (
+            {Object.keys(reviewRecord.effects ?? {}).some((k) => k !== 'karma') && (
               <div>
                 <p className="text-xs font-medium tracking-widest text-slate-400">数值变动</p>
                 <div className="mt-2 flex flex-wrap gap-2">
-                  {Object.entries(reviewRecord.effects).map(([k, v]) => (
+                  {Object.entries(reviewRecord.effects).filter(([k]) => k !== 'karma').map(([k, v]) => (
                     <span
                       key={k}
                       className={`rounded-lg border px-2.5 py-1 font-mono text-xs font-semibold ${

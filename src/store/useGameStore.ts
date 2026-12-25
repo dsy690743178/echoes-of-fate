@@ -808,11 +808,16 @@ export const useGameStore = create<GameStore>()(
             oldCoin: prevMeta.fragments.oldCoin + verdict.fragmentGains.oldCoin,
             dreamEcho: prevMeta.fragments.dreamEcho + verdict.fragmentGains.dreamEcho,
           },
-          totalDeaths: (prevMeta.totalDeaths ?? 0) + (simForSettle.deathText ? 1 : 0),
+          totalDeaths: (prevMeta.totalDeaths ?? 0) + (simForSettle.deathText !== null || !simForSettle.alive ? 1 : 0),
           livesLived: (prevMeta.livesLived ?? 0) + 1,
           unlockedWorlds: unlockXiuxian ? [...prevMeta.unlockedWorlds, 'xiuxian'] : prevMeta.unlockedWorlds,
           lockedWorldHints: unlockXiuxian ? prevMeta.lockedWorldHints.filter((w) => w !== 'xiuxian') : prevMeta.lockedWorldHints,
-          achievements: [...new Set([...prevMeta.achievements, ...evaluateRunAchievements(simForSettle, prevMeta)])],
+          achievements: [
+            ...new Set([
+              ...prevMeta.achievements,
+              ...evaluateRunAchievements(simForSettle, prevMeta, { fragmentGains: verdict.fragmentGains }),
+            ]),
+          ],
         };
         const newAchievements = updatedMeta.achievements.filter((id) => !prevMeta.achievements.includes(id));
         const newTalents = evaluateTalentUnlocks(updatedMeta, simForSettle);

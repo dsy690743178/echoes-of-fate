@@ -397,7 +397,7 @@ export function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: 
     const ew = t.effects.eventWeight;
     if (!ew) continue;
     for (const [key, mult] of Object.entries(ew)) {
-      if (tags.includes(key) || ev.type === key) {
+      if (tags.includes(key) || ev.type === key || ev.anomalyTag === key) {
         w *= mult;
       }
     }

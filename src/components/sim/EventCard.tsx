@@ -249,9 +249,9 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           )}
 
           {/* 属性增减反馈徽章 */}
-          {Object.keys(record.effects).length > 0 && (
+          {Object.keys(record.effects).some((k) => k !== 'karma') && (
             <div className="mt-4 flex flex-wrap gap-2">
-              {Object.entries(record.effects).map(([k, v], i) => (
+              {Object.entries(record.effects).filter(([k]) => k !== 'karma').map(([k, v], i) => (
                 <motion.span
                   key={k}
                   initial={{ opacity: 0, scale: 0.85, y: 6 }}
