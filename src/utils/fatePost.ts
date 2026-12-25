@@ -1,6 +1,6 @@
-import { ATTRIBUTE_ORDER, FREE_SINGLE_CAP, FREE_TOTAL } from '../engine/attributes';
+import { ATTRIBUTE_ORDER, getAttributeCap, getFreePoolTotal } from '../engine/attributes';
 import { TALENT_MAP } from '../data/talents';
-import type { Attributes, FateSourceCard, SimRunState, WorldId } from '../types';
+import type { Attributes, FateSourceCard, SimRunState, TalentDef, WorldId } from '../types';
 import type { LifeVerdict } from '../engine/verdict';
 
 // 命帖口令前缀：MT1.<base64url>，既可放在 URL ?fp= 参数里，也可直接粘贴到命签框
@@ -90,14 +90,17 @@ const clampInt = (n: unknown, min: number, max: number): number => {
   return Math.max(min, Math.min(max, v));
 };
 
-function sanitizeBonus(raw: unknown): Attributes {
+// 按命帖自带天赋的真实自由点池与单项上限裁剪，保证带缺陷/破上限天赋时数值不缩水
+function sanitizeBonus(raw: unknown, talents: TalentDef[] = []): Attributes {
   const out = { looks: 0, intelligence: 0, constitution: 0, family: 0, luck: 0, insight: 0 };
   if (!raw || typeof raw !== 'object') return out;
   const r = raw as Record<string, unknown>;
+  const pool = getFreePoolTotal(talents);
+  const cap = getAttributeCap(talents);
   let used = 0;
   for (const k of ATTRIBUTE_ORDER) {
-    const v = clampInt(r[k], 0, FREE_SINGLE_CAP);
-    const allow = Math.max(0, Math.min(v, FREE_TOTAL - used));
+    const v = clampInt(r[k], 0, cap);
+    const allow = Math.max(0, Math.min(v, pool - used));
     out[k] = allow;
     used += allow;
   }
@@ -145,7 +148,10 @@ export function encodeFatePost(post: FatePost): string {
     const idx = POST_TALENT_TABLE.indexOf(id);
     return idx >= 0 ? idx : id;
   });
-  const b = sanitizeBonus(post.bonus);
+  const b = sanitizeBonus(
+    post.bonus,
+    cleanTalents.map((id) => TALENT_MAP[id]).filter(Boolean),
+  );
   const payload: Record<string, unknown> = {
     v: 1,
     s: post.seed,
@@ -205,12 +211,16 @@ export function decodeFatePost(rawToken: string): FatePost | null {
       });
     }
     const world: WorldId = obj.w === 'xiuxian' ? 'xiuxian' : 'mortal';
+    const talents = sanitizeTalents(obj.t);
     return {
       v: 1,
       seed,
       innateSalt: clampInt(obj.ir, 0, 1),
-      bonus: sanitizeBonus(bObj),
-      talents: sanitizeTalents(obj.t),
+      bonus: sanitizeBonus(
+        bObj,
+        talents.map((id) => TALENT_MAP[id]).filter(Boolean),
+      ),
+      talents,
       bless: obj.bl === 1,
       world,
       metaCard,
@@ -256,12 +266,16 @@ export function buildFatePostFull(
   world: WorldId = 'mortal',
   metaCard?: FateSourceCard,
 ): FatePost {
+  const cleanTalents = sanitizeTalents(talentIds);
   return {
     v: 1,
     seed: seed.trim().toUpperCase(),
     innateSalt: clampInt(innateSalt || 0, 0, 1),
-    bonus: sanitizeBonus(bonus),
-    talents: sanitizeTalents(talentIds),
+    bonus: sanitizeBonus(
+      bonus,
+      cleanTalents.map((id) => TALENT_MAP[id]).filter(Boolean),
+    ),
+    talents: cleanTalents,
     bless: Boolean(bless),
     world,
     metaCard,
