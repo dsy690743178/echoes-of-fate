@@ -547,6 +547,11 @@ export default function SummaryPage() {
                       </span>
                     </div>
                     <p className="detail-note mt-1.5 text-[11px] leading-relaxed text-slate-400">{n.trait}</p>
+                    {n.epilogue && (
+                      <p className="reading-body mt-1.5 border-l-2 border-gold/25 pl-2.5 text-xs leading-relaxed text-slate-300">
+                        {n.epilogue}
+                      </p>
+                    )}
                   </div>
                 ))}
               </div>

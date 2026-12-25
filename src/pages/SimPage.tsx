@@ -25,7 +25,14 @@ import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { getGenderMeta, type SimAttributes } from '../types';
-import { activeMysteryHint, chapterDoneFlag, chapterForAge, temperamentSummary, type ChapterMeta } from '../engine/narrative';
+import {
+  activeMysteryHint,
+  chapterDoneFlag,
+  chapterForAge,
+  chapterRecap,
+  temperamentSummary,
+  type ChapterMeta,
+} from '../engine/narrative';
 
 // 修仙线只展示四个主修维度：灵根 / 悟性 / 道心 / 机缘（不展示 0 值业力维度）
 const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity'];
@@ -689,6 +696,16 @@ export default function SimPage() {
               <p className="relative mt-3 font-serif text-5xl font-bold tracking-[0.2em] gold-text sm:text-6xl">{foldChapter.numeral.replace('第', '').replace('折', '')}</p>
               <h2 className="relative mt-2 font-serif text-3xl font-bold tracking-[0.35em] gold-text sm:text-4xl">{foldChapter.title}</h2>
               <p className="relative mt-4 font-serif text-base leading-relaxed text-slate-200 sm:text-lg">{foldChapter.transition}</p>
+              {foldChapter.index > 1 && (() => {
+                const recap = chapterRecap(sim, foldChapter.index - 1);
+                if (!recap) return null;
+                return (
+                  <div className="relative mx-auto mt-4 max-w-md rounded-2xl border border-spirit/25 bg-spirit/[0.05] px-4 py-3 text-left">
+                    <p className="text-[11px] tracking-[0.25em] text-spirit/85">上一折 · 已落笔</p>
+                    <p className="reading-body mt-1.5 text-xs leading-relaxed text-slate-200 sm:text-sm">{recap}</p>
+                  </div>
+                );
+              })()}
               <div className="relative mx-auto mt-5 max-w-md rounded-2xl border border-gold/25 bg-slate-950/50 px-4 py-3 text-left">
                 <p className="text-[11px] tracking-[0.25em] text-gold-light/85">本折主题 · {foldChapter.motto}</p>
                 <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">

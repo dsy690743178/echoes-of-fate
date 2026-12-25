@@ -12,6 +12,7 @@ import lifeEchoesJson from './worldPacks/life-echoes.json';
 import chaptersJson from './worldPacks/chapters.json';
 import echoThreadsJson from './worldPacks/echo-threads.json';
 import npcLivesJson from './worldPacks/npc-lives.json';
+import threadSagasJson from './worldPacks/thread-sagas.json';
 import { registerEventPool } from '../engine/simEngine';
 
 export const BASE_MORTAL_EVENTS = mortalJson as unknown as EventDef[];
@@ -26,6 +27,7 @@ export const LIFE_ECHO_EVENTS = lifeEchoesJson as unknown as EventDef[];
 export const CHAPTER_EVENTS = chaptersJson as unknown as EventDef[];
 export const ECHO_THREAD_EVENTS = echoThreadsJson as unknown as EventDef[];
 export const NPC_LIFE_EVENTS = npcLivesJson as unknown as EventDef[];
+export const THREAD_SAGA_EVENTS = threadSagasJson as unknown as EventDef[];
 
 export const MORTAL_EVENTS = [
   ...BASE_MORTAL_EVENTS,
@@ -40,6 +42,7 @@ export const MORTAL_EVENTS = [
   ...CHAPTER_EVENTS,
   ...ECHO_THREAD_EVENTS,
   ...NPC_LIFE_EVENTS,
+  ...THREAD_SAGA_EVENTS,
 ];
 export const XIUXIAN_EVENTS = xiuxianJson as unknown as EventDef[];
 

@@ -508,6 +508,35 @@ export function buildInterludeSummary(
   return `${startAge} 岁往后这几年，你主要忙的是${fragList}。账本上进出相抵，人也从 ${startAge} 岁长到了 ${endAge} 岁。${temperSentence}眼下一桩新事等着拿主意。`;
 }
 
+// 折尾回望：翻入新一折时，为刚走过的一折摘出最要紧的几笔，把静态转场文案变成属于此生的回顾
+export function chapterRecap(run: SimRunState, chapterIndex: number): string | null {
+  const meta = LIFE_CHAPTERS.find((c) => c.index === chapterIndex);
+  if (!meta) return null;
+  const records = run.history.filter(
+    (h) => !h.died && h.age >= meta.minAge && h.age <= Math.min(meta.maxAge, run.age),
+  );
+  if (records.length === 0) return null;
+  const picks = records
+    .map((h, i) => {
+      let s = i * 0.01;
+      if (h.key) s += 8;
+      if (h.echoLine) s += 7;
+      if (h.npcRole) s += 5;
+      if (h.chosenOption) s += 3;
+      if (h.rarity === 'epic' || h.rarity === 'legendary') s += 3;
+      if (h.anomalyTag) s += 2;
+      return { h, s };
+    })
+    .sort((a, b) => b.s - a.s)
+    .slice(0, 3)
+    .sort((a, b) => a.h.age - b.h.age)
+    .map((x) => `${x.h.age} 岁「${x.h.title}」`);
+  const joined = picks.length === 1 ? picks[0] : `${picks.slice(0, -1).join('、')}和${picks[picks.length - 1]}`;
+  const t = temperamentSummary(run);
+  const temper = t === '纯真未定' ? '那时的你还没被岁月定下模样' : `旁人说起你，已是个${t}的人`;
+  return `这一折里，你走过了 ${records.length} 段际遇，最要紧的是${joined}。${temper}。`;
+}
+
 // 当前进行中的未完结母题/伏笔，给出不剧透结果的悬念提示
 export function activeMysteryHint(run: SimRunState): string | null {
   if (run.flags.includes('box_origin_rice') && !run.flags.includes('entered_cultivation') && run.age >= 11 && run.age <= 16) {
@@ -614,7 +643,39 @@ export function pickLifeHighlight(run: SimRunState): LifeHighlight | null {
   return { record: best, line, label, blurb };
 }
 
-export function npcRoster(run: SimRunState): { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string }[] {
+// 人物结局判词：按羁绊深浅，为每位常驻 NPC 补一句「后来」
+export function npcEpilogue(run: SimRunState, role: NpcRole): string {
+  const n = getNpc(run, role);
+  if (!n) return '';
+  const name = n.name;
+  const bond = n.bond;
+  if (role === 'friend') {
+    if (bond >= 10) return `后来，${name}搬得不远，隔三差五来敲门，两家人处成了亲戚。`;
+    if (bond >= 3) return `后来各忙各的，逢年过节，${name}总还记得捎来一句问候。`;
+    if (bond > -3) return `后来联系渐渐少了，偶尔在街上遇见，还能认出彼此。`;
+    return `后来为一件旧事断了来往，这个名字却一直没从记忆里挪走。`;
+  }
+  if (role === 'crush') {
+    if (bond >= 10) return `年少时没说完的那半句话，后来有了一生的时间去说。`;
+    if (bond >= 3) return `后来各自成家，偶尔想起，仍是当年那副模样。`;
+    if (bond > -3) return `后来在人群里远远见过一面，谁也没有先开口。`;
+    return `后来再没有消息，只留下一个翻旧书时会想起的名字。`;
+  }
+  if (role === 'mentor') {
+    if (bond >= 10) return `后来每逢难处，你仍会想起${name}当年说过的那句话。`;
+    if (bond >= 3) return `逢年过节，你总会去看望${name}，坐一坐，说上几句话。`;
+    if (bond > -3) return `后来${name}老了，话也少了，可你一直记着这份引路的情。`;
+    return `后来师徒疏远，可你如今走的许多路，仍是因他而起。`;
+  }
+  if (bond >= 10) return `斗了一辈子，到头来最懂你的，反而是${name}。`;
+  if (bond >= 3) return `后来较量少了，见面倒能坐下来喝一杯。`;
+  if (bond > -3) return `后来各奔前程，谁也不服谁，却也各自记得对方。`;
+  return `后来${name}再没有出现，可你每走一步，都像还在跟他较劲。`;
+}
+
+export function npcRoster(
+  run: SimRunState,
+): { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string; epilogue: string }[] {
   const roleLabels: Record<NpcRole, string> = {
     friend: '邻家玩伴',
     rival: '命中对手',
@@ -626,7 +687,15 @@ export function npcRoster(run: SimRunState): { role: NpcRole; roleLabel: string;
     .map((role) => {
       const n = getNpc(run, role);
       if (!n) return null;
-      return { role, roleLabel: roleLabels[role], name: n.name, bond: n.bond, bondLabel: npcBondLabel(n.bond), trait: n.trait };
+      return {
+        role,
+        roleLabel: roleLabels[role],
+        name: n.name,
+        bond: n.bond,
+        bondLabel: npcBondLabel(n.bond),
+        trait: n.trait,
+        epilogue: npcEpilogue(run, role),
+      };
     })
-    .filter(Boolean) as { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string }[];
+    .filter(Boolean) as { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string; epilogue: string }[];
 }

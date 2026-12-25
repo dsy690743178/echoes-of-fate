@@ -1,0 +1,659 @@
+[
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_book_entry",
+    "title": "旧书铺的残本",
+    "ageRange": [11, 28],
+    "weight": 96,
+    "echoLine": "book",
+    "tags": ["adventure_entry", "thread_saga", "chain_entry"],
+    "conditions": { "flagsAny": ["thread_book"] },
+    "text": "镇口的旧书铺要关门了。掌柜把库房的门敞开，任街坊进去挑，说卖不完的便当废纸称走。你在最底层的木箱里翻出一部没有封皮的旧抄本，纸页发脆，字迹却清峻有力。掌柜瞥了一眼，说这书在他手里压了三十年，没人认得全；你要，就掏几个零钱拿去，要不就留下来替他清一天库房，拿力气换。",
+    "options": [
+      {
+        "label": "掏出攒下的零钱，把这本残书买下",
+        "chainEventId": "saga_book_mid_read",
+        "effects": { "intelligence": 1 }
+      },
+      {
+        "label": "留下来替掌柜清一天库房",
+        "chainEventId": "saga_book_mid_shop",
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "只借一夜，把要紧的几页抄进自己的本子",
+        "chainEventId": "saga_book_end_note",
+        "effects": { "insight": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_book_mid_read",
+    "title": "灯下的批注",
+    "ageRange": [11, 28],
+    "weight": 0,
+    "tags": ["chain_only", "chain_book_saga"],
+    "text": "灯下翻到第三夜，你看出这部抄本不是经义，而是一位落魄先生随手记下的东西：算学、药方、山路图，还有半夜写下的牢骚话。书脊内侧粘着一张小字条，上面留着城里一条旧巷的门牌，字迹与正文一模一样。",
+    "options": [
+      {
+        "label": "照着地址，去寻那位先生的后人",
+        "chainEventId": "saga_book_end_master",
+        "effects": { "luck": 1 }
+      },
+      {
+        "label": "把书里的东西一样样抄下来，边抄边学",
+        "chainEventId": "saga_book_end_letters",
+        "effects": { "intelligence": 2 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_book_mid_shop",
+    "title": "库房里的手札",
+    "ageRange": [11, 28],
+    "weight": 0,
+    "tags": ["chain_only", "chain_book_saga"],
+    "text": "库房里灰尘呛人，你从废纸堆下翻出一函手稿，是掌柜年轻时写的读书札记，半城的人事、书价与旧闻都记在里头。掌柜回来见你捧着它，愣了很久，说铺子下月就拆，这些东西往后没处去了。",
+    "options": [
+      {
+        "label": "帮掌柜把札记抄成清本，一家留一份",
+        "chainEventId": "saga_book_end_letters",
+        "effects": { "intelligence": 1 },
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "按札记边角留下的名字，替掌柜去寻故人",
+        "chainEventId": "saga_book_end_master",
+        "effects": { "luck": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_book_end_master",
+    "title": "半部书的来处",
+    "ageRange": [11, 28],
+    "weight": 0,
+    "tags": ["chain_only", "chain_book_saga"],
+    "outcomeText": "你按着书页边角留下的名字，寻到了那位先生的后人。对方从柜底捧出另一半抄本，说祖上临终前一直念着这本书没写完。两半合在一处，你成了这世上唯一读全它的人。往后许多年，你翻书总比别人慢，却总比别人读得深。",
+    "effects": { "intelligence": 2, "insight": 1 },
+    "flagsSet": ["saga_book_done", "saga_book_master"],
+    "temperament": { "will": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_book_end_letters",
+    "title": "抄成的书",
+    "ageRange": [11, 28],
+    "weight": 0,
+    "tags": ["chain_only", "chain_book_saga"],
+    "outcomeText": "你把书里的东西一样样誊到自己的本子上，不懂的追着人问，问不明白就自己算。几年下来，本子写满了三册，字迹比原书还齐整。后来街坊家的孩子要认字，都来借你的本子。书页翻旧了，学问却留在了你身上。",
+    "effects": { "intelligence": 2, "insight": 1 },
+    "flagsSet": ["saga_book_done", "saga_book_letters"],
+    "temperament": { "will": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_book_end_note",
+    "title": "一页薄薄的开始",
+    "ageRange": [11, 28],
+    "weight": 0,
+    "tags": ["chain_only", "chain_book_saga"],
+    "outcomeText": "一夜只来得及抄下六七页，天快亮时你合上本子，把残书还给了掌柜。后来旧书铺真的关了门，那部抄本也不知被谁收走。你并不后悔，那几页纸上的话，你记了一辈子；有些缘分不必占为己有，读过就已经足够。",
+    "effects": { "insight": 2, "luck": 1 },
+    "flagsSet": ["saga_book_done", "saga_book_note"],
+    "temperament": { "heart": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_wuxia_entry",
+    "title": "武馆的旧木人桩",
+    "ageRange": [11, 30],
+    "weight": 96,
+    "echoLine": "wuxia",
+    "tags": ["adventure_entry", "thread_saga", "chain_entry"],
+    "conditions": { "flagsAny": ["thread_wuxia"] },
+    "text": "城南的武馆换了东家，旧物都堆在院里贱卖。你在墙角看见一具磨得发亮的木人桩，桩身上密密麻麻刻着小字，像是某位练家子留下的拳路。新东家抄着手说：「几个铜板，自己扛走；扛不动，就帮我劈一下午柴，桩子归你。」",
+    "options": [
+      {
+        "label": "掏出钱买下木人桩，咬着牙扛回家",
+        "chainEventId": "saga_wuxia_mid_ring",
+        "effects": { "constitution": 1 }
+      },
+      {
+        "label": "留下来劈一下午柴，换这根桩子",
+        "chainEventId": "saga_wuxia_mid_road",
+        "effects": { "constitution": 1 },
+        "temperament": { "will": 1 }
+      },
+      {
+        "label": "不扛桩子，只把桩上的字逐个抄下来",
+        "chainEventId": "saga_wuxia_end_pass",
+        "effects": { "intelligence": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wuxia_mid_ring",
+    "title": "院里的木人桩",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wuxia_saga"],
+    "text": "木人桩立在院里，你照着桩上的小字一天天比划，手心磨破了几回，脚底也起了茧。第三个月，桩子的横臂被你打出一道新痕，门外忽然有人停下脚步，隔着矮墙问：「这路拳，是谁教你的？」",
+    "options": [
+      {
+        "label": "如实说是照桩上刻字练的，请对方指点",
+        "chainEventId": "saga_wuxia_end_teach",
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "不答他，接着打自己的桩",
+        "chainEventId": "saga_wuxia_end_stand",
+        "temperament": { "nerve": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wuxia_mid_road",
+    "title": "码头上的独臂人",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wuxia_saga"],
+    "text": "劈完柴，新东家才说这桩是一位老镖师留下的。老镖师走镖前把它寄在馆里，说若有人能照着桩上字练满一年，就去码头寻他。码头上风大，你找到他时，他只剩一只胳膊，靠在货堆旁晒太阳，听完来意只笑：「桩上的字是我刻给徒弟的，徒弟没回来。」",
+    "options": [
+      {
+        "label": "接下他交代的一趟短途，把话一字不差带到",
+        "chainEventId": "saga_wuxia_end_stand",
+        "effects": { "luck": 1 },
+        "temperament": { "will": 1 }
+      },
+      {
+        "label": "留在码头，请他把桩上的拳一招收一招讲给你",
+        "chainEventId": "saga_wuxia_end_teach",
+        "effects": { "constitution": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wuxia_end_stand",
+    "title": "站住了",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wuxia_saga"],
+    "outcomeText": "那趟短途你跑完了，话也带到了，回来时老镖师已经离开码头，只给货栈掌柜留下一句话：「那孩子站得住。」后来有人问你的师承，你说无师，只认那根木人桩。许多年后街坊遇上难处，第一个想起的人是你。",
+    "effects": { "constitution": 2, "luck": 1 },
+    "flagsSet": ["saga_wuxia_done", "saga_wuxia_stand"],
+    "temperament": { "will": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wuxia_end_teach",
+    "title": "一门一徒",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wuxia_saga"],
+    "outcomeText": "老人把桩上的招式拆开，一招收一招讲给你听，讲到后来声音低下去：「拳是死的，人是活的。」你跪在码头的石板上磕了头。往后你也教人，先教站桩，再教别的；你教过的孩子里，有人后来走了很远。",
+    "effects": { "constitution": 2, "insight": 1 },
+    "flagsSet": ["saga_wuxia_done", "saga_wuxia_teach"],
+    "temperament": { "heart": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wuxia_end_pass",
+    "title": "抄下来的拳",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wuxia_saga"],
+    "outcomeText": "你抄了一夜，纸上招式齐全，可照着练起来总差一分力。你把那几页纸夹进书里，偶尔翻到，仍会站起来扎一回马步。拳没练成，那股不肯服输的劲却留在了身上，往后遇上难事，你总比旁人多撑一会儿。",
+    "effects": { "insight": 1, "constitution": 1 },
+    "flagsSet": ["saga_wuxia_done", "saga_wuxia_pass"],
+    "temperament": { "will": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_trade_entry",
+    "title": "渡口的三成利",
+    "ageRange": [18, 40],
+    "weight": 96,
+    "echoLine": "trade",
+    "tags": ["adventure_entry", "thread_saga", "chain_entry"],
+    "conditions": { "flagsAny": ["thread_trade"] },
+    "text": "渡口的货栈缺一个押货的伙计，老板开口就给三成利，条件是先垫一笔本钱。你打听到这趟货走水路，沿途要过三道关。有人劝你稳一稳，也有人把算盘拍得响亮：「撑死胆大的。」",
+    "options": [
+      {
+        "label": "把本钱压下，跟着船走这一趟水路",
+        "chainEventId": "saga_trade_mid_boat",
+        "effects": { "luck": 1 }
+      },
+      {
+        "label": "先在货栈帮工，把门道摸清了再说",
+        "chainEventId": "saga_trade_mid_shop",
+        "effects": { "intelligence": 1 }
+      },
+      {
+        "label": "把钱换成米面，踏踏实实做街坊生意",
+        "chainEventId": "saga_trade_end_small",
+        "effects": { "family": 1 },
+        "temperament": { "worldly": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_trade_mid_boat",
+    "title": "雾里的货单",
+    "ageRange": [18, 40],
+    "weight": 0,
+    "tags": ["chain_only", "chain_trade_saga"],
+    "text": "船到半途起了大雾，掌舵的忽然压低声音说，舱里夹了别人的私货，查出来整船都要扣。他把一支笔塞给你：「货单上改一个字，谁也看不出来。三成利，咱们对半分。」",
+    "options": [
+      {
+        "label": "照实记下，到岸后自己去对质",
+        "chainEventId": "saga_trade_end_trust",
+        "temperament": { "will": 1 }
+      },
+      {
+        "label": "按他说的改一个字，先把船保住",
+        "chainEventId": "saga_trade_end_steady",
+        "temperament": { "worldly": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_trade_mid_shop",
+    "title": "账本里的漏",
+    "ageRange": [18, 40],
+    "weight": 0,
+    "tags": ["chain_only", "chain_trade_saga"],
+    "text": "在货栈帮工半月，你把三年的账翻了一遍，发现东家每年都在同一笔货上赔钱，赔得蹊跷。老板听你说完，沉默了很久，把账本推到你面前：「这账，你敢接吗？」",
+    "options": [
+      {
+        "label": "接下这本账，一年不领工钱也要理清",
+        "chainEventId": "saga_trade_end_steady",
+        "temperament": { "will": 1 }
+      },
+      {
+        "label": "劝东家把亏空的货当场停了，损失先记在你名下",
+        "chainEventId": "saga_trade_end_trust",
+        "temperament": { "nerve": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_trade_end_trust",
+    "title": "招牌",
+    "ageRange": [18, 40],
+    "weight": 0,
+    "tags": ["chain_only", "chain_trade_saga"],
+    "outcomeText": "到岸对质那天，你把货单摊在桌上，一个字没改，货主反倒先红了脸。这件事在渡口传开，往后有人千里迢迢来找你合伙，开口只说一句：跟你签的字，我放心。你这一生的招牌，就是从那张货单上立起来的。",
+    "effects": { "luck": 2, "family": 1 },
+    "flagsSet": ["saga_trade_done", "saga_trade_trust"],
+    "temperament": { "will": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_trade_end_steady",
+    "title": "细水长流",
+    "ageRange": [18, 40],
+    "weight": 0,
+    "tags": ["chain_only", "chain_trade_saga"],
+    "outcomeText": "账理清了，东家把铺面分了你一间。你赚得不算多，却把每一笔进出都记在明处，日子像檐下的雨水，一点一点攒成了井。多年后有人笑你不够胆大，你只拨着算盘笑：细水长流，也是流。",
+    "effects": { "family": 2, "intelligence": 1 },
+    "flagsSet": ["saga_trade_done", "saga_trade_steady"],
+    "temperament": { "worldly": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_trade_end_small",
+    "title": "街坊的生意",
+    "ageRange": [18, 40],
+    "weight": 0,
+    "tags": ["chain_only", "chain_trade_saga"],
+    "outcomeText": "米面铺开张的头一天，街坊们都来照顾。你给称多抓一把，给老人留最细的米，赚得不多，却把这一条街的人情认了个遍。后来铺子没做大，可每逢下雨，总有人先替你把门口的货搬进去。",
+    "effects": { "family": 3, "luck": 1 },
+    "flagsSet": ["saga_trade_done", "saga_trade_small"],
+    "temperament": { "heart": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "家庭",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_family_entry",
+    "title": "老屋的那把钥匙",
+    "ageRange": [11, 30],
+    "weight": 96,
+    "echoLine": "family",
+    "tags": ["adventure_entry", "thread_saga", "chain_entry"],
+    "conditions": { "flagsAny": ["thread_family"] },
+    "text": "老屋要翻修，爹娘把东西一件件搬出来，在房梁上发现一只用红布包着的小铁盒，里头是一把钥匙和半边信。{self_parent}看了半天，说这是当年分家时没分完的东西，另一半在城外的一门亲戚手里；两家为一件小事，多年没有走动。",
+    "options": [
+      {
+        "label": "揣上钥匙，去城外寻那门亲戚",
+        "chainEventId": "saga_family_mid_visit",
+        "effects": { "luck": 1 },
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "留在老屋，把搬出来的旧物一件件归置",
+        "chainEventId": "saga_family_mid_room",
+        "effects": { "family": 1 }
+      },
+      {
+        "label": "把钥匙收好，先请家里老人把旧事讲清",
+        "chainEventId": "saga_family_end_letter",
+        "effects": { "insight": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家庭",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_family_mid_visit",
+    "title": "城外的半扇门",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_family_saga"],
+    "text": "城外那门亲戚住在巷子最里头，门只开了半扇。听完来意，对方从柜子里拿出另一半信纸，纸已经发黄。两家为一件小事多年没走动，谁先低头都觉得难。",
+    "options": [
+      {
+        "label": "先把两半信纸合在一起，读出当年的话",
+        "chainEventId": "saga_family_end_together",
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "替两边各带一句话，来回多跑几趟",
+        "chainEventId": "saga_family_end_hands",
+        "effects": { "family": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家庭",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_family_mid_room",
+    "title": "旧物里的年月",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_family_saga"],
+    "text": "旧物在院子里摊了一地：缺口的碗、糊了旧纸的箱子、一双洗得发白的小鞋。你一件件擦净，忽然明白这些东西里藏着的，都是你还没出生的那些年。",
+    "options": [
+      {
+        "label": "把还能用的修好，留着给家里接着用",
+        "chainEventId": "saga_family_end_hands",
+        "effects": { "family": 1 },
+        "temperament": { "will": 1 }
+      },
+      {
+        "label": "把每件旧物的来历问清，一笔一笔记下来",
+        "chainEventId": "saga_family_end_letter",
+        "effects": { "insight": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "家庭",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_family_end_together",
+    "title": "一桌团圆饭",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_family_saga"],
+    "outcomeText": "两半信纸合在一处，当年那句没说开的话，终于有人念出了声。那年年夜，城外的亲戚进了老屋的门，一张饭桌第一次坐得满满当当。后来逢年过节，那扇门总是开着的；你常想，一家人之间，差的往往只是有人先迈一步。",
+    "effects": { "family": 3, "luck": 1 },
+    "flagsSet": ["saga_family_done", "saga_family_together"],
+    "temperament": { "heart": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "家庭",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_family_end_hands",
+    "title": "搭把手",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_family_saga"],
+    "outcomeText": "修好的旧物一件件送回去，两家人的来往就这么续上了。谁家盖房、谁家添丁、谁家老人病了，总有另一双手搭过来。有些情分不是靠道理续上的，是靠一双双来回走动的脚、一双双肯搭过来的手。",
+    "effects": { "family": 2, "constitution": 1 },
+    "flagsSet": ["saga_family_done", "saga_family_hands"],
+    "temperament": { "heart": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "家庭",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_family_end_letter",
+    "title": "旧事有了归处",
+    "ageRange": [11, 30],
+    "weight": 0,
+    "tags": ["chain_only", "chain_family_saga"],
+    "outcomeText": "你把老人讲的那些年月一笔一笔记在本子上，读到后半段才懂：家里最苦的那几年，有人悄悄替你挡过风。那半张信纸后来被你夹进了本子。往后你遇上难处，总记得身后有过人；再后来，你也成了替别人挡风的那一个。",
+    "effects": { "insight": 2, "family": 2 },
+    "flagsSet": ["saga_family_done", "saga_family_letter"],
+    "temperament": { "will": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_wound_entry",
+    "title": "阴雨天的旧伤",
+    "ageRange": [34, 50],
+    "weight": 96,
+    "echoLine": "wound",
+    "tags": ["adventure_entry", "thread_saga", "chain_entry"],
+    "conditions": { "flagsAny": ["thread_wound"] },
+    "text": "入了秋，天一连阴了半个月，身上那处压了多年的旧伤又开始作痛。你翻出柜底的药盒，发现早就过了期。巷口新开了一间医馆，坐堂的老大夫搭了搭脉，眉头皱起来：「这伤拖了多少年了？再拖下去，往后连阴天都得拄着拐。」",
+    "options": [
+      {
+        "label": "走进医馆，把旧伤从头说一遍",
+        "chainEventId": "saga_wound_mid_clinic",
+        "effects": { "constitution": 1 }
+      },
+      {
+        "label": "摆摆手说没事，照旧扛着",
+        "chainEventId": "saga_wound_mid_work",
+        "effects": { "luck": 1 },
+        "temperament": { "will": 1 }
+      },
+      {
+        "label": "去药铺抓几副药，自己慢慢调",
+        "chainEventId": "saga_wound_end_plain",
+        "effects": { "constitution": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wound_mid_clinic",
+    "title": "老大夫的方子",
+    "ageRange": [34, 50],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wound_saga"],
+    "text": "老大夫按了半天的脉，说这伤当年没养好，骨头里落了寒气。治得，但得忌口、得闲下来，少说一年不能干重活。他抬起眼看着你：「家里的担子，放得下吗？」",
+    "options": [
+      {
+        "label": "放下一年，按方子慢慢养",
+        "chainEventId": "saga_wound_end_loose",
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "活照干，药按月来抓",
+        "chainEventId": "saga_wound_end_carry",
+        "temperament": { "will": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wound_mid_work",
+    "title": "雨夜里的活",
+    "ageRange": [34, 50],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wound_saga"],
+    "text": "夜里雨声正急，手头还有一桩活没做完。你裹了件旧袄接着干，干到后半夜，那处旧伤忽然一软，你扶着墙站了很久才缓过来。天亮时，门口站着同巷的老街坊，手里提着一碗热汤。",
+    "options": [
+      {
+        "label": "接过热汤，这回听劝，先歇一歇",
+        "chainEventId": "saga_wound_end_loose",
+        "temperament": { "heart": 1 }
+      },
+      {
+        "label": "把汤喝了，活还是照旧干完",
+        "chainEventId": "saga_wound_end_carry",
+        "temperament": { "will": 1 }
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wound_end_loose",
+    "title": "松一松",
+    "ageRange": [34, 50],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wound_saga"],
+    "outcomeText": "你把担子分了些出去，按时吃药，早睡，少碰凉水。第二年开春，阴天里那处旧伤只是隐隐发酸。你终于明白，有些东西不必咬牙硬扛，放一放，天也塌不下来；倒是松下来的这口气，把这些年亏欠自己的都补了回来。",
+    "effects": { "constitution": 2, "family": 1 },
+    "flagsSet": ["saga_wound_done", "saga_wound_loose"],
+    "temperament": { "heart": 1 }
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wound_end_carry",
+    "title": "扛住了",
+    "ageRange": [34, 50],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wound_saga"],
+    "outcomeText": "伤没除根，倒也没误了你的事。往后每逢阴雨，你总会先叹一口气，再慢慢起身。这口气里没有委屈，只有一句：当年不扛，也没人能替我扛。只是夜深人静时你偶尔会想，若那时肯歇一歇，后来的日子会不会轻一些。",
+    "effects": { "constitution": 1, "luck": 1, "family": 1 },
+    "flagsSet": ["saga_wound_done", "saga_wound_carry"],
+    "temperament": { "will": 2 }
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_wound_end_plain",
+    "title": "平常药，平常心",
+    "ageRange": [34, 50],
+    "weight": 0,
+    "tags": ["chain_only", "chain_wound_saga"],
+    "outcomeText": "药按时吃着，伤好得慢，却一年轻过一年。你不指望它断根，只盼它别在要紧时候添乱。日子久了，连这处旧伤也成了身上的老朋友，阴天里提醒你一句：该歇一歇了。",
+    "effects": { "constitution": 1, "insight": 1 },
+    "flagsSet": ["saga_wound_done", "saga_wound_plain"],
+    "temperament": { "heart": 1, "will": 1 }
+  }
+]
