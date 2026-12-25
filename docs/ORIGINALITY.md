@@ -42,7 +42,7 @@
 |---|---|---|---|
 | M0 环境与部署 | `96256b0` / `c862e9c` | Vite 6 + React 18 + TS 5.7 + Tailwind 3.4 + Framer Motion 11 + Zustand 5；迁移 npm 缓存至 `D:\dev-cache\npm` 保护 C 盘；清理 C 盘旧缓存 390MB；创建 GitHub 仓库并首次 Pages 部署 | 获得 `echoes-of-fate-b1m.pages.dev` |
 | M1 主界面 | `09531a7` 等 | 暗色星轨粒子、SVG 六维雷达、天生 10 + 自由 10、天赋三选一（三轮）、月光宝盒六星位 UI、成就/天赋图鉴；浏览器智能体两轮交互实测 + 1920×1080 与 390×844 精确截图核对（期间修复了卡面文字裁切与移动端标签折行） | Pages 上线并通过 HTTP 200 验证 |
-| 域名与 Git 授权 | `5834068` | 绑定用户已有 Cloudflare 激活域名 `englisstudy.us.ci` 的子域名 `moonlight.englisstudy.us.ci`，CNAME 创建与 HTTPS 证书生效；排查 GitHub 直连超时并用 Git Data API 无损同步 | `https://moonlight.englisstudy.us.ci` 正式上线 |
+| 域名与 Git 授权 | `5834068` | 绑定用户已有 Cloudflare 激活域名 `englisstudy.us.ci` 的子域名 `moonlight.englisstudy.us.ci`，CNAME 创建与 HTTPS 证书生效；排查 GitHub 直连超时并用 Git Data API 无损同步 | `https://moonlight.englisstudy.us.ci` 正式上线（2026-12-25 已迁移并 301 至 `https://moonlightbox.us.ci`） |
 | M2 事件引擎 MVP | `564bf4e` | 自研确定性 PRNG 事件引擎、173 原创凡尘/异常事件池、事件结算分支、护命豁免、推演页/时间轴/结算页；完成 8000 局压测与三轮调参（修复属性通胀、软上限递减、里程碑保底抽取、4 年冷却、几何级数下的婚恋与富裕分布）；CDP 全流程实测 3 周目解锁月光宝盒首卷 | Pages 部署成功 |
 | M3 修仙残卷独立线 | `63256ef` | 57 修仙原创事件、独立五维/业力/道心/境界寿元/闭关推进/飞升独立结算；压测修复了“圆满 flag 移除但源事件 once:true 导致破境失败永久卡死”与“机缘无限增长放大 good 分支权重”两个深层平衡漏洞，并引入 `realmYears` 境界修行年数形成真实千年修行尺度 | Pages 部署，CDP 修仙全流程与移动端实测通过 |
 | M4 动效音效与分享卡 | `2dfd26a` 等 | Framer Motion 星散粒子、Web Audio 五声/磬钟/突破/死亡合成音效、原生 Canvas 960×1320 分享卡与 PNG 下载；修复字体 CDN 挂起导致 `document.fonts.ready` 阻塞问题（加入 800ms 竞速兜底） | 线上导出 PNG 实测 960×1320 成功 |

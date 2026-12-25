@@ -6,7 +6,7 @@
 
 > 本小节为最终交付导览；下方「一～九节」完整保留立项时的原始设计总纲（v1.1），作为从 0 到 1 的设计演进存档。
 
-- **在线体验（推荐）**：https://moonlight.englisstudy.us.ci （自定义域名 + HTTPS + 同源 AI 接口）
+- **在线体验（推荐）**：https://moonlightbox.us.ci （自定义域名 + HTTPS + 同源 AI 接口；旧域 `https://moonlight.englisstudy.us.ci` 已 301 跳转至此）
 - **备用链接（GitHub Pages）**：https://dsy690743178.github.io/echoes-of-fate/ （静态镜像，不含 Cloudflare AI 云端接口时自动回退本地判词模板）
 - **备用链接（Pages 原域）**：https://echoes-of-fate-b1m.pages.dev
 - **GitHub 源码仓库**：https://github.com/dsy690743178/echoes-of-fate

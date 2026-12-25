@@ -283,7 +283,7 @@ export function buildFatePostFull(
 }
 
 export function buildFatePostLink(post: FatePost, baseUrl?: string): string {
-  const fallbackOrigin = typeof window !== 'undefined' && window.location ? window.location.origin : 'https://moonlight.englisstudy.us.ci';
+  const fallbackOrigin = typeof window !== 'undefined' && window.location ? window.location.origin : 'https://moonlightbox.us.ci';
   const fallbackPath = typeof window !== 'undefined' && window.location ? window.location.pathname : '/';
   if (baseUrl) {
     const u = new URL(baseUrl, `${fallbackOrigin}${fallbackPath}`);

@@ -15,7 +15,7 @@
 
 | 项目 | 地址 / 说明 |
 |---|---|
-| 正式体验链接（推荐） | https://moonlight.englisstudy.us.ci （Cloudflare Pages + 自定义域名 + HTTPS + 同源 Workers Functions） |
+| 正式体验链接（推荐） | https://moonlightbox.us.ci （Cloudflare Pages + 自定义域名 + HTTPS + 同源 Workers Functions；旧域 `moonlight.englisstudy.us.ci` 已 301 跳转至此） |
 | 备用体验链接（GitHub Pages） | https://dsy690743178.github.io/echoes-of-fate/ （`gh-pages` 静态分支镜像） |
 | 备用体验链接（Pages 原域） | https://echoes-of-fate-b1m.pages.dev |
 | 源码仓库（已公开） | https://github.com/dsy690743178/echoes-of-fate |
@@ -69,7 +69,7 @@
 
 ## 四、30–60 秒高光演示录屏分镜脚本（Win + G 直接录制）
 
-> 推荐使用 Chrome/Edge 打开 `https://moonlight.englisstudy.us.ci`，窗口调为 **1440×900** 或 **1920×1080**。按 **Win + G** 打开 Xbox Game Bar 点击录制（或按 **Win + Alt + R** 直接开始/停止录制），一镜到底约 **48 秒**。
+> 推荐使用 Chrome/Edge 打开 `https://moonlightbox.us.ci`，窗口调为 **1440×900** 或 **1920×1080**。按 **Win + G** 打开 Xbox Game Bar 点击录制（或按 **Win + Alt + R** 直接开始/停止录制），一镜到底约 **48 秒**。
 
 | 时间 | 操作步骤（照着点击即可） | 画面高光与解说要点 |
 |---|---|---|
@@ -111,5 +111,5 @@
 | v1.3.0 命帖分享复刻、命签与每日命途修复 | 专项单测 **11/11**（MT1. 编码往返、9 种写法解析、500 个 seed 个人图鉴零漂移 100% 同池、未解锁宝盒/隐藏天赋接帖人完整继承且同选整世轨迹 100% 相同/改选分叉、重活不受当前自由点污染、北京时间跨午夜同码、36 句签诗全过 SENSITIVE_RE）；v1.2 Store 回归 **30/30** 全过；N=10000 引擎压测全过；CDP 真机双玩家全流程 **36/36** 断言通过（含真机揪出并修复的输入框强制大写毁口令、`partialize` 漏存 `seed` 刷新跳回默认码两处深层 bug 的回归验证、分享卡真二维码 PNG 实测渲染、360/390 移动端弹窗零横向溢出、0 未捕获异常 0 Console error） |
 | 性能 | Canvas 粒子对象池 + DPR ≤1.5 + 后台暂停；雷达数字平滑插值；引擎历史滑动窗口 500 条无 O(N²) 膨胀，事件 ID 建 Map 索引使查找降为 O(1)（长命修士速览/闭关提速明显）；主业务 chunk gzip 约 188KB（react / framer-motion 另拆 vendor） |
 | 移动端 | 390×844 视口下首页、推演页、修仙页、结算页 `scrollWidth === innerWidth`，无横向溢出，按钮触控尺寸友好 |
-| 线上部署与兜底 | `moonlight.englisstudy.us.ci` HTTPS 200；Pages Functions 编译上传成功；AI 超时/失败/敏感内容均返回 200 `fallback: true`，前端保留本地模板且控制台 0 报错 |
+| 线上部署与兜底 | `moonlightbox.us.ci` HTTPS 200；Pages Functions 编译上传成功；AI 超时/失败/敏感内容均返回 200 `fallback: true`，前端保留本地模板且控制台 0 报错 |
 | C 盘保护 | npm 缓存迁于 `D:\dev-cache\npm`，Wrangler 缓存环境变量指向 D 盘，未安装 Docker/Ollama/conda，C 盘可用空间保持健康（约 8.5GB） |
