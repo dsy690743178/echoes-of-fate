@@ -183,6 +183,7 @@ export interface LifeOriginSnapshot {
   extraFlags?: string[];
   innateSalt: number;
   genre?: LifeGenre;
+  fateSource?: FateSourceCard | null;
 }
 
 // 命帖来源名片：记录寄帖人这一世的最终成绩，供接帖页与结算页「同命帖对照」展示（不带路标提示）

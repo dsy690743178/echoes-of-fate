@@ -97,10 +97,11 @@ export function getFreePoolTotal(talents: TalentDef[]): number {
  */
 export function normalizeBonusToPool(bonus: Partial<Attributes>, talents: TalentDef[]): Attributes {
   const freeTotal = getFreePoolTotal(talents);
+  const cap = getAttributeCap(talents);
   const out = createZeroAttributes();
   for (const k of ATTRIBUTE_ORDER) {
     const v = Number(bonus[k]);
-    out[k] = Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+    out[k] = Number.isFinite(v) ? Math.min(cap, Math.max(0, Math.round(v))) : 0;
   }
   let sum = sumAttributes(out);
   const order = [...ATTRIBUTE_ORDER].sort((a, b) => out[b] - out[a]);

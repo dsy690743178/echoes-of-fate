@@ -548,8 +548,8 @@ export const useGameStore = create<GameStore>()(
           s.showToast('此世尚未照见', 'violet');
           return;
         }
-        if (!isXiuxian && chosen.length !== 3) {
-          s.showToast('请先择定三枚携带天赋，方可入凡', 'gold');
+        if (chosen.length !== 3) {
+          s.showToast(isXiuxian ? '请先择定三枚携带天赋，方可入道' : '请先择定三枚携带天赋，方可入凡', 'gold');
           return;
         }
 
@@ -572,7 +572,7 @@ export const useGameStore = create<GameStore>()(
         const startCfg: LastRunStartCfg = {
           seed: isXiuxian ? `X_${s.seed}_${(s.meta.livesLived ?? 0) + 1}` : s.seed,
           world: targetWorld,
-          talentIds: s.selectedTalents.length === 3 ? s.selectedTalents : ['t_eaves_wind', 't_glean_gold', 't_palm_callus'],
+          talentIds: [...s.selectedTalents],
           startAttributes,
           bonus: { ...s.bonus },
           startAge,
@@ -611,6 +611,7 @@ export const useGameStore = create<GameStore>()(
                 extraFlags: [...(s.lastRunStart.extraFlags ?? [])],
                 innateSalt: s.lastRunStart.innateSalt ?? 0,
                 genre: s.lastRunStart.genre,
+                fateSource: s.lastRunStart.fateSource ? { ...s.lastRunStart.fateSource } : null,
               }
             : null;
         if (!snap) return;
@@ -632,7 +633,7 @@ export const useGameStore = create<GameStore>()(
           extraFlags: [...(snap.extraFlags ?? [])],
           innateSalt: snap.innateSalt ?? 0,
           genre: snap.genre,
-          fateSource: s.sim?.fateSource ?? null,
+          fateSource: snap.fateSource ? { ...snap.fateSource } : null,
         };
         const sim = createSimRun(startCfg);
         set({
@@ -1035,13 +1036,15 @@ export const useGameStore = create<GameStore>()(
       changeSeedDraft: (rawSeed, rawSalt, keepTalents) => {
         const clean = rawSeed.trim().toUpperCase();
         if (!clean) return;
-        const salt = Math.max(0, Math.min(99999, Math.floor(rawSalt || 0)));
+        const salt = Math.max(0, Math.min(1, Math.floor(rawSalt || 0)));
         const innate = innateForSeedAndSalt(clean, salt);
         const draftPack = buildDraftForTalents(clean, keepTalents ? get().selectedTalents : []);
+        const nextTalents = draftPack.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
         set({
           seed: clean,
           innate,
           innateSalt: salt,
+          bonus: normalizeBonusToPool(get().bonus, nextTalents),
           selectedTalents: draftPack.selectedTalents,
           draftHistory: draftPack.draftHistory,
           draftCurrent: draftPack.draftCurrent,
@@ -1062,10 +1065,12 @@ export const useGameStore = create<GameStore>()(
         const targetTalents = mode === 'recommended' ? recommended : get().selectedTalents;
         const innate = innateForSeedAndSalt(dailySeed, 0);
         const draftPack = buildDraftForTalents(dailySeed, targetTalents);
+        const nextTalents = draftPack.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
         set({
           seed: dailySeed,
           innate,
           innateSalt: 0,
+          bonus: normalizeBonusToPool(get().bonus, nextTalents),
           selectedTalents: draftPack.selectedTalents,
           draftHistory: draftPack.draftHistory,
           draftCurrent: draftPack.draftCurrent,

@@ -1209,6 +1209,7 @@ export function createSimRun(config: CreateSimConfig): SimRunState {
       extraFlags: [...(config.extraFlags ?? [])],
       innateSalt: config.innateSalt ?? 0,
       genre,
+      fateSource: config.fateSource ? { ...config.fateSource } : null,
     },
     fateSource: config.fateSource ?? null,
     settled: false,
@@ -1290,6 +1291,7 @@ function cloneRunDraft(run: SimRunState): SimRunState {
           startAttributes: { ...run.originSnapshot.startAttributes },
           bonus: run.originSnapshot.bonus ? { ...run.originSnapshot.bonus } : undefined,
           extraFlags: [...(run.originSnapshot.extraFlags ?? [])],
+          fateSource: run.originSnapshot.fateSource ? { ...run.originSnapshot.fateSource } : run.originSnapshot.fateSource,
         }
       : undefined,
     fateSource: run.fateSource ? { ...run.fateSource } : null,
