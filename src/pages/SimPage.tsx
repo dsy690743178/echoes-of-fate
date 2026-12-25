@@ -17,6 +17,7 @@ import {
   VolumeX,
 } from 'lucide-react';
 import TimelinePanel from '../components/sim/TimelinePanel';
+import { playFoldTurn } from '../utils/sound';
 import EventCard from '../components/sim/EventCard';
 import Modal from '../components/modals/Modal';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
@@ -97,6 +98,8 @@ export default function SimPage() {
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [reviewOrder, setReviewOrder] = useState<number | null>(null);
   const [foldChapter, setFoldChapter] = useState<ChapterMeta | null>(null);
+  // 移动端底部操作栏折叠：默认只留「继续推演」，点「更多」再展开自动推演、倍速与快进
+  const [mobileBarOpen, setMobileBarOpen] = useState(false);
   const foldSeenRef = useRef<{ runKey: string; chapter: number }>({ runKey: '', chapter: -1 });
   const [flash, setFlash] = useState<Record<string, { delta: number; ts: number }>>({});
   const prevAttrs = useRef<Record<string, number> | null>(null);
@@ -176,12 +179,14 @@ export default function SimPage() {
     if (foldSeenRef.current.runKey !== foldRunKey) {
       foldSeenRef.current = { runKey: foldRunKey, chapter: chapter.index };
       setFoldChapter(chapter);
+      playFoldTurn(soundEnabled);
       setAutoPlay(false);
       return;
     }
     if (foldSeenRef.current.chapter !== chapter.index) {
       foldSeenRef.current.chapter = chapter.index;
       setFoldChapter(chapter);
+      playFoldTurn(soundEnabled);
       setAutoPlay(false);
     }
   }, [sim?.age, sim?.alive, sim?.settled, foldRunKey, sim]);
@@ -596,7 +601,17 @@ export default function SimPage() {
           )}
 
           {sim.alive && (
-            <>
+            <button
+              type="button"
+              onClick={() => setMobileBarOpen((v) => !v)}
+              className="ml-auto rounded-xl border border-slate-700 bg-slate-900/70 px-3 py-2.5 text-xs text-slate-300 sm:hidden"
+            >
+              {mobileBarOpen ? '收起' : '更多'}
+            </button>
+          )}
+
+          {sim.alive && (
+            <div className={`${mobileBarOpen ? 'flex' : 'hidden'} w-full flex-wrap items-center gap-2 sm:flex sm:w-auto`}>
               {/* 需求5：取消闭关十载/闭关一甲子快捷按钮模块 */}
               <button
                 type="button"
@@ -655,7 +670,7 @@ export default function SimPage() {
                   速览此生（测试）
                 </button>
               )}
-            </>
+            </div>
           )}
         </div>
 

@@ -1,0 +1,798 @@
+[
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "keyEvent": true,
+    "id": "am_street_rescue",
+    "title": "巷口的呼救",
+    "ageRange": [16, 58],
+    "weight": 52,
+    "attrAffinity": { "constitution": 0.35 },
+    "tags": ["attr_interact", "daily"],
+    "text": "傍晚回家的巷口，两个醉汉正揪着一个姑娘不放，姑娘的包掉在地上，东西散了一地。巷子不深，喊一声街坊兴许能听见，可眼下只有你离得最近。",
+    "options": [
+      {
+        "label": "喝住那两人，冲上去把人护在身后",
+        "outcomes": [
+          {
+            "weight": 46,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你一把攥住挥来的酒瓶，反手把那人按在墙上。常年练下的身板在这一刻格外顶用，两人骂骂咧咧地跑了。姑娘连声道谢，街坊也探出头来夸你。",
+            "effects": { "constitution": 1, "luck": 1 },
+            "flagsSet": ["heroic"]
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 5 } },
+            "text": "你死死护住姑娘，肩膀挨了一拳，火辣辣地疼，好在没让人近身。巡逻的人听见动静赶了过来，两个醉汉被带走。你揉着肩膀，心里倒挺踏实。",
+            "effects": { "constitution": 1 },
+            "flagsSet": ["heroic"]
+          },
+          {
+            "weight": 24,
+            "tone": "bad",
+            "text": "你刚冲上去就被一酒瓶砸在额角，眼前一黑跌坐在地，姑娘的包也被抢走了。后来去医院缝了几针，阴雨天那道疤还隐隐作痛。",
+            "effects": { "constitution": -1 },
+            "deathChance": 0.04,
+            "deathType": "accident",
+            "deathText": "那一酒瓶正砸在你太阳穴上，你倒下去时还听见姑娘在喊人，可你再没能醒过来。"
+          }
+        ]
+      },
+      {
+        "label": "抄起墙边的拖把，边喊人边冲过去",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你抡着拖把横在巷口，嗓门喊得半条街都亮了灯。两个醉汉见势不妙，丢下包骂了几句就散了。姑娘捡回包，非要塞给你一袋水果。",
+            "effects": { "luck": 1 },
+            "flagsSet": ["heroic"]
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "人被你吓跑了，包却没抢回来。你陪着姑娘去派出所做了笔录，回来时面馆已经关了门，只好泡了碗面。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "先把姑娘拉进旁边的小卖部，再一起报警",
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "小卖部老板把卷帘门拉下一半，两个醉汉拍了两下门就走了。没多久警灯照亮巷口，你们都没受伤。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "你把门堵得很牢，醉汉却在外头骂了半晌，直到邻居报了警才散。那一晚你睡得并不踏实。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "common",
+    "once": true,
+    "id": "am_road_rage",
+    "title": "路口别车",
+    "ageRange": [20, 60],
+    "weight": 46,
+    "attrAffinity": { "constitution": 0.25 },
+    "tags": ["attr_interact", "daily"],
+    "text": "下班高峰，一辆车恶意别到你前头，还摇下车窗冲你比划。车里下来个满身酒气的大汉，撸着袖子朝你车门走来。",
+    "options": [
+      {
+        "label": "下车跟他理论，寸步不让",
+        "outcomes": [
+          {
+            "weight": 44,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你站在车头没退半步，大汉推了你一把，你纹丝没动，反倒把他的手震了回去。围观的人越来越多，他骂了两句灰溜溜上了车。",
+            "effects": { "constitution": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 22,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "constitution": 5 } },
+            "text": "两人在路中间争得脸红脖子粗，最后被交警劝开。你衬衫扯破一颗扣子，好在没吃亏也没伤人。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "bad",
+            "text": "你话没说两句，对方一拳抡在肩头，你踉跄着撞上护栏。交警赶到时他还在骂，你的肩膀青了好大一块。",
+            "effects": { "constitution": -1 },
+            "deathChance": 0.03,
+            "deathType": "accident",
+            "deathText": "那一拳让你后脑磕在了路沿石上，救护车赶到时已经来不及了。"
+          }
+        ]
+      },
+      {
+        "label": "锁好车门，隔着车窗把过程全录下来",
+        "outcomes": [
+          {
+            "weight": 75,
+            "tone": "good",
+            "text": "你举起手机对准他，他隔着玻璃骂了几句，见你一直没下车，讪讪回去了。后来那段记录还成了处理事故的凭证。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 25,
+            "tone": "neutral",
+            "text": "他踹了一脚车门才走，车漆上留了个浅印。你看着行车记录，气得晚饭少吃了半碗。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "财运",
+    "rarity": "common",
+    "once": true,
+    "id": "am_lost_wallet",
+    "title": "路边捡到的钱包",
+    "ageRange": [16, 68],
+    "weight": 48,
+    "attrAffinity": { "luck": 0.2 },
+    "tags": ["attr_interact"],
+    "text": "在公交站台等车时，你踢到一个鼓鼓的皮夹。打开一看，里头有厚厚一沓现金、一张身份证，还有一张写着地址的便签。",
+    "options": [
+      {
+        "label": "照着便签上的地址，亲自给失主送去",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "失主是位满头白发的老人，那是他取出来的住院费。他非要塞给你两百块谢礼，你没要，他转头把这事说给了整条街坊。",
+            "effects": { "luck": 1, "family": 1 },
+            "flagsSet": ["kind_deed"]
+          },
+          {
+            "weight": 28,
+            "tone": "good",
+            "text": "你敲开门，开门的年轻人愣了一下，随即连声道谢。往后你在那条街上，总有人愿意多帮你一把。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "交到派出所，留下联系方式就走",
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "失主后来打来电话，声音里满是庆幸。你在电话这头笑着说了句应该的，那天的风好像都暖一些。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "东西交上去了，往后没了下文。你偶尔还会想，那张身份证的主人后来有没有顺利办完事。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "见四下没人，把钱包揣进兜里",
+        "outcomes": [
+          {
+            "weight": 46,
+            "tone": "bad",
+            "conditions": { "maxAttrs": { "intelligence": 6 } },
+            "text": "当天夜里，失主顺着监控找上了门。你面红耳赤地把钱包还了回去，楼里的人都知道了这件事，好些年抬不起头。",
+            "effects": { "family": -1, "looks": -1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你把现金留下，把证件和钱包原样放回了站台。失主拿回证件时还特地谢了一句，你心里五味杂陈，那个钱包也再没敢用过。",
+            "effects": { "insight": 1, "luck": -1 }
+          },
+          {
+            "weight": 24,
+            "tone": "bad",
+            "text": "没两天，你在菜市场总觉得有人在背后指指点点。后来才知道，站台那盏路灯早就装上了摄像头。",
+            "effects": { "family": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "keyEvent": true,
+    "id": "am_night_fire",
+    "title": "夜半火起",
+    "ageRange": [18, 66],
+    "weight": 40,
+    "attrAffinity": { "constitution": 0.3 },
+    "tags": ["attr_interact"],
+    "text": "半夜被浓烟呛醒，楼道里已经乱成一团。楼下那户人家的窗户往外冒着黑烟，隐约听见里面有人喊孩子。",
+    "options": [
+      {
+        "label": "披上湿棉被冲进去，把孩子先抱出来",
+        "outcomes": [
+          {
+            "weight": 48,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你憋着一口气冲进屋里，循着哭声找到躲在床角的孩子，用湿棉被一裹就抱了出来。人只是呛了几口烟，孩子安然无恙。",
+            "effects": { "constitution": 1, "luck": 1 },
+            "flagsSet": ["heroic"]
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "constitution": 5 } },
+            "text": "你冲进屋时被门槛绊了一跤，还是咬牙把孩子拖到了门口。手臂烫起一串水泡，养了大半个月才好。",
+            "effects": { "constitution": -1 },
+            "flagsSet": ["heroic"]
+          },
+          {
+            "weight": 24,
+            "tone": "bad",
+            "text": "屋里烟太浓，你摸到一半就被呛得直不起身，是后面赶来的邻居把你拖了出去。孩子最后被赶到的消防员救了下来，你的嗓子哑了很久。",
+            "effects": { "constitution": -1 },
+            "deathChance": 0.05,
+            "deathType": "accident",
+            "deathText": "你没能摸到门，浓烟先一步吞没了屋子。事后人们在楼下摆了三束白花。"
+          }
+        ]
+      },
+      {
+        "label": "挨家砸门，把整栋楼的人先喊醒",
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "你光着脚从顶楼砸到一楼，拖鞋都跑丢了一只。整栋楼的人裹着衣服跑到了空地上，孩子的父母也赶在火势封门之前冲了进去。",
+            "effects": { "family": 1, "luck": 1 },
+            "flagsSet": ["heroic"]
+          },
+          {
+            "weight": 22,
+            "tone": "neutral",
+            "text": "楼里的人很快都撤了出来，你嗓子喊得说不出话。消防车来得及时，只烧坏了楼下那间屋子。",
+            "effects": { "family": 1 }
+          }
+        ]
+      },
+      {
+        "label": "先拨火警电话，再拉着家人往楼下撤",
+        "outcomes": [
+          {
+            "weight": 85,
+            "tone": "good",
+            "text": "电话打得很及时，消防车几分钟就到了。你带着家人站在楼下，看着水柱压住火头，才发觉自己手心全是汗。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 15,
+            "tone": "neutral",
+            "text": "楼道里的灭火器你摸了半天才找到，火势还是烧了半层。好在人都平安，只是那一晚谁也没再睡着。",
+            "effects": { "insight": 1, "family": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "common",
+    "once": true,
+    "id": "am_exam_note",
+    "title": "考场上的小纸条",
+    "ageRange": [15, 24],
+    "weight": 44,
+    "attrAffinity": { "intelligence": 0.3 },
+    "tags": ["attr_interact"],
+    "text": "重要考试的考场上，前桌趁监考转身，悄悄把一张写满答案的纸条推到你的桌角。你低头看了一眼，心里“咯噔”一下。",
+    "options": [
+      {
+        "label": "把纸条推回去，靠自己做",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你把纸条折好推了回去，提笔按自己的思路把卷子答得满满当当。成绩出来，比预想的还好。",
+            "effects": { "intelligence": 1, "insight": 1 }
+          },
+          {
+            "weight": 50,
+            "tone": "neutral",
+            "text": "你把纸条推了回去，但后排的动静被监考看见。虽然没抄，你还是被叫去问了半天，心气也乱了，最后几道大题没写完。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "把纸条塞进袖口，偷偷看上几眼",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "bad",
+            "conditions": { "maxAttrs": { "intelligence": 6 } },
+            "text": "监考老师恰好从后门进来，停在你的座位旁，伸手就把袖口的纸条抽了出来。这一科作零分处理，还被通报到了年级。",
+            "effects": { "intelligence": -1, "family": -1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你看得分寸刚好，监考没发觉。成绩比平时高了一截，可你看着卷面上的分数，心里总觉得那不是我该拿的。",
+            "effects": { "intelligence": 1, "insight": -1 }
+          },
+          {
+            "weight": 24,
+            "tone": "bad",
+            "text": "答案条上的选项排得歪歪扭扭，你抄混了两道大题。成绩反倒比平时还低，你还为这事懊恼了好一阵。",
+            "effects": { "intelligence": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "婚恋",
+    "rarity": "common",
+    "once": true,
+    "id": "am_blind_date",
+    "title": "相亲饭局",
+    "ageRange": [22, 38],
+    "weight": 46,
+    "attrAffinity": { "looks": 0.3 },
+    "tags": ["attr_interact"],
+    "text": "亲戚热心地给你安排了相亲，约在临街的小馆子。对方比照片上显得更拘谨些，点完菜就把菜单翻来覆去地看。",
+    "options": [
+      {
+        "label": "大大方方介绍自己，把气氛聊热",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "conditions": { "minAttrs": { "looks": 7 } },
+            "text": "你一身干净利落的衣裳，几句实话把对方逗笑了。一顿饭吃完，对方主动说下次想再约。",
+            "effects": { "looks": 1, "luck": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "conditions": { "minAttrs": { "looks": 5 } },
+            "text": "你把自己这些年的经历讲得平平实实，对方慢慢放松下来，也开始说起自己的事。临走时，两人互留了联系方式。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "你讲得有些用力，对方笑着点头，话却不多。散场后，谁也没有再主动联系。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "先听对方说，少说多问",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "good",
+            "text": "你问得不急不缓，对方把家里的事、往后的打算都说了个遍。饭后对方说，和你说话不累。",
+            "effects": { "insight": 1, "luck": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "对方说了很多，你却一直没把心里的话讲出来。散场时气氛客气，也仅止于客气。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "直说彼此不太合适，把饭钱结了",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "neutral",
+            "text": "你说得干脆，对方反倒松了口气，说自己也是被家里催来的。两人笑着吃完这顿饭，各回各家。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "话说得太直，对方脸一下红了。亲戚后来打电话把你数落了一通，说你不会来事。",
+            "effects": { "looks": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "财运",
+    "rarity": "common",
+    "once": true,
+    "id": "am_scam_call",
+    "title": "电话那头的老熟人",
+    "ageRange": [25, 72],
+    "weight": 48,
+    "attrAffinity": { "intelligence": 0.3 },
+    "tags": ["attr_interact"],
+    "text": "一个陌生号码打进来，对方开口就叫出你的名字，说自己是多年没联系的老同学，眼下遇上急事，想跟你周转一笔钱。声音听着还真有几分像。",
+    "options": [
+      {
+        "label": "多问几句近况，核实一下",
+        "outcomes": [
+          {
+            "weight": 54,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你随口问起当年班主任的名字，对方顿了两秒就开始胡扯。你心里有了数，笑着挂断了电话。",
+            "effects": { "insight": 1, "intelligence": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "intelligence": 5 } },
+            "text": "对方答得含含糊糊，你起了疑心，说手头也不宽裕，先把电话挂了。晚上翻出旧通讯录，才敢确定那是骗子。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 16,
+            "tone": "bad",
+            "text": "对方说得情真意切，还报出了你老家的地址，你信了，转过去一笔钱。等再打过去，那个号码已经空了。",
+            "effects": { "family": -1 }
+          }
+        ]
+      },
+      {
+        "label": "念着旧情，先转一部分应急",
+        "outcomes": [
+          {
+            "weight": 35,
+            "tone": "bad",
+            "conditions": { "maxAttrs": { "intelligence": 6 } },
+            "text": "钱转过去没多久，对方就再也联系不上了。你去问了一圈老同学，才知道好几个人都接到了同样的电话。",
+            "effects": { "family": -1 }
+          },
+          {
+            "weight": 65,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你转了钱，心里却越想越不对，赶紧联系上真正的老同学一问，才知道是骗局。好在报警及时，钱追回来大半。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "直接挂断，拉黑号码",
+        "outcomes": [
+          {
+            "weight": 80,
+            "tone": "good",
+            "text": "你挂了电话，顺手在街坊群里提醒了一句。没过两天，邻居就说起也有人接到了同样的电话。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "电话挂了，你却一整天都在想那个声音到底像谁。晚上给真正的老同学打了通电话，俩人聊到半夜。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "id": "am_hill_slide",
+    "title": "后山的雨",
+    "ageRange": [10, 68],
+    "weight": 42,
+    "attrAffinity": { "constitution": 0.35 },
+    "tags": ["attr_interact"],
+    "text": "连下了三天雨，后山的土坡松了。你抄近路回家时，听见坡上传来一阵闷响，碎石正顺着泥水往下滚。",
+    "options": [
+      {
+        "label": "撒腿往前冲，抢在塌方前过去",
+        "outcomes": [
+          {
+            "weight": 52,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你几步蹬上土坎，泥水擦着脚后跟冲了过去。回头一看，刚才站的地方已经埋了半截。",
+            "effects": { "constitution": 1, "luck": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "constitution": 5 } },
+            "text": "你跑得够快，却被飞石划破了小腿，回家涂了药，疼了小半个月。",
+            "effects": { "constitution": -1 }
+          },
+          {
+            "weight": 22,
+            "tone": "bad",
+            "text": "你脚下一滑，整个人摔进泥水里，滚下来的碎石砸中了你的背。后来在床上趴了整整一季。",
+            "effects": { "constitution": -2 },
+            "deathChance": 0.04,
+            "deathType": "accident",
+            "deathText": "松动的土坡整片塌了下来，你没能从泥石里挣出来。"
+          }
+        ]
+      },
+      {
+        "label": "退回去绕大路",
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "你退回岔口，绕着山脚走了大半个钟头。回到家时天都黑透了，可人是囫囵的。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 22,
+            "tone": "neutral",
+            "text": "绕路时你遇上了同样抄近路的邻家孩子，把他也喊了回来。两个泥人似的回到家，被大人笑了一顿。",
+            "effects": { "family": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "财运",
+    "rarity": "common",
+    "once": true,
+    "id": "am_mall_lottery",
+    "title": "商场的抽奖箱",
+    "ageRange": [18, 62],
+    "weight": 46,
+    "attrAffinity": { "luck": 0.4 },
+    "tags": ["attr_interact"],
+    "text": "商场搞促销，凭购物小票能抽一次奖。前面的人摸出来的多是洗衣粉和纸巾，轮到你时，抽奖箱里还剩一大半的奖券。",
+    "options": [
+      {
+        "label": "伸手摸一张，试试手气",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "conditions": { "minAttrs": { "luck": 7 } },
+            "text": "你摸到的那张券，让柜台后的姑娘都抬起了头：一等奖，一台双开门大冰箱。街坊都说你这手气该去买彩票。",
+            "effects": { "family": 2, "luck": 1 }
+          },
+          {
+            "weight": 35,
+            "tone": "good",
+            "conditions": { "minAttrs": { "luck": 5 } },
+            "text": "一只电饭煲。不算大奖，可拎回家时，家里人还是高高兴兴地当晚就煮了一锅新米饭。",
+            "effects": { "family": 1 }
+          },
+          {
+            "weight": 25,
+            "tone": "neutral",
+            "text": "一包纸巾。你捏着那包纸巾笑了笑，塞进兜里，权当讨了个彩头。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "把奖券让给后面的小孩",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "小孩摸到一盒彩笔，高兴得原地蹦了三下。他妈非要分你一瓶饮料，你摆摆手，心情却好了一整天。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "小孩摸到一包纸巾，瘪着嘴走了。你在旁边看得直乐。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "maxTimes": 2,
+    "id": "am_tea_chess",
+    "title": "老茶馆的棋局",
+    "ageRange": [28, 82],
+    "weight": 34,
+    "attrAffinity": { "insight": 0.45 },
+    "tags": ["attr_interact", "daily"],
+    "text": "午后的老茶馆里，两张竹椅一摆，一副象棋杀得正酣。围着看的人比下棋的还急，七嘴八舌地支着招。",
+    "options": [
+      {
+        "label": "站定看一会儿，心里默默推演几步",
+        "outcomes": [
+          {
+            "weight": 46,
+            "tone": "good",
+            "conditions": { "minAttrs": { "insight": 7 } },
+            "text": "你在心里把后面的五步摆了一遍，果然被红方走了个闷宫。下棋的老先生抬头看你一眼，笑着把位置让给了你。",
+            "effects": { "insight": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "insight": 5 } },
+            "text": "你看出一个小破绽，话到嘴边又咽了回去。复盘时那一步果然走了岔，你暗暗拍了下大腿。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "看了半晌也没看明白门道，只觉得茶香混着人声，坐得人心里松快。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "坐下来跟老先生下一盘",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "conditions": { "minAttrs": { "insight": 7 } },
+            "text": "你弃车保帅，硬是跟老先生缠斗了四十多手，最后险胜半子。老先生请你喝了壶好茶，说后生可畏。",
+            "effects": { "insight": 1, "luck": 1 }
+          },
+          {
+            "weight": 50,
+            "tone": "neutral",
+            "text": "没走二十步你的马就被吃了。老先生一边收子一边点你，说得你连连点头。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "common",
+    "maxTimes": 2,
+    "id": "am_gym_barbell",
+    "title": "健身房的那把杠铃",
+    "ageRange": [18, 46],
+    "weight": 34,
+    "attrAffinity": { "constitution": 0.45 },
+    "tags": ["attr_interact", "daily"],
+    "text": "健身房里，卧推架上的杠铃片加得比平常多了两片。旁边的小伙子刚被压住，正红着脸等人来抬，教练又恰好不在。",
+    "options": [
+      {
+        "label": "过去帮他把杠铃抬回架上",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你伸手一托，杠铃稳稳回了架。小伙子喘着气爬起，连说要不是你他就丢大人了，非要请你喝水。",
+            "effects": { "constitution": 1, "looks": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "constitution": 5 } },
+            "text": "你咬着牙把杠铃抬了起来，手腕却抻了一下。小伙子平安脱身，你的手腕酸了好几天。",
+            "effects": { "constitution": 1 }
+          },
+          {
+            "weight": 16,
+            "tone": "bad",
+            "text": "杠铃比看上去沉得多，你刚一发力，腰就闪了。两个人都狼狈地坐在地上，最后还是旁边的人过来解的围。",
+            "effects": { "constitution": -1 }
+          }
+        ]
+      },
+      {
+        "label": "赶紧喊人，自己先帮着托住",
+        "outcomes": [
+          {
+            "weight": 76,
+            "tone": "good",
+            "text": "教练和两个巡场的人很快跑过来，三下五除二把杠铃抬起。小伙子没事，你也松了口气。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 24,
+            "tone": "neutral",
+            "text": "你托得手臂发抖，好在教练及时赶到。事后你揉着胳膊想，有些忙不能只靠一把蛮力。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "maxTimes": 2,
+    "id": "am_rain_tricycle",
+    "title": "暴雨里的三轮车",
+    "ageRange": [20, 60],
+    "weight": 34,
+    "attrAffinity": { "constitution": 0.4 },
+    "tags": ["attr_interact", "daily"],
+    "text": "一场急雨把半条街都淹了。路边一位老人扶着装满菜筐的三轮车，车轮陷进水里怎么也推不动，雨浇得他直喘气。",
+    "options": [
+      {
+        "label": "把伞一收，上去搭把手",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你弓着身子一使劲，车轱辘从水里拔了出来，一路推到坡上都没大喘气。老人非要往你怀里塞两把青菜。",
+            "effects": { "constitution": 1, "family": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "constitution": 5 } },
+            "text": "车是推上去了，你也淋成了落汤鸡，到家打了两个喷嚏。好在没发烧。",
+            "effects": { "constitution": 1 }
+          },
+          {
+            "weight": 16,
+            "tone": "bad",
+            "text": "你刚发力，脚底一滑，整个人跌进水里，脚踝扭了一下。老人连声道谢又连声道歉。",
+            "effects": { "constitution": -1 }
+          }
+        ]
+      },
+      {
+        "label": "去旁边店里借根绳子，喊人来一起推",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "你喊来两个躲雨的年轻人，绳子一兜，三人合力把车推上了坡。老人笑着说明天还来这条街卖菜。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "绳子没借到，好在有两个好心的路人听见喊声跑了过来。雨停时，车也推上去了。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  }
+]

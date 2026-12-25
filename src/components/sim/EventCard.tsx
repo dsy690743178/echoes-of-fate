@@ -10,7 +10,7 @@ import SceneBanner from '../art/SceneBanner';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useGameStore } from '../../store/useGameStore';
 import ParticleBurst from '../effects/ParticleBurst';
-import { playAnomalyWhisper, playBreakthrough, playDeathSound, playEcho } from '../../utils/sound';
+import { playAnomalyWhisper, playBreakthrough, playDeathSound, playEcho, playSagaOpen } from '../../utils/sound';
 import { fetchAiEnhance } from '../../utils/aiNarrative';
 
 interface EventCardProps {
@@ -35,15 +35,16 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
   const { display, done, skip } = useTypewriter(ev.text, cps);
 
   const [aiPolished, setAiPolished] = useState<string | null>(null);
+  const evText = ev.text ?? '';
   const canPolish =
-    !conciseMode && !isAnomaly && (ev.rarity === 'epic' || ev.rarity === 'legendary' || (Boolean(ev.keyEvent) && ev.rarity === 'rare')) && ev.text.length <= 160;
+    !conciseMode && !isAnomaly && (ev.rarity === 'epic' || ev.rarity === 'legendary' || (Boolean(ev.keyEvent) && ev.rarity === 'rare')) && evText.length <= 160;
 
   useEffect(() => {
     setAiPolished(null);
     if (!canPolish) return;
     let cancelled = false;
     const genreLabel = ev.genre === 'wuxia' ? '武侠江湖' : ev.genre === 'market' ? '年代市井' : '';
-    void fetchAiEnhance('polish', { title: ev.title, text: ev.text, type: ev.type, genreLabel }).then((res) => {
+    void fetchAiEnhance('polish', { title: ev.title, text: evText, type: ev.type, genreLabel }).then((res) => {
       if (!cancelled && res) setAiPolished(res);
     });
     return () => {
@@ -56,7 +57,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
     if (record?.ascended) playBreakthrough(soundEnabled);
     else if (record?.died) playDeathSound(soundEnabled);
     else if (record && record.flagsAdded.some((f) => f.startsWith('realm_'))) playBreakthrough(soundEnabled);
-    else if (isAnomaly) playAnomalyWhisper(soundEnabled);
+    else if (isAnomaly || ev.tags?.includes('horror')) playAnomalyWhisper(soundEnabled);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ev.id, record?.order]);
 
@@ -77,9 +78,15 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
       )}`
     : null;
 
-  // 回响 2.0：回响卡登场时单独给一声清越余音
+  const isHorror = Boolean(ev.tags?.includes('horror'));
+  const isSagaCard = Boolean(
+    ev.tags?.includes('thread_saga') || ev.tags?.includes('legacy') || ev.tags?.includes('cameo') || ev.tags?.includes('npc_cameo'),
+  );
+
+  // 回响 2.0：回响卡登场时单独给一声清越余音；长卷续章用卷轴展开音，恐怖事件用低语音
   useEffect(() => {
-    if (echoLine) playEcho(soundEnabled);
+    if (isSagaCard) playSagaOpen(soundEnabled);
+    else if (echoLine) playEcho(soundEnabled);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ev.id]);
 
@@ -112,7 +119,11 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
       style={{
         borderColor: isAnomaly
           ? 'rgba(192,132,252,0.55)'
-          : record?.died
+          : isHorror
+            ? 'rgba(244,114,182,0.45)'
+            : isSagaCard
+              ? 'rgba(212,175,55,0.55)'
+              : record?.died
             ? 'rgba(212,175,55,0.5)'
             : record?.waiverText
               ? 'rgba(62,198,192,0.6)'
@@ -231,7 +242,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           )}
           <AnimatePresence>
             {options.map((opt, idx) => {
-              const preview = isKeyChoice ? getOptionPreview(opt) : null;
+              const preview = isKeyChoice ? getOptionPreview(opt, sim) : null;
               const pct = getPublicChoicePercent(ev, idx, sim);
               return (
                 <motion.button

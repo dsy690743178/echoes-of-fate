@@ -1,0 +1,706 @@
+[
+  {
+    "world": "mortal",
+    "type": "社交",
+    "rarity": "rare",
+    "once": true,
+    "keyEvent": true,
+    "id": "ee_shamate_family",
+    "title": "杀马特家族",
+    "ageRange": [12, 23],
+    "weight": 48,
+    "attrAffinity": { "looks": 0.3, "luck": 0.2 },
+    "tags": ["easter", "callback"],
+    "text": "镇上网吧门口聚着一群头发炸成彩色烟花的人，领头那个顶着半米高的刺猬头，自称家族里的“大哥”，说今晚上街巡游，缺一个有胆量的新成员。",
+    "options": [
+      {
+        "label": "当场入伙，让大哥给起个响亮的家族名号",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "大哥围着你转了两圈，一拍手给你起了个带“葬爱”的名号。当晚你顶着新发型走在街心，回头率比镇上的大喇叭还高。",
+            "effects": { "looks": 1, "luck": 1 },
+            "flagsSet": ["shamate_member"],
+            "temperament": { "nerve": 1, "worldly": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "你被拉去喷了半罐发胶，头发硬得能戳破塑料袋。巡游到一半下起小雨，你的造型塌成了锅盖，一群人笑到蹲在地上。",
+            "effects": { "luck": 1, "looks": -1 },
+            "flagsSet": ["shamate_member"]
+          }
+        ]
+      },
+      {
+        "label": "只借他们的发胶在门口拍张照",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你借来发胶和墨镜，在网吧招牌下摆了个自认为很酷的姿势。照片洗出来，成了你往后许多年翻到就会笑出声的宝贝。",
+            "effects": { "looks": 1 },
+            "flagsSet": ["shamate_photo"]
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "照片拍糊了，只看得见一头炸毛。大哥拍拍你说，糊了才叫艺术。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "摆摆手绕道走开，心里觉得有点丢人",
+        "outcomes": [
+          {
+            "weight": 65,
+            "tone": "neutral",
+            "text": "你快步走过，身后传来他们整齐的口号声。走到街角，你忍不住回头看了一眼，那一片五颜六色在夕阳下居然有点好看。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 35,
+            "tone": "good",
+            "text": "你绕开没几步，大哥追上来塞给你一罐发胶：“兄弟，改主意了随时来。”那罐发胶你在抽屉里放了很多年。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_feizhuliu_sign",
+    "title": "非主流签名",
+    "ageRange": [12, 21],
+    "weight": 48,
+    "attrAffinity": { "looks": 0.3 },
+    "tags": ["easter"],
+    "text": "你在作文本扉页上，一笔一画抄着从同学那里传阅来的句子，句尾还要缀上星星和泪滴的符号。同桌凑过来看了一眼，说你这写得还不够“非主流”。",
+    "options": [
+      {
+        "label": "把签名改成带星星和泪滴的样子",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你在名字后面添了翅膀一样的符号，又写下“转身之后，谁还记得谁”。后来这本子在全班传了一圈，都说你写得最有味道。",
+            "effects": { "looks": 1, "insight": 1 },
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "你画得太用力，墨迹透到了下一页。老师发本子时盯着那页看了三秒，最后还是没说什么。",
+            "effects": { "looks": 1 }
+          }
+        ]
+      },
+      {
+        "label": "认真写上自己的名字，工工整整",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "good",
+            "text": "你的字方正得像印上去的。很多年后翻出这本子，墨迹都淡了，那一行字却还站得笔直。",
+            "effects": { "insight": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "同桌笑你老土。你嘴上不服，夜里却偷偷在本子背面练了两行带星星的句子。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "把这些句子一句句抄进日记",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "你抄了满满三页，抄到“我们说好不哭”那句时，自己先红了眼眶。那本日记后来被你锁进了铁盒。",
+            "effects": { "insight": 1 },
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "抄到一半被家里喊去吃饭，本子摊在桌上。回来时发现页角被弟弟画了只乌龟。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_bought_buddha_cold",
+    "title": "买了佛冷",
+    "ageRange": [15, 31],
+    "weight": 46,
+    "attrAffinity": { "luck": 0.2 },
+    "tags": ["easter", "callback"],
+    "text": "街角小店把音响开得很大，那首被大家空耳唱成「买了佛冷」的调子又响了起来。你忽然想起 {past_age} 岁那年，自己选了「{past_choice}」，一晃竟过去这么久了。",
+    "options": [
+      {
+        "label": "站在店门口，跟着调子哼完这一遍",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你哼得跑调，旁边等车的大姐却跟着接了下一句。两个陌生人对着笑了一下，那天的风都轻了。",
+            "effects": { "luck": 1 },
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "哼到一半你忘了词，只好跟着节奏点头。店主探出头来，笑着把音量又拧大了些。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "掏出手机，把这一段悄悄录下来发给老同学",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "没过多久，老同学回了一长串消息，从这首歌一路聊到当年教室后排的座位。你们约好下次见面，一定要把这首歌唱完。",
+            "effects": { "family": 1, "luck": 1 },
+            "flagsSet": ["old_friend_promise"]
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "消息发出去，对面隔了半天才回了个“哈哈”。你看着那两个字，也跟着笑了。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "笑着摇摇头，快步走开",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "neutral",
+            "text": "走了两条街，那段调子还在脑子里转。你忍不住又哼了两句，才发觉自己嘴角一直是翘着的。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "good",
+            "text": "你走过拐角，迎面撞见多年未见的旧邻，两人就站在路边，就着这段调子聊了半个钟头。",
+            "effects": { "family": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "亲情",
+    "rarity": "rare",
+    "once": true,
+    "id": "ee_millennium_eve",
+    "title": "千禧年的跨年夜",
+    "ageRange": [8, 19],
+    "weight": 48,
+    "attrAffinity": { "family": 0.3 },
+    "tags": ["easter"],
+    "text": "家里换了台新的大彩电，纸箱还靠在墙角没舍得扔。离零点还有两个钟头，窗外已经有人放起了摔炮，{elder_kin}在厨房里煮着汤圆，叫你快点过来。",
+    "options": [
+      {
+        "label": "搬个小板凳守在电视前，等零点倒计时",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "零点那一刻，电视里的人群齐声欢呼，窗外的烟花把半边天都照亮了。你回头看见一家人的脸都在光里，心里忽然生出一种说不出的盼头。",
+            "effects": { "family": 1, "luck": 1 },
+            "flagsSet": ["millennium_memory"]
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "倒计时到一半信号花了屏，一家人对着雪花点数完了最后十秒，然后笑得前仰后合。",
+            "effects": { "family": 1 }
+          }
+        ]
+      },
+      {
+        "label": "跟着邻家伙伴跑去广场看烟花",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "广场上人挤人，你踮着脚看一朵朵烟花在头顶炸开。回家时口袋里还揣着半把没放完的摔炮，被{self_parent}念叨了一路。",
+            "effects": { "luck": 1, "constitution": 1 },
+            "flagsSet": ["millennium_memory"]
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "挤到广场时烟花刚放完最后一朵。你和伙伴们站在人群里，对着一地红纸屑许了个愿。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "守在灶台边，帮{elder_kin}盛一碗热汤圆",
+        "outcomes": [
+          {
+            "weight": 76,
+            "tone": "good",
+            "text": "{elder_kin}把最圆的那一碗推到你面前，说跨年要吃双数，图个团圆。你吃得满头汗，那碗汤圆的甜味记了一辈子。",
+            "effects": { "family": 2 },
+            "flagsSet": ["millennium_memory"],
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 24,
+            "tone": "neutral",
+            "text": "汤圆煮破了两颗，黑芝麻流了一锅。{elder_kin}笑着说这样更好，叫“团团圆圆没了边”。",
+            "effects": { "family": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_hongkong_video",
+    "title": "录像厅里的港风",
+    "ageRange": [14, 31],
+    "weight": 46,
+    "attrAffinity": { "looks": 0.3 },
+    "tags": ["easter"],
+    "text": "街尾那家录像厅换了新片子，门口的黑板上用彩色粉笔写着片名。屏幕上，霓虹灯下的长街、风衣、墨镜，还有一句被全场跟着念出来的台词。",
+    "options": [
+      {
+        "label": "学着主角的样子，把外套领子竖起来",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你竖起领子，单手插兜走出录像厅，晚风一吹，觉得自己就是刚办完大事的主角。巷口卖冰棍的大爷看了你一眼，说“够派头”。",
+            "effects": { "looks": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "走出门没几步，领子就被风吹翻了。你干脆把外套脱下来搭在肩上，照样走得昂首挺胸。",
+            "effects": { "looks": 1 }
+          }
+        ]
+      },
+      {
+        "label": "摸出本子，把刚才那句台词抄下来",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你抄得飞快，回家又工工整整誊了一遍。后来写作文时，你顺手把这句话化用了进去，被老师画了道波浪线。",
+            "effects": { "insight": 1 },
+            "flagsSet": ["hk_quote"]
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "光线太暗，你只抄下来半句。剩下半句在心里来回补了许多年。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "帮老板看一会儿店，换一张免费票",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你收了半小时票，老板真就挥手让你进去看下一场。那一晚你连看了两遍，散场时街灯已经黄了。",
+            "effects": { "luck": 1, "family": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "老板忙忘了这回事，你也不好意思提。临走时他塞给你一瓶汽水，算是没白帮忙。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_westcoast_skate",
+    "title": "西海岸的滑板",
+    "ageRange": [14, 27],
+    "weight": 46,
+    "attrAffinity": { "constitution": 0.25 },
+    "tags": ["easter"],
+    "text": "文化宫的台阶前聚着一群少年，穿着宽大的上衣，反戴着棒球帽，一个人踩着滑板从台阶上一跃而下。音箱里放着节奏很重的调子，墙边还贴着歪歪扭扭的涂鸦。",
+    "options": [
+      {
+        "label": "借一块滑板，上去试一把",
+        "outcomes": [
+          {
+            "weight": 52,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 6 } },
+            "text": "你踩着板子晃了两下竟稳住了，还学着他人的样子在台阶边转了个弯。人群里响起一片起哄的口哨声。",
+            "effects": { "constitution": 1, "looks": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 48,
+            "tone": "bad",
+            "text": "板子一滑，你结结实实摔了个屁股墩。围观的人笑着把你拉起来，你拍着裤子，觉得这玩意儿确实带劲。",
+            "effects": { "constitution": -1, "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "站在旁边跟着节奏晃脑袋",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你晃得入神，一个少年把手中的汽水递给你。你们就着音乐聊了一下午，从此你家门口多了几个随时来喊你的朋友。",
+            "effects": { "luck": 1, "family": 1 },
+            "flagsSet": ["westcoast_friend"]
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "你听不太懂歌词，却莫名觉得心里敞亮。散场时你顺手在墙上画了一道，回家被{self_parent}数落了半天。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "看了一会儿，转身去街角买根冰棍",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "neutral",
+            "text": "你叼着冰棍往回走，身后的音乐声渐渐小了。那年夏天好像特别长，长得足够把许多事都记住。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "good",
+            "text": "冰棍老板认出你，多送了你一根。你分给台阶上歇着的滑板少年，他们说明天还在这儿等你。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_internet_cafe",
+    "title": "网吧包夜",
+    "ageRange": [14, 25],
+    "weight": 46,
+    "attrAffinity": { "intelligence": 0.25, "constitution": -0.2 },
+    "tags": ["easter"],
+    "text": "周末晚上，几个同学拉着你去网吧包夜。屋里烟雾缭绕，键盘声此起彼伏，聊天室的头像闪个不停，网管端着一碗泡面从你身边挤过去。",
+    "options": [
+      {
+        "label": "开一台机子，通宵打到天亮",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你们一队人打到凌晨四点，最后那局翻盘时整排座位都在拍桌子。天亮出门，腿都是软的，眼睛却亮得吓人。",
+            "effects": { "constitution": -1, "luck": 1, "intelligence": 1 },
+            "flagsSet": ["cafe_night"]
+          },
+          {
+            "weight": 32,
+            "tone": "bad",
+            "text": "打到后半夜，你趴在键盘上睡了过去，醒来时屏幕上是队友的留言和一片红。回家又被{self_parent}罚站了半个钟头。",
+            "effects": { "constitution": -1, "family": -1 }
+          }
+        ]
+      },
+      {
+        "label": "帮网管修好那台总蓝屏的老机子，换网费",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 6 } },
+            "text": "你拆开机箱，把松掉的线重新插牢，又清了一层灰。网管一拍大腿，免了你一整晚的机时，还让你带朋友来。",
+            "effects": { "intelligence": 2, "luck": 1 }
+          },
+          {
+            "weight": 38,
+            "tone": "neutral",
+            "text": "你折腾了半天也没修好，网管笑着摆摆手让你别弄了，还是给你倒了杯免费汽水。",
+            "effects": { "intelligence": 1 }
+          }
+        ]
+      },
+      {
+        "label": "只待一个钟头，准点回家",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "你玩了会儿就走，街上的夜风很凉。第二天上课时，只有你精神抖擞，朋友们全趴在桌上补觉。",
+            "effects": { "constitution": 1, "insight": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "走到门口，同学追上来说“再玩半小时”。你犹豫了一下，还是跟着回去了。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "日常",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_crisp_card",
+    "title": "干脆面里的卡片",
+    "ageRange": [8, 17],
+    "weight": 48,
+    "attrAffinity": { "luck": 0.4 },
+    "tags": ["easter"],
+    "text": "小卖部的货架上摆着一排干脆面，捏起来哗啦响。同学说里面能开出稀有的卡片，班里已经有人集了大半套，就差最后一张。",
+    "options": [
+      {
+        "label": "把攒下的零花钱全买了，当场捏开",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "conditions": { "minAttrs": { "luck": 7 } },
+            "text": "第三包就开出了那张稀有卡。你举着卡冲进班里，一群人围着你喊，连平时最傲气的同学都拿零食来跟你换着看。",
+            "effects": { "luck": 2, "looks": 1 },
+            "flagsSet": ["card_rare"]
+          },
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "luck": 5 } },
+            "text": "开出一堆重复的卡，你挑了两张最喜欢的夹进课本。面都被你分给了同桌，他边吃边说下回还跟你一起买。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 24,
+            "tone": "bad",
+            "text": "零花钱花光了，卡却没开出想要的。你空着手回家，晚饭时{self_parent}问你钱去哪儿了，你只好低头扒饭。",
+            "effects": { "luck": -1, "constitution": -1 }
+          }
+        ]
+      },
+      {
+        "label": "拿重复的卡去跟同学换",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你拿三张重复的换到了缺的那张，两个人当场击了个掌。从此班里谁缺卡，第一个想到的就是找你。",
+            "effects": { "luck": 1, "intelligence": 1 },
+            "npcRole": "friend",
+            "npcBond": 2
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "对方嫌你的卡不够稀罕，摇了摇头。你也不恼，把自己那叠整理得整整齐齐，照样开心。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不买面，只把想要的那张画下来夹在书里",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "你照着别人的卡临摹了一张，画得歪歪扭扭，却在背面工整写上了名字和编号。多年后翻出来，比真卡还让你舍不得扔。",
+            "effects": { "insight": 1, "looks": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "画到一半被同学看见了，他笑你画得像只大青蛙，转头却把自己的卡借你描了一整天。",
+            "effects": { "luck": 1 },
+            "npcRole": "friend",
+            "npcBond": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_tape_recorder",
+    "title": "复读机与磁带",
+    "ageRange": [10, 21],
+    "weight": 46,
+    "attrAffinity": { "insight": 0.3 },
+    "tags": ["easter"],
+    "text": "你从抽屉最里头翻出家里的旧复读机，擦掉灰，按下播放键，磁带沙沙转了两圈，居然又响起了当年的声音。旁边还压着几张手抄的歌词。",
+    "options": [
+      {
+        "label": "按下录音键，录下自己的声音",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你对着复读机念了一段课文，再放出来时，那个又陌生又熟悉的声音让你自己都笑了。你把那盘带子小心收了起来。",
+            "effects": { "insight": 1, "looks": 1 },
+            "flagsSet": ["tape_memory"]
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "你录完回放，发现磁带把声音拖得又慢又长。你笑到肚子疼，最后也没舍得洗掉。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "把那些手抄歌词重新誊一遍",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "你找出一支还出水的笔，一字一句重新誊写。写到最后一行，忽然明白了当年抄这句时心里在想什么。",
+            "effects": { "insight": 1 },
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "新本子上的字比当年好看了太多，可你看着那些工整的字，反而有点想念歪歪扭扭的旧字迹。",
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "借给同桌拿回去听",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "同桌听得摇头晃脑，第二天还回来时，磁带盒里夹了张纸条，写着“这盘真好听”。那张纸条你留了很多年。",
+            "effects": { "luck": 1 },
+            "npcRole": "friend",
+            "npcBond": 2
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "同桌听得太投入，把磁带扯出来一截。他绕着铅笔转了半天，还是没转回去，愁眉苦脸地跟你赔不是。",
+            "effects": { "luck": -1 },
+            "npcRole": "friend",
+            "npcBond": 1
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "亲情",
+    "rarity": "common",
+    "once": true,
+    "id": "ee_summer_tv",
+    "title": "暑假的旧电视剧",
+    "ageRange": [8, 19],
+    "weight": 46,
+    "attrAffinity": { "family": 0.3 },
+    "tags": ["easter"],
+    "text": "暑假的下午，电扇吱呀吱呀地转，竹床边摆着一盘切好的西瓜。电视里又重播起那部看过了好几遍的老电视剧，片头曲一响，你就不由自主地跟着哼。",
+    "options": [
+      {
+        "label": "搬个小板凳，一集不落地看下去",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "台词你都能背了，可看到那一段还是忍不住鼻子发酸。一集播完，窗外已经暗了下来，西瓜盘也见了底。",
+            "effects": { "family": 1, "insight": 1 },
+            "flagsSet": ["summer_memory"]
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "看到一半停电了，你搬着板凳坐在门口等来电，直到天黑，那集最后也没看完。",
+            "effects": { "family": 1 }
+          }
+        ]
+      },
+      {
+        "label": "跟着{elder_kin}去井边乘凉，听她讲从前的事",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "{elder_kin}摇着蒲扇，讲起她年轻时看过的戏、走过的路。你听得出了神，蚊子在腿边转也没察觉，那一晚的风好像格外凉快。",
+            "effects": { "family": 2 },
+            "flagsSet": ["summer_memory"],
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "good",
+            "text": "{elder_kin}讲着讲着忽然忘了后文，自己先笑起来。你替她把蒲扇接过来，给她扇了一会儿。",
+            "effects": { "family": 1 },
+            "temperament": { "heart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "回屋把暑假作业先写两页",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你趁着凉快写完了两页，心里踏实不少。写完再出去，正好赶上片尾曲，也不算全错过。",
+            "effects": { "intelligence": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "写着写着，耳边全是电视里的对白，最后本子上写满了剧里角色的名字。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -188,7 +188,15 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
   const babyWord = isIntersex ? '特别的孩子' : isFemale ? '女孩' : '男孩';
   const babyShort = isIntersex ? '特别的孩子' : isFemale ? '小女娃' : '小男娃';
   const selfHeShe = isIntersex ? '这孩子' : isFemale ? '她' : '他';
+  // 记忆回指：取玩家最近一次亲手做过的抉择，供后续事件引用原话（「那年你选了……，如今……」）
+  const pastRec = [...(run.history ?? [])].reverse().find((h) => h.chosenOption && !h.died);
+  const pastChoice = pastRec?.chosenOption ?? '顺其自然';
+  const pastAge = pastRec ? String(pastRec.age) : String(Math.max(0, (run.age ?? 0) - 1));
+  const pastTitle = pastRec?.title ?? '旧事';
   return text
+    .replace(/\{past_choice\}/g, pastChoice)
+    .replace(/\{past_age\}/g, pastAge)
+    .replace(/\{past_title\}/g, pastTitle)
     .replace(/\{npc_friend\}/g, friend)
     .replace(/\{npc_rival\}/g, rival)
     .replace(/\{npc_mentor\}/g, mentor)
@@ -406,11 +414,40 @@ const BIRTH_GENDER_LINES: Record<'male' | 'female' | 'intersex', string[]> = {
   ],
 };
 
+// 高频日常按题材区分的开篇句变体：同一段日常在不同题材、不同年份换一种起笔，降低复读感
+const GENRE_DAILY_OPENERS: Record<LifeGenre, string[]> = {
+  classic: [
+    '日子照旧往前淌，谁也没料到会有这一出。',
+    '那年月，街坊间的消息传得比风还快。',
+    '寻常得不能再寻常的一天，事情就这么找上了门。',
+  ],
+  market: [
+    '长街上的铺面刚卸下门板。',
+    '那年头，县城里的日子一天一个样。',
+    '街口的大喇叭又响了一阵，人来人往正热闹。',
+  ],
+  wuxia: [
+    '江湖上的风声，总比茶凉得还快。',
+    '城门口贴出的告示，浆糊都还没干透。',
+    '茶肆里正热闹，走镖歇脚的人把消息带了进来。',
+  ],
+};
+
+function dailyGenreOpener(ev: EventDef, run: SimRunState): string {
+  if (!ev.tags?.includes('daily')) return '';
+  const pool = GENRE_DAILY_OPENERS[run.genre ?? 'classic'] ?? GENRE_DAILY_OPENERS.classic;
+  const r = createRng(`${run.seed}:opener:${ev.id}:${run.age}`)();
+  if (r < 0.4) return '';
+  return pool[Math.floor(r * 100) % pool.length];
+}
+
 export function personalizeEventBody(ev: EventDef, run: SimRunState): string {
   if (ev.id === 'mx_entry_box_resonance') return boxResonanceText(run);
   if (ev.id === 'm_line_finale') return marketFinaleBody(run);
   if (ev.id === 'w_line_finale') return wuxiaFinaleBody(run);
-  let text = renderNpcTokens(ev.text, run);
+  let text = renderNpcTokens(ev.text ?? '', run);
+  const opener = dailyGenreOpener(ev, run);
+  if (opener) text = `${opener}${text}`;
   if (ev.world === 'mortal' && !ev.anomalyTag && isRomanceEvent(ev)) {
     text = personalizeGenderWording(text, run);
   }
@@ -649,6 +686,13 @@ export function npcEpilogue(run: SimRunState, role: NpcRole): string {
   if (!n) return '';
   const name = n.name;
   const bond = n.bond;
+  // 关系结局分支：长卷客串卡里若在人生半途把这段关系落定，判词改为对应的归宿
+  if (run.flags.includes(`bond_ending_${role}`)) {
+    if (role === 'friend') return `后来你和${name}把当年没说完的话都说完了，两家院子挨着，屋檐下的灯夜夜亮着——这一回，谁也没先走。`;
+    if (role === 'crush') return `后来你还是把当年那半句话说给了${name}听，往后的每个冬天，都有人替你留一盏灯。`;
+    if (role === 'mentor') return `后来${name}把这半生的本事与遗憾一并交给了你，你替他守着那盏灯，也替他看着后来的年轻人。`;
+    return `后来你和${name}在一张桌上把旧账翻了个干净，从此世上少了一个对手，多了一个肯替你说真话的人。`;
+  }
   if (role === 'friend') {
     if (bond >= 10) return `后来，${name}搬得不远，隔三差五来敲门，两家人处成了亲戚。`;
     if (bond >= 3) return `后来各忙各的，逢年过节，${name}总还记得捎来一句问候。`;
@@ -673,9 +717,19 @@ export function npcEpilogue(run: SimRunState, role: NpcRole): string {
   return `后来${name}再没有出现，可你每走一步，都像还在跟他较劲。`;
 }
 
-export function npcRoster(
-  run: SimRunState,
-): { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string; epilogue: string }[] {
+export interface NpcRosterEntry {
+  role: NpcRole;
+  roleLabel: string;
+  name: string;
+  bond: number;
+  bondLabel: string;
+  trait: string;
+  epilogue: string;
+  trail: { age: number; bond: number }[];
+  endingLocked: boolean;
+}
+
+export function npcRoster(run: SimRunState): NpcRosterEntry[] {
   const roleLabels: Record<NpcRole, string> = {
     friend: '邻家玩伴',
     rival: '命中对手',
@@ -695,7 +749,92 @@ export function npcRoster(
         bondLabel: npcBondLabel(n.bond),
         trait: n.trait,
         epilogue: npcEpilogue(run, role),
+        trail: n.bondTrail ?? [],
+        endingLocked: run.flags.includes(`bond_ending_${role}`),
       };
     })
-    .filter(Boolean) as { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string; epilogue: string }[];
+    .filter(Boolean) as NpcRosterEntry[];
+}
+
+// 五折人生回顾长卷：按五折分节，摘出真正改变命运的路口（有亲手抉择、回响、命运抉择或稀有转折），连后果一并列出
+export interface ChroniclePoint {
+  age: number;
+  title: string;
+  choice?: string;
+  consequence: string;
+  line: EchoLine | null;
+  death?: boolean;
+}
+
+export interface ChronicleChapter {
+  index: number;
+  numeral: string;
+  title: string;
+  rangeLabel: string;
+  motto: string;
+  points: ChroniclePoint[];
+}
+
+export function lifeChronicle(
+  run: Pick<SimRunState, 'history' | 'age'> & Partial<Pick<SimRunState, 'flags'>>,
+): ChronicleChapter[] {
+  const history = run.history ?? [];
+  const scoreOf = (h: SimEventRecord, idx: number): number => {
+    let s = idx * 0.01;
+    if (h.chosenOption) s += 6;
+    if (h.key) s += 5;
+    if (h.echoLine) s += 5;
+    if (h.rarity === 'epic' || h.rarity === 'legendary') s += 3;
+    if (h.anomalyTag) s += 2;
+    if (h.died) s += 4;
+    if (h.flagsAdded?.some((f) => f.startsWith('thread_') || f.startsWith('saga_') || f.startsWith('chapter_'))) s += 3;
+    return s;
+  };
+  const chapters = LIFE_CHAPTERS.map((meta) => {
+    const inChapter = history
+      .map((h, idx) => ({ h, idx, s: scoreOf(h, idx) }))
+      .filter((x) => x.h.age >= meta.minAge && x.h.age <= meta.maxAge)
+      .sort((a, b) => b.s - a.s || a.h.age - b.h.age);
+    const picked = inChapter.slice(0, 2).filter((x) => x.h.chosenOption || x.h.key || x.h.echoLine || x.h.died);
+    const points: ChroniclePoint[] = picked
+      .sort((a, b) => a.h.age - b.h.age)
+      .map(({ h }) => {
+        const raw = h.died ? (h.deathText ?? h.outcomeText ?? h.text) : (h.outcomeText || h.text);
+        const consequence = raw.length > 74 ? `${raw.slice(0, 74)}……` : raw;
+        return {
+          age: h.age,
+          title: h.title,
+          choice: h.chosenOption,
+          consequence,
+          line: h.echoLine ?? null,
+          death: h.died || undefined,
+        };
+      });
+    return {
+      index: meta.index,
+      numeral: meta.numeral,
+      title: meta.title,
+      rangeLabel: meta.rangeLabel,
+      motto: meta.motto,
+      points,
+    };
+  });
+  // 若全篇路口超过五个，按评分保留最要紧的五处
+  const flat = chapters.flatMap((ch) => ch.points.map((p) => ({ ch, p })));
+  if (flat.length > 5) {
+    const keep = new Set(
+      flat
+        .map((x, i) => ({
+          key: `${x.ch.index}:${x.p.age}:${x.p.title}`,
+          s: (x.p.choice ? 6 : 0) + (x.p.line ? 5 : 0) + (x.p.death ? 4 : 0) - i * 0.01,
+        }))
+        .sort((a, b) => b.s - a.s)
+        .slice(0, 5)
+        .map((x) => x.key),
+    );
+    for (const ch of chapters) {
+      ch.points = ch.points.filter((p) => keep.has(`${ch.index}:${p.age}:${p.title}`));
+    }
+  }
+  return chapters;
 }

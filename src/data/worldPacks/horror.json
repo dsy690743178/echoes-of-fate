@@ -1,0 +1,581 @@
+[
+  {
+    "world": "mortal",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_old_elevator",
+    "title": "老楼的电梯",
+    "ageRange": [18, 66],
+    "weight": 9,
+    "attrAffinity": { "insight": 0.3 },
+    "tags": ["horror"],
+    "text": "加班到深夜，你走进那部老电梯，按下了一楼。轿厢在某一层忽然停住，门缓缓打开——外头是漆黑一片的走廊，尽头一盏灯一明一灭，没有人按过这一层。",
+    "options": [
+      {
+        "label": "皱着眉走出电梯，看看走廊尽头是什么",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "good",
+            "text": "你沿着墙根走了十几步，灯忽然稳住了，尽头只是消防通道的门没关严。你退回电梯，发现门一直替你留着。",
+            "effects": { "insight": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "你刚踏出半步，灯“啪”地灭了。再亮起来时，电梯已经关上了门，楼层显示停在一楼。你只能顺着楼梯一层层走下去，腿软了半宿。",
+            "effects": { "insight": 1, "constitution": -1 },
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "死死按住关门键，盯着楼层数字",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "neutral",
+            "text": "门合上的那两秒格外漫长。电梯晃晃悠悠地往下走，你一直盯着数字，直到“叮”的一声响起，才发觉手心全是汗。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "门关到一半，又重新弹开了。走廊里空荡荡的，什么也没有。你硬着头皮按了三次，门才终于合上。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "低头不往外观，等门自己合上",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "neutral",
+            "text": "你盯着自己的鞋尖，默数了十几下，门“嗡”地一声合上了。走出单元门时，夜风一吹，后背凉飕飕的。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "good",
+            "text": "你低头看了会儿手机，再抬头时，电梯已经稳稳到了一楼。门外站着巡夜的保安，问你怎么脸色这么白。",
+            "effects": { "luck": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_mirror_half",
+    "title": "慢半拍的镜子",
+    "ageRange": [14, 72],
+    "weight": 8,
+    "attrAffinity": { "insight": 0.3 },
+    "tags": ["horror"],
+    "text": "深夜洗漱，你抬头擦镜子上的水汽，忽然发现镜中的自己慢了半拍——你放下毛巾，镜里的人还举着手；你笑了一下，镜里的人却面无表情地看着你。",
+    "options": [
+      {
+        "label": "定定神，再擦一遍镜子看清楚",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "水汽擦净后，镜子里的人和你分毫不差。你盯着看了一阵，只觉得大概是太累了，可回去躺下后还是睁着眼到天亮。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 38,
+            "tone": "neutral",
+            "text": "镜面上浮出一层薄雾，那句话歪歪扭扭地出现在角落：你什么时候也学会笑了。你猛地关灯，黑暗里只听得见自己的呼吸。",
+            "effects": { "insight": 1 },
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "掬一捧凉水泼在镜面上",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "水珠顺着镜面滑下来，倒影终于跟上了你的动作。你甩甩手上的水，低声说了句“少吓人”，镜子里的人也跟着动了动嘴。",
+            "effects": { "insight": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "水声很响，屋里却静得反常。等水面平息，镜中一切如常，只是你总觉得背后站着个人。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "什么也不做，转身快步离开",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "neutral",
+            "text": "你回到卧室，把门反锁，钻进被子。第二天清早再去洗手间，镜子擦得干干净净，什么痕迹也没有。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "走出两步，身后传来轻轻的一声“喂”。你没敢回头，那一晚开着灯才睡着。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_footsteps_door",
+    "title": "停在门口的脚步声",
+    "ageRange": [12, 76],
+    "weight": 8,
+    "attrAffinity": { "insight": 0.2 },
+    "tags": ["horror"],
+    "text": "夜深了，楼道里响起一阵脚步声，不紧不慢地往上走，一层一层，最后停在了你的家门口。之后很久，什么声音也没有。",
+    "options": [
+      {
+        "label": "凑到猫眼往外看",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "neutral",
+            "text": "猫眼里只有楼道那盏昏黄的灯，灯下的地面空空荡荡。你刚想退开，那脚步声又响了起来，这回是往楼下走的。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 42,
+            "tone": "good",
+            "text": "猫眼里正对上一只同样凑过来的眼睛。你吓得往后一仰，门外却传来一声笑：“是我，忘带钥匙了。”原来是隔壁的老邻居。",
+            "effects": { "luck": 1, "family": 2 }
+          }
+        ]
+      },
+      {
+        "label": "故意咳嗽一声，问一句“谁呀”",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "门外静了两秒，响起一个粗声粗气的回答：“送水的，走错楼层了。”脚步声这才渐渐远去。你松了口气，回头把门链挂上了。",
+            "effects": { "insight": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 38,
+            "tone": "neutral",
+            "text": "没有人应声。又过了很久，脚步声才慢慢下楼。你站在门后听了半天，才发现自己一直屏着呼吸。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "假装没听见，把被子蒙过头",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "neutral",
+            "text": "你在被子里数着自己的心跳，数着数着就睡着了。第二天开门，门口只有一张被风吹来的旧报纸。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "那一晚门外再没响动，可你总觉得天花板上有人踱步。天亮时，你顶着两个黑眼圈去上班。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_extra_photo",
+    "title": "多出来的合影",
+    "ageRange": [20, 82],
+    "weight": 8,
+    "attrAffinity": { "insight": 0.3 },
+    "tags": ["horror", "callback"],
+    "text": "整理老相册时，你翻出一张很多年前的合影，纸都泛黄了。可你越看越不对劲——照片后排多了一个人，低着头，脸被阴影遮住。你分明记得，当年那张照片里没有这个人。",
+    "options": [
+      {
+        "label": "拿着照片去问家里的长辈",
+        "outcomes": [
+          {
+            "weight": 64,
+            "tone": "good",
+            "text": "长辈眯着眼看了半天，忽然沉默了，说那是当年常来串门的一位远房亲戚，后来搬走了。她把照片翻过去，背面上真的有一行褪色的字。",
+            "effects": { "family": 1, "insight": 1 }
+          },
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "text": "长辈接过照片，眉头皱了起来：“这后排是谁？我怎么不记得了。”你们对着照片看了一下午，也没对上号。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "把照片往后翻，看看背面写了什么",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "neutral",
+            "text": "背面只有一行淡淡的字：别回头。你愣了一下，抬起头时，窗户映出屋里只有你一个人。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "good",
+            "text": "背面是外公的字迹：某某年，全家福。那年你还没出生。你算了算日子，忽然觉得照片里多出来的那个人，像是在替谁站着。",
+            "effects": { "insight": 1, "family": 1 }
+          }
+        ]
+      },
+      {
+        "label": "把照片放回相册，不再多想",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你合上相册。那天晚上没做什么梦，可第二天再翻，照片里的后排已经恢复了原样。",
+            "effects": { "luck": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "相册放回了柜子，可你每次路过都要多看它一眼。后来再打开时，那张合影已经不知去哪儿了。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_last_bus",
+    "title": "末班车",
+    "ageRange": [16, 66],
+    "weight": 9,
+    "attrAffinity": { "insight": 0.25 },
+    "tags": ["horror"],
+    "text": "你赶上了最后一班公交。车上只有司机和最后排一个低头打盹的乘客。报站声一个接一个响起，直到念出一个你从没听过的站名，而车门正缓缓打开。",
+    "options": [
+      {
+        "label": "起身走到前门，看清站牌再决定",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "你凑近一看，站牌上只是贴了张临时改道的纸，字迹潦草，被误念成了那个名字。你坐回座位，在下一站下了车。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 38,
+            "tone": "neutral",
+            "text": "门外一片漆黑，没有站牌，也没有路灯。司机始终没有回头，你说了声“不下”，车门又慢慢合上了。",
+            "temperament": { "nerve": -1 },
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "赶紧在上一站按铃下车",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你在熟悉的街口下了车，车门关上时，你忍不住回头看了一眼。车厢里空荡荡的，司机的位置上也没人。",
+            "effects": { "insight": 1, "luck": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "车在离你家还有两站的地方停下，你走了半个多钟头才到家。路灯把你的影子拉得很长，身后始终没有第二个人。",
+            "effects": { "constitution": 1 }
+          }
+        ]
+      },
+      {
+        "label": "坐到终点站，看看到底是哪儿",
+        "outcomes": [
+          {
+            "weight": 54,
+            "tone": "neutral",
+            "text": "终点站就是你每天下车的那个站。司机终于回过头，笑着说：“小伙子，睡着了？”你才发现自己刚才做了个梦。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 46,
+            "tone": "bad",
+            "text": "车停在了一片荒地前。你下车走了很久才看见公路，回头时，那辆公交车已经不见了。",
+            "effects": { "constitution": -1, "luck": -1 },
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_own_number",
+    "title": "本机来电",
+    "ageRange": [18, 72],
+    "weight": 8,
+    "attrAffinity": { "insight": 0.25 },
+    "tags": ["horror"],
+    "text": "半夜手机忽然震动，屏幕亮起，来电显示是你的号码。铃声在安静的房间里响了很久，你盯着那串再熟悉不过的数字，后背一点点发凉。",
+    "options": [
+      {
+        "label": "深吸一口气，按下接听",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "good",
+            "text": "听筒里只传来一阵电流声，随后是一个很轻的声音，像是从很远的地方传来：“别接陌生人的电话。”然后断了线。",
+            "effects": { "insight": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 42,
+            "tone": "neutral",
+            "text": "那头是你自己的呼吸声，一下一下，和此刻的你完全同步。你猛地挂断，房间里安静得只剩下钟表在走。",
+            "temperament": { "nerve": -1 },
+            "effects": { "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不接，直接关机",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "neutral",
+            "text": "屏幕黑了，房间也彻底静了下来。第二天开机，通话记录里干干净净，像什么都没发生过。",
+            "effects": { "insight": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "关机之后，铃声还在枕头底下响了两声才停。你把手机扔到了桌子另一头。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "给家人发条消息，问问有没有事",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "家人很快回了消息，说都好，让你早点睡。你握着手机，忽然觉得刚才那点凉意散了不少。",
+            "effects": { "family": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "消息发出去很久没有回音。你等了半小时，才收到一句：“刚才手机自己响了一下，是你打的吗？”",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_xx_ghost_market",
+    "title": "鬼市",
+    "ageRange": [20, 520],
+    "weight": 9,
+    "attrAffinity": { "daoHeart": 0.3, "comprehension": 0.2 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["horror"],
+    "text": "夜半赶路，你误入一处灯火通明的坊市，摊贩云集，叫卖声不断。可你低头一看，所有摊主脚下都没有影子；再看那卖的东西，破碗、旧梳、半截蜡烛。",
+    "options": [
+      {
+        "label": "不动声色，买一盏旧灯笼",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "good",
+            "text": "你放下几枚灵石，摊主咧嘴一笑，递来一盏纸灯笼。走出市口回头，身后只有一片荒草，手里却真真切切提着一盏灯，照得夜路清亮。",
+            "effects": { "serendipity": 1, "daoHeart": 1 }
+          },
+          {
+            "weight": 40,
+            "tone": "neutral",
+            "text": "灯笼拿到手里轻飘飘的，一点温度也没有。你走出半里再点，它却怎么也亮不起来，一放手就散了。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "目不斜视，快步穿过集市",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你只管往前走，耳边的吆喝声渐渐远了。等回过神，天边已泛白，身后什么也没有。",
+            "effects": { "daoHeart": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "走到一半，一个摊主忽然拉住你的袖子，问你买不买“回头路”。你甩开手，却发现自己又回到了市口。",
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "默运道心，以灵光一照",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "good",
+            "conditions": { "minAttrs": { "daoHeart": 6 } },
+            "text": "灵光过处，摊贩们纷纷遮面而退，坊市像被风吹散的一层雾。你这才看清，自己站在一片无主的乱葬岗边。",
+            "effects": { "daoHeart": 2 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 42,
+            "tone": "bad",
+            "text": "灵光照过去，那些摊主竟一齐转过头来看着你。你心口一紧，连忙收敛灵光，低头退出了市口。",
+            "effects": { "daoHeart": -1 },
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_xx_empty_cave",
+    "title": "空无一人的洞府",
+    "ageRange": [28, 640],
+    "weight": 8,
+    "attrAffinity": { "comprehension": 0.3 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["horror"],
+    "text": "避雨时你发现一座前人洞府，石门半掩，里头石桌石凳俱全，茶壶还冒着热气。可你走遍每一间石室，既无人，也无尸骨，只有墙上留着一行新鲜的刻痕。",
+    "options": [
+      {
+        "label": "凑近看清墙上刻的什么",
+        "outcomes": [
+          {
+            "weight": 62,
+            "tone": "good",
+            "text": "刻痕是一句警告：此处无主，借宿一夜无妨，天亮前务必离开。你依言在门口坐了半宿，天一亮就动身，回头再看，洞府已不见踪影。",
+            "effects": { "comprehension": 1, "daoHeart": 1 }
+          },
+          {
+            "weight": 38,
+            "tone": "neutral",
+            "text": "那行字在你眼前慢慢变了形，最后成了你的名字。你后退一步，茶壶里的热气忽然停了，整座洞府像屏住了呼吸。",
+            "temperament": { "nerve": -1 },
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "在门口行一礼，只在檐下避雨",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你守在门外，雨停时屋里传来一声轻轻的叹息，像在道谢。你起身继续赶路，衣袖上不知何时多了几片干枯的花瓣。",
+            "effects": { "comprehension": 1, "karma": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "雨下了一夜，屋里的灯也亮了一夜。你始终没进去，天亮时屋里只剩一张落满灰的石桌。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "怪谈",
+    "rarity": "rare",
+    "once": true,
+    "id": "hr_xx_thunder_whisper",
+    "title": "雷夜的低语",
+    "ageRange": [34, 820],
+    "weight": 8,
+    "attrAffinity": { "daoHeart": 0.3, "comprehension": 0.2 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["horror"],
+    "text": "雷雨夜里，你在洞府打坐，窗外每亮一次，石壁上就多映出一道影子。那影子盘膝坐着，姿势和你一模一样，只是比你慢了半拍才抬手。",
+    "options": [
+      {
+        "label": "不动声色，继续吐纳",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "good",
+            "text": "你守住呼吸，不去看它。一道惊雷落下，影子终于和你重合，洞府里只剩下雨声。",
+            "effects": { "daoHeart": 2 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "影子忽然开口，声音很轻，像在念你的名字。你没有应声，等雷声滚过山梁，它也就散了。",
+            "effects": { "daoHeart": 1 },
+            "temperament": { "nerve": -1 }
+          }
+        ]
+      },
+      {
+        "label": "睁眼，直接问它想做什么",
+        "outcomes": [
+          {
+            "weight": 58,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 6 } },
+            "text": "那影子怔了一下，缓缓伸手指向你的心口，又指向窗外。你忽然明白了什么，起身推开窗，正看见一道雷光劈在后山那棵老树上。",
+            "effects": { "comprehension": 1, "daoHeart": 1 }
+          },
+          {
+            "weight": 42,
+            "tone": "neutral",
+            "text": "你一问出口，影子便散在了雨幕里。只是从那以后，每逢雷夜，你总觉得身后少了点什么。",
+            "effects": { "comprehension": 1 }
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,126 @@
+[
+  {
+    "world": "mortal",
+    "type": "情感",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "npc_cameo_friend",
+    "title": "槐树下的旧友",
+    "ageRange": [40, 76],
+    "weight": 88,
+    "npcRole": "friend",
+    "tags": ["cameo", "npc_cameo", "callback"],
+    "conditions": { "flagsAny": ["saga_book_done", "saga_wuxia_done", "saga_trade_done", "saga_family_done", "saga_wound_done"] },
+    "text": "半生走过，你又在老地方遇见{npc_friend}。两人都已不再年轻，他手里提着一袋刚买的菜，见着你先笑了：“这么多年，你还跟当年一样。”你忽然想起 {past_age} 岁那年，自己选了「{past_choice}」。有些话，当年没说，现在倒正好。",
+    "options": [
+      {
+        "label": "拉他坐下，把当年没说完的话一次说完",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["bond_ending_friend"],
+        "npcBond": 6,
+        "temperament": { "heart": 2 },
+        "outcomeText": "你们从日头偏西聊到路灯亮起，聊起巷子里的旧事，也聊起各自没说出口的难处。临走时他拍拍你的肩：“往后有空，常来坐。”这一回，谁也没先把告别说出口。"
+      },
+      {
+        "label": "笑着寒暄几句，各自回家",
+        "effects": { "luck": 1 },
+        "npcBond": 2,
+        "outcomeText": "你们站在街边说了几句近况，提起从前都笑。分开时各自摆摆手，走出去几步，又都回了一次头。"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "情感",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "npc_cameo_crush",
+    "title": "旧信与新茶",
+    "ageRange": [40, 78],
+    "weight": 88,
+    "npcRole": "crush",
+    "tags": ["cameo", "npc_cameo", "callback"],
+    "conditions": { "flagsAny": ["saga_book_done", "saga_wuxia_done", "saga_trade_done", "saga_family_done", "saga_wound_done"] },
+    "text": "整理旧物时，你翻出一封没有寄出的信，落款处是很多年前的自己。信纸上的字迹还带着当年的小心。你想起 {past_age} 岁那年选了「{past_choice}」，而{npc_crush}，后来去了很远的地方。",
+    "options": [
+      {
+        "label": "照着旧地址，把心意补成一封真正寄出的信",
+        "effects": { "family": 1, "looks": 1 },
+        "flagsSet": ["bond_ending_crush"],
+        "npcBond": 6,
+        "temperament": { "heart": 2 },
+        "outcomeText": "信寄出去很久，久到你几乎忘了这回事。一个寻常的午后，门铃响了，门外站着的{npc_crush}鬓角已有些白，手里捏着那封信：“我来得是不是太迟了？”你侧身让开：“不迟，茶刚泡好。”"
+      },
+      {
+        "label": "把信重新叠好，放回原处",
+        "effects": { "insight": 1 },
+        "npcBond": 1,
+        "outcomeText": "你把信放回旧木匣，盖好盖子。有些心意不必有回音，知道它曾经存在过，就已经足够。那一晚你睡得格外安稳。"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "情感",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "npc_cameo_mentor",
+    "title": "旧书页上的批注",
+    "ageRange": [42, 80],
+    "weight": 88,
+    "npcRole": "mentor",
+    "tags": ["cameo", "npc_cameo", "callback"],
+    "conditions": { "flagsAny": ["saga_book_done", "saga_wuxia_done", "saga_trade_done", "saga_family_done", "saga_wound_done"] },
+    "text": "{npc_mentor}病了一场，托人捎话来，让你得空去坐坐。你推门进去，见他靠在床头，精神不比从前，眼睛却还亮。他指了指桌上那摞旧书：“那年 {past_age} 岁，你选了「{past_choice}」，我都记着呢。”",
+    "options": [
+      {
+        "label": "坐到床边，把这些年的功课一件件说给他听",
+        "effects": { "insight": 1, "family": 1 },
+        "flagsSet": ["bond_ending_mentor"],
+        "npcBond": 6,
+        "temperament": { "heart": 2 },
+        "outcomeText": "你从午后说到掌灯，{npc_mentor}听得极认真，偶尔点头，偶尔纠正。最后他把一支用旧的笔推到你面前：“往后的路，换你替我看了。”你握紧那支笔，郑重应下。"
+      },
+      {
+        "label": "替他收拾屋子，把药煎上",
+        "effects": { "family": 1 },
+        "npcBond": 3,
+        "outcomeText": "你把窗子擦亮，把药放在炉上慢慢煎着。{npc_mentor}靠在床头看你忙，忽然说：“当年我没看错人。”你背对着他，眼眶热了一下。"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "情感",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "npc_cameo_rival",
+    "title": "一桌旧账",
+    "ageRange": [42, 78],
+    "weight": 88,
+    "npcRole": "rival",
+    "tags": ["cameo", "npc_cameo", "callback"],
+    "conditions": { "flagsAny": ["saga_book_done", "saga_wuxia_done", "saga_trade_done", "saga_family_done", "saga_wound_done"] },
+    "text": "街角小馆里，你撞见{npc_rival}。许多年没见，他头发稀了，腰板却还挺得很直。他看见你，先是一愣，随即哼了一声：“正好，把你欠我的那顿酒还了。”你想起 {past_age} 岁那年选了「{past_choice}」，忽然觉得有些争了半辈子的事，其实早就该翻篇了。",
+    "options": [
+      {
+        "label": "拉开椅子坐下，把这顿酒喝了",
+        "effects": { "insight": 1, "luck": 1 },
+        "flagsSet": ["bond_ending_rival"],
+        "npcBond": 6,
+        "temperament": { "will": 1 },
+        "outcomeText": "两杯酒下肚，你们把这些年谁比谁多走了几步、谁又输给了谁，一件件数了个遍。数到最后两人都笑了。{npc_rival}给你满上最后一杯：“往后不比了，有难处说一声。”"
+      },
+      {
+        "label": "笑着摆摆手，说改天再约",
+        "effects": { "insight": 1 },
+        "npcBond": 1,
+        "outcomeText": "你摆摆手走了。走出门口回头看，{npc_rival}还坐在那儿，冲你扬了扬杯子。"
+      }
+    ]
+  }
+]

@@ -14,6 +14,7 @@ import {
 import { getGenderMeta, type SimEventRecord } from '../../types';
 import { ATTRIBUTE_META } from '../../engine/attributes';
 import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../../utils/fatePost';
+import { lifeChronicle } from '../../engine/narrative';
 
 type TabKey = 'lives' | 'slots' | 'transfer';
 
@@ -49,7 +50,7 @@ export default function ArchiveModal() {
   const [tab, setTab] = useState<TabKey>('lives');
   const [lives, setLives] = useState<ArchiveLife[]>([]);
   const [selectedId, setSelectedId] = useState<string | null>(null);
-  const [mode, setMode] = useState<'timeline' | 'novel'>('timeline');
+  const [mode, setMode] = useState<'timeline' | 'novel' | 'chronicle'>('timeline');
   const [expandedOrders, setExpandedOrders] = useState<Record<number, boolean>>({});
   const [novelLimit, setNovelLimit] = useState(160);
   const [confirmDelId, setConfirmDelId] = useState<string | null>(null);
@@ -362,6 +363,13 @@ export default function ArchiveModal() {
                         >
                           小说连读
                         </button>
+                        <button
+                          type="button"
+                          onClick={() => setMode('chronicle')}
+                          className={`rounded-md px-2.5 py-1 text-xs transition ${mode === 'chronicle' ? 'bg-gold/15 text-gold-light' : 'text-slate-400'}`}
+                        >
+                          五折长卷
+                        </button>
                       </div>
                       {mode === 'timeline' ? (
                         <button
@@ -376,14 +384,54 @@ export default function ArchiveModal() {
                         >
                           {selected.records.every((r) => expandedOrders[r.order]) ? '全部收起' : '展开全部'}
                         </button>
-                      ) : (
+                      ) : mode === 'novel' ? (
                         <span className="text-xs text-slate-400">像读一本传记一样连读这一生</span>
+                      ) : (
+                        <span className="text-xs text-slate-400">五折分节，回看真正改变命运的路口</span>
                       )}
                     </div>
 
                     {mode === 'timeline' ? (
                       <div className="mt-3 max-h-[44vh] space-y-2 overflow-y-auto pr-1">
                         {selected.records.map(renderRecordCard)}
+                      </div>
+                    ) : mode === 'chronicle' ? (
+                      <div className="mt-3 max-h-[44vh] overflow-y-auto rounded-xl border border-white/[0.05] bg-slate-900/35 p-4 sm:p-5">
+                        <ol className="space-y-5">
+                          {lifeChronicle({ history: selected.records, age: selected.age }).map((ch) => (
+                            <li key={ch.index} className="relative border-l border-gold/20 pl-4">
+                              <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-gold/50 bg-slate-950" />
+                              <div className="flex flex-wrap items-baseline gap-x-2.5 gap-y-1">
+                                <span className="font-mono text-[11px] tracking-[0.22em] text-gold-light/80">
+                                  {ch.numeral} · {ch.rangeLabel}
+                                </span>
+                                <span className="font-serif text-base font-bold text-slate-100">{ch.title}</span>
+                                <span className="text-[11px] text-slate-500">{ch.motto}</span>
+                              </div>
+                              {ch.points.length === 0 ? (
+                                <p className="mt-1.5 text-xs text-slate-500">这一折波澜不惊，日子平平稳稳地过去了。</p>
+                              ) : (
+                                <div className="mt-2 space-y-2">
+                                  {ch.points.map((p, idx) => (
+                                    <div key={`${p.age}-${idx}`} className="rounded-lg border border-white/[0.06] bg-slate-950/40 px-3 py-2">
+                                      <div className="flex flex-wrap items-center gap-2">
+                                        <span className="rounded bg-gold/10 px-1.5 py-0.5 font-mono text-[11px] text-gold-light">{p.age} 岁</span>
+                                        <span className={`text-sm ${p.death ? 'text-rose-200' : 'text-slate-100'}`}>{p.title}</span>
+                                      </div>
+                                      {p.choice && <p className="mt-1 text-xs text-sky-200/85">那年你选了「{p.choice}」</p>}
+                                      {readingDetail === 'full' && (
+                                        <p className="reading-body mt-1 text-[13px] leading-relaxed text-slate-300">{p.consequence}</p>
+                                      )}
+                                    </div>
+                                  ))}
+                                </div>
+                              )}
+                            </li>
+                          ))}
+                        </ol>
+                        {readingDetail !== 'full' && (
+                          <p className="mt-3 text-[11px] text-slate-500">精简模式下只列路口与抉择；切换到详尽阅读模式可看到每个路口的后果。</p>
+                        )}
                       </div>
                     ) : (
                       <div className="mt-3 max-h-[44vh] overflow-y-auto rounded-xl border border-white/[0.05] bg-slate-900/35 p-4 sm:p-5">

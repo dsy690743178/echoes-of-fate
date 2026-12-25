@@ -1,0 +1,529 @@
+[
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_legacy_book_entry",
+    "title": "书页翻到中年",
+    "ageRange": [
+      32,
+      58
+    ],
+    "weight": 92,
+    "echoLine": "book",
+    "tags": [
+      "thread_saga",
+      "legacy",
+      "callback",
+      "key"
+    ],
+    "flagsRequired": [
+      "saga_book_done"
+    ],
+    "text": "人到中年，你又翻出了当年那部旧书留下的东西——或是抄满的本子，或是半部残卷的旧事。窗外天色正好，你忽然想起 {past_age} 岁那年，自己选了「{past_choice}」。这一回，书页翻到了新的一章。",
+    "options": [
+      {
+        "label": "把当年没读完的，接着读下去",
+        "chainEventId": "saga_legacy_book_echo"
+      },
+      {
+        "label": "把书里的东西讲给愿意听的年轻人",
+        "conditions": {
+          "minAttrs": {
+            "insight": 8
+          }
+        },
+        "chainEventId": "saga_legacy_book_hidden"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_book_echo",
+    "title": "灯下有人",
+    "ageRange": [
+      32,
+      58
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end"
+    ],
+    "outcomeText": "你在灯下把那几册旧本子重新摊开，字迹有的工整有的歪斜，都是当年的自己一笔一划写下的。读到兴起处，你顺手在旁边添了两行批注，忽然发觉这半生的疑惑，倒有一半能在这纸上找到回音。合上书时，灯芯“啪”地爆了个花。",
+    "effects": {
+      "insight": 1,
+      "intelligence": 1
+    },
+    "flagsSet": [
+      "saga_book_legacy"
+    ],
+    "temperament": {
+      "will": 1
+    },
+    "text": "夜里睡不着，你把这些年攒下的旧本子一摞摞搬出来，就着灯一页页翻。"
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_book_hidden",
+    "title": "半个先生",
+    "ageRange": [
+      32,
+      58
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end",
+      "legacy_hidden"
+    ],
+    "outcomeText": "你在旧巷口支起一张小桌，摆上几册旧书，来问的人不分年纪，你从不端架子，只把自己懂的、不懂的一并摊开来讲。有天一个孩子合上书问你：“先生，这些你全记住了吗？”你笑着摇头：“我只是先把灯点上，路还得你们自己走。”后来巷子里的人提起你，都说那是个“半个先生”。",
+    "effects": {
+      "insight": 2,
+      "intelligence": 2,
+      "luck": 1
+    },
+    "flagsSet": [
+      "saga_book_legacy",
+      "saga_book_legacy_hidden"
+    ],
+    "temperament": {
+      "heart": 1,
+      "will": 1
+    },
+    "text": "旧巷口常有后生来问书里的事。这一日，你又把那张小桌搬到了槐树下。"
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_legacy_wuxia_entry",
+    "title": "拳台旧疤",
+    "ageRange": [
+      30,
+      58
+    ],
+    "weight": 92,
+    "echoLine": "wuxia",
+    "tags": [
+      "thread_saga",
+      "legacy",
+      "callback",
+      "key"
+    ],
+    "flagsRequired": [
+      "saga_wuxia_done"
+    ],
+    "text": "收拾旧屋时，你翻出当年练功用的护腕，皮面已经开裂。{past_age} 岁那年你选了「{past_choice}」，那些流过的汗、挨过的拳，好像都还留在墙上那道影子里。有个半大的孩子寻上门来，说想跟你学两招。",
+    "options": [
+      {
+        "label": "摆开架势，把当年学会的教给他",
+        "chainEventId": "saga_legacy_wuxia_echo"
+      },
+      {
+        "label": "先让他站三天桩，看看是不是这块料",
+        "conditions": {
+          "minAttrs": {
+            "constitution": 8
+          }
+        },
+        "chainEventId": "saga_legacy_wuxia_hidden"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_wuxia_echo",
+    "title": "旧木人桩前",
+    "ageRange": [
+      30,
+      58
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end"
+    ],
+    "outcomeText": "你把护腕重新缠好，站在旧木人桩前，一拳一脚慢慢打了一遍。力道不比当年，架子却比当年稳。孩子在一旁看得入神，跟着你有样学样，拳头砸在木桩上，发出闷闷的一声响。你忽然觉得，这条路并没有走到头。",
+    "effects": {
+      "constitution": 2,
+      "family": 1
+    },
+    "flagsSet": [
+      "saga_wuxia_legacy"
+    ],
+    "temperament": {
+      "nerve": 1
+    },
+    "text": "仓库角落里，那具旧木人桩还立在原处，漆皮剥落，拳印却深浅依旧。"
+  },
+  {
+    "world": "mortal",
+    "type": "武道",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_wuxia_hidden",
+    "title": "一条新路",
+    "ageRange": [
+      30,
+      58
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end",
+      "legacy_hidden"
+    ],
+    "outcomeText": "那孩子站了三天桩，腿抖得像风里的竹竿，却一步没退。你想起当年的自己，终究把压箱底的几式倾囊相授。后来城里开起一间小小的武馆，匾额上是你亲手写的四个字：先正己身。开馆那天，{npc_rival}也来了，站在人群后头看了一会儿，什么也没说，只留下一坛酒。",
+    "effects": {
+      "constitution": 2,
+      "family": 2,
+      "looks": 1
+    },
+    "flagsSet": [
+      "saga_wuxia_legacy",
+      "saga_wuxia_legacy_hidden"
+    ],
+    "temperament": {
+      "will": 1
+    },
+    "text": "那个孩子在你门前站到了第三天，腿还在抖，眼神却半点没退。"
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_legacy_trade_entry",
+    "title": "旧账本",
+    "ageRange": [
+      38,
+      64
+    ],
+    "weight": 92,
+    "echoLine": "trade",
+    "tags": [
+      "thread_saga",
+      "legacy",
+      "callback",
+      "key"
+    ],
+    "flagsRequired": [
+      "saga_trade_done"
+    ],
+    "text": "柜底压着一本泛黄的账本，翻开第一页，是当年那间小铺开张时记下的第一笔进项。你摩挲着纸边，想起 {past_age} 岁那年选了「{past_choice}」——那时候哪敢想，这间铺子能撑到今天。",
+    "options": [
+      {
+        "label": "把账本合上，去铺子里转一圈",
+        "chainEventId": "saga_legacy_trade_echo"
+      },
+      {
+        "label": "拿着账本，另起一门新生意",
+        "conditions": {
+          "minAttrs": {
+            "intelligence": 7
+          },
+          "flagsAny": [
+            "saga_family_done"
+          ]
+        },
+        "chainEventId": "saga_legacy_trade_hidden"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_trade_echo",
+    "title": "招牌还亮着",
+    "ageRange": [
+      38,
+      64
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end"
+    ],
+    "outcomeText": "傍晚收摊前，你站在铺面门口看了一会儿。招牌旧了，柜台磨得发亮，街坊进进出出，还是习惯先喊你一声。风把门口的布帘吹起来，你伸手抚平，心里那点当年怕亏本的慌，终于彻底歇下了。",
+    "effects": {
+      "family": 1,
+      "luck": 1
+    },
+    "flagsSet": [
+      "saga_trade_legacy"
+    ],
+    "temperament": {
+      "worldly": 1
+    },
+    "text": "暮色落下来，你沿着街慢慢走到自家铺子门前，招牌上的灯刚亮。"
+  },
+  {
+    "world": "mortal",
+    "type": "商业",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_trade_hidden",
+    "title": "老字号的新招牌",
+    "ageRange": [
+      38,
+      64
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end",
+      "legacy_hidden"
+    ],
+    "outcomeText": "你把这些年攒下的口碑与人情一笔笔记清，在街角另开了一间新铺子，把老手艺交给年轻人，自己退到后头管账。开张那天，{npc_friend}送来一块亲手刻的牌匾，上面四个字：童叟无欺。你站在人群里，看着新招牌被红布揭开，忽然觉得这辈子没有白忙。",
+    "effects": {
+      "intelligence": 2,
+      "family": 2,
+      "luck": 1
+    },
+    "flagsSet": [
+      "saga_trade_legacy",
+      "saga_trade_legacy_hidden"
+    ],
+    "temperament": {
+      "worldly": 1,
+      "will": 1
+    },
+    "text": "账本摊在灯下，这些年攒下的人情与口碑，一笔一笔都还清清楚楚。"
+  },
+  {
+    "world": "mortal",
+    "type": "亲情",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_legacy_family_entry",
+    "title": "院里的旧藤椅",
+    "ageRange": [
+      34,
+      62
+    ],
+    "weight": 92,
+    "echoLine": "family",
+    "tags": [
+      "thread_saga",
+      "legacy",
+      "callback",
+      "key"
+    ],
+    "flagsRequired": [
+      "saga_family_done"
+    ],
+    "text": "院里的老藤椅还在，坐上去吱呀一声，跟多年前一模一样。{past_age} 岁那年，你选了「{past_choice}」。如今屋里的人换了一茬又一茬，有些话却一直没来得及说出口。",
+    "options": [
+      {
+        "label": "把家里人叫到一处，吃一顿团圆饭",
+        "chainEventId": "saga_legacy_family_echo"
+      },
+      {
+        "label": "把那句藏了多年的话，亲口说出来",
+        "conditions": {
+          "flagsAny": [
+            "temper_kind",
+            "saga_wound_done"
+          ]
+        },
+        "chainEventId": "saga_legacy_family_hidden"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "亲情",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_family_echo",
+    "title": "一桌热菜",
+    "ageRange": [
+      34,
+      62
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end"
+    ],
+    "outcomeText": "你系上围裙，把灶台擦得干干净净，照着老味道做了满满一桌菜。饭桌上谁也没说什么体面话，只是碗筷碰在一起，热汽一阵阵往上冒。饭后收拾碗筷时，你忽然明白，家这个字，说到底就是有人等你回来吃饭。",
+    "effects": {
+      "family": 2
+    },
+    "flagsSet": [
+      "saga_family_legacy"
+    ],
+    "temperament": {
+      "heart": 1
+    },
+    "text": "灶上的火重新烧旺，你系上围裙，想着今晚该把谁喊回来吃顿饭。"
+  },
+  {
+    "world": "mortal",
+    "type": "亲情",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_family_hidden",
+    "title": "迟来的那句话",
+    "ageRange": [
+      34,
+      62
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end",
+      "legacy_hidden"
+    ],
+    "outcomeText": "你坐在院里的旧藤椅上，把当年没说出口的那句话，对着该听的人一字一句说了出来。说到一半嗓子发紧，后半句却说得比什么都清楚。对方听完沉默了很久，起身替你续了一杯热茶。那一刻，压了半辈子的那口气终于顺了。",
+    "effects": {
+      "family": 3,
+      "insight": 1
+    },
+    "flagsSet": [
+      "saga_family_legacy",
+      "saga_family_legacy_hidden"
+    ],
+    "temperament": {
+      "heart": 2
+    },
+    "text": "旧藤椅在院里轻轻一响，该在的人都坐在了屋檐底下。"
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "saga_legacy_wound_entry",
+    "title": "阴雨天的旧伤",
+    "ageRange": [
+      46,
+      72
+    ],
+    "weight": 92,
+    "echoLine": "wound",
+    "tags": [
+      "thread_saga",
+      "legacy",
+      "callback",
+      "key"
+    ],
+    "flagsRequired": [
+      "saga_wound_done"
+    ],
+    "text": "又到连绵阴雨的时节，旧伤在不经意间隐隐作痛。你坐在窗前，想起 {past_age} 岁那年选了「{past_choice}」。那些疼过的日子早已走远，只是每到这时候，它们还会回来敲一敲门。",
+    "options": [
+      {
+        "label": "撑把伞，去街上慢慢走一走",
+        "chainEventId": "saga_legacy_wound_echo"
+      },
+      {
+        "label": "把当年的伤，写成一段文字留给后来人",
+        "conditions": {
+          "minAttrs": {
+            "insight": 7
+          },
+          "flagsAny": [
+            "temper_stubborn"
+          ]
+        },
+        "chainEventId": "saga_legacy_wound_hidden"
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_wound_echo",
+    "title": "雨里那盏灯",
+    "ageRange": [
+      46,
+      72
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end"
+    ],
+    "outcomeText": "雨不大，打在伞面上沙沙响。你走得很慢，路过当年摔过跤的那道台阶，如今已经修得平平整整。街边小店的灯一盏盏亮起来，你忽然觉得，身上这点旧伤，倒像是岁月盖的一个印章——提醒你，你确实好好地走到了这里。",
+    "effects": {
+      "constitution": 1,
+      "insight": 1
+    },
+    "flagsSet": [
+      "saga_wound_legacy"
+    ],
+    "temperament": {
+      "will": 1
+    },
+    "text": "雨丝斜斜落下来，你撑起伞，推门走进了巷子。"
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "maxTimes": 1,
+    "id": "saga_legacy_wound_hidden",
+    "title": "伤疤上的字",
+    "ageRange": [
+      46,
+      72
+    ],
+    "weight": 0,
+    "tags": [
+      "chain_only",
+      "legacy_end",
+      "legacy_hidden"
+    ],
+    "outcomeText": "你铺开纸，把那些年疼过、怕过、又重新站起来的事，一句一句写下来。写完最后一行，你听见厨房传来水开的声响，忽然觉得这半生没有白熬。后来有同样受过伤的年轻人读到这些字，回信说：看完就不那么怕了。你把信折好，夹在了当年那本旧书里。",
+    "effects": {
+      "insight": 2,
+      "constitution": 2,
+      "family": 1
+    },
+    "flagsSet": [
+      "saga_wound_legacy",
+      "saga_wound_legacy_hidden"
+    ],
+    "temperament": {
+      "will": 2
+    },
+    "text": "纸铺在桌上，笔尖悬了很久，那些疼过的年月在灯下一点点浮上来。"
+  }
+]

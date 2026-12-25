@@ -1,0 +1,701 @@
+[
+  {
+    "world": "xiuxian",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "keyEvent": true,
+    "id": "xx_evil_cultivator",
+    "title": "荒岭邪修",
+    "ageRange": [22, 320],
+    "weight": 58,
+    "attrAffinity": { "daoHeart": 0.35, "comprehension": 0.25 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["attr_interact", "encounter"],
+    "text": "你独自赶路，行至一处荒岭，忽觉四周灵气黏腻发冷。一名面色青白的修士从枯树后转出，指尖绕着几缕黑气，盯着你笑：“道友根骨不错，借我炼一炉丹吧。”",
+    "options": [
+      {
+        "label": "祭出法器，正面迎战邪修",
+        "outcomes": [
+          {
+            "weight": 36,
+            "tone": "good",
+            "conditions": { "minAttrs": { "daoHeart": 7 } },
+            "text": "邪修的黑气尚未近身，便被你沉稳的道心逼退三尺。你趁他气息一滞，一剑破开护体阴雾，将他钉在枯树上。荒岭复归清明，你拾回了他的储物袋。",
+            "effects": { "daoHeart": 2, "serendipity": 1 },
+            "flagsSet": ["slay_evil"],
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "你看出他施术时左手总要结一个古怪指印，便专攻其左。邪修招式顿时大乱，被你寻到破绽一击逼退，临走前还丢下一句“后会有期”。",
+            "effects": { "comprehension": 1, "karma": 1 },
+            "flagsSet": ["slay_evil"]
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "spiritRoot": 7 } },
+            "text": "你灵台清明，硬生生扛住他三轮摄魂音，趁着他灵气回落的间隙抽身退走。虽未能拿下他，好歹全身而退。",
+            "effects": { "spiritRoot": 1, "daoHeart": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "bad",
+            "text": "你刚抬起法器，那股阴冷气息已顺着经脉钻了进来。你胸口一闷，被邪修一掌拍飞出去，拼着最后一口灵气才勉强遁走，养了大半年才恢复。",
+            "effects": { "spiritRoot": -1, "daoHeart": -1 },
+            "deathChance": 0.14,
+            "deathType": "calamity",
+            "deathText": "黑气缠上你的脖颈，你最后看见的是一张青白的脸在笑。荒岭上此后多了一具没有生气的躯壳。"
+          }
+        ]
+      },
+      {
+        "label": "不与他纠缠，捏碎遁符抽身",
+        "outcomes": [
+          {
+            "weight": 78,
+            "tone": "good",
+            "text": "你脚下生风，几个起落已没入山林。邪修在身后骂了一句，终究没追上来。",
+            "effects": { "serendipity": 1 }
+          },
+          {
+            "weight": 22,
+            "tone": "neutral",
+            "text": "遁符慢了一瞬，你后背挨了一记阴掌，逃出去后调息了半月才好。",
+            "effects": { "spiritRoot": -1 }
+          }
+        ]
+      },
+      {
+        "label": "假意示弱，趁他松懈时脱身",
+        "conditions": { "minAttrs": { "comprehension": 6 } },
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "good",
+            "text": "你垂手说着好话，眼角却一直瞄着他脚下那块活土。趁他上前一步，你抖出袖里尘雾，反手甩出一张符，等烟散时人早已不见了踪影。",
+            "effects": { "comprehension": 1, "serendipity": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "邪修根本不吃这套，抬手就是一道黑气。你虽勉强逃开，却被他记下了气息，往后数年都觉后背发凉。",
+            "effects": { "daoHeart": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "id": "xx_pill_backfire",
+    "title": "丹毒反噬",
+    "ageRange": [26, 420],
+    "weight": 46,
+    "attrAffinity": { "spiritRoot": 0.35 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["attr_interact", "encounter"],
+    "text": "你服下一枚来路不明的丹药，起初只觉灵气充盈，半个时辰后丹田却像烧起一盆炭火，经脉里的灵气横冲直撞，额上冷汗一层层往外冒。",
+    "options": [
+      {
+        "label": "盘膝坐定，硬扛过去",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "conditions": { "minAttrs": { "spiritRoot": 8 } },
+            "text": "你以自身灵根为炉，把那股燥热一点点引回正途。三个时辰后睁眼，经脉竟比从前更宽了些，丹毒反倒成了补药。",
+            "effects": { "spiritRoot": 1, "daoHeart": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "spiritRoot": 6 } },
+            "text": "你咬着牙把翻涌的灵气压下大半，余下些许沉在丹田角落。虽没落下大碍，往后数月都不敢再乱吃丹药。",
+            "effects": { "spiritRoot": -1 }
+          },
+          {
+            "weight": 22,
+            "tone": "bad",
+            "text": "灵气冲得你七窍隐隐作痛，最后还是一口浊血喷了出来。修为没退，可那股暗伤在体内盘了许久。",
+            "effects": { "spiritRoot": -2 },
+            "deathChance": 0.03,
+            "deathType": "calamity",
+            "deathText": "那股丹毒终究没能压下去，你的气息在一阵燥热中彻底散尽。"
+          }
+        ]
+      },
+      {
+        "label": "散去三成修为，把丹毒逼出体外",
+        "outcomes": [
+          {
+            "weight": 76,
+            "tone": "neutral",
+            "text": "你主动震散一部分灵气，将那股燥热裹着浊汗逼出体外。修为退了些，根基却稳住了。",
+            "effects": { "spiritRoot": -1, "daoHeart": 1 }
+          },
+          {
+            "weight": 24,
+            "tone": "good",
+            "text": "散功时你意外摸清了灵气运转的另一条路，虽然修为掉了些，悟性反倒涨了一截。",
+            "effects": { "spiritRoot": -1, "comprehension": 1 }
+          }
+        ]
+      },
+      {
+        "label": "去寻相熟的师长求助",
+        "conditions": { "minAttrs": { "karma": 5 } },
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "师长二话不说，取出一枚清心丹化开喂你，又替你守了一夜。天亮时丹毒尽退，你欠下了一份要还的人情。",
+            "effects": { "daoHeart": 1, "karma": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "师长替你压住了最凶的那股劲，剩下的要你自己慢慢化开。你谢过师长，回洞府静坐了整整一月。",
+            "effects": { "daoHeart": 1, "spiritRoot": -1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "财运",
+    "rarity": "common",
+    "once": true,
+    "id": "xx_market_gem",
+    "title": "坊市捡漏",
+    "ageRange": [18, 360],
+    "weight": 52,
+    "attrAffinity": { "serendipity": 0.4, "comprehension": 0.25 },
+    "tags": ["attr_interact"],
+    "text": "坊市最偏的角落里，一个老修士守着半张破布，上头摆着几块灰扑扑的石头和一枚蒙尘玉简。众人都往热闹摊位去了，只有你停下脚步。",
+    "options": [
+      {
+        "label": "花小钱把那枚蒙尘玉简买下来",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "good",
+            "conditions": { "minAttrs": { "serendipity": 7 } },
+            "text": "回洞府拂去玉简上的灰，里头竟是一部失传的敛息诀。你照着练了半月，连护山大阵都险些没察觉你的气息。",
+            "effects": { "serendipity": 1, "comprehension": 1 }
+          },
+          {
+            "weight": 33,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "serendipity": 5 } },
+            "text": "玉简里只有半篇粗浅的吐纳法，值不回本，但也不算全亏。你把它收进储物袋，当个念想。",
+            "effects": { "serendipity": 1 }
+          },
+          {
+            "weight": 25,
+            "tone": "bad",
+            "text": "玉简里空空如也，连一丝灵光都没有。老修士早已收起破布没了影，你捏着那枚灰石头哭笑不得。",
+            "effects": { "serendipity": -1 }
+          }
+        ]
+      },
+      {
+        "label": "先拿起来仔细验看，再决定买不买",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "你以神识探入玉简，一眼看出底下压着一道极细的符纹——是枚封了剑意的传承玉简。你不动声色地付了灵石，转身就走。",
+            "effects": { "comprehension": 2 },
+            "flagsSet": ["market_find"]
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "comprehension": 5 } },
+            "text": "你看不出深浅，只觉那石头摸着比寻常灵石凉些。犹豫再三，还是只买了块最便宜的，回去一敲，竟真是块下品灵石。",
+            "effects": { "serendipity": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "你翻来覆去看了半天，老修士也不催，只慢悠悠喝着茶。最后你摇摇头放下，走出老远还在想那玉简上的纹路。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不占这份便宜，转身走开",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "neutral",
+            "text": "你没回头。三天后坊市里传开，那老修士的摊子被几个修士围了，说是卖假货。你暗自庆幸走得快。",
+            "effects": { "serendipity": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "你走了几步，那老修士忽然喊住你，说与你投缘，硬塞给你一枚不起眼的储物戒，只收了象征性的一枚灵石。",
+            "effects": { "serendipity": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": true,
+    "id": "xx_heart_demon_night",
+    "title": "静夜心魔",
+    "ageRange": [34, 620],
+    "weight": 50,
+    "attrAffinity": { "daoHeart": 0.4 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["attr_interact", "inner_demon"],
+    "text": "深夜入定，洞府外万籁俱寂，你却在识海里听见一个再熟悉不过的声音——那是另一个你，正把你这些年做过的亏心事一件件翻出来说。",
+    "options": [
+      {
+        "label": "睁眼直视它，一字一句答过去",
+        "outcomes": [
+          {
+            "weight": 48,
+            "tone": "good",
+            "conditions": { "minAttrs": { "daoHeart": 8 } },
+            "text": "你把这些年的犹疑一桩桩认了下来，也一桩桩放下了。那声音渐渐低下去，最后化作一缕清风散在识海里。你的道心前所未有的澄明。",
+            "effects": { "daoHeart": 2, "comprehension": 1 },
+            "flagsSet": ["heart_pure"],
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "conditions": { "minAttrs": { "daoHeart": 6 } },
+            "text": "你与那声音对坐了一夜，谁也没说服谁，可它终究退了下去。天亮时你睁眼，眼底多了些说不清的沉静。",
+            "effects": { "daoHeart": 1 }
+          },
+          {
+            "weight": 22,
+            "tone": "bad",
+            "text": "你被它说中了痛处，一口气堵在胸口，识海翻涌了整整七日。虽然撑了过来，道心上却裂了一道细缝。",
+            "effects": { "daoHeart": -1 },
+            "flagsSet": ["heart_crack"],
+            "deathChance": 0.02,
+            "deathType": "calamity",
+            "deathText": "你终究没能从识海里醒来，洞府石门再开时，蒲团上只剩一具气息全无的躯壳。"
+          }
+        ]
+      },
+      {
+        "label": "以清心咒压住杂念，不去听它",
+        "outcomes": [
+          {
+            "weight": 70,
+            "tone": "neutral",
+            "text": "你默念清心咒直到天明，那声音被压了下去，却像埋在土里的种子，你知道它迟早还会冒头。",
+            "effects": { "daoHeart": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "bad",
+            "text": "咒文念到一半，那声音忽然笑了：“你连自己都不敢看。”你心神一晃，一口浊气堵了半月。",
+            "effects": { "daoHeart": -1 }
+          }
+        ]
+      },
+      {
+        "label": "借月色写下一段自省，把亏欠记在纸上",
+        "outcomes": [
+          {
+            "weight": 64,
+            "tone": "good",
+            "text": "你提笔写到天亮，纸上密密麻麻全是这些年欠下的人与事。写完之后，那声音竟然轻了许多。",
+            "effects": { "daoHeart": 1, "daoHeart": 1 },
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "text": "纸写满了，心却更乱了些。你把那张纸叠好压在枕下，决定往后的日子慢慢去还。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "社交",
+    "rarity": "common",
+    "maxTimes": 2,
+    "id": "xx_peak_discuss",
+    "title": "山巅论道",
+    "ageRange": [26, 420],
+    "weight": 36,
+    "attrAffinity": { "comprehension": 0.45 },
+    "tags": ["attr_interact", "daily"],
+    "text": "山巅松树下，几位修士围石而坐，正为一桩旧公案争得面红耳赤：修行到底该顺天，还是逆天？有人见你路过，笑着招手让你也来说两句。",
+    "options": [
+      {
+        "label": "把自己的体悟讲出来",
+        "outcomes": [
+          {
+            "weight": 48,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "你只说了三句话，众人却都静了下来。那位一直闭目的老修士睁开眼，朝你微微颔首，说这一句抵得上他十年枯坐。",
+            "effects": { "comprehension": 1, "daoHeart": 1 },
+            "temperament": { "worldly": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "comprehension": 5 } },
+            "text": "你说得不算出彩，却句句是心里话。有人点头，有人摇头，散场时一位同辈拍了拍你的肩。",
+            "effects": { "comprehension": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "neutral",
+            "text": "你话没说完就被人抢了话头，只好笑着听他们争。听到后头，倒真听出些意思来。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不急着开口，先听各方怎么说",
+        "outcomes": [
+          {
+            "weight": 66,
+            "tone": "good",
+            "text": "你听了一下午，把各人的道理在心里摆成一局棋。临走时那老修士忽然说：“听比说难，你不错。”",
+            "effects": { "comprehension": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "听了半晌，众人越争越远，最后不欢而散。你独自坐在松树下，觉得这山风倒是比道理清静。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "机缘",
+    "rarity": "common",
+    "once": true,
+    "id": "xx_spirit_beast_den",
+    "title": "灵兽护崽",
+    "ageRange": [20, 360],
+    "weight": 46,
+    "attrAffinity": { "karma": 0.35, "comprehension": 0.25 },
+    "tags": ["attr_interact"],
+    "text": "山涧采药时，你撞见一只受伤的白狐，正把两只幼崽护在身后，喉咙里发出低低的呜声。它腿上的捕兽夹已经嵌进肉里，旁边还插着半截断箭。",
+    "options": [
+      {
+        "label": "收起法器，慢慢上前替它取下夹子",
+        "outcomes": [
+          {
+            "weight": 52,
+            "tone": "good",
+            "conditions": { "minAttrs": { "karma": 6 } },
+            "text": "白狐盯着你看了一会儿，竟真的没有动。你取出夹子，替它敷上草药。它临走前回头望了你一眼，后来你洞府门口常莫名多出几株灵草。",
+            "effects": { "karma": 2, "serendipity": 1 },
+            "flagsSet": ["spirit_fox_friend"]
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "karma": 4 } },
+            "text": "白狐挣了一下，你手背被划出道口子，夹子终究是取下来了。它叼起幼崽一瘸一拐地钻进林子，临走时嗅了嗅你的衣角。",
+            "effects": { "karma": 1 }
+          },
+          {
+            "weight": 20,
+            "tone": "bad",
+            "text": "你刚伸手，白狐便一口咬在你腕上。又一只大狐从灌木后窜出，你连滚带爬退开，回头再看时已没了踪影。",
+            "effects": { "karma": -1, "spiritRoot": -1 }
+          }
+        ]
+      },
+      {
+        "label": "远远绕开，不惊扰它",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "你轻手轻脚绕了过去。采完药回来时，原处只留下一串带血的爪印，往深山里去了。",
+            "effects": { "karma": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "你绕了路，却在石缝里又发现一丛少见的草药。摘下来时你想，许是山神给的谢礼。",
+            "effects": { "serendipity": 1 }
+          }
+        ]
+      },
+      {
+        "label": "趁它受伤，夺下守护的灵草",
+        "outcomes": [
+          {
+            "weight": 55,
+            "tone": "bad",
+            "text": "你摘了灵草转身就走，身后那声哀鸣却一直追着你。此后每逢入定，你总听见那声音。",
+            "effects": { "karma": -2 },
+            "temperament": { "heart": -1 }
+          },
+          {
+            "weight": 45,
+            "tone": "neutral",
+            "text": "灵草到手，白狐却伤重没能撑过去。你把草种在洞府前，长得再好，心里也总不是滋味。",
+            "effects": { "karma": -1, "serendipity": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "修仙",
+    "rarity": "rare",
+    "once": true,
+    "id": "xx_thunder_pool",
+    "title": "雷池淬体",
+    "ageRange": [30, 520],
+    "weight": 44,
+    "attrAffinity": { "spiritRoot": 0.4 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["attr_interact", "encounter"],
+    "text": "你在一处峡谷深处发现一座被雷霆劈出的石潭，潭水泛着细碎的电光。传闻在此淬体可洗去体内杂质，可那电光贴着水面游走，看着就让人头皮发麻。",
+    "options": [
+      {
+        "label": "褪去外袍，走进雷池",
+        "outcomes": [
+          {
+            "weight": 46,
+            "tone": "good",
+            "conditions": { "minAttrs": { "spiritRoot": 8 } },
+            "text": "电光缠上四肢，你以自身灵根引雷入体，那股酥麻渐渐化作温热。出池时，你周身灵气清亮了一层，经脉稳固了许多。",
+            "effects": { "spiritRoot": 2 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "spiritRoot": 6 } },
+            "text": "你只敢在浅水处坐下，让电光一遍遍刷过小腿。虽没洗髓伐骨，体魄倒是结实了不少。",
+            "effects": { "spiritRoot": 1 }
+          },
+          {
+            "weight": 24,
+            "tone": "bad",
+            "text": "一道电光毫无征兆地劈在水面，你被震得倒飞出去，半边身子麻了三天。",
+            "effects": { "spiritRoot": -1 },
+            "deathChance": 0.04,
+            "deathType": "calamity",
+            "deathText": "雷光在你踏入池心的那一刻倾泻而下，峡谷里只剩一片白。"
+          }
+        ]
+      },
+      {
+        "label": "只在池边打坐，借余韵吐纳",
+        "outcomes": [
+          {
+            "weight": 74,
+            "tone": "good",
+            "text": "你在岸边坐了七日，雷声入耳，灵气入息，倒也悟出些刚柔相济的道理。",
+            "effects": { "spiritRoot": 1, "daoHeart": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "neutral",
+            "text": "坐到第五日，雷声停了，你的领悟也停在半途。起身时衣裳都被露水浸透了。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "common",
+    "once": true,
+    "id": "xx_sword_tomb",
+    "title": "剑冢的断剑",
+    "ageRange": [24, 400],
+    "weight": 46,
+    "attrAffinity": { "comprehension": 0.35 },
+    "tags": ["attr_interact"],
+    "text": "你误入一处被荒草掩住的剑冢。满地断剑插在土里，锈迹斑斑，唯有最深处那一柄半截残剑，剑身上还留着一线未散的寒芒。",
+    "options": [
+      {
+        "label": "伸手握住那柄断剑",
+        "outcomes": [
+          {
+            "weight": 44,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "剑意顺着掌心涌入识海，你看见一位白衣剑客在雪中练了三十年剑。醒来时，你手中断剑轻鸣了一声，像是在认主。",
+            "effects": { "comprehension": 2 },
+            "flagsSet": ["sword_intent_awake"]
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "conditions": { "minAttrs": { "comprehension": 5 } },
+            "text": "断剑震得你虎口发麻，却没有伤你。剑冢里似乎有什么东西，在你放下剑后轻轻叹了一声。",
+            "effects": { "comprehension": 1 }
+          },
+          {
+            "weight": 26,
+            "tone": "bad",
+            "text": "一缕残留剑意顺着经脉乱窜，你被割得满手是血，狼狈地退出了剑冢。",
+            "effects": { "comprehension": -1 }
+          }
+        ]
+      },
+      {
+        "label": "在剑冢前鞠一躬，只带走一块无名的残铁",
+        "outcomes": [
+          {
+            "weight": 68,
+            "tone": "good",
+            "text": "你行了一礼，拾起脚边一块普通的残铁收好。此后练剑时，你总想起那片静得能听见落雪的剑冢。",
+            "effects": { "daoHeart": 1, "comprehension": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "neutral",
+            "text": "残铁沉得压手，上面一个字也没有。你把它当块磨剑石，用了许多年。",
+            "effects": { "comprehension": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "common",
+    "once": true,
+    "id": "xx_karma_old_debt",
+    "title": "旧日因果",
+    "ageRange": [36, 620],
+    "weight": 44,
+    "attrAffinity": { "karma": 0.4 },
+    "tags": ["attr_interact", "callback"],
+    "text": "山门前来了个背着药篓的年轻人，一见你就跪下磕头，说他的祖辈曾在许多年前受过你一次搭救，如今家道中落，只求一枚丹药救他病重的妹妹。他说的那桩旧事，你依稀有些印象。",
+    "options": [
+      {
+        "label": "核对照实之后，赠他一枚丹药",
+        "outcomes": [
+          {
+            "weight": 54,
+            "tone": "good",
+            "conditions": { "minAttrs": { "karma": 6 } },
+            "text": "你取出丹药递过去，年轻人愣住了，随即把额头磕在石阶上。你知道这颗善因的种子，往后还会在别处发芽。",
+            "effects": { "karma": 2, "daoHeart": 1 },
+            "flagsSet": ["karma_debt_paid"]
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "你给了他一枚寻常的疗伤丹，也指了条去镇上医馆的路。他千恩万谢地下山去了。",
+            "effects": { "karma": 1 }
+          },
+          {
+            "weight": 18,
+            "tone": "bad",
+            "text": "丹药给了，可那年轻人走后没几日，山门里就丢了东西。你虽无实证，却也憋了一肚子气。",
+            "effects": { "karma": -1, "karma": -1 }
+          }
+        ]
+      },
+      {
+        "label": "告诉他修行要紧，凡人的命各有定数",
+        "outcomes": [
+          {
+            "weight": 60,
+            "tone": "bad",
+            "text": "你话说得冷静，年轻人却直勾勾看着你。他走后，你入定时总想起那个眼神。",
+            "effects": { "daoHeart": -1 },
+            "temperament": { "heart": -1 }
+          },
+          {
+            "weight": 40,
+            "tone": "neutral",
+            "text": "你转身回了洞府，身后没了声响。夜里你翻开旧物，看见当年那户人家赠你的半块干粮，停了很久。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "修仙",
+    "rarity": "common",
+    "maxTimes": 3,
+    "id": "xx_seclusion_daily",
+    "title": "洞府日常",
+    "ageRange": [18, 900],
+    "weight": 32,
+    "attrAffinity": { "comprehension": 0.45 },
+    "tags": ["attr_interact", "daily"],
+    "text": "洞府外的药圃又该翻土了，石壁上那道旧剑痕被雨水冲出新的纹路，案上还摊着半卷没读完的经。修行日子漫长，怎么过这一日，全看你自己。",
+    "options": [
+      {
+        "label": "静坐吐纳，把这一日交给呼吸",
+        "outcomes": [
+          {
+            "weight": 50,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "一呼一吸之间，你似乎摸到了灵气流转的一丝脉络。日头偏西时才睁眼，衣角落了层薄灰。",
+            "effects": { "comprehension": 1, "spiritRoot": 1 }
+          },
+          {
+            "weight": 50,
+            "tone": "neutral",
+            "text": "坐了半日，杂念来了又去，去了又来。待你起身时，山雀已在檐下啄了三回食。",
+            "effects": { "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "翻土种药，顺手补一补漏风的石窗",
+        "outcomes": [
+          {
+            "weight": 72,
+            "tone": "good",
+            "text": "药圃收拾得齐整，石窗也补好了。你拍拍手上的泥，觉得这洞府终于有了点人住的样子。",
+            "effects": { "serendipity": 1, "karma": 1 },
+            "temperament": { "worldly": 1 }
+          },
+          {
+            "weight": 28,
+            "tone": "neutral",
+            "text": "翻土时翻出一枚前人埋下的旧铜钱，你把它串起来挂在门口，权当镇宅。",
+            "effects": { "serendipity": 1 }
+          }
+        ]
+      }
+    ]
+  }
+]

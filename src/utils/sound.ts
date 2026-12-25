@@ -99,6 +99,25 @@ export function playEcho(enabled: boolean) {
   tone(293.66, 0.02, 1.4, 0.018, 'triangle');
 }
 
+// 折页转场：纸页翻动的轻响 + 一记低鼓 + 余韵钟声，形成两段层次
+export function playFoldTurn(enabled: boolean) {
+  if (!enabled) return;
+  tone(196, 0, 0.22, 0.05, 'triangle', 147);
+  tone(587.33, 0.06, 0.5, 0.028, 'sine');
+  tone(783.99, 0.16, 0.8, 0.024, 'sine');
+  tone(1046.5, 0.3, 1.1, 0.018, 'sine');
+}
+
+// 长卷开场：三连泛音铺开卷轴，低沉底音托住，呼应旧事重提
+export function playSagaOpen(enabled: boolean) {
+  if (!enabled) return;
+  tone(146.83, 0, 1.6, 0.045, 'sine');
+  tone(293.66, 0.05, 1.2, 0.03, 'triangle');
+  tone(587.33, 0.12, 0.9, 0.03, 'sine');
+  tone(880, 0.24, 1.0, 0.026, 'sine');
+  tone(1174.66, 0.38, 1.3, 0.02, 'sine');
+}
+
 export function playAnomalyWhisper(enabled: boolean) {
   if (!enabled) return;
   // 极轻的双频微差拍频，营造耳语般的异样感

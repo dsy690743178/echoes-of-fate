@@ -42,6 +42,8 @@ export interface NpcState {
   trait: string;
   bond: number;
   ageOffset: number;
+  // 羁绊变化轨迹：每次关系因抉择发生变化时记下年龄与当时羁绊，用于结算页呈现亲近与疏远的年份
+  bondTrail?: { age: number; bond: number }[];
 }
 
 export interface TalentEffect {
@@ -83,6 +85,8 @@ export interface EventCondition {
 export interface EventOutcomeBranch {
   weight: number;
   tone?: 'good' | 'bad' | 'neutral';
+  // 六维与标记门控：只有满足条件的分支才参与抽签（如体质够硬才可能反手制敌、道心稳固才扛得住邪修摄魂）
+  conditions?: EventCondition;
   text: string;
   effects?: Partial<SimAttributes>;
   flagsSet?: string[];
@@ -259,7 +263,7 @@ export interface MetaState {
   clueFlags?: string[];
 }
 
-export type AchievementCategory = 'mortal' | 'hidden' | 'cross' | 'xiuxian';
+export type AchievementCategory = 'mortal' | 'hidden' | 'cross' | 'xiuxian' | 'saga';
 
 export interface AchievementDef {
   id: string;

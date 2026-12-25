@@ -8,6 +8,7 @@ import type {
   SimAttributes,
   EventDef,
   EventOption,
+  EventOutcomeBranch,
   SimEventRecord,
   SimRunState,
   TalentDef,
@@ -366,7 +367,14 @@ export function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: 
   let w = ev.weight;
   if (w <= 0) return 0;
   // 关键剧情卡（章节命运抉择、主线回响、常驻人物回访）不走日常琐碎降权，保证起承转合与人物线稳定落点
-  const isScriptedKey = Boolean(ev.npcRole || ev.echoLine || ev.tags?.includes('chapter_destiny'));
+  const isScriptedKey = Boolean(
+    ev.npcRole ||
+      ev.echoLine ||
+      ev.tags?.includes('chapter_destiny') ||
+      ev.tags?.includes('callback') ||
+      ev.tags?.includes('cameo') ||
+      ev.tags?.includes('thread_saga'),
+  );
   if (ev.options && ev.options.length > 0 && !isScriptedKey) {
     w *= CHOICE_EVENT_WEIGHT_FACTOR;
   }
@@ -596,6 +604,24 @@ function isKeyEvent(ev: EventDef, died: boolean, outcomeText: string): boolean {
   return outcomeText.length > 0 && (ev.tags ?? []).includes('key');
 }
 
+// 六维/标记门控的结果分支：只有满足条件的分支才参与该选项的抽签
+function branchEligible(branch: EventOutcomeBranch, run: SimRunState): boolean {
+  const c = branch.conditions;
+  if (!c) return true;
+  if (c.minAttrs) {
+    for (const [k, v] of Object.entries(c.minAttrs)) {
+      if ((run.attributes[k] ?? 0) < (v ?? 0)) return false;
+    }
+  }
+  if (c.maxAttrs) {
+    for (const [k, v] of Object.entries(c.maxAttrs)) {
+      if ((run.attributes[k] ?? 0) > (v ?? 0)) return false;
+    }
+  }
+  if (c.talents && !c.talents.some((id) => run.talentIds.includes(id))) return false;
+  return matchConditionFlags(c, run);
+}
+
 // 凡尘入道时先按凡尘禀赋映射出完整修仙五维，再叠加入门事件的属性增减，避免事件自带 spiritRoot 导致初始化被跳过
 function initCultivationBase(run: SimRunState, startAge: number): boolean {
   const a = run.attributes;
@@ -653,7 +679,9 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
       if (opt.deathType) chosenDeathType = opt.deathType;
       if (opt.outcomes && opt.outcomes.length > 0) {
         const luck = isCultivationRun(run) ? (run.attributes.serendipity ?? 5) : (run.attributes.luck ?? 5);
-        const weighted = opt.outcomes.map((o) => {
+        const eligible = opt.outcomes.filter((o) => branchEligible(o, run));
+        const usable = eligible.length > 0 ? eligible : opt.outcomes;
+        const weighted = usable.map((o) => {
           let w = o.weight;
           if (o.tone === 'good') w *= 1 + Math.min(0.4, Math.max(0, luck) * 0.03);
           if (o.tone === 'bad') w *= 1 - Math.min(0.2, Math.max(0, luck) * 0.012);
@@ -701,9 +729,15 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
   if (npcBondDelta !== 0 || npcRoleDelta) {
     const targetRole = npcRoleDelta ?? ev.npcRole;
     if (targetRole && run.npcs) {
-      run.npcs = run.npcs.map((n) =>
-        n.role === targetRole ? { ...n, bond: Math.max(-30, Math.min(30, n.bond + npcBondDelta)) } : n,
-      );
+      run.npcs = run.npcs.map((n) => {
+        if (n.role !== targetRole) return n;
+        const nextBond = Math.max(-30, Math.min(30, n.bond + npcBondDelta));
+        const trail = [...(n.bondTrail ?? [])];
+        const last = trail[trail.length - 1];
+        if (last && last.age === card.age) last.bond = nextBond;
+        else trail.push({ age: card.age, bond: nextBond });
+        return { ...n, bond: nextBond, bondTrail: trail.slice(-16) };
+      });
     }
   }
 
@@ -1196,7 +1230,7 @@ function makeActiveCard(run: SimRunState, ev: EventDef): ActiveSimCard {
   const cardEvent: EventDef = {
     ...source,
     title: titleText,
-    text: bodyText,
+    text: bodyText ?? '',
     options: source.options
       ? source.options.map((o) => ({ ...o, label: renderNpcTokens(o.label, run) }))
       : source.options,
@@ -1643,7 +1677,8 @@ export interface OptionPreview {
 }
 
 // 关键抉择的后果预览：汇总选项（含随机分支按权重折算）的属性倾向与风险，供卡面轻量提示
-export function getOptionPreview(opt: EventOption): OptionPreview {
+// 传入当前 run 时只统计满足六维/标记门控的分支，让卡面预览与真实推演一致
+export function getOptionPreview(opt: EventOption, run?: SimRunState): OptionPreview {
   const acc: Record<string, number> = {};
   let risk = 0;
   let random = false;
@@ -1653,10 +1688,12 @@ export function getOptionPreview(opt: EventOption): OptionPreview {
     }
   };
   if (opt.outcomes && opt.outcomes.length > 0) {
-    random = opt.outcomes.length > 1;
-    const totalW = opt.outcomes.reduce((s, b) => s + Math.max(0, b.weight), 0) || 1;
+    const eligible = run ? opt.outcomes.filter((b) => branchEligible(b, run)) : opt.outcomes;
+    const usable = eligible.length > 0 ? eligible : opt.outcomes;
+    random = usable.length > 1;
+    const totalW = usable.reduce((s, b) => s + Math.max(0, b.weight), 0) || 1;
     if (opt.effects) applyEff(opt.effects);
-    for (const b of opt.outcomes) {
+    for (const b of usable) {
       const p = Math.max(0, b.weight) / totalW;
       applyEff(b.effects, p);
       if (b.deathChance) risk = Math.max(risk, b.deathChance * p + 0.12);

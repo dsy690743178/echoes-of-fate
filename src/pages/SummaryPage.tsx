@@ -21,18 +21,27 @@ import { RARITY_META } from '../data/talents';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
 import { getGenderMeta } from '../types';
 import { getCultivationRealmLabel } from '../engine/verdict';
-import { ECHO_LINE_META, GENRE_META, npcRoster, pickLifeHighlight, temperamentSummary } from '../engine/narrative';
+import { ECHO_LINE_META, GENRE_META, lifeChronicle, npcRoster, pickLifeHighlight, temperamentSummary } from '../engine/narrative';
 import SceneBanner from '../components/art/SceneBanner';
 import { randomSeedCode } from '../engine/rng';
 import { BookOpen } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
 import { sceneArtForHighlight } from '../data/sceneArt';
+import { renderChronicleCanvas } from '../utils/chronicleCard';
 import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../utils/fatePost';
 import { computeDaoName } from '../utils/daoNameHelper';
 import { fetchAiEnhance } from '../utils/aiNarrative';
 
 export { computeDaoName };
+
+function bondShortLabel(bond: number): string {
+  if (bond >= 12) return '至交';
+  if (bond >= 4) return '亲近';
+  if (bond > -4) return '平常';
+  if (bond > -12) return '疏远';
+  return '决裂';
+}
 
 export default function SummaryPage() {
   const sim = useGameStore((s) => s.sim);
@@ -95,13 +104,39 @@ export default function SummaryPage() {
 
   const lifeHighlight = useMemo(() => (sim ? pickLifeHighlight(sim) : null), [sim]);
   const npcList = useMemo(() => (sim ? npcRoster(sim) : []), [sim]);
+  const chronicle = useMemo(() => (sim ? lifeChronicle(sim) : []), [sim]);
+  const isCultForArt = Boolean(sim && (sim.world === 'xiuxian' || sim.flags.includes('entered_cultivation')));
   const highlightArt = useMemo(() => {
     if (!sim || !lifeHighlight) return null;
     return sceneArtForHighlight(
       { key: lifeHighlight.record.eventId, title: lifeHighlight.record.title, text: lifeHighlight.blurb, age: lifeHighlight.record.age },
-      sim.world === 'xiuxian' || sim.flags.includes('entered_cultivation'),
+      isCultForArt,
     );
-  }, [sim, lifeHighlight]);
+  }, [sim, lifeHighlight, isCultForArt]);
+  // 结算页关键节点统一去重配图：高光卡用过的图不再复用，保证每张卡片画面各不相同
+  const keyEventArts = useMemo(() => {
+    const map = new Map<number, ReturnType<typeof sceneArtForHighlight>>();
+    if (!verdict) return map;
+    const used = new Set<string>();
+    if (highlightArt?.src) used.add(highlightArt.src);
+    for (const ev of verdict.keyEvents) {
+      const art = sceneArtForHighlight(
+        {
+          key: `${sim?.seed ?? ''}-${ev.order}-${ev.title}`,
+          title: ev.title,
+          text: `${ev.text} ${ev.outcomeText ?? ''} ${ev.deathText ?? ''}`,
+          age: ev.age,
+          anomalyTag: ev.anomalyTag ?? undefined,
+          died: ev.died,
+        },
+        isCultForArt,
+        used,
+      );
+      if (art?.src) used.add(art.src);
+      map.set(ev.order, art);
+    }
+    return map;
+  }, [verdict, sim?.seed, isCultForArt, highlightArt]);
 
   const isWeChat = typeof navigator !== 'undefined' && /MicroMessenger/i.test(navigator.userAgent);
 
@@ -309,6 +344,30 @@ export default function SummaryPage() {
     a.click();
     document.body.removeChild(a);
     showToast('分享卡已导出为高清 PNG', 'gold');
+  };
+
+  const downloadChronicle = async () => {
+    if (!sim || !verdict) return;
+    try {
+      const canvas = await renderChronicleCanvas({
+        seed: sim.seed,
+        age: sim.age,
+        evaluation: verdict.evaluation,
+        verdictTitle: verdict.title,
+        epitaph: aiEpitaph ?? verdict.epitaph,
+        isCult: isCultForArt,
+        chronicle,
+      });
+      const a = document.createElement('a');
+      a.href = canvas.toDataURL('image/png');
+      a.download = `命途回响-五折人生长卷-${sim.seed}.png`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      showToast('五折人生长卷已导出为长图', 'gold');
+    } catch {
+      showToast('长卷导出失败，请稍后再试', 'spirit');
+    }
   };
 
   const goNextMortalLife = () => {
@@ -532,21 +591,49 @@ export default function SummaryPage() {
                         <span className="text-sm font-semibold text-slate-100">{n.name}</span>
                         <span className="detail-note text-[11px] text-slate-400">{n.roleLabel}</span>
                       </div>
-                      <span
-                        className={`rounded-full border px-2 py-0.5 text-[11px] ${
-                          n.bond >= 10
-                            ? 'border-gold/35 bg-gold/10 text-gold-light'
-                            : n.bond >= 3
-                              ? 'border-sky-400/25 bg-sky-500/[0.08] text-sky-200'
-                              : n.bond > -3
-                                ? 'border-slate-600/50 bg-slate-800/40 text-slate-300'
-                                : 'border-rose-400/30 bg-rose-500/10 text-rose-200'
-                        }`}
-                      >
-                        {n.bondLabel}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {n.endingLocked && (
+                          <span className="rounded-full border border-gold/45 bg-gold/15 px-2 py-0.5 text-[10px] text-gold-light">
+                            关系结局
+                          </span>
+                        )}
+                        <span
+                          className={`rounded-full border px-2 py-0.5 text-[11px] ${
+                            n.bond >= 10
+                              ? 'border-gold/35 bg-gold/10 text-gold-light'
+                              : n.bond >= 3
+                                ? 'border-sky-400/25 bg-sky-500/[0.08] text-sky-200'
+                                : n.bond > -3
+                                  ? 'border-slate-600/50 bg-slate-800/40 text-slate-300'
+                                  : 'border-rose-400/30 bg-rose-500/10 text-rose-200'
+                          }`}
+                        >
+                          {n.bondLabel}
+                        </span>
+                      </div>
                     </div>
                     <p className="detail-note mt-1.5 text-[11px] leading-relaxed text-slate-400">{n.trait}</p>
+                    {n.trail.length > 0 && (
+                      <div className="mt-2 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[11px] text-slate-400">
+                        <span className="text-slate-500">羁绊轨迹</span>
+                        {n.trail.map((p, idx) => (
+                          <span key={`${p.age}-${idx}`} className="inline-flex items-center gap-1">
+                            {idx > 0 && <span className="text-slate-600">→</span>}
+                            <span
+                              className={`rounded border px-1.5 py-0.5 ${
+                                p.bond >= 4
+                                  ? 'border-gold/30 bg-gold/[0.07] text-gold-light/90'
+                                  : p.bond <= -4
+                                    ? 'border-rose-400/30 bg-rose-500/[0.07] text-rose-200'
+                                    : 'border-slate-600/50 bg-slate-900/50 text-slate-300'
+                              }`}
+                            >
+                              {p.age} 岁 · {bondShortLabel(p.bond)}
+                            </span>
+                          </span>
+                        ))}
+                      </div>
+                    )}
                     {n.epilogue && (
                       <p className="reading-body mt-1.5 border-l-2 border-gold/25 pl-2.5 text-xs leading-relaxed text-slate-300">
                         {n.epilogue}
@@ -556,6 +643,81 @@ export default function SummaryPage() {
                 ))}
               </div>
             </div>
+          )}
+        </motion.section>
+      )}
+
+      {chronicle.some((c) => c.points.length > 0) && (
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.08 }}
+          className="glass-panel mt-5 overflow-hidden border-gold/25 p-5 sm:p-7"
+        >
+          <div className="flex flex-wrap items-end justify-between gap-3">
+            <div>
+              <p className="font-mono text-xs tracking-[0.3em] text-gold-light/80">人生回顾长卷 · 五折</p>
+              <h2 className="mt-1 font-serif text-xl font-bold text-slate-100 sm:text-2xl">真正改变命运的几个路口</h2>
+              <p className="detail-note mt-1 text-[11px] text-slate-400">
+                从旧巷襁褓到暮年回望，五折分节，记下你亲手选过的路与它带来的后果。
+              </p>
+            </div>
+            <button
+              type="button"
+              onClick={() => void downloadChronicle()}
+              className="flex items-center gap-1.5 rounded-xl border border-gold/35 bg-gold/10 px-3.5 py-2 text-xs text-gold-light transition hover:bg-gold/20"
+            >
+              <Download className="h-3.5 w-3.5" />
+              导出人生长卷长图
+            </button>
+          </div>
+          <ol className="mt-5 space-y-5">
+            {chronicle.map((ch) => {
+              if (conciseMode && ch.points.length === 0) return null;
+              return (
+                <li key={ch.index} className="relative border-l border-gold/20 pl-4 sm:pl-6">
+                  <span className="absolute -left-[5px] top-1.5 h-2.5 w-2.5 rounded-full border border-gold/50 bg-slate-950" />
+                  <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                    <span className="font-mono text-[11px] tracking-[0.25em] text-gold-light/80">
+                      {ch.numeral} · {ch.rangeLabel}
+                    </span>
+                    <h3 className="font-serif text-lg font-bold text-slate-100">{ch.title}</h3>
+                    <span className="detail-note text-[11px] text-slate-500">{ch.motto}</span>
+                  </div>
+                  {ch.points.length === 0 ? (
+                    <p className="detail-note mt-1.5 text-xs text-slate-500">这一折波澜不惊，日子平平稳稳地过去了。</p>
+                  ) : (
+                    <div className="mt-2.5 space-y-2.5">
+                      {ch.points.map((p, idx) => (
+                        <div key={`${p.age}-${idx}`} className="rounded-xl border border-white/[0.07] bg-slate-950/40 px-3.5 py-2.5">
+                          <div className="flex flex-wrap items-center gap-2">
+                            <span className="rounded bg-gold/10 px-1.5 py-0.5 font-mono text-[11px] text-gold-light">{p.age} 岁</span>
+                            <span className={`text-sm font-medium ${p.death ? 'text-rose-200' : 'text-slate-100'}`}>{p.title}</span>
+                            {p.line && (
+                              <span
+                                className="rounded-full border px-2 py-0.5 text-[10px]"
+                                style={{
+                                  borderColor: ECHO_LINE_META[p.line].border,
+                                  color: ECHO_LINE_META[p.line].color,
+                                  backgroundColor: ECHO_LINE_META[p.line].bg,
+                                }}
+                              >
+                                {ECHO_LINE_META[p.line].label}
+                              </span>
+                            )}
+                          </div>
+                          {p.choice && <p className="mt-1 text-xs text-sky-200/85">那年你选了「{p.choice}」</p>}
+                          {!conciseMode && <p className="mt-1 text-xs leading-relaxed text-slate-400">{p.consequence}</p>}
+                        </div>
+                      ))}
+                    </div>
+                  )}
+                </li>
+              );
+            })}
+          </ol>
+          {conciseMode && (
+            <p className="detail-note mt-3 text-[11px] text-slate-500">精简模式只列路口与抉择；切到右上角「详」可展开每个路口的后果。</p>
           )}
         </motion.section>
       )}
@@ -772,14 +934,7 @@ export default function SummaryPage() {
           <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">此生关键节点</h3>
           <div className="mt-4 max-h-[480px] space-y-3 overflow-y-auto pr-1">
             {verdict.keyEvents.map((ev) => {
-              const art = sceneArtForHighlight({
-                key: `${sim.seed}-${ev.order}-${ev.title}`,
-                title: ev.title,
-                text: `${ev.text} ${ev.outcomeText ?? ''} ${ev.deathText ?? ''}`,
-                age: ev.age,
-                anomalyTag: ev.anomalyTag ?? undefined,
-                died: ev.died,
-              }, isCultivation);
+              const art = keyEventArts.get(ev.order) ?? null;
               return (
                 <div key={ev.order} className="overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.02]">
                   {art && (

@@ -10,6 +10,7 @@ const FILTERS: { key: AchievementCategory | 'all'; label: string }[] = [
   { key: 'mortal', label: '凡尘' },
   { key: 'cross', label: '跨世' },
   { key: 'xiuxian', label: '仙途' },
+  { key: 'saga', label: '长卷收集册' },
   { key: 'hidden', label: '隐秘' },
 ];
 
@@ -17,6 +18,7 @@ const CATEGORY_LABEL: Record<AchievementCategory, string> = {
   mortal: '凡尘',
   cross: '跨世',
   xiuxian: '仙途',
+  saga: '长卷',
   hidden: '隐秘',
 };
 
@@ -54,6 +56,13 @@ export default function AchievementModal({ open, onClose }: { open: boolean; onC
         </div>
         <span className="text-xs text-slate-400">
           已点亮 <span className="font-mono font-bold text-gold-light">{unlockedCount}</span> / {ACHIEVEMENTS.length} 枚星印
+          <span className="ml-2 text-gold-light/80">
+            长卷收集{' '}
+            <span className="font-mono font-bold">
+              {ACHIEVEMENTS.filter((a) => a.category === 'saga' && realAchievements.includes(a.id)).length}
+            </span>{' '}
+            / {ACHIEVEMENTS.filter((a) => a.category === 'saga').length}
+          </span>
         </span>
       </div>
 

@@ -13,6 +13,12 @@ import chaptersJson from './worldPacks/chapters.json';
 import echoThreadsJson from './worldPacks/echo-threads.json';
 import npcLivesJson from './worldPacks/npc-lives.json';
 import threadSagasJson from './worldPacks/thread-sagas.json';
+import attrMortalJson from './worldPacks/attr-mortal.json';
+import xiuxianExtraJson from './worldPacks/xiuxian-extra.json';
+import easterEggsJson from './worldPacks/easter-eggs.json';
+import horrorJson from './worldPacks/horror.json';
+import sagaLegaciesJson from './worldPacks/saga-legacies.json';
+import npcCameoJson from './worldPacks/npc-cameo.json';
 import { registerEventPool } from '../engine/simEngine';
 
 export const BASE_MORTAL_EVENTS = mortalJson as unknown as EventDef[];
@@ -28,6 +34,12 @@ export const CHAPTER_EVENTS = chaptersJson as unknown as EventDef[];
 export const ECHO_THREAD_EVENTS = echoThreadsJson as unknown as EventDef[];
 export const NPC_LIFE_EVENTS = npcLivesJson as unknown as EventDef[];
 export const THREAD_SAGA_EVENTS = threadSagasJson as unknown as EventDef[];
+export const ATTR_MORTAL_EVENTS = attrMortalJson as unknown as EventDef[];
+export const XIUXIAN_EXTRA_EVENTS = xiuxianExtraJson as unknown as EventDef[];
+export const EASTER_EGG_EVENTS = easterEggsJson as unknown as EventDef[];
+export const HORROR_EVENTS = horrorJson as unknown as EventDef[];
+export const SAGA_LEGACY_EVENTS = sagaLegaciesJson as unknown as EventDef[];
+export const NPC_CAMEO_EVENTS = npcCameoJson as unknown as EventDef[];
 
 export const MORTAL_EVENTS = [
   ...BASE_MORTAL_EVENTS,
@@ -43,8 +55,17 @@ export const MORTAL_EVENTS = [
   ...ECHO_THREAD_EVENTS,
   ...NPC_LIFE_EVENTS,
   ...THREAD_SAGA_EVENTS,
+  ...ATTR_MORTAL_EVENTS,
+  ...EASTER_EGG_EVENTS,
+  ...SAGA_LEGACY_EVENTS,
+  ...NPC_CAMEO_EVENTS,
+  ...HORROR_EVENTS.filter((ev) => ev.world === 'mortal'),
 ];
-export const XIUXIAN_EVENTS = xiuxianJson as unknown as EventDef[];
+export const XIUXIAN_EVENTS = [
+  ...(xiuxianJson as unknown as EventDef[]),
+  ...XIUXIAN_EXTRA_EVENTS,
+  ...HORROR_EVENTS.filter((ev) => ev.world === 'xiuxian'),
+];
 
 registerEventPool('mortal', MORTAL_EVENTS);
 registerEventPool('xiuxian', XIUXIAN_EVENTS);

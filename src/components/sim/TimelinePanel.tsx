@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { GitBranch, MoonStar } from 'lucide-react';
 import type { SimEventRecord } from '../../types';
 import { chapterForAge } from '../../engine/narrative';
@@ -12,6 +12,11 @@ interface TimelinePanelProps {
 export default function TimelinePanel({ history, selectedOrder = null, onSelect }: TimelinePanelProps) {
   const scrollRef = useRef<HTMLDivElement>(null);
   const isInitialMount = useRef(true);
+  // 长列表折叠：人生过长时默认只渲染最近 48 条，避免移动端一次挂载上百节点
+  const [showAll, setShowAll] = useState(false);
+  const COLLAPSE_LIMIT = 48;
+  const hiddenCount = !showAll && history.length > COLLAPSE_LIMIT ? history.length - COLLAPSE_LIMIT : 0;
+  const visibleHistory = hiddenCount > 0 ? history.slice(hiddenCount) : history;
 
   useEffect(() => {
     const el = scrollRef.current;
@@ -45,14 +50,23 @@ export default function TimelinePanel({ history, selectedOrder = null, onSelect 
         <span className="text-xs text-slate-400">关键节点 {keyCount}</span>
       </div>
 
-      <div ref={scrollRef} className="max-h-[380px] overflow-y-auto px-4 py-4 lg:max-h-[56vh]">
+      <div ref={scrollRef} className="max-h-[300px] overflow-y-auto px-4 py-4 sm:max-h-[380px] lg:max-h-[56vh]">
         {history.length === 0 ? (
           <p className="py-8 text-center font-serif text-xs text-slate-400">命途尚未落笔</p>
         ) : (
           <div className="relative space-y-1.5 before:absolute before:bottom-2 before:left-[42px] before:top-2 before:w-px before:bg-gold/15">
-            {history.map((h, idx) => {
+            {hiddenCount > 0 && (
+              <button
+                type="button"
+                onClick={() => setShowAll(true)}
+                className="mb-2 w-full rounded-lg border border-gold/25 bg-gold/[0.05] py-2 text-[11px] text-gold-light/90 transition hover:bg-gold/10"
+              >
+                展开更早的 {hiddenCount} 段往事（共 {history.length} 段）
+              </button>
+            )}
+            {visibleHistory.map((h, idx) => {
               const ch = chapterForAge(h.age);
-              const prevCh = idx > 0 ? chapterForAge(history[idx - 1].age).index : 0;
+              const prevCh = idx > 0 ? chapterForAge(visibleHistory[idx - 1].age).index : 0;
               const showChapterDivider = idx === 0 || ch.index !== prevCh;
               const active = selectedOrder === h.order;
               const dotColor = h.died

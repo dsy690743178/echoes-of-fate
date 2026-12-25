@@ -99,6 +99,32 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState, settl
   check('a_secret_door', run.anomalyTags.includes('door'));
   check('a_secret_dream', run.anomalyTags.includes('dream'));
 
+  // 命途长卷收集册：五条主线各三枚结局 + 跨年龄隐藏结局 + 五折章节成就
+  const SAGA_END_FLAGS: [string, string][] = [
+    ['a_saga_book_master', 'saga_book_master'],
+    ['a_saga_book_letters', 'saga_book_letters'],
+    ['a_saga_book_note', 'saga_book_note'],
+    ['a_saga_wuxia_stand', 'saga_wuxia_stand'],
+    ['a_saga_wuxia_teach', 'saga_wuxia_teach'],
+    ['a_saga_wuxia_pass', 'saga_wuxia_pass'],
+    ['a_saga_trade_trust', 'saga_trade_trust'],
+    ['a_saga_trade_steady', 'saga_trade_steady'],
+    ['a_saga_trade_small', 'saga_trade_small'],
+    ['a_saga_family_together', 'saga_family_together'],
+    ['a_saga_family_hands', 'saga_family_hands'],
+    ['a_saga_family_letter', 'saga_family_letter'],
+    ['a_saga_wound_loose', 'saga_wound_loose'],
+    ['a_saga_wound_carry', 'saga_wound_carry'],
+    ['a_saga_wound_plain', 'saga_wound_plain'],
+    ['a_saga_hidden_book', 'saga_book_legacy_hidden'],
+    ['a_saga_hidden_wuxia', 'saga_wuxia_legacy_hidden'],
+    ['a_saga_hidden_trade', 'saga_trade_legacy_hidden'],
+    ['a_saga_hidden_family', 'saga_family_legacy_hidden'],
+    ['a_saga_hidden_wound', 'saga_wound_legacy_hidden'],
+  ];
+  for (const [achId, flag] of SAGA_END_FLAGS) check(achId, run.flags.includes(flag));
+  for (let i = 1; i <= 5; i++) check(`a_chapter_${i}`, run.flags.includes(`chapter_${i}_done`));
+
   return unlocked;
 }
 

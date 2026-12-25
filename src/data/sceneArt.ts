@@ -107,28 +107,40 @@ export interface SceneContext {
   force?: boolean;
   /** 高光节点多候选轮替池，避免结算页多张连续卡片撞同一张图 */
   preferKey?: string;
+  /** 结算页已用过的插画 src：命中时顺延到下一张未用的图，彻底杜绝重复插画 */
+  avoid?: Set<string>;
 }
+
+const ALL_ART_KEYS = Object.keys(ART) as ArtKey[];
 
 function resolveArt(
   parts: { id: string; title: string; text: string; tags: string[] },
   ctx: SceneContext,
 ): SceneArt | null {
   const hay = `${parts.id} ${parts.title} ${parts.text} ${parts.tags.join(' ')}`;
+  const isAvoided = (k: ArtKey) => Boolean(ctx.avoid?.has(ART[k].src));
   // 0 岁为初生章：固定使用新生儿襁褓插画，避免被童年或市井关键词误配
-  if (ctx.age === 0) return pickArt('mortalBirth');
+  if (ctx.age === 0 && !isAvoided('mortalBirth')) return pickArt('mortalBirth');
   // 1–3 岁为幼年章：独立使用蹒跚学步幼年图，不再与 4–6 岁共用
-  if (ctx.age >= 1 && ctx.age <= 3) return pickArt('childToddler');
+  if (ctx.age >= 1 && ctx.age <= 3 && !isAvoided('childToddler')) return pickArt('childToddler');
   for (const [k, re] of RULES) {
-    if (re.test(hay)) return pickArt(k);
+    if (re.test(hay) && !isAvoided(k)) return pickArt(k);
   }
   if (ctx.force) {
     const key = ctx.preferKey ?? parts.id;
     const pool = ctx.enteredCultivation ? CULT_FALLBACKS : MORTAL_FALLBACKS;
     // 幼年时期优先童年插画，高龄优先暮年插画
-    if (ctx.age <= 6) return pickArt('childFamily');
-    if (ctx.age >= 75 && !ctx.enteredCultivation) return pickArt('mortalTwilight');
-    const idx = hashStr(key) % pool.length;
-    return pickArt(pool[idx]);
+    if (ctx.age <= 6 && !isAvoided('childFamily')) return pickArt('childFamily');
+    if (ctx.age >= 75 && !ctx.enteredCultivation && !isAvoided('mortalTwilight')) return pickArt('mortalTwilight');
+    const start = hashStr(key) % pool.length;
+    for (let i = 0; i < pool.length; i++) {
+      const k = pool[(start + i) % pool.length];
+      if (!isAvoided(k)) return pickArt(k);
+    }
+    for (const k of ALL_ART_KEYS) {
+      if (!isAvoided(k)) return pickArt(k);
+    }
+    return null;
   }
   return null;
 }
@@ -150,16 +162,19 @@ export interface HighlightArtInput {
   died?: boolean;
 }
 
-export function sceneArtForHighlight(item: HighlightArtInput, isCultivation: boolean): SceneArt | null {
+export function sceneArtForHighlight(item: HighlightArtInput, isCultivation: boolean, avoid?: Set<string>): SceneArt | null {
   const combinedText = item.text ?? '';
+  const isFree = (k: ArtKey) => !avoid?.has(ART[k].src);
   // 婴幼儿早夭：用襁褓初生图，不套用长亭送别
-  if (item.died && item.age <= 2 && !/飞升|登仙/.test(`${item.title} ${combinedText}`)) return pickArt('mortalBirth');
+  if (item.died && item.age <= 2 && !/飞升|登仙/.test(`${item.title} ${combinedText}`) && isFree('mortalBirth')) {
+    return pickArt('mortalBirth');
+  }
   if (item.died && !/飞升|登仙/.test(`${item.title} ${combinedText}`)) {
     // 离世节点若未命中病因/暮年，用长亭送别图，更具告别意境
-    if (!/病逝|寿终|弥留|大限|暮年/.test(`${item.title} ${combinedText}`)) return pickArt('farewell');
+    if (!/病逝|寿终|弥留|大限|暮年/.test(`${item.title} ${combinedText}`) && isFree('farewell')) return pickArt('farewell');
   }
   return resolveArt(
     { id: item.key, title: item.title, text: combinedText, tags: [] },
-    { age: item.age, enteredCultivation: isCultivation, force: true, preferKey: item.key },
+    { age: item.age, enteredCultivation: isCultivation, force: true, preferKey: item.key, avoid },
   );
 }
