@@ -1,0 +1,438 @@
+[
+  {
+    "id": "echo_book_teen",
+    "world": "mortal",
+    "title": "旧书页里的回声",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [14, 18],
+    "weight": 24,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "book",
+    "tags": ["echo", "line_book"],
+    "conditions": { "flagsAny": ["thread_book", "named_book"] },
+    "text": "收拾旧物时，你翻出一本边角卷起的旧书，扉页上还留着当年那个孩子歪歪扭扭的记号。窗外风声正好，书页自己翻了一页，像有人在轻声问你：那条读书的路，还走不走？",
+    "options": [
+      {
+        "label": "把旧书读到卷边，心里才算踏实",
+        "effects": { "intelligence": 2, "insight": 1 },
+        "flagsSet": ["echo_book_teen_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "你在灯下坐到后半夜。有些字当年看不懂，如今再读，竟像有人隔着年月跟你说话。"
+      },
+      {
+        "label": "把书里的故事讲给同窗听",
+        "effects": { "looks": 1, "family": 1, "insight": 1 },
+        "flagsSet": ["echo_book_teen_done"],
+        "temperament": { "heart": 1, "worldly": 1 },
+        "outcomeText": "你讲得眉飞色舞，听的人围了一圈。那本书从此不只属于你一个人。"
+      }
+    ]
+  },
+  {
+    "id": "echo_book_mid",
+    "world": "mortal",
+    "title": "灯下那半页批注",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [30, 45],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "book",
+    "tags": ["echo", "line_book"],
+    "conditions": { "flagsAny": ["thread_book", "named_book"] },
+    "text": "这些年忙于生计，书被压在箱底。今夜整理旧物，一张泛黄的批注纸飘出来，上面是你少年时写下的狠话：将来一定要活成书里那样的人。你捏着那张纸，忽然有点不敢抬头看镜子。",
+    "options": [
+      {
+        "label": "重新在夜里留一盏读书的灯",
+        "effects": { "insight": 2, "intelligence": 1 },
+        "flagsSet": ["echo_book_mid_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "灯重新亮起来的那晚，你读得很慢。少年时的那口气，竟还没散。"
+      },
+      {
+        "label": "把旧书和批注收好，留给后辈",
+        "effects": { "family": 2, "insight": 1 },
+        "flagsSet": ["echo_book_mid_done"],
+        "temperament": { "heart": 1 },
+        "outcomeText": "你把纸页抚平，夹回书里。有些念想不必自己读完，交到下一双手里也算延续。"
+      }
+    ]
+  },
+  {
+    "id": "echo_book_elder",
+    "world": "mortal",
+    "title": "合卷前的灯花",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [58, 75],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "book",
+    "tags": ["echo", "line_book"],
+    "conditions": { "flagsAny": ["thread_book", "named_book"] },
+    "text": "暮年的夜里，灯花爆了一下。案头那摞读过一辈子的书安安静静立着，书脊被翻得发软。你忽然想，若把这一生也当成一本书，最想让人记住的是哪一页？",
+    "options": [
+      {
+        "label": "一页页誊清旧笔记，给来路留个底",
+        "effects": { "insight": 2, "intelligence": 1 },
+        "flagsSet": ["echo_book_elder_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "你的字迹慢了下来，却比任何时候都稳。纸页沙沙响，像一生的回声。"
+      },
+      {
+        "label": "合上书，请{self_child}念一段给你听",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["echo_book_elder_done"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "年轻人念得磕磕绊绊，你闭眼听着，忽然笑出声来。原来自己当年也是这样。"
+      }
+    ]
+  },
+  {
+    "id": "echo_wuxia_teen",
+    "world": "mortal",
+    "title": "木桩上的旧掌印",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [14, 18],
+    "weight": 24,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "wuxia",
+    "tags": ["echo", "line_wuxia"],
+    "conditions": { "flagsAny": ["thread_wuxia"] },
+    "text": "武馆后院那根老木桩还立在墙边，桩身上有你当年拍出的浅印。师父眯着眼看你：底子还在，就是不知道心还在不在。风卷起地上的落叶，你握了握拳。",
+    "options": [
+      {
+        "label": "脱了外衫，再扎一回马步",
+        "effects": { "constitution": 2, "looks": 1 },
+        "flagsSet": ["echo_wuxia_teen_done"],
+        "temperament": { "nerve": 1, "will": 1 },
+        "outcomeText": "腿肚子还是抖，可这回你没数到十就想停。师父在一旁嗯了一声，没再多话。"
+      },
+      {
+        "label": "把当年学的招式教给更小的孩子",
+        "effects": { "family": 1, "constitution": 1, "looks": 1 },
+        "flagsSet": ["echo_wuxia_teen_done"],
+        "temperament": { "heart": 1 },
+        "outcomeText": "孩子们学得有模有样。你忽然明白，拳头除了护自己，还能替别人挡一点风。"
+      }
+    ]
+  },
+  {
+    "id": "echo_wuxia_youth",
+    "world": "mortal",
+    "title": "夜路上的那盏灯",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [22, 35],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "wuxia",
+    "tags": ["echo", "line_wuxia"],
+    "conditions": { "flagsAny": ["thread_wuxia"] },
+    "text": "夜路走到一半，前方巷口传来争执声。你脚步一顿，身上的旧伤和当年的血气同时醒了过来。江湖路远，从前学的那些拳脚，到底是为了什么？",
+    "options": [
+      {
+        "label": "走上前，替素不相识的人挡一挡",
+        "effects": { "constitution": 1, "looks": 2, "luck": 1 },
+        "flagsSet": ["echo_wuxia_youth_done"],
+        "temperament": { "nerve": 2 },
+        "outcomeText": "你身上挨了一下，却把那人护在了身后。夜风吹过，你竟觉得胸中久违地痛快。"
+      },
+      {
+        "label": "记下那人的模样，绕去报官",
+        "effects": { "intelligence": 2, "insight": 1 },
+        "flagsSet": ["echo_wuxia_youth_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "你没逞一时之勇，却把事办成了。原来侠义不只有拳头一种写法。"
+      }
+    ]
+  },
+  {
+    "id": "echo_wuxia_elder",
+    "world": "mortal",
+    "title": "老拳架与新茶杯",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [55, 72],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "wuxia",
+    "tags": ["echo", "line_wuxia"],
+    "conditions": { "flagsAny": ["thread_wuxia"] },
+    "text": "清晨的院子里，你慢慢打了一套早已不成样子的旧拳架。筋骨咯吱作响，招式却一招没忘。{npc_rival}恰巧路过，抱着胳膊看了半晌，嘴角撇着，眼里却有别的东西。",
+    "options": [
+      {
+        "label": "收势，请老对手喝一杯热茶",
+        "effects": { "family": 2, "constitution": 1 },
+        "flagsSet": ["echo_wuxia_elder_done"],
+        "npcRole": "rival",
+        "npcBond": 5,
+        "temperament": { "heart": 2 },
+        "outcomeText": "两个争了大半辈子的人坐在檐下，谁也没先开口。茶喝到第二道，话才慢慢多起来。"
+      },
+      {
+        "label": "把最后一招收好，说给围观的娃娃听",
+        "effects": { "looks": 1, "family": 1, "insight": 1 },
+        "flagsSet": ["echo_wuxia_elder_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "你一招一招比划，娃娃们跟着乱挥。拳脚里的那点东西，就这样有人接着了。"
+      }
+    ]
+  },
+  {
+    "id": "echo_trade_youth",
+    "world": "mortal",
+    "title": "第一笔旧账",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [20, 30],
+    "weight": 24,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "trade",
+    "tags": ["echo", "line_trade"],
+    "conditions": { "flagsAny": ["thread_trade"] },
+    "text": "翻旧账本时，你看见自己年轻时记下的第一笔生意：几行小字，墨迹都淡了，末尾还画了个歪歪的圈。那天的紧张和得意忽然又回来了。如今摊子大了，账却越来越难算清。",
+    "options": [
+      {
+        "label": "照着当年那股实诚劲，重记一遍账",
+        "effects": { "luck": 2, "insight": 1 },
+        "flagsSet": ["echo_trade_youth_done"],
+        "temperament": { "will": 1, "worldly": 1 },
+        "outcomeText": "你一笔一笔核到天亮，把虚高的、含糊的都划掉。账面清爽了，心里也跟着清爽。"
+      },
+      {
+        "label": "去找当年的老主顾再续一桩买卖",
+        "effects": { "luck": 1, "looks": 1, "family": 1 },
+        "flagsSet": ["echo_trade_youth_done"],
+        "temperament": { "worldly": 2 },
+        "outcomeText": "老主顾端出两碗粗茶，笑说还记得你当年数钱数错的样子。旧情分，比新招牌管用。"
+      }
+    ]
+  },
+  {
+    "id": "echo_trade_mid",
+    "world": "mortal",
+    "title": "风口上的秤",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [35, 50],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "trade",
+    "tags": ["echo", "line_trade"],
+    "conditions": { "flagsAny": ["thread_trade"] },
+    "text": "行情忽然热了，人人都往风口里挤。柜台前摆着两杆秤：一杆称得快，一杆称得慢。伙计们都看着你，等你发话。多年前你刚学做买卖时，也曾站在这样一杆秤前。",
+    "options": [
+      {
+        "label": "用慢的那杆，宁可少赚也不亏心",
+        "effects": { "luck": 2, "insight": 1, "looks": 1 },
+        "flagsSet": ["echo_trade_mid_done"],
+        "temperament": { "will": 2, "heart": 1 },
+        "outcomeText": "有客人嫌你慢，也有客人从此只认你家的秤。日子长了，哪头更重，街上人都看得见。"
+      },
+      {
+        "label": "借势多开一间分号，赌这阵风不短",
+        "effects": { "luck": 2, "intelligence": 1, "constitution": -1 },
+        "flagsSet": ["echo_trade_mid_done"],
+        "temperament": { "nerve": 2, "worldly": 1 },
+        "outcomeText": "分号开张那日锣鼓喧天。你站在人群后头，心里清楚这阵风既能托起你，也能掀翻你。"
+      }
+    ]
+  },
+  {
+    "id": "echo_trade_elder",
+    "world": "mortal",
+    "title": "算了一辈子的账",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [56, 70],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "trade",
+    "tags": ["echo", "line_trade"],
+    "conditions": { "flagsAny": ["thread_trade"] },
+    "text": "铺子交给了后生，你退到柜台后面那张旧藤椅上。算盘珠子在手里摩挲得发亮，可你忽然不想再算了。这一辈子进进出出那么多账，最后真正该记在心里的，是哪一笔？",
+    "options": [
+      {
+        "label": "把招牌擦亮，告诉后生诚信二字最值钱",
+        "effects": { "insight": 2, "looks": 1 },
+        "flagsSet": ["echo_trade_elder_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "后生把招牌擦得能照出人影。你看着，像看见很多年前那个踮脚够柜台的孩子。"
+      },
+      {
+        "label": "合上算盘，回家陪家人吃一顿安生饭",
+        "effects": { "family": 2, "constitution": 1 },
+        "flagsSet": ["echo_trade_elder_done"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "灶上煨着汤，屋里有人说话。你忽然觉得，这才是这一生最赚的一笔账。"
+      }
+    ]
+  },
+  {
+    "id": "echo_family_mid",
+    "world": "mortal",
+    "title": "灶台边的旧口味",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [32, 48],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "family",
+    "tags": ["echo", "line_family"],
+    "conditions": { "flagsAny": ["thread_family", "named_peace"] },
+    "text": "忙了一整天回家，锅里温着一碗面，味道和很多年前旧巷里的一模一样。你在门口站了一会儿，才想起自己已经很久没有好好跟家里人说过话了。",
+    "options": [
+      {
+        "label": "坐下把面吃完，陪家人说会儿话",
+        "effects": { "family": 2, "constitution": 1 },
+        "flagsSet": ["echo_family_mid_done"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "那晚你们聊到很晚，聊的都是琐碎事。可心里的那块地方，被慢慢捂热了。"
+      },
+      {
+        "label": "记下这个味道，周末自己下厨露一手",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["echo_family_mid_done"],
+        "temperament": { "worldly": 1, "heart": 1 },
+        "outcomeText": "菜端上桌时卖相一般，家人却都多添了半碗饭。你笑得有点不好意思。"
+      }
+    ]
+  },
+  {
+    "id": "echo_family_elder",
+    "world": "mortal",
+    "title": "檐下那把空藤椅",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [58, 78],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "family",
+    "tags": ["echo", "line_family"],
+    "conditions": { "flagsAny": ["thread_family", "thread_wound"] },
+    "text": "檐下那把旧藤椅空着，是老人从前常坐的地方。风一吹，藤条轻轻响。你忽然想起很多年前，自己也是这样仰着头，听老人把同一段旧事讲了又讲。",
+    "options": [
+      {
+        "label": "坐到藤椅上，把旧事讲给后辈听",
+        "effects": { "family": 2, "insight": 1 },
+        "flagsSet": ["echo_family_elder_done"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "你开口时，语气竟和当年的老人一模一样。有些话，就是要一代代接着说的。"
+      },
+      {
+        "label": "把旧藤椅修一修，放到自己屋里",
+        "effects": { "constitution": 1, "insight": 1, "luck": 1 },
+        "flagsSet": ["echo_family_elder_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "你换了新藤条，坐上轻轻晃了两下。旧人不在，旧日的暖还在。"
+      }
+    ]
+  },
+  {
+    "id": "echo_wound_youth",
+    "world": "mortal",
+    "title": "阴天里的旧伤",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [22, 36],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "wound",
+    "tags": ["echo", "line_wound"],
+    "conditions": { "flagsAny": ["thread_wound"] },
+    "text": "每逢阴雨天，那处旧伤就提醒你它的存在。你伸手按了按，忽然想起当年咬牙硬扛的那个夜晚。那时候你以为扛过去就没事了，原来有些东西会跟着人走很多年。",
+    "options": [
+      {
+        "label": "去看一回大夫，认真把伤养一养",
+        "effects": { "constitution": 2, "luck": 1 },
+        "flagsSet": ["echo_wound_youth_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "大夫皱着眉数落你几句，还是开了药。你老老实实喝了半个月，阴天竟没那么难熬了。"
+      },
+      {
+        "label": "贴上膏药，照旧出门做事",
+        "effects": { "constitution": -1, "luck": 1, "insight": 1 },
+        "flagsSet": ["echo_wound_youth_done"],
+        "temperament": { "nerve": 1, "will": 1 },
+        "outcomeText": "你把膏药味裹进袖子里，谁也没提。只是每次弯腰时，那道旧伤都替你记着那年。"
+      }
+    ]
+  },
+  {
+    "id": "echo_wound_mid",
+    "world": "mortal",
+    "title": "夜里翻身的那一声",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [38, 52],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "wound",
+    "tags": ["echo", "line_wound"],
+    "conditions": { "flagsAny": ["thread_wound"] },
+    "text": "半夜翻身，旧伤处又是一阵钝痛。枕边人被你惊醒，问要不要紧。你张了张嘴，习惯性地想说没事，可这声没事在喉咙里卡了一下。",
+    "options": [
+      {
+        "label": "第一次把疼说出口，让身边人知道",
+        "effects": { "family": 2, "constitution": 1, "insight": 1 },
+        "flagsSet": ["echo_wound_mid_done"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "身边人没说什么，只是起身给你倒了杯温水。那晚你睡得比想象中沉。"
+      },
+      {
+        "label": "说一句没事，独自起来坐到天亮",
+        "effects": { "insight": 2, "constitution": -1 },
+        "flagsSet": ["echo_wound_mid_done"],
+        "temperament": { "will": 2 },
+        "outcomeText": "窗外的天一点点亮起来。你看着自己的手，忽然懂得有些苦硬扛是扛不完的。"
+      }
+    ]
+  },
+  {
+    "id": "echo_wound_elder",
+    "world": "mortal",
+    "title": "旧伤与旧月光",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [60, 78],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "echoLine": "wound",
+    "tags": ["echo", "line_wound"],
+    "conditions": { "flagsAny": ["thread_wound"] },
+    "text": "老了以后，那道旧伤倒不怎么疼了，只是阴天时还会隐隐发凉。月光从窗纸透进来，照着你的手背。你忽然想，这道伤到底是苦，还是把你撑到今天的那么一根骨头？",
+    "options": [
+      {
+        "label": "把当年的疼写下来，留给后来人看",
+        "effects": { "insight": 2, "intelligence": 1 },
+        "flagsSet": ["echo_wound_elder_done"],
+        "temperament": { "will": 1 },
+        "outcomeText": "你写得很慢，写的是疼，落纸却成了平静。原来有些伤口，说出来就结痂了。"
+      },
+      {
+        "label": "拍拍它，笑着说一声老伙计辛苦了",
+        "effects": { "constitution": 1, "luck": 1, "family": 1 },
+        "flagsSet": ["echo_wound_elder_done"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "你笑出声来。那道跟了你大半辈子的旧伤，好像也跟着松了口气。"
+      }
+    ]
+  }
+]

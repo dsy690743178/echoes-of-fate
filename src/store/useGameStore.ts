@@ -29,6 +29,7 @@ import {
   simulateFullLife,
 } from '../engine/simEngine';
 import { computeLifeVerdict, type LifeVerdict } from '../engine/verdict';
+import { ensureCrushNpc } from '../engine/narrative';
 import { evaluateRunAchievements, evaluateTalentUnlocks } from '../engine/achievements';
 import { playSceneFxSound, type SceneFxKind } from '../utils/fxSound';
 import {
@@ -407,6 +408,7 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
           timelineMarks: simRaw.timelineMarks ?? {},
           realmYears: simRaw.realmYears ?? 0,
           keyHistory: Array.isArray(simRaw.keyHistory) ? simRaw.keyHistory : [],
+          npcs: ensureCrushNpc(simRaw.npcs, simRaw.seed || seed),
           settled: Boolean(simRaw.settled),
         }
       : null;

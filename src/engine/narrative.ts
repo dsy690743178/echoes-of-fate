@@ -1,4 +1,5 @@
 import type {
+  EchoLine,
   EventDef,
   LifeGenre,
   NpcRole,
@@ -43,15 +44,81 @@ export interface ChapterMeta {
   minAge: number;
   maxAge: number;
   motto: string;
+  goal: string;
+  transition: string;
+  destinyHint: string;
 }
 
 export const LIFE_CHAPTERS: ChapterMeta[] = [
-  { index: 1, numeral: '第一折', title: '旧巷襁褓', rangeLabel: '0–12 岁', minAge: 0, maxAge: 12, motto: '人间初见，岁月尚浅' },
-  { index: 2, numeral: '第二折', title: '少年意气', rangeLabel: '13–18 岁', minAge: 13, maxAge: 18, motto: '风过林梢，心事初长' },
-  { index: 3, numeral: '第三折', title: '初入红尘', rangeLabel: '19–30 岁', minAge: 19, maxAge: 30, motto: '背起行囊，人海问路' },
-  { index: 4, numeral: '第四折', title: '中年风浪', rangeLabel: '31–52 岁', minAge: 31, maxAge: 52, motto: '肩上有山，眼里有光' },
-  { index: 5, numeral: '第五折', title: '岁月回响', rangeLabel: '53 岁往后', minAge: 53, maxAge: 100000, motto: '灯火可归，来路成诗' },
+  {
+    index: 1,
+    numeral: '第一折',
+    title: '旧巷襁褓',
+    rangeLabel: '0–12 岁',
+    minAge: 0,
+    maxAge: 12,
+    motto: '人间初见，岁月尚浅',
+    goal: '在旧巷烟火里平安长大，记住第一个真正属于你的念头。',
+    transition: '一声啼哭落进人间，旧巷的槐影与炊烟，从此有了你的名字。',
+    destinyHint: '这一折的尽头，你将第一次亲手为人生选一条路。',
+  },
+  {
+    index: 2,
+    numeral: '第二折',
+    title: '少年意气',
+    rangeLabel: '13–18 岁',
+    minAge: 13,
+    maxAge: 18,
+    motto: '风过林梢，心事初长',
+    goal: '把心里的那点意气，落到一门手艺、一个人或一个念头上。',
+    transition: '檐下的孩子抽高了身子，风过林梢，心事第一次有了形状。',
+    destinyHint: '少年人的一次选择，会在此后许多年反复回响。',
+  },
+  {
+    index: 3,
+    numeral: '第三折',
+    title: '立业成家',
+    rangeLabel: '19–30 岁',
+    minAge: 19,
+    maxAge: 30,
+    motto: '背起行囊，人海问路',
+    goal: '在人海里站稳脚跟，给手艺、家业与身边人一个交代。',
+    transition: '行囊已经背好，前路是未曾走过的人海。',
+    destinyHint: '这一折中，你将为往后的日子定下主心骨。',
+  },
+  {
+    index: 4,
+    numeral: '第四折',
+    title: '中年风雨',
+    rangeLabel: '31–52 岁',
+    minAge: 31,
+    maxAge: 52,
+    motto: '肩上有山，眼里有光',
+    goal: '在风雨里守住肩上的担子，也守住眼里的那点光。',
+    transition: '肩上的山重了几分，风也紧了起来。',
+    destinyHint: '风雨最大的时候，总得亲手做一回主。',
+  },
+  {
+    index: 5,
+    numeral: '第五折',
+    title: '暮年回望',
+    rangeLabel: '53 岁往后',
+    minAge: 53,
+    maxAge: 100000,
+    motto: '灯火可归，来路成诗',
+    goal: '把这一生的来路慢慢看一遍，给心里最念的那件事一个归处。',
+    transition: '走了很远的路，暮色里终于能回头看看来时的灯火。',
+    destinyHint: '最后一次为这一生落笔，往后只剩下回望。',
+  },
 ];
+
+export function chapterIndexForAge(age: number): number {
+  return chapterForAge(age).index;
+}
+
+export function chapterDoneFlag(index: number): string {
+  return `chapter_${index}_done`;
+}
 
 export function chapterForAge(age: number): ChapterMeta {
   return LIFE_CHAPTERS.find((c) => age >= c.minAge && age <= c.maxAge) ?? LIFE_CHAPTERS[LIFE_CHAPTERS.length - 1];
@@ -60,9 +127,11 @@ export function chapterForAge(age: number): ChapterMeta {
 const FRIEND_NAMES = ['陈麦生', '林阿禾', '周小满', '赵立冬', '许青禾', '何大江', '苏念桥', '宋知夏', '郑晚舟', '方予安', '唐见微', '孟春山'];
 const RIVAL_NAMES = ['韩铁山', '罗成岳', '邵平川', '杜衡舟', '高望北', '石敢川', '梁笑虎', '季寒松', '牛大川', '任长风'];
 const MENTOR_NAMES = ['沈既白', '顾松年', '钟离谨', '陆怀舟', '闻人渡', '梅守拙', '裴砚声', '齐半山'];
+const CRUSH_NAMES = ['苏青梧', '温明棠', '江晚照', '白露生', '林知微', '阮清和', '许云舟', '谢听雨'];
 const FRIEND_TRAITS = ['热心肠，嘴上拌嘴心里最软', '性子稳，答应你的事一定做到', '鬼点子多，总爱拉着你往前闯', '精打细算，把情义看得最重'];
 const RIVAL_TRAITS = ['要强好胜，凡事都要跟你比一头', '嘴巴毒，心眼却不坏', '心气高，最受不了你在他前头', '拧巴认死理，却又极讲旧日情分'];
 const MENTOR_TRAITS = ['外冷内热，看人极准', '行事散漫，紧要关头最靠得住', '话少但句句扎在理上', '旧派脾气，最看重一个「信」字'];
+const CRUSH_TRAITS = ['笑起来眼睛弯，说话总留着半句', '安静爱干净，书页翻得很轻', '爽利要强，从不肯让人看轻', '糊涂时倔得很，认真起来最动人'];
 
 function pickFrom<T>(arr: T[], r: number): T {
   return arr[Math.min(arr.length - 1, Math.floor(r * arr.length))];
@@ -74,11 +143,23 @@ export function generateNpcs(seed: string): NpcState[] {
   let rival = pickFrom(RIVAL_NAMES, rand());
   if (rival === friend) rival = RIVAL_NAMES[(RIVAL_NAMES.indexOf(rival) + 3) % RIVAL_NAMES.length];
   const mentor = pickFrom(MENTOR_NAMES, rand());
+  let crush = pickFrom(CRUSH_NAMES, rand());
+  if (crush === friend || crush === rival || crush === mentor) {
+    crush = CRUSH_NAMES[(CRUSH_NAMES.indexOf(crush) + 2) % CRUSH_NAMES.length];
+  }
   return [
     { role: 'friend', name: friend, trait: pickFrom(FRIEND_TRAITS, rand()), bond: 4, ageOffset: rand() < 0.5 ? -1 : 1 },
     { role: 'rival', name: rival, trait: pickFrom(RIVAL_TRAITS, rand()), bond: -2, ageOffset: rand() < 0.5 ? -2 : 2 },
     { role: 'mentor', name: mentor, trait: pickFrom(MENTOR_TRAITS, rand()), bond: 0, ageOffset: 24 + Math.floor(rand() * 12) },
+    { role: 'crush', name: crush, trait: pickFrom(CRUSH_TRAITS, rand()), bond: 0, ageOffset: rand() < 0.5 ? -1 : 0 },
   ];
+}
+
+export function ensureCrushNpc(existing: NpcState[] | undefined, seed: string): NpcState[] {
+  const base = existing && existing.length > 0 ? existing : generateNpcs(seed);
+  if (base.some((n) => n.role === 'crush')) return base;
+  const crush = generateNpcs(seed).find((n) => n.role === 'crush');
+  return crush ? [...base, crush] : base;
 }
 
 export function getNpc(run: SimRunState, role: NpcRole): NpcState | undefined {
@@ -91,6 +172,7 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
   const rival = getNpc(run, 'rival')?.name ?? '铁山';
   const mentorNpc = getNpc(run, 'mentor');
   const mentor = mentorNpc?.name ?? '沈先生';
+  const crush = getNpc(run, 'crush')?.name ?? '青梧';
   const traitOf = (role: NpcRole) => getNpc(run, role)?.trait ?? '重情义';
   // 长辈统一以奶奶形象出现（与原「她自己」指代一致）；玩家自身称谓按真实性别动态生成，杜绝「爸爸/妈妈」斜杠模板
   const elderKin = '奶奶';
@@ -110,9 +192,11 @@ export function renderNpcTokens(text: string, run: SimRunState): string {
     .replace(/\{npc_friend\}/g, friend)
     .replace(/\{npc_rival\}/g, rival)
     .replace(/\{npc_mentor\}/g, mentor)
+    .replace(/\{npc_crush\}/g, crush)
     .replace(/\{npc_friend_trait\}/g, traitOf('friend'))
     .replace(/\{npc_rival_trait\}/g, traitOf('rival'))
     .replace(/\{npc_mentor_trait\}/g, traitOf('mentor'))
+    .replace(/\{npc_crush_trait\}/g, traitOf('crush'))
     .replace(/\{elder_kin\}/g, elderKin)
     .replace(/\{self_parent\}/g, selfParent)
     .replace(/\{self_child\}/g, selfChild)
@@ -443,4 +527,106 @@ export function activeMysteryHint(run: SimRunState): string | null {
     if (m) return `引路人 ${m.name} 曾说你「命里有一道关要自己过」，这句话近来总在你闲下来时冒出来。`;
   }
   return null;
+}
+
+// 回响 2.0：五条主线回响的标签与配色
+export const ECHO_LINE_META: Record<EchoLine, { label: string; short: string; color: string; bg: string; border: string }> = {
+  book: { label: '书香回响', short: '书香', color: '#e9d5ff', bg: 'rgba(147,197,253,0.12)', border: 'rgba(147,197,253,0.45)' },
+  wuxia: { label: '武道回响', short: '武道', color: '#fde68a', bg: 'rgba(251,191,36,0.12)', border: 'rgba(251,191,36,0.45)' },
+  trade: { label: '商路回响', short: '商路', color: '#bbf7d0', bg: 'rgba(74,222,128,0.12)', border: 'rgba(74,222,128,0.45)' },
+  family: { label: '亲情回响', short: '亲情', color: '#fecdd3', bg: 'rgba(251,113,133,0.12)', border: 'rgba(251,113,133,0.45)' },
+  wound: { label: '旧伤回响', short: '旧伤', color: '#fdba74', bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.45)' },
+};
+
+export function isEchoEvent(ev: Pick<EventDef, 'id' | 'tags' | 'echoLine' | 'conditions'>): boolean {
+  if (ev.echoLine) return true;
+  if (ev.tags?.includes('echo')) return true;
+  if (ev.id.startsWith('echo_')) return true;
+  return Boolean(ev.conditions?.flagsAny && /_seed|_done|echo|thread_/.test(ev.conditions.flagsAny.join(' ')));
+}
+
+export function echoLineOf(ev: Pick<EventDef, 'echoLine' | 'id' | 'tags' | 'conditions'>): EchoLine | null {
+  if (ev.echoLine) return ev.echoLine;
+  const joined = `${ev.id} ${(ev.tags ?? []).join(' ')} ${(ev.conditions?.flagsAny ?? []).join(' ')}`;
+  if (/thread_book|math_seed|math_award|art_seed|art_talent|stargazer|lyric_writer|good_student|scholar/.test(joined)) return 'book';
+  if (/thread_wuxia|sports_pride|swim_skill|stood_ground|w_blade|w_line|escort|martial/.test(joined)) return 'wuxia';
+  if (/thread_trade|self_made|entrepreneur|tycoon|m_stall|m_line|wealthy|elite_career/.test(joined)) return 'trade';
+  if (/thread_family|family_warm|golden_marriage|filial|caregiver|mature_early|wise_parent/.test(joined)) return 'family';
+  if (/thread_wound|fracture|chronic|health_neglect|burnout|alcohol|old_injury/.test(joined)) return 'wound';
+  return null;
+}
+
+export function npcBondLabel(bond: number): string {
+  if (bond >= 18) return '一生知己';
+  if (bond >= 10) return '时常挂念';
+  if (bond >= 3) return '仍有来往';
+  if (bond > -3) return '渐行渐远';
+  if (bond > -10) return '心存芥蒂';
+  return '早已陌路';
+}
+
+export interface LifeHighlight {
+  record: SimEventRecord;
+  line: EchoLine | null;
+  label: string;
+  blurb: string;
+}
+
+// 结算页「这一生最念的一件事」：从一生际遇里挑出最有回响的一笔（主线回响、人物牵绊、命运抉择优先）
+export function pickLifeHighlight(run: SimRunState): LifeHighlight | null {
+  let candidates = run.history.filter((h) => !h.died && h.age >= 3);
+  if (candidates.length === 0) candidates = run.history;
+  if (candidates.length === 0) return null;
+  let best: SimEventRecord = candidates[0];
+  let bestScore = -Infinity;
+  candidates.forEach((h, idx) => {
+    let s = idx * 0.02;
+    if (h.echoLine) s += 12;
+    else if (h.eventId.startsWith('echo_')) s += 7;
+    if (h.npcRole) s += 8;
+    if (h.chosenOption) s += 4;
+    if (h.key) s += 5;
+    if (h.rarity === 'epic' || h.rarity === 'legendary') s += 4;
+    if (h.anomalyTag) s += 3;
+    const textLen = (h.outcomeText ?? '').length;
+    s += Math.min(3, textLen / 40);
+    if (s > bestScore) {
+      bestScore = s;
+      best = h;
+    }
+  });
+  const line = best.echoLine ?? null;
+  const label = line
+    ? ECHO_LINE_META[line].label
+    : best.npcRole
+      ? best.npcRole === 'friend'
+        ? '故友旧约'
+        : best.npcRole === 'rival'
+          ? '一生之敌'
+          : best.npcRole === 'mentor'
+            ? '师恩难忘'
+            : '少年心事'
+      : best.chosenOption
+        ? '命运落笔'
+        : '岁月留痕';
+  const raw = best.outcomeText || best.text;
+  const blurb = raw.length > 96 ? `${raw.slice(0, 96)}……` : raw;
+  return { record: best, line, label, blurb };
+}
+
+export function npcRoster(run: SimRunState): { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string }[] {
+  const roleLabels: Record<NpcRole, string> = {
+    friend: '邻家玩伴',
+    rival: '命中对手',
+    mentor: '引路师父',
+    crush: '少年初恋',
+  };
+  const order: NpcRole[] = ['friend', 'crush', 'mentor', 'rival'];
+  return order
+    .map((role) => {
+      const n = getNpc(run, role);
+      if (!n) return null;
+      return { role, roleLabel: roleLabels[role], name: n.name, bond: n.bond, bondLabel: npcBondLabel(n.bond), trait: n.trait };
+    })
+    .filter(Boolean) as { role: NpcRole; roleLabel: string; name: string; bond: number; bondLabel: string; trait: string }[];
 }

@@ -1,0 +1,551 @@
+[
+  {
+    "id": "npc_friend_child",
+    "world": "mortal",
+    "title": "巷口那个孩子",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [6, 10],
+    "weight": 24,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "friend",
+    "tags": ["npc_visit"],
+    "text": "巷口搬来一个和你差不多高的孩子，叫{npc_friend}，{npc_friend_trait}。他站在槐树下看你半晌，忽然把手里半块麦芽糖递过来。往后的许多年里，这个人会一次又一次出现在你的路口。",
+    "options": [
+      {
+        "label": "接过糖，拉着他去巷尾玩",
+        "effects": { "family": 1, "luck": 1 },
+        "flagsSet": ["npc_friend_close"],
+        "npcBond": 4,
+        "temperament": { "heart": 2 },
+        "outcomeText": "你们在槐树下疯跑到天黑，回家时两人的衣角都沾着土。那半块糖的甜，你记了很多年。"
+      },
+      {
+        "label": "摆摆手说不吃，转身自己玩",
+        "effects": { "insight": 1 },
+        "flagsSet": ["npc_friend_close"],
+        "npcBond": 1,
+        "temperament": { "will": 1 },
+        "outcomeText": "他愣了一下，把糖收回去，却还是跟在你后头。你没赶他走。"
+      }
+    ]
+  },
+  {
+    "id": "npc_friend_teen",
+    "world": "mortal",
+    "title": "同桌的旧橡皮",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [13, 17],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "friend",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["npc_friend_close"] },
+    "text": "{npc_friend}在学堂里跟你坐了同桌，上课时总在桌下捅你胳膊。先生转过身去写板书，他压低声音问你：将来咱们会不会还像现在这样？",
+    "options": [
+      {
+        "label": "说当然会，还拉着他勾了手指",
+        "effects": { "family": 1, "looks": 1 },
+        "flagsSet": ["npc_friend_oath"],
+        "npcBond": 5,
+        "temperament": { "heart": 1 },
+        "outcomeText": "你们的指头勾在一起，谁也没当真。可很多年后你才发现，那句当然会，居然撑过了那么多变化。"
+      },
+      {
+        "label": "笑他傻，低头继续做卷子",
+        "effects": { "intelligence": 1 },
+        "npcBond": 1,
+        "temperament": { "will": 1 },
+        "outcomeText": "他撇撇嘴，也没恼，把橡皮掰了一半推到你桌上。"
+      }
+    ]
+  },
+  {
+    "id": "npc_friend_youth",
+    "world": "mortal",
+    "title": "分别的站台",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [19, 28],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "friend",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["npc_friend_close"] },
+    "text": "{npc_friend}要去外地谋生了。临上车前，他把一个旧布包塞给你，说里头是这些年的零碎念想。汽笛响起来，站台上人来人往。",
+    "options": [
+      {
+        "label": "追上去说一句：等你回来喝酒",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["npc_friend_oath"],
+        "npcBond": 5,
+        "temperament": { "heart": 2 },
+        "outcomeText": "他从车窗里探出头，笑得跟当年在槐树下一样。那句话，你们真的做到了。"
+      },
+      {
+        "label": "只拍拍他肩，把话都咽回去",
+        "effects": { "insight": 1 },
+        "npcBond": 2,
+        "temperament": { "will": 1 },
+        "outcomeText": "车开走了，你在站台上站了很久。布包里的东西，后来你一直没舍得翻。"
+      }
+    ]
+  },
+  {
+    "id": "npc_friend_mid",
+    "world": "mortal",
+    "title": "风雪里的敲门声",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [33, 48],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "friend",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["npc_friend_close"] },
+    "text": "一个大雪夜，{npc_friend}敲开了你的门。他脸上带着些说不出口的窘迫，搓着手，半天才说自己遇上了坎，实在没处去了。",
+    "options": [
+      {
+        "label": "把他让进屋，先热一碗饭再说",
+        "effects": { "family": 2, "luck": 1, "constitution": -1 },
+        "npcBond": 7,
+        "flagsSet": ["npc_friend_saved"],
+        "temperament": { "heart": 3 },
+        "outcomeText": "他埋头吃饭，肩膀一直在抖。后来难关过去了，他没提谢字，只每年雪夜都来敲一次门。"
+      },
+      {
+        "label": "塞给他一些钱，劝他另寻门路",
+        "effects": { "luck": 1 },
+        "npcBond": -2,
+        "flagsSet": ["npc_friend_estranged"],
+        "temperament": { "will": 1 },
+        "outcomeText": "他接过钱，站了会儿，说给你添麻烦了。门关上后，你在窗边看他走进雪里，很久没动。"
+      }
+    ]
+  },
+  {
+    "id": "npc_friend_elder",
+    "world": "mortal",
+    "title": "两把藤椅一壶茶",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [55, 75],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "friend",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["npc_friend_close"] },
+    "text": "暮年午后，{npc_friend}拄着拐来了。你们在檐下摆了两把藤椅，一壶茶从滚烫喝到温凉。他忽然说：这辈子认识的人不少，能坐下来不说话的，就剩你一个了。",
+    "options": [
+      {
+        "label": "给他续上茶，说往后常来",
+        "effects": { "family": 2, "constitution": 1 },
+        "npcBond": 6,
+        "flagsSet": ["npc_friend_lifelong"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "他笑得眼角全是褶。藤椅吱呀响着，像在替你们数这一起走过的年月。"
+      },
+      {
+        "label": "从柜里取出当年那个旧布包",
+        "effects": { "insight": 2, "family": 1 },
+        "npcBond": 4,
+        "flagsSet": ["npc_friend_lifelong"],
+        "temperament": { "heart": 1 },
+        "outcomeText": "布包里的零碎摊了一桌，都是些不值钱的小东西。你们一件件看过去，笑了一整个下午。"
+      }
+    ]
+  },
+  {
+    "id": "npc_rival_teen",
+    "world": "mortal",
+    "title": "榜单前的那个名字",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [13, 17],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "rival",
+    "tags": ["npc_visit"],
+    "text": "榜单贴出来，你的名字上边紧挨着三个字：{npc_rival}，{npc_rival_trait}。他回头看见你，下巴一扬：「下次我可不会让你追上来。」",
+    "options": [
+      {
+        "label": "回他一句：那就走着瞧",
+        "effects": { "intelligence": 1, "constitution": 1 },
+        "npcBond": 3,
+        "flagsSet": ["npc_rival_spark"],
+        "temperament": { "nerve": 2 },
+        "outcomeText": "从那以后，你桌前的灯灭得越来越晚。想想他那张脸，居然还挺管用。"
+      },
+      {
+        "label": "不理会，把卷子折好塞进书包",
+        "effects": { "insight": 1 },
+        "npcBond": -1,
+        "temperament": { "will": 1 },
+        "outcomeText": "他站在榜前盯了你的名字很久。你们的梁子，大概就是从这天结下的。"
+      }
+    ]
+  },
+  {
+    "id": "npc_rival_youth",
+    "world": "mortal",
+    "title": "同一间铺子的对面",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [20, 30],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "rival",
+    "tags": ["npc_visit"],
+    "text": "街对面忽然开了家新铺子，老板正是{npc_rival}。开张头一天，他特意站到门口，朝你这边举了举茶碗，笑得意味深长。",
+    "options": [
+      {
+        "label": "大方回礼，心里暗暗较上了劲",
+        "effects": { "luck": 1, "intelligence": 1 },
+        "npcBond": 4,
+        "flagsSet": ["npc_rival_spark"],
+        "temperament": { "nerve": 2, "worldly": 1 },
+        "outcomeText": "两家铺子从此比着做生意，街坊都跟着沾了光。你们谁也不肯先低头，倒也谁也没真使坏。"
+      },
+      {
+        "label": "关起门来，把他的底细打听得清清楚楚",
+        "effects": { "intelligence": 2, "insight": 1 },
+        "npcBond": -4,
+        "flagsSet": ["npc_rival_feud"],
+        "temperament": { "worldly": 2, "will": 1 },
+        "outcomeText": "你摸清了他每一笔进价。这场较量从明面上转到了暗处，谁都不肯先松手。"
+      }
+    ]
+  },
+  {
+    "id": "npc_rival_mid",
+    "world": "mortal",
+    "title": "雨夜同行",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [34, 50],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "rival",
+    "tags": ["npc_visit"],
+    "text": "一场大雨把你和{npc_rival}困在同一间茶棚里。两人从年轻时的旧账翻起，越说声音越低，最后都沉默下来。雨打在棚顶，噼里啪啦。",
+    "options": [
+      {
+        "label": "给他倒一碗热茶，敬这些年",
+        "effects": { "family": 1, "insight": 2 },
+        "npcBond": 6,
+        "flagsSet": ["npc_rival_peace"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "茶碗碰在一起，谁也没说软话。可雨停出门时，两人的脚步都不自觉慢了些。"
+      },
+      {
+        "label": "提起当年那件旧事，寸步不让",
+        "effects": { "insight": 1 },
+        "npcBond": -3,
+        "flagsSet": ["npc_rival_feud"],
+        "temperament": { "will": 2 },
+        "outcomeText": "雨小了些，他拂袖走进雨里。你端着茶碗，心里那口气却并没有想象中畅快。"
+      }
+    ]
+  },
+  {
+    "id": "npc_rival_elder",
+    "world": "mortal",
+    "title": "棋桌两端",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [56, 74],
+    "weight": 18,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "rival",
+    "tags": ["npc_visit"],
+    "text": "巷口石凳上摆开一盘残棋，对面坐着的竟是{npc_rival}。他老了，手背上全是斑。他落下一子，抬眼看你：还下得动么？",
+    "options": [
+      {
+        "label": "坐下，认认真真跟他下完这一盘",
+        "effects": { "insight": 1, "family": 1 },
+        "npcBond": 5,
+        "flagsSet": ["npc_rival_peace"],
+        "temperament": { "heart": 1 },
+        "outcomeText": "这盘棋下了整整一个下午。谁输谁赢没人提，倒是收子时，两个老人都笑了。"
+      },
+      {
+        "label": "摆摆手，说这辈子已经争够了",
+        "effects": { "insight": 2, "luck": 1 },
+        "npcBond": 2,
+        "temperament": { "will": 1 },
+        "outcomeText": "他愣了愣，把棋局收了，说：也是，争了一辈子，也该歇了。"
+      }
+    ]
+  },
+  {
+    "id": "npc_crush_teen",
+    "world": "mortal",
+    "title": "借你半块橡皮的人",
+    "type": "情感",
+    "rarity": "rare",
+    "ageRange": [13, 17],
+    "weight": 26,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "crush",
+    "tags": ["npc_first_meet", "npc_visit"],
+    "text": "那张靠窗的课桌换了新同桌，叫{npc_crush}，{npc_crush_trait}。那天你写错字，她默不作声地推来半块橡皮。窗外的阳光正好落在她手背上，你忽然不知道该怎么呼吸了。",
+    "options": [
+      {
+        "label": "小声说了句谢谢，红着耳朵不敢看她",
+        "effects": { "looks": 1, "insight": 1 },
+        "flagsSet": ["met_crush", "npc_crush_seed"],
+        "npcBond": 4,
+        "temperament": { "heart": 2, "will": -1 },
+        "outcomeText": "那声谢谢轻得几乎听不见。可从那以后，你总能在人群里第一眼看见她。"
+      },
+      {
+        "label": "把橡皮推回去，说我不用",
+        "effects": { "constitution": 1 },
+        "flagsSet": ["met_crush"],
+        "npcBond": 1,
+        "temperament": { "nerve": 1 },
+        "outcomeText": "她怔了一下，低头把橡皮收了回去。那天的课，你一个字也没听进去。"
+      }
+    ]
+  },
+  {
+    "id": "npc_crush_youth",
+    "world": "mortal",
+    "title": "月台上的旧身影",
+    "type": "情感",
+    "rarity": "rare",
+    "ageRange": [20, 29],
+    "weight": 22,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "crush",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["met_crush"] },
+    "text": "多年后在另一个城市的路口，你一眼认出了{npc_crush}。她也看见了你，眼里先是惊讶，随即弯成了当年的模样。车流在你们之间来回穿过。",
+    "options": [
+      {
+        "label": "穿过车流，叫住她叙一叙旧",
+        "effects": { "looks": 1, "family": 2 },
+        "flagsSet": ["npc_crush_reunion"],
+        "npcBond": 6,
+        "temperament": { "heart": 2, "nerve": 1 },
+        "outcomeText": "你们在路边小摊坐下，说起当年那半块橡皮，都笑弯了腰。好像中间那些年，从没走远。"
+      },
+      {
+        "label": "站在原地看了会儿，转身走进人群",
+        "effects": { "insight": 2 },
+        "flagsSet": ["npc_crush_regret"],
+        "npcBond": -2,
+        "temperament": { "will": 1, "heart": -1 },
+        "outcomeText": "绿灯亮起，你汇进人流。有些人，远远看一眼就已经很好了——你这样告诉自己。"
+      }
+    ]
+  },
+  {
+    "id": "npc_crush_mid",
+    "world": "mortal",
+    "title": "旧信与旧街",
+    "type": "情感",
+    "rarity": "rare",
+    "ageRange": [33, 48],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "crush",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["met_crush"] },
+    "text": "整理旧抽屉时，你翻出一张没寄出的信，收信人那一栏写着{npc_crush}。纸已经发黄，字迹却还清楚。窗外正是黄昏，街上有人骑车按铃路过。",
+    "options": [
+      {
+        "label": "把信仔细收好，放回原处",
+        "effects": { "insight": 2, "family": 1 },
+        "flagsSet": ["npc_crush_keepsake"],
+        "npcBond": 2,
+        "temperament": { "heart": 1 },
+        "outcomeText": "有些话当年没说出口，如今也不必说了。可把它留着，像给年轻时的自己一个交代。"
+      },
+      {
+        "label": "照着旧地址寄出去，哪怕没有回音",
+        "effects": { "luck": 1, "insight": 1 },
+        "flagsSet": ["npc_crush_letter"],
+        "npcBond": 6,
+        "temperament": { "nerve": 2, "heart": 2 },
+        "outcomeText": "信封投进邮筒的那一刻，你心里忽然轻了。有没有回音，好像已经不那么要紧。"
+      }
+    ]
+  },
+  {
+    "id": "npc_crush_elder",
+    "world": "mortal",
+    "title": "老槐树下的白头发",
+    "type": "情感",
+    "rarity": "rare",
+    "ageRange": [56, 74],
+    "weight": 18,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "crush",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["met_crush"] },
+    "text": "暮年回到旧巷，老槐树还在。树下坐着个白头发的老人，正低头剥着一把花生。你走近了几步，忽然认出那是{npc_crush}。她抬起头，看了你好一会儿，然后笑了。",
+    "options": [
+      {
+        "label": "坐到她旁边，一起剥完这把花生",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["npc_crush_peace"],
+        "npcBond": 8,
+        "temperament": { "heart": 2 },
+        "outcomeText": "你们说了很多，也沉默了很久。夕阳把影子拉得很长，像把那些年缺的时光补齐了一点。"
+      },
+      {
+        "label": "点点头，笑着走过去，把往事留在风里",
+        "effects": { "insight": 2 },
+        "flagsSet": ["npc_crush_peace"],
+        "npcBond": 3,
+        "temperament": { "will": 1 },
+        "outcomeText": "走出巷口你回头望了一眼。槐花正落，像下了一场很轻的雪。"
+      }
+    ]
+  },
+  {
+    "id": "npc_mentor_first",
+    "world": "mortal",
+    "title": "引路的人",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [10, 16],
+    "weight": 24,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "mentor",
+    "tags": ["npc_first_meet", "npc_visit"],
+    "text": "街边修钟表的铺子里，一位老先生叫住了你：{npc_mentor}，{npc_mentor_trait}。他指着一只拆开的旧怀表说：你盯了它半天，看懂了什么？往后很多年，这个人会在你最难的时候说上一两句话。",
+    "options": [
+      {
+        "label": "老老实实说自己只看懂它在转",
+        "effects": { "insight": 1, "intelligence": 1 },
+        "flagsSet": ["met_mentor"],
+        "npcBond": 3,
+        "temperament": { "will": 1 },
+        "outcomeText": "他哈哈大笑，说肯说实话的人少。来，我再让你看个更有意思的。"
+      },
+      {
+        "label": "壮着胆子问他，能不能教自己",
+        "effects": { "intelligence": 2 },
+        "flagsSet": ["met_mentor"],
+        "npcBond": 5,
+        "temperament": { "nerve": 2 },
+        "outcomeText": "他打量你许久，把一把小镊子递到你手里。那天下午，你第一次听见齿轮咬合的声音。"
+      }
+    ]
+  },
+  {
+    "id": "npc_mentor_youth",
+    "world": "mortal",
+    "title": "旧铺里的一盏灯",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [20, 30],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "mentor",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["met_mentor"] },
+    "text": "你路过旧铺，灯还亮着。{npc_mentor}老了，手却还是那么稳。他头也不抬地说：年轻人，走快了容易看不见脚底下的路。你心里正装着事，一时没接话。",
+    "options": [
+      {
+        "label": "坐下把心里的难处一五一十说了",
+        "effects": { "insight": 2, "intelligence": 1 },
+        "npcBond": 5,
+        "flagsSet": ["npc_mentor_trust"],
+        "temperament": { "heart": 1 },
+        "outcomeText": "他听完只说了三句话，却叫你回去的路上想了一路。有些灯，就是替人照路用的。"
+      },
+      {
+        "label": "逞强说没事，帮他把铺子里的灰擦了",
+        "effects": { "family": 1, "constitution": 1 },
+        "npcBond": 3,
+        "temperament": { "will": 1 },
+        "outcomeText": "他摇摇头，没再追问，只给你泡了杯茶。茶很苦，回甘却长。"
+      }
+    ]
+  },
+  {
+    "id": "npc_mentor_mid",
+    "world": "mortal",
+    "title": "师傅的字条",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [36, 52],
+    "weight": 20,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "mentor",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["met_mentor"] },
+    "text": "有人送来一个旧信封，里头是{npc_mentor}的字条，字迹比从前抖了些：人这一生，难的不是走远，是走累了还记得为什么出发。你捏着字条，在灯下坐了很久。",
+    "options": [
+      {
+        "label": "第二天提着东西去看他",
+        "effects": { "family": 2, "insight": 1 },
+        "npcBond": 6,
+        "flagsSet": ["npc_mentor_trust"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "他坐在窗边晒太阳，见你来，嗔了一句来就来还带什么东西。那天你们说了很久的话。"
+      },
+      {
+        "label": "把字条压在案头，照着它把难关扛过去",
+        "effects": { "insight": 2 },
+        "npcBond": 3,
+        "flagsSet": ["npc_mentor_legacy"],
+        "temperament": { "will": 2 },
+        "outcomeText": "后来难关真的过去了。你把字条收进最里层的抽屉，纸角都磨卷了。"
+      }
+    ]
+  },
+  {
+    "id": "npc_mentor_elder",
+    "world": "mortal",
+    "title": "最后一句叮嘱",
+    "type": "人生",
+    "rarity": "rare",
+    "ageRange": [58, 75],
+    "weight": 18,
+    "once": true,
+    "keyEvent": true,
+    "npcRole": "mentor",
+    "tags": ["npc_visit"],
+    "conditions": { "flags": ["met_mentor"] },
+    "text": "{npc_mentor}已经很少出铺子了。你去看他，他靠在椅背上，望了你很久，忽然说：你眼里那股劲还在，好。然后像是累了，慢慢合上眼。",
+    "options": [
+      {
+        "label": "守在他屋里，把最后一段路陪完",
+        "effects": { "insight": 2, "family": 2 },
+        "flagsSet": ["npc_mentor_legacy", "npc_mentor_farewell"],
+        "npcBond": 7,
+        "temperament": { "heart": 2 },
+        "outcomeText": "你替他收拾了案头，把那只旧怀表擦干净摆在原处。有些话他没说完，你心里却都懂了。"
+      },
+      {
+        "label": "轻声应他一句：您教的，我都记着",
+        "effects": { "insight": 2 },
+        "flagsSet": ["npc_mentor_legacy"],
+        "npcBond": 5,
+        "temperament": { "will": 2 },
+        "outcomeText": "他笑了一下，像放下了一桩很久的心事。窗外风过，铺子里的灯轻轻晃了晃。"
+      }
+    ]
+  }
+]

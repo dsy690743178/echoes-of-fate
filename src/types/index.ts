@@ -32,7 +32,9 @@ export type TemperamentKey = 'heart' | 'nerve' | 'will' | 'worldly';
 
 export type TemperamentMap = Partial<Record<TemperamentKey, number>>;
 
-export type NpcRole = 'friend' | 'rival' | 'mentor';
+export type NpcRole = 'friend' | 'rival' | 'mentor' | 'crush';
+
+export type EchoLine = 'book' | 'wuxia' | 'trade' | 'family' | 'wound';
 
 export interface NpcState {
   role: NpcRole;
@@ -133,6 +135,7 @@ export interface EventDef {
   keyEvent?: boolean;
   genre?: LifeGenre;
   npcRole?: NpcRole;
+  echoLine?: EchoLine; // 主线回响（书香、武道、商路、亲情、旧伤）
   text: string;
   effects?: Partial<SimAttributes>;
   options?: EventOption[];
@@ -164,6 +167,8 @@ export interface SimEventRecord {
   deathText?: string;
   waiverText?: string;
   key: boolean;
+  echoLine?: EchoLine;
+  npcRole?: NpcRole;
 }
 
 export interface ActiveSimCard {

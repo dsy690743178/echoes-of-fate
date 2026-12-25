@@ -152,8 +152,11 @@ function buildNpcAndKinPhrase(run: SimRunState): string {
 
   const friend = run.npcs?.find((n) => n.role === 'friend');
   const rival = run.npcs?.find((n) => n.role === 'rival');
+  const crush = run.npcs?.find((n) => n.role === 'crush');
   if (friend && friend.bond >= 14) parts.push(`老友${cleanClause(friend.name, 6)}跟你走动了一辈子`);
   else if (friend && friend.bond <= -12) parts.push(`跟老友${cleanClause(friend.name, 6)}闹翻过，到死没和好`);
+  if (crush && crush.bond >= 14) parts.push(`初恋${cleanClause(crush.name, 6)}后来成了常伴身边的故人`);
+  else if (crush && crush.bond <= -12) parts.push(`初恋${cleanClause(crush.name, 6)}一别两宽，再没重逢`);
   if (rival && rival.bond >= 14) parts.push(`对头${cleanClause(rival.name, 6)}跟你争了大半辈子，老了倒能坐下喝一壶`);
   return parts.slice(0, 2).join('，');
 }

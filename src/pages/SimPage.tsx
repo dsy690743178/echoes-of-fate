@@ -25,7 +25,7 @@ import { REALM_LABELS, REALM_POWER } from '../engine/verdict';
 import { RARITY_META } from '../data/talents';
 import { TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { getGenderMeta, type SimAttributes } from '../types';
-import { activeMysteryHint, chapterForAge, temperamentSummary } from '../engine/narrative';
+import { activeMysteryHint, chapterDoneFlag, chapterForAge, temperamentSummary, type ChapterMeta } from '../engine/narrative';
 
 // 修仙线只展示四个主修维度：灵根 / 悟性 / 道心 / 机缘（不展示 0 值业力维度）
 const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity'];
@@ -89,6 +89,8 @@ export default function SimPage() {
   const [speed, setSpeed] = useState(1);
   const [confirmEnd, setConfirmEnd] = useState(false);
   const [reviewOrder, setReviewOrder] = useState<number | null>(null);
+  const [foldChapter, setFoldChapter] = useState<ChapterMeta | null>(null);
+  const foldSeenRef = useRef<{ runKey: string; chapter: number }>({ runKey: '', chapter: -1 });
   const [flash, setFlash] = useState<Record<string, { delta: number; ts: number }>>({});
   const prevAttrs = useRef<Record<string, number> | null>(null);
 
@@ -157,6 +159,26 @@ export default function SimPage() {
     }
   }, [sim?.activeCard?.event.id, sim?.activeCard?.event.anomalyTag, autoPlay]);
 
+  const foldRunKey = sim ? `${sim.seed}|${sim.world}|${sim.originSnapshot?.startAge ?? 0}|${sim.talentIds.join(',')}` : '';
+
+  // 章节化人生体验：每翻过一折（年龄段）弹出「折」转场卡，交代主题语与章节目标
+  useEffect(() => {
+    if (!sim || !sim.alive || sim.settled) return;
+    if (sim.world !== 'mortal' || sim.flags.includes('entered_cultivation')) return;
+    const chapter = chapterForAge(sim.age);
+    if (foldSeenRef.current.runKey !== foldRunKey) {
+      foldSeenRef.current = { runKey: foldRunKey, chapter: chapter.index };
+      setFoldChapter(chapter);
+      setAutoPlay(false);
+      return;
+    }
+    if (foldSeenRef.current.chapter !== chapter.index) {
+      foldSeenRef.current.chapter = chapter.index;
+      setFoldChapter(chapter);
+      setAutoPlay(false);
+    }
+  }, [sim?.age, sim?.alive, sim?.settled, foldRunKey, sim]);
+
   const activeCard = sim?.activeCard;
   const isChoicePending = Boolean(activeCard && !activeCard.record && sim?.alive);
 
@@ -165,6 +187,13 @@ export default function SimPage() {
     const handler = (e: KeyboardEvent) => {
       const tag = (e.target as HTMLElement)?.tagName;
       if (tag === 'INPUT' || tag === 'TEXTAREA') return;
+      if (foldChapter) {
+        if (e.key === 'Enter' || e.code === 'Space') {
+          e.preventDefault();
+          setFoldChapter(null);
+        }
+        return;
+      }
       if (reviewOrder !== null && sim) {
         if (e.key === 'ArrowLeft' || e.key === 'ArrowRight') {
           e.preventDefault();
@@ -191,7 +220,7 @@ export default function SimPage() {
     };
     window.addEventListener('keydown', handler);
     return () => window.removeEventListener('keydown', handler);
-  }, [sim, activeCard, isChoicePending, simChoose, simContinue, reviewOrder]);
+  }, [sim, activeCard, isChoicePending, simChoose, simContinue, reviewOrder, foldChapter]);
 
   const isXiuxian = sim?.world === 'xiuxian';
   const isCultivation = isXiuxian || Boolean(sim?.flags.includes('entered_cultivation'));
@@ -332,6 +361,17 @@ export default function SimPage() {
           {currentChapter.numeral} · {currentChapter.title}
         </span>
         <span className="detail-note text-slate-400">{currentChapter.motto}</span>
+        {!isCultivation && (
+          <>
+            <span className="detail-note text-slate-600">|</span>
+            <span className="detail-note text-slate-400">
+              本章目标 · <span className="text-slate-200">{currentChapter.goal}</span>
+            </span>
+            {sim.flags.includes(chapterDoneFlag(currentChapter.index)) && (
+              <span className="rounded-full border border-gold/35 bg-gold/10 px-2 py-0.5 text-[10px] text-gold-light">本章已落笔</span>
+            )}
+          </>
+        )}
         <span className="detail-note text-slate-600">|</span>
         <span className="detail-note">
           性情 · <span className="text-slate-200">{temperText}</span>
@@ -624,6 +664,52 @@ export default function SimPage() {
           <span className="hidden text-slate-500 sm:inline">空格键继续 · 数字键择选</span>
         </div>
       </div>
+
+      {/* 章节化人生体验：折转场卡 */}
+      <AnimatePresence>
+        {foldChapter && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-50 flex items-center justify-center overflow-y-auto bg-black/80 p-4 backdrop-blur-sm"
+            onClick={() => setFoldChapter(null)}
+          >
+            <motion.div
+              initial={{ opacity: 0, y: 24, scale: 0.94 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: -16, scale: 0.97 }}
+              transition={{ duration: 0.45, ease: 'easeOut' }}
+              onClick={(e) => e.stopPropagation()}
+              className="glass-panel relative my-auto w-full max-w-xl overflow-hidden border-gold/35 p-7 text-center sm:p-10"
+            >
+              <div className="pointer-events-none absolute -left-16 -top-16 h-52 w-52 rounded-full bg-gold/10 blur-3xl" />
+              <div className="pointer-events-none absolute -bottom-20 -right-16 h-56 w-56 rounded-full bg-spirit/10 blur-3xl" />
+              <p className="relative font-mono text-xs tracking-[0.4em] text-spirit">人生折页 · {foldChapter.rangeLabel}</p>
+              <p className="relative mt-3 font-serif text-5xl font-bold tracking-[0.2em] gold-text sm:text-6xl">{foldChapter.numeral.replace('第', '').replace('折', '')}</p>
+              <h2 className="relative mt-2 font-serif text-3xl font-bold tracking-[0.35em] gold-text sm:text-4xl">{foldChapter.title}</h2>
+              <p className="relative mt-4 font-serif text-base leading-relaxed text-slate-200 sm:text-lg">{foldChapter.transition}</p>
+              <div className="relative mx-auto mt-5 max-w-md rounded-2xl border border-gold/25 bg-slate-950/50 px-4 py-3 text-left">
+                <p className="text-[11px] tracking-[0.25em] text-gold-light/85">本折主题 · {foldChapter.motto}</p>
+                <p className="mt-2 text-xs leading-relaxed text-slate-300 sm:text-sm">
+                  <span className="font-semibold text-slate-100">章节目标：</span>
+                  {foldChapter.goal}
+                </p>
+                <p className="detail-note mt-2 text-[11px] leading-relaxed text-slate-400">{foldChapter.destinyHint}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => setFoldChapter(null)}
+                className="btn-gold relative mt-7 inline-flex items-center gap-2 rounded-xl px-7 py-3 font-serif text-sm font-bold tracking-[0.25em]"
+              >
+                掀开这一折
+                <ArrowRight className="h-4 w-4" />
+              </button>
+              <p className="detail-note relative mt-3 text-[10px] text-slate-500">按空格或回车亦可翻页</p>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
 
       {/* 人生时间轴往事复盘弹窗 */}
       <Modal

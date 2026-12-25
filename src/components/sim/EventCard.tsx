@@ -3,14 +3,14 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MoonStar, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ActiveSimCard, SimRunState } from '../../types';
 import { RARITY_META } from '../../data/talents';
-import { getAttrLabel, getPublicChoicePercent, getVisibleOptions } from '../../engine/simEngine';
-import { renderNpcTokens } from '../../engine/narrative';
+import { getAttrLabel, getOptionPreview, getPublicChoicePercent, getVisibleOptions } from '../../engine/simEngine';
+import { ECHO_LINE_META, echoLineOf, isEchoEvent, renderNpcTokens } from '../../engine/narrative';
 import { sceneArtForEvent } from '../../data/sceneArt';
 import SceneBanner from '../art/SceneBanner';
 import { useTypewriter } from '../../hooks/useTypewriter';
 import { useGameStore } from '../../store/useGameStore';
 import ParticleBurst from '../effects/ParticleBurst';
-import { playAnomalyWhisper, playBreakthrough, playDeathSound } from '../../utils/sound';
+import { playAnomalyWhisper, playBreakthrough, playDeathSound, playEcho } from '../../utils/sound';
 import { fetchAiEnhance } from '../../utils/aiNarrative';
 
 interface EventCardProps {
@@ -59,6 +59,29 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
     else if (isAnomaly) playAnomalyWhisper(soundEnabled);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [ev.id, record?.order]);
+
+  const echoLine = echoLineOf(ev);
+  const isEcho = isEchoEvent(ev);
+  const isChapterDestiny = Boolean(ev.tags?.includes('chapter_destiny'));
+  const isKeyChoice = Boolean(ev.keyEvent) || ev.rarity === 'epic' || ev.rarity === 'legendary' || isChapterDestiny;
+  const npcBadge = ev.npcRole
+    ? `故人 · ${renderNpcTokens(
+        ev.npcRole === 'friend'
+          ? '{npc_friend}'
+          : ev.npcRole === 'rival'
+            ? '{npc_rival}'
+            : ev.npcRole === 'mentor'
+              ? '{npc_mentor}'
+              : '{npc_crush}',
+        sim,
+      )}`
+    : null;
+
+  // 回响 2.0：回响卡登场时单独给一声清越余音
+  useEffect(() => {
+    if (echoLine) playEcho(soundEnabled);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [ev.id]);
 
   const options = getVisibleOptions(ev, sim);
   const rm = RARITY_META[ev.rarity] ?? RARITY_META.common;
@@ -133,6 +156,28 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
             {isAnomaly ? '命途微澜' : rm.label}
           </span>
           <span className="rounded-full bg-white/[0.05] px-2.5 py-0.5 text-[11px] text-slate-300">{ev.type}</span>
+          {isEcho && (
+            <span
+              className="flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
+              style={
+                echoLine
+                  ? { borderColor: ECHO_LINE_META[echoLine].border, color: ECHO_LINE_META[echoLine].color, backgroundColor: ECHO_LINE_META[echoLine].bg }
+                  : { borderColor: 'rgba(212,175,55,0.45)', color: '#f5e0a3', backgroundColor: 'rgba(212,175,55,0.12)' }
+              }
+            >
+              <Sparkles className="h-3 w-3" />
+              {echoLine ? ECHO_LINE_META[echoLine].label : '岁月回响'}
+            </span>
+          )}
+          {npcBadge && (
+            <span className="rounded-full border border-spirit/35 bg-spirit/10 px-2.5 py-0.5 text-[11px] font-medium text-spirit">{npcBadge}</span>
+          )}
+          {isChapterDestiny && (
+            <span className="flex items-center gap-1 rounded-full border border-gold/50 bg-gold/10 px-2.5 py-0.5 text-[11px] font-medium text-gold-light">
+              <Sparkles className="h-3 w-3" />
+              命运抉择
+            </span>
+          )}
           {isAnomaly && <MoonStar className="h-3.5 w-3.5 text-purple-300/80" />}
         </div>
         <div className="flex items-center gap-2 text-xs text-slate-400">
@@ -178,50 +223,111 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
       {/* 选项区 */}
       {!resolved && sim.alive && (
         <div className="relative mt-6 space-y-2.5" onClick={(e) => e.stopPropagation()}>
+          {isKeyChoice && (
+            <p className="flex items-center gap-1.5 text-[11px] tracking-wider text-gold-light/85">
+              <Sparkles className="h-3 w-3" />
+              关键抉择 · 已为你标出后果倾向与风险，落子无悔
+            </p>
+          )}
           <AnimatePresence>
-            {options.map((opt, idx) => (
-              <motion.button
-                key={opt.label}
-                type="button"
-                initial={{ opacity: 0, y: 10 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: Math.min(idx * 0.08, 0.3) + (done ? 0 : 0.1), duration: 0.3 }}
-                onClick={() => choose(idx)}
-                className={`group flex w-full items-center justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition ${
-                  opt.talentTags?.length
-                    ? 'border-gold/40 bg-gold/[0.08] hover:bg-gold/15'
-                    : 'border-white/10 bg-slate-950/55 hover:border-gold/45 hover:bg-gold/[0.06]'
-                }`}
-              >
-                <div className="flex items-center gap-3">
-                  <span
-                    className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-serif ${
-                      opt.talentTags?.length
-                        ? 'border-gold/50 text-gold-light'
-                        : 'border-slate-700 text-slate-400 group-hover:border-gold/50 group-hover:text-gold-light'
-                    }`}
-                  >
-                    {OPTION_NUMERALS[idx] ?? idx + 1}
-                  </span>
-                  <span className="text-sm font-medium text-slate-100 sm:text-[15px]">{renderNpcTokens(opt.label, sim)}</span>
-                </div>
-                <div className="flex shrink-0 items-center gap-1.5">
-                  {opt.talentTags?.length ? (
-                    <span className="flex items-center gap-1 text-[11px] text-gold-light">
-                      <Sparkles className="h-3 w-3" />
-                      命格感应
+            {options.map((opt, idx) => {
+              const preview = isKeyChoice ? getOptionPreview(opt) : null;
+              const pct = getPublicChoicePercent(ev, idx, sim);
+              return (
+                <motion.button
+                  key={opt.label}
+                  type="button"
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ delay: Math.min(idx * 0.08, 0.3) + (done ? 0 : 0.1), duration: 0.3 }}
+                  onClick={() => choose(idx)}
+                  className={`group flex w-full items-start justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition ${
+                    opt.talentTags?.length
+                      ? 'border-gold/40 bg-gold/[0.08] hover:bg-gold/15'
+                      : 'border-white/10 bg-slate-950/55 hover:border-gold/45 hover:bg-gold/[0.06]'
+                  }`}
+                >
+                  <div className="flex min-w-0 flex-1 items-start gap-3">
+                    <span
+                      className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md border text-xs font-serif ${
+                        opt.talentTags?.length
+                          ? 'border-gold/50 text-gold-light'
+                          : 'border-slate-700 text-slate-400 group-hover:border-gold/50 group-hover:text-gold-light'
+                      }`}
+                    >
+                      {OPTION_NUMERALS[idx] ?? idx + 1}
                     </span>
-                  ) : null}
-                  <span
-                    title="命途倾向参考值（按当前选择与命盘推演，并非实时玩家统计）"
-                    className="detail-note rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
-                  >
-                    倾向 {getPublicChoicePercent(ev, idx, sim)}%
-                  </span>
-                  <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-1 group-hover:text-gold-light" />
-                </div>
-              </motion.button>
-            ))}
+                    <div className="min-w-0 flex-1">
+                      <span className="text-sm font-medium text-slate-100 sm:text-[15px]">{renderNpcTokens(opt.label, sim)}</span>
+                      {preview && (
+                        <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
+                          {preview.deltas.map((d) => (
+                            <span
+                              key={d.key}
+                              className={`rounded border px-1.5 py-0.5 font-mono ${
+                                d.value > 0
+                                  ? 'border-gold/25 bg-gold/[0.07] text-gold-light/90'
+                                  : 'border-rose-400/25 bg-rose-500/[0.08] text-rose-200/90'
+                              }`}
+                            >
+                              {getAttrLabel(d.key)} {d.value > 0 ? `+${d.value}` : d.value}
+                            </span>
+                          ))}
+                          {preview.random && (
+                            <span className="rounded border border-sky-400/25 bg-sky-500/[0.08] px-1.5 py-0.5 text-sky-200/90">结果难料</span>
+                          )}
+                          {preview.risk >= 0.12 && (
+                            <span
+                              className={`rounded border px-1.5 py-0.5 ${
+                                preview.risk >= 0.35
+                                  ? 'border-rose-400/40 bg-rose-500/15 text-rose-200'
+                                  : 'border-amber-400/30 bg-amber-500/10 text-amber-200'
+                              }`}
+                            >
+                              风险{preview.risk >= 0.35 ? '高' : '中'}
+                            </span>
+                          )}
+                          {preview.deltas.length === 0 && !preview.random && preview.risk < 0.12 && (
+                            <span className="rounded border border-slate-600/60 bg-slate-800/40 px-1.5 py-0.5 text-slate-300">后果平稳</span>
+                          )}
+                        </div>
+                      )}
+                    </div>
+                  </div>
+                  <div className="flex shrink-0 items-center gap-1.5 pt-0.5">
+                    {opt.talentTags?.length ? (
+                      <span className="flex items-center gap-1 text-[11px] text-gold-light">
+                        <Sparkles className="h-3 w-3" />
+                        命格感应
+                      </span>
+                    ) : null}
+                    {isKeyChoice ? (
+                      <span
+                        title="命途倾向：按当前命盘推演的倾向占比，并非实时玩家统计"
+                        className="flex items-center gap-1.5 rounded-md border border-gold/35 bg-gold/[0.08] px-2 py-0.5 text-[11px] text-gold-light"
+                      >
+                        <span className="detail-note">倾向</span>
+                        <span className="font-mono font-bold">{pct}%</span>
+                        <span className="relative h-1 w-10 overflow-hidden rounded-full bg-slate-700/70">
+                          <span
+                            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-gold to-gold-light"
+                            style={{ width: `${Math.max(4, Math.min(100, pct))}%` }}
+                          />
+                        </span>
+                      </span>
+                    ) : (
+                      <span
+                        title="命途倾向参考值（按当前选择与命盘推演，并非实时玩家统计）"
+                        className="detail-note rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
+                      >
+                        倾向 {pct}%
+                      </span>
+                    )}
+                    <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-1 group-hover:text-gold-light" />
+                  </div>
+                </motion.button>
+              );
+            })}
           </AnimatePresence>
           <p className="detail-note pt-1 text-right text-[11px] text-slate-500">键盘数字 1 / 2 / 3 可直接抉择</p>
         </div>

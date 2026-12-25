@@ -21,7 +21,8 @@ import { RARITY_META } from '../data/talents';
 import { ATTRIBUTE_META, ATTRIBUTE_ORDER } from '../engine/attributes';
 import { getGenderMeta } from '../types';
 import { getCultivationRealmLabel } from '../engine/verdict';
-import { GENRE_META, temperamentSummary } from '../engine/narrative';
+import { ECHO_LINE_META, GENRE_META, npcRoster, pickLifeHighlight, temperamentSummary } from '../engine/narrative';
+import SceneBanner from '../components/art/SceneBanner';
 import { randomSeedCode } from '../engine/rng';
 import { BookOpen } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
@@ -91,6 +92,16 @@ export default function SummaryPage() {
   }, [sharePost]);
 
   const endedByChoice = Boolean(sim?.endedByChoice || (sim && sim.alive));
+
+  const lifeHighlight = useMemo(() => (sim ? pickLifeHighlight(sim) : null), [sim]);
+  const npcList = useMemo(() => (sim ? npcRoster(sim) : []), [sim]);
+  const highlightArt = useMemo(() => {
+    if (!sim || !lifeHighlight) return null;
+    return sceneArtForHighlight(
+      { key: lifeHighlight.record.eventId, title: lifeHighlight.record.title, text: lifeHighlight.blurb, age: lifeHighlight.record.age },
+      sim.world === 'xiuxian' || sim.flags.includes('entered_cultivation'),
+    );
+  }, [sim, lifeHighlight]);
 
   const isWeChat = typeof navigator !== 'undefined' && /MicroMessenger/i.test(navigator.userAgent);
 
@@ -464,6 +475,85 @@ export default function SummaryPage() {
           </div>
         </div>
       </motion.section>
+
+      {(lifeHighlight || npcList.length > 0) && (
+        <motion.section
+          initial={{ opacity: 0, y: 16 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45, delay: 0.05 }}
+          className="mt-5 grid gap-5 lg:grid-cols-12"
+        >
+          {lifeHighlight && (
+            <div className={`glass-panel overflow-hidden border-gold/30 p-5 sm:p-6 ${npcList.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
+              <div className="flex flex-wrap items-center justify-between gap-2">
+                <div>
+                  <p className="font-mono text-xs tracking-[0.3em] text-gold-light/80">这一生最念的一件事</p>
+                  <h2 className="mt-1 font-serif text-xl font-bold text-slate-100 sm:text-2xl">{lifeHighlight.record.title}</h2>
+                </div>
+                <span
+                  className="rounded-full border px-3 py-1 text-[11px] font-medium"
+                  style={
+                    lifeHighlight.line
+                      ? {
+                          borderColor: ECHO_LINE_META[lifeHighlight.line].border,
+                          color: ECHO_LINE_META[lifeHighlight.line].color,
+                          backgroundColor: ECHO_LINE_META[lifeHighlight.line].bg,
+                        }
+                      : { borderColor: 'rgba(212,175,55,0.4)', color: '#f5e0a3', backgroundColor: 'rgba(212,175,55,0.1)' }
+                  }
+                >
+                  {lifeHighlight.label}
+                </span>
+              </div>
+              {highlightArt && (
+                <div className="mt-4">
+                  <SceneBanner src={highlightArt.src} caption={highlightArt.caption} />
+                </div>
+              )}
+              <p className="detail-note mt-3 text-[11px] text-slate-400">
+                那年你 {lifeHighlight.record.age} 岁
+                {lifeHighlight.record.chosenOption ? ` · 你选了「${lifeHighlight.record.chosenOption}」` : ''}
+              </p>
+              <p className="mt-2 font-serif text-sm leading-[1.95] text-slate-200 sm:text-[15px]">{lifeHighlight.blurb}</p>
+              {lifeHighlight.record.chosenOption && lifeHighlight.record.outcomeText && (
+                <p className="mt-2 text-xs leading-relaxed text-slate-400">后来 · {lifeHighlight.record.outcomeText}</p>
+              )}
+            </div>
+          )}
+          {npcList.length > 0 && (
+            <div className={`glass-panel p-5 sm:p-6 ${lifeHighlight ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
+              <p className="font-mono text-xs tracking-[0.3em] text-spirit">人物关系网 · 一生牵绊</p>
+              <h2 className="mt-1 font-serif text-xl font-bold text-slate-100 sm:text-2xl">记住你的人</h2>
+              <div className="mt-4 space-y-2.5">
+                {npcList.map((n) => (
+                  <div key={n.role} className="rounded-xl border border-white/10 bg-slate-950/45 px-3.5 py-3">
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-baseline gap-2">
+                        <span className="text-sm font-semibold text-slate-100">{n.name}</span>
+                        <span className="detail-note text-[11px] text-slate-400">{n.roleLabel}</span>
+                      </div>
+                      <span
+                        className={`rounded-full border px-2 py-0.5 text-[11px] ${
+                          n.bond >= 10
+                            ? 'border-gold/35 bg-gold/10 text-gold-light'
+                            : n.bond >= 3
+                              ? 'border-sky-400/25 bg-sky-500/[0.08] text-sky-200'
+                              : n.bond > -3
+                                ? 'border-slate-600/50 bg-slate-800/40 text-slate-300'
+                                : 'border-rose-400/30 bg-rose-500/10 text-rose-200'
+                        }`}
+                      >
+                        {n.bondLabel}
+                      </span>
+                    </div>
+                    <p className="detail-note mt-1.5 text-[11px] leading-relaxed text-slate-400">{n.trait}</p>
+                  </div>
+                ))}
+              </div>
+            </div>
+          )}
+        </motion.section>
+      )}
 
       {sim.fateSource && (() => {
         const fs = sim.fateSource!;

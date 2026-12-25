@@ -1,0 +1,218 @@
+[
+  {
+    "id": "id_first_month_ritual",
+    "world": "mortal",
+    "title": "满月与取名",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 96,
+    "once": true,
+    "keyEvent": true,
+    "tags": ["first_month", "chapter_fold"],
+    "text": "满月这天，旧巷里的老人都来了。{elder_kin}翻出压箱底的旧字典，爹娘把你抱在怀里，说该给你取个叫得响的名字，也好把这一生的念想先落一笔。窗外的槐影落在红纸上，屋里的人都在等你这一声名。",
+    "options": [
+      {
+        "label": "名字里带个「书」字，盼往后知书明理",
+        "effects": { "intelligence": 1, "insight": 1 },
+        "flagsSet": ["first_month_done", "named_book"],
+        "temperament": { "will": 1 },
+        "outcomeText": "名字被工工整整写在红纸上。多年以后，你确实成了那个爱在灯下翻书的孩子。"
+      },
+      {
+        "label": "名字里带个「安」字，只求一世平安",
+        "effects": { "family": 1, "constitution": 1 },
+        "flagsSet": ["first_month_done", "named_peace"],
+        "temperament": { "heart": 1 },
+        "outcomeText": "爹把红纸叠好压在箱底，说这辈子不求别的，只求你岁岁平安。"
+      },
+      {
+        "label": "名字里带个「川」字，取山河辽阔之意",
+        "effects": { "luck": 1, "constitution": 1 },
+        "flagsSet": ["first_month_done", "named_river"],
+        "temperament": { "nerve": 1 },
+        "outcomeText": "老人把那字念得很响，说水流千里不回头，这孩子往后心气大。"
+      }
+    ]
+  },
+  {
+    "id": "chapter1_destiny",
+    "world": "mortal",
+    "title": "巷口的岔路",
+    "type": "成长",
+    "rarity": "epic",
+    "ageRange": [6, 8],
+    "weight": 96,
+    "once": true,
+    "keyEvent": true,
+    "tags": ["chapter_destiny", "chapter_1"],
+    "text": "旧巷的午后，三条路同时在你眼前铺开：巷尾的老先生支起了书案，说想收个坐得住的孩子认字；走镖回来的武师路过你家门口，笑着招手；而爹娘正忙，铺子里的账本还摊在案上。你站在岔口，第一次觉得脚下的路要自己挑。",
+    "options": [
+      {
+        "label": "跟着老先生认字读书",
+        "effects": { "intelligence": 2, "insight": 1 },
+        "flagsSet": ["chapter_1_done", "thread_book"],
+        "temperament": { "will": 2, "worldly": 1 },
+        "outcomeText": "你成了书案前坐得最久的那一个。老先生说，字里藏着比巷子宽得多的天地。"
+      },
+      {
+        "label": "缠着走镖武师学两招拳脚",
+        "effects": { "constitution": 2, "looks": 1 },
+        "flagsSet": ["chapter_1_done", "thread_wuxia"],
+        "temperament": { "nerve": 2 },
+        "outcomeText": "你扎马步扎得腿抖，却咬着牙没喊一声苦。武师拍拍你肩，说这孩子筋骨里有股劲。"
+      },
+      {
+        "label": "留在铺子里帮爹娘搭把手",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["chapter_1_done", "thread_family"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "你踮脚够着柜台，把每一笔小账都记在心里。爹娘收摊时，总会多看你一眼。"
+      }
+    ]
+  },
+  {
+    "id": "chapter2_destiny",
+    "world": "mortal",
+    "title": "少年心事",
+    "type": "成长",
+    "rarity": "epic",
+    "ageRange": [13, 15],
+    "weight": 96,
+    "once": true,
+    "keyEvent": true,
+    "tags": ["chapter_destiny", "chapter_2"],
+    "text": "风过林梢，你忽然长得比窗框高了。学堂的板凳坐不住，街口的吆喝声又总是飘进来。夜里你摊开手，掌心空空的，却攥着一股说不清的意气。这一回，你得给它找个去处。",
+    "options": [
+      {
+        "label": "把课本翻烂，先闯出一条读书路",
+        "effects": { "intelligence": 2, "insight": 2 },
+        "flagsSet": ["chapter_2_done", "thread_book"],
+        "temperament": { "will": 2 },
+        "outcomeText": "油灯熬干了几盏，你的名字开始出现在榜单的前头。少年人的意气，第一次落了地。"
+      },
+      {
+        "label": "背着家里去武馆递了名帖",
+        "effects": { "constitution": 2, "looks": 1, "luck": 1 },
+        "flagsSet": ["chapter_2_done", "thread_wuxia"],
+        "temperament": { "nerve": 2 },
+        "outcomeText": "教拳的师傅上下打量你一圈，把一根木棍扔过来：接着。你稳稳接住了。"
+      },
+      {
+        "label": "跟着商队跑一趟短途，见见世面",
+        "effects": { "luck": 2, "family": 1 },
+        "flagsSet": ["chapter_2_done", "thread_trade"],
+        "temperament": { "worldly": 2 },
+        "outcomeText": "一路上你学会了看秤、看人、看天色。回来时怀里揣着第一笔自己挣的钱。"
+      }
+    ]
+  },
+  {
+    "id": "chapter3_destiny",
+    "world": "mortal",
+    "title": "立业的路口",
+    "type": "事业",
+    "rarity": "epic",
+    "ageRange": [19, 21],
+    "weight": 96,
+    "once": true,
+    "keyEvent": true,
+    "tags": ["chapter_destiny", "chapter_3"],
+    "text": "行囊已经背好，人海在面前铺开。有人劝你盘间铺子，稳稳当当；有人说男儿志在四方，不如去闯镖路；也有人轻声提醒，家里老人的腰近来不太直了。三条路都通着往后几十年，你只能先挑一条迈出去。",
+    "options": [
+      {
+        "label": "盘下一间小铺，自己当掌柜",
+        "effects": { "luck": 2, "intelligence": 1, "family": 1 },
+        "flagsSet": ["chapter_3_done", "thread_trade"],
+        "temperament": { "worldly": 2, "nerve": 1 },
+        "outcomeText": "开张那天鞭炮屑落了一地。你站在柜台后头，第一次觉得自己扎下了根。"
+      },
+      {
+        "label": "押上积蓄，去闯江湖镖路",
+        "effects": { "constitution": 2, "looks": 2, "luck": 1 },
+        "flagsSet": ["chapter_3_done", "thread_wuxia"],
+        "temperament": { "nerve": 2 },
+        "outcomeText": "你跟着镖旗走过山道与渡口，风吹日晒，把一身少年气磨成了硬骨头。"
+      },
+      {
+        "label": "守着家业，把爹娘与亲事安顿好",
+        "effects": { "family": 3, "constitution": 1 },
+        "flagsSet": ["chapter_3_done", "thread_family"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "你把家里里外外拾掇得妥帖，老人脸上有了笑，灶台的烟火一直没断过。"
+      }
+    ]
+  },
+  {
+    "id": "chapter4_destiny",
+    "world": "mortal",
+    "title": "风雨里的一肩",
+    "type": "人生",
+    "rarity": "epic",
+    "ageRange": [31, 33],
+    "weight": 96,
+    "once": true,
+    "keyEvent": true,
+    "tags": ["chapter_destiny", "chapter_4"],
+    "text": "人到中年，风雨突然一齐压下来：旧伤在阴天里隐隐作痛，铺子或差事遇到难关，家里又正是离不开人的时候。夜里你坐在门槛上，手里那盏灯摇摇晃晃。肩上的担子，总得决定先顾哪一头。",
+    "options": [
+      {
+        "label": "咬牙硬扛，把伤病压在心底",
+        "effects": { "constitution": -1, "luck": 2, "insight": 1 },
+        "flagsSet": ["chapter_4_done", "thread_wound"],
+        "temperament": { "will": 3 },
+        "outcomeText": "你把疼藏进袖子里，白天照旧笑呵呵地出门。只有你自己知道，那道旧伤从此落了根。"
+      },
+      {
+        "label": "把摊子铺大，赌一回风口",
+        "effects": { "luck": 2, "intelligence": 1, "constitution": -1 },
+        "flagsSet": ["chapter_4_done", "thread_trade"],
+        "temperament": { "nerve": 2, "worldly": 2 },
+        "outcomeText": "你押上了半生积攒，风口来时人人都说你胆大。成败还未可知，但路是你自己选的。"
+      },
+      {
+        "label": "放下生意，先顾家里老小",
+        "effects": { "family": 3, "constitution": 1 },
+        "flagsSet": ["chapter_4_done", "thread_family"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "你把账本收进抽屉，先给家里做了一顿热饭。有些东西放下了，心里反倒踏实。"
+      }
+    ]
+  },
+  {
+    "id": "chapter5_destiny",
+    "world": "mortal",
+    "title": "暮年落笔",
+    "type": "人生",
+    "rarity": "epic",
+    "ageRange": [53, 55],
+    "weight": 96,
+    "once": true,
+    "keyEvent": true,
+    "tags": ["chapter_destiny", "chapter_5"],
+    "text": "暮色爬上窗棂，你把这一生的来路在心里过了一遍。柜顶的旧物、墙角的旧伤、还有几个许久没见的名字，都在灯下慢慢浮出来。趁手还稳、眼还清，你想给这一生落下最后一笔。",
+    "options": [
+      {
+        "label": "把半生见闻写成一册旧书",
+        "effects": { "insight": 2, "intelligence": 1 },
+        "flagsSet": ["chapter_5_done", "thread_book"],
+        "temperament": { "will": 1, "heart": 1 },
+        "outcomeText": "你一笔一画写到深夜，纸页间慢慢有了自己这一生的模样。"
+      },
+      {
+        "label": "把攒下的东西分给惦记的人",
+        "effects": { "family": 2, "luck": 1 },
+        "flagsSet": ["chapter_5_done", "thread_family"],
+        "temperament": { "heart": 2 },
+        "outcomeText": "你把东西一件件分出去，也把牵挂一件件说出口。屋里难得这样热闹。"
+      },
+      {
+        "label": "把压在心底的旧伤说给一个人听",
+        "effects": { "insight": 2, "constitution": 1 },
+        "flagsSet": ["chapter_5_done", "thread_wound"],
+        "temperament": { "nerve": 1, "heart": 1 },
+        "outcomeText": "话出口的那一刻，那道压了半生的旧伤，好像终于透进了一点风。"
+      }
+    ]
+  }
+]

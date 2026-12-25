@@ -90,6 +90,15 @@ export function playBreakthrough(enabled: boolean) {
   tone(1567.98, 0.6, 1.5, 0.03, 'sine');
 }
 
+// 回响 2.0：跨年龄回响触发时的清越泛音，带一点旧音重来的余韵
+export function playEcho(enabled: boolean) {
+  if (!enabled) return;
+  tone(587.33, 0, 0.9, 0.04, 'sine');
+  tone(880, 0.12, 1.0, 0.032, 'sine');
+  tone(1174.66, 0.24, 1.2, 0.022, 'sine');
+  tone(293.66, 0.02, 1.4, 0.018, 'triangle');
+}
+
 export function playAnomalyWhisper(enabled: boolean) {
   if (!enabled) return;
   // 极轻的双频微差拍频，营造耳语般的异样感

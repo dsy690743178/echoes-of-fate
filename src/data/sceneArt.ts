@@ -33,6 +33,10 @@ const ART = {
   herbValley: { src: '/scenes/herb-valley.jpg', caption: '灵谷芝兰 · 仙草生香' },
   farewell: { src: '/scenes/lantern-farewell.jpg', caption: '长亭烟柳 · 故人别绪' },
   starry: { src: '/scenes/star-observatory.jpg', caption: '星垂平野 · 夜观天象' },
+  // 章节专属图：1–3 岁幼年、初入宗门、江湖夜雨
+  childToddler: { src: '/scenes/child-toddler.jpg', caption: '蹒跚学步 · 稚语初成' },
+  sectInitiate: { src: '/scenes/sect-initiate.jpg', caption: '初入宗门 · 青衫叩阶' },
+  wuxiaRain: { src: '/scenes/wuxia-rain-night.jpg', caption: '江湖夜雨 · 一盏孤灯' },
 };
 
 type ArtKey = keyof typeof ART;
@@ -54,11 +58,13 @@ const RULES: Array<[ArtKey, RegExp]> = [
   ['herbValley', /采药|灵药|仙草|灵草|药园|灵田|灵植|灵芝|草药|药谷|灵泉|采芝|灵谷|仙谷/],
   ['secretRealm', /秘境|古遗迹|古墓|禁地|地宫|遗迹|洞天福地|秘境古府|古修士洞府|探宝|藏宝/],
   ['sectDuel', /小比|比武|切磋|演武|擂台|论剑|大比|比试|试剑|剑术|剑法|夺魁|外门考核|内门选拔|比武招亲/],
+  ['sectInitiate', /初入宗门|拜入山门|初入仙门|入门弟子|新入山门|初入师门|领到宗门|外门新晋/],
   ['sectGate', /仙门|拜师|入派|测灵根|山门|求仙|仙缘|收徒|宗门入门|外门弟子|仙长|道人传法/],
   ['caveMeditation', /闭关|打坐|静修|吐纳|悟道|参悟|入定|潜修|苦修|修炼|洞府静居/],
   ['weddingJoy', /成亲|婚嫁|婚礼|洞房|红烛|娶亲|出嫁|提亲|媒妁|姻缘|喜结|新婚|良缘|拜堂|结发|大婚|订婚/],
   ['scholarLamp', /读书|科举|学堂|书院|赶考|秀才|举人|状元|私塾|考场|求学|考试|学业|高考|应试|书院|寒窗|夜读|金榜|功名/],
   ['marketFair', /市集|集市|夜市|经商|商铺|摆摊|生意|商贾|店铺|掌柜|买卖|钱庄|灯会|庙会|古镇|市井|商贸|客商|开张|铺子|摊贩|坊市/],
+  ['wuxiaRain', /江湖夜雨|夜雨|雨夜|破庙避雨|檐下避雨|雨打青瓦|孤灯听雨/],
   ['riverJourney', /远行|远游|漂泊|行舟|渡口|旅途|游历|闯荡|离乡|坐船|水路|驿路|远行他乡|江湖|剑侠|侠客|武林|镖局/],
   ['starry', /星象|观星|星辰|星轨|天文|星盘|天机|命数|银河|流星|占卜|算命|浑天仪|推命|观星台/],
   ['farewell', /送别|离别|道别|故人|老友|重逢|故友|怀旧|旧友|故地重游|长亭|挚友来访/],
@@ -110,6 +116,8 @@ function resolveArt(
   const hay = `${parts.id} ${parts.title} ${parts.text} ${parts.tags.join(' ')}`;
   // 0 岁为初生章：固定使用新生儿襁褓插画，避免被童年或市井关键词误配
   if (ctx.age === 0) return pickArt('mortalBirth');
+  // 1–3 岁为幼年章：独立使用蹒跚学步幼年图，不再与 4–6 岁共用
+  if (ctx.age >= 1 && ctx.age <= 3) return pickArt('childToddler');
   for (const [k, re] of RULES) {
     if (re.test(hay)) return pickArt(k);
   }

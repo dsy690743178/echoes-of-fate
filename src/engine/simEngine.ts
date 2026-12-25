@@ -21,6 +21,7 @@ import {
   buildInterludeSummary,
   generateNpcs,
   genreForSeed,
+  isEchoEvent,
   personalizeEventBody,
   personalizeOutcomeText,
   renderNpcTokens,
@@ -364,7 +365,9 @@ export function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: 
   if (ev.tags?.includes('chain_only')) return 0;
   let w = ev.weight;
   if (w <= 0) return 0;
-  if (ev.options && ev.options.length > 0) {
+  // 关键剧情卡（章节命运抉择、主线回响、常驻人物回访）不走日常琐碎降权，保证起承转合与人物线稳定落点
+  const isScriptedKey = Boolean(ev.npcRole || ev.echoLine || ev.tags?.includes('chapter_destiny'));
+  if (ev.options && ev.options.length > 0 && !isScriptedKey) {
     w *= CHOICE_EVENT_WEIGHT_FACTOR;
   }
 
@@ -410,6 +413,12 @@ export function computeEventWeight(ev: EventDef, run: SimRunState, preTalents?: 
   }
   // 题材浓度：当前人生题材专属事件权重上浮，让此生题材色彩鲜明又与通用人生自然混排
   if (ev.genre && ev.genre === (run.genre ?? 'classic')) w *= 7.0;
+  // 回响 2.0：晚年降低泛化回响触发密度，把篇幅让给暮年主线与人物收束；主线回响（echoLine）衰减更轻
+  if (isEchoEvent(ev) && run.age >= 53) {
+    w *= ev.echoLine ? 0.55 : 0.32;
+  }
+  // 章节命运抉择与主线回响在对应年龄区间获得保底亲和，确保每条主线都能跨年龄回响
+  if (ev.echoLine && run.age >= ev.ageRange[0] && run.age <= ev.ageRange[1]) w *= 1.35;
   // 仙缘在各题材中的自然倾向：经典凡尘维持原仙缘率，年代市井偏人间烟火，江湖武侠以武道侠义为主、仙缘极稀
   if (tags.includes('cult_entry') && run.genre === 'wuxia') w *= 0.25;
   if (tags.includes('cult_entry') && run.genre === 'market') w *= 0.5;
@@ -782,6 +791,8 @@ function resolveCard(run: SimRunState, card: ActiveSimCard, optionIdx?: number):
     deathText,
     waiverText,
     key: isKeyEvent(ev, died, outcomeText),
+    echoLine: ev.echoLine,
+    npcRole: ev.npcRole,
   };
 
   if (justAscended) {
@@ -1048,6 +1059,26 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
     const id = `${naturalEvent.id}_${age}`;
     run.tempEvents.push({ ...naturalEvent, id });
     return [id];
+  }
+
+  // 0 岁两拍：第一拍「初生」，第二拍「满月与取名」，让襁褓之年有完整起笔
+  if (run.world === 'mortal' && age === 0) {
+    const openingQueue: string[] = [];
+    const birthPool = pool.filter(
+      (ev) =>
+        !ev.anomalyTag &&
+        !ev.conditions &&
+        !(ev.options && ev.options.length > 0) &&
+        ev.ageRange[0] === 0 &&
+        ev.ageRange[1] === 0 &&
+        ev.type === '家庭' &&
+        isEventEligible(ev, run, 0),
+    );
+    const birth = pickWeighted(birthPool, run);
+    if (birth) openingQueue.push(birth.id);
+    const ritual = pool.find((ev) => ev.tags?.includes('first_month') && isEventEligible(ev, run, 0));
+    if (ritual) openingQueue.push(ritual.id);
+    if (openingQueue.length > 0) return openingQueue;
   }
 
   const countRoll = nextRandom(run);
@@ -1603,6 +1634,44 @@ export function getPublicChoicePercent(
   const base = Math.floor(100 / n);
   const rem = 100 - base * n;
   return optionIndex < rem ? base + 1 : base;
+}
+
+export interface OptionPreview {
+  deltas: { key: string; value: number }[];
+  risk: number; // 0 无风险，越高越险
+  random: boolean;
+}
+
+// 关键抉择的后果预览：汇总选项（含随机分支按权重折算）的属性倾向与风险，供卡面轻量提示
+export function getOptionPreview(opt: EventOption): OptionPreview {
+  const acc: Record<string, number> = {};
+  let risk = 0;
+  let random = false;
+  const applyEff = (eff?: Partial<Record<string, number>>, scale = 1) => {
+    for (const [k, v] of Object.entries(eff ?? {})) {
+      if (typeof v === 'number' && Number.isFinite(v) && k !== 'karma') acc[k] = (acc[k] ?? 0) + v * scale;
+    }
+  };
+  if (opt.outcomes && opt.outcomes.length > 0) {
+    random = opt.outcomes.length > 1;
+    const totalW = opt.outcomes.reduce((s, b) => s + Math.max(0, b.weight), 0) || 1;
+    if (opt.effects) applyEff(opt.effects);
+    for (const b of opt.outcomes) {
+      const p = Math.max(0, b.weight) / totalW;
+      applyEff(b.effects, p);
+      if (b.deathChance) risk = Math.max(risk, b.deathChance * p + 0.12);
+    }
+    if (opt.deathChance) risk = Math.max(risk, opt.deathChance);
+  } else {
+    applyEff(opt.effects);
+    if (opt.deathChance) risk = Math.max(risk, opt.deathChance);
+  }
+  const deltas = Object.entries(acc)
+    .map(([key, v]) => ({ key, value: Math.round(v) }))
+    .filter((d) => d.value !== 0)
+    .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
+    .slice(0, 4);
+  return { deltas, risk, random };
 }
 
 export function getAttrLabel(key: string): string {
