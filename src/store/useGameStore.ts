@@ -324,11 +324,32 @@ function buildCurrentSlice(s: GameStore): SavedStateSlice {
 // 规整一组持久化字段，保证 draftHistory / selectedTalents / sim 字段自洽（供 migrate 与导入恢复共用）
 function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unknown>): Partial<GameStore> {
   const defaults = defaultMeta();
-  const metaIn = raw.meta as Partial<MetaState> | undefined;
+  const metaIn = (raw.meta ?? {}) as Partial<MetaState> & Record<string, unknown>;
+  const nonNegativeInt = (v: unknown, fallback: number): number => {
+    const n = Number(v);
+    return Number.isFinite(n) ? Math.max(0, Math.floor(n)) : fallback;
+  };
+  const stringArray = (v: unknown, fallback: string[]): string[] =>
+    Array.isArray(v) ? v.filter((x): x is string => typeof x === 'string') : fallback;
+  const worldArray = (v: unknown, fallback: WorldId[]): WorldId[] =>
+    Array.isArray(v) ? (v.filter((x): x is WorldId => typeof x === 'string') as WorldId[]) : fallback;
+  const fragIn = (metaIn.fragments ?? {}) as Partial<MetaState['fragments']>;
+  const unlockedWorldsIn = worldArray(metaIn.unlockedWorlds, []);
   const meta: MetaState = {
-    ...defaults,
-    ...(metaIn ?? {}),
-    fragments: { ...defaults.fragments, ...(metaIn?.fragments ?? {}) },
+    causality: nonNegativeInt(metaIn.causality, defaults.causality),
+    reincarnationMarks: nonNegativeInt(metaIn.reincarnationMarks, defaults.reincarnationMarks),
+    fragments: {
+      boxFragment: nonNegativeInt(fragIn.boxFragment, 0),
+      oldCoin: nonNegativeInt(fragIn.oldCoin, 0),
+      dreamEcho: nonNegativeInt(fragIn.dreamEcho, 0),
+    },
+    unlockedWorlds: unlockedWorldsIn.length > 0 ? [...new Set(unlockedWorldsIn)] : defaults.unlockedWorlds,
+    lockedWorldHints: worldArray(metaIn.lockedWorldHints, defaults.lockedWorldHints),
+    unlockedTalents: stringArray(metaIn.unlockedTalents, []).filter((id) => Boolean(TALENT_MAP[id])),
+    achievements: stringArray(metaIn.achievements, []),
+    totalDeaths: nonNegativeInt(metaIn.totalDeaths, 0),
+    livesLived: nonNegativeInt(metaIn.livesLived, 0),
+    clueFlags: stringArray(metaIn.clueFlags, []),
   };
   const seed = typeof raw.seed === 'string' && raw.seed.trim() ? raw.seed.trim().toUpperCase() : INITIAL_SEED;
   // v1.4.0：innateSalt 语义改为「本世已重掷次数（0 或 1）」，旧档 salt>1 一律视为已用掉本次机会
@@ -340,7 +361,7 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
       ? { ...createZeroAttributes(), ...innateCandidate }
       : innateForSeedAndSalt(seed, innateSalt);
   const bonusCandidate = raw.bonus as Attributes | undefined;
-  const bonus =
+  const bonusRaw =
     bonusCandidate && typeof bonusCandidate === 'object' && typeof bonusCandidate.looks === 'number'
       ? { ...createZeroAttributes(), ...bonusCandidate }
       : createZeroAttributes();
@@ -352,6 +373,10 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     ? (raw.selectedTalents as string[]).filter((id) => typeof id === 'string' && Boolean(TALENT_MAP[id]))
     : [];
   const selectedTalents = (rawSelected.length === rawHistory.length ? rawSelected : rawHistory.map((h) => h.picked)).slice(0, 3);
+  const bonus = normalizeBonusToPool(
+    bonusRaw,
+    selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean),
+  );
   const draftHistory = rawHistory.slice(0, selectedTalents.length);
   const draftResetCount = 0; // 固定为 0，删除一切改变 salt 刷候选池的通道
   let draftCurrent = raw.draftCurrent as DraftRoundState | undefined;
@@ -1292,9 +1317,14 @@ export const useGameStore = create<GameStore>()(
           saveAutoBackup(buildCurrentSlice(s), '导入外部存档前自动备份');
 
           if (parsed.kind === 'recovery') {
-            const meta = { ...defaultMeta(), ...(parsed.slice.meta ?? {}) } as MetaState;
-            const seed = (parsed.slice.seed || s.seed).trim().toUpperCase();
-            const salt = Math.max(0, Math.floor(parsed.slice.innateSalt ?? 0));
+            const norm = normalizeSliceFields({
+              meta: (parsed.slice.meta ?? {}) as MetaState,
+              seed: parsed.slice.seed || s.seed,
+              innateSalt: parsed.slice.innateSalt,
+            });
+            const meta = norm.meta as MetaState;
+            const seed = norm.seed as string;
+            const salt = norm.innateSalt as number;
             set({
               meta,
               seed,
@@ -1326,9 +1356,13 @@ export const useGameStore = create<GameStore>()(
             }
           }
 
-          const patch = normalizeSliceFields({ ...parsed.slice } as SavedStateSlice & Record<string, unknown>);
-          // 通用部分 slice 若未携带天赋草稿字段，保留当前天赋草稿不被清空
-          if (parsed.kind === 'slice' && !Array.isArray(parsed.slice.selectedTalents)) {
+          const keepCurrentTalents = parsed.kind === 'slice' && !Array.isArray(parsed.slice.selectedTalents);
+          const patchSource = keepCurrentTalents
+            ? ({ ...parsed.slice, selectedTalents: s.selectedTalents } as SavedStateSlice & Record<string, unknown>)
+            : ({ ...parsed.slice } as SavedStateSlice & Record<string, unknown>);
+          const patch = normalizeSliceFields(patchSource);
+          // 通用部分 slice 若未携带天赋草稿字段，保留当前天赋草稿不被清空（自由点已按当前天赋池裁剪）
+          if (keepCurrentTalents) {
             delete patch.selectedTalents;
             delete patch.draftCurrent;
             delete patch.draftHistory;
