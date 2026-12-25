@@ -117,8 +117,18 @@ export function normalizeBonusToPool(bonus: Partial<Attributes>, talents: Talent
   return out;
 }
 
+// 多枚破上限天赋同时携带时，单项上限取各天赋宣称上限的最大值（不累加）；
+// 未显式声明 attributeCap 的天赋按「初始十点 + 自由点增量」兜底推导。
 export function getAttributeCap(talents: TalentDef[]): number {
-  return Math.max(10, getFreePoolTotal(talents));
+  let cap = 10;
+  for (const t of talents ?? []) {
+    const fx = t?.effects;
+    if (!fx) continue;
+    const declared = fx.attributeCap === undefined ? NaN : Number(fx.attributeCap);
+    const cand = Number.isFinite(declared) ? declared : FREE_TOTAL + (fx.freePoints ?? 0);
+    if (cand > cap) cap = cand;
+  }
+  return Math.max(10, cap);
 }
 
 export function computeFinalAttributes(

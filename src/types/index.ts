@@ -46,7 +46,8 @@ export interface TalentEffect {
   attributes?: Partial<SimAttributes>;
   eventWeight?: Record<string, number>;
   tags?: string[];
-  freePoints?: number; // 增减开局可自由分配点数（正数同时打破单项 10 点上限，负数只扣点不破上限）
+  freePoints?: number; // 增减开局可自由分配点数（正数通常同时打破单项 10 点上限，负数只扣点不破上限）
+  attributeCap?: number; // 该天赋宣称的单项属性上限；多枚破上限天赋叠加时取最大值，不累加
 }
 
 export interface TalentDef {

@@ -552,7 +552,7 @@ export const TALENTS: TalentDef[] = [
     rarity: 'rare',
     description: '天运加身，命盘格外宽宥：开局自由分配点额外多五点，单项属性上限由十点提升至十五点。',
     flavor: '旁人还在掂量十点怎么分，你的命盘先宽出了五寸。',
-    effects: { freePoints: 5, tags: ['chosen_one'] },
+    effects: { freePoints: 5, attributeCap: 15, tags: ['chosen_one'] },
     crossWorldKey: null,
   },
   {
@@ -561,16 +561,16 @@ export const TALENTS: TalentDef[] = [
     rarity: 'epic',
     description: '史诗慧根，天资近道：开局自由分配点额外多三点，单项属性上限由十点提升至十三点。',
     flavor: '旁人讲三遍的道理，你只听半句就明白了。',
-    effects: { freePoints: 3, tags: ['wisdom_root'] },
+    effects: { freePoints: 3, attributeCap: 13, tags: ['wisdom_root'] },
     crossWorldKey: null,
   },
   {
     id: 't_wisdom_root_common',
-    name: '慧根',
+    name: '灵窍初开',
     rarity: 'common',
-    description: '普通慧根，灵窍初开：开局自由分配点额外多一点，单项属性上限由十点提升至十一点。',
+    description: '灵窍初开，慧心微明：开局自由分配点额外多一点，单项属性上限由十点提升至十一点。',
     flavor: '比人多听懂半句，脚下便宽出一步。',
-    effects: { freePoints: 1, tags: ['wisdom_root'] },
+    effects: { freePoints: 1, attributeCap: 11, tags: ['wisdom_root'] },
     crossWorldKey: null,
   },
   {
@@ -770,7 +770,7 @@ export const TALENTS: TalentDef[] = [
     rarity: 'epic',
     description: '灵窍通达：开局自由分配点额外多两点（上限十二点），另悟性 +2。',
     flavor: '一点灵犀通彻处，万般自在由心。',
-    effects: { freePoints: 2, attributes: { insight: 2 }, tags: ['wisdom_root'] },
+    effects: { freePoints: 2, attributeCap: 12, attributes: { insight: 2 }, tags: ['wisdom_root'] },
     crossWorldKey: null,
   },
   {
@@ -824,7 +824,7 @@ export const TALENTS: TalentDef[] = [
     rarity: 'legendary',
     description: '祥瑞入宅：开局自由分配点额外多两点（上限十二点），家境 +3、运气 +4、体质 +3。',
     flavor: '麟趾呈祥，家门之幸。',
-    effects: { freePoints: 2, attributes: { family: 3, luck: 4, constitution: 3 }, tags: ['wisdom_root'] },
+    effects: { freePoints: 2, attributeCap: 12, attributes: { family: 3, luck: 4, constitution: 3 }, tags: ['wisdom_root'] },
     crossWorldKey: null,
   },
   {
