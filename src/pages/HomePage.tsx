@@ -91,11 +91,10 @@ export default function HomePage() {
       <div className={`grid grid-cols-1 items-start gap-3 lg:grid-cols-12 ${conciseMode ? '' : 'sm:gap-5'}`}>
         <div className={`space-y-3 ${conciseMode ? 'order-1 lg:col-span-8 xl:col-span-9' : 'order-1 sm:order-2 lg:col-span-9 sm:space-y-5'}`}>
           <AstrolabePanel finalAttributes={finalAttributes} profile={profile} />
-          {conciseMode && <AttributePanel finalAttributes={finalAttributes} />}
           <div id="talent-section">
             <TalentSection />
           </div>
-          {!conciseMode && <AttributePanel finalAttributes={finalAttributes} />}
+          <AttributePanel finalAttributes={finalAttributes} />
           <LaunchBanner finalAttributes={finalAttributes} profile={profile} />
         </div>
 
