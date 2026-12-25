@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { X } from 'lucide-react';
 import type { ReactNode } from 'react';
+import { useGameStore } from '../../store/useGameStore';
 
 interface ModalProps {
   open: boolean;
@@ -16,6 +17,7 @@ interface ModalProps {
 }
 
 export default function Modal({ open, onClose, title, subtitle, children, maxWidth = 'max-w-4xl', accentClass = 'text-gold-light', footer }: ModalProps) {
+  const conciseMode = useGameStore((s) => s.readingDetail === 'concise');
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -52,9 +54,9 @@ export default function Modal({ open, onClose, title, subtitle, children, maxWid
             className={`relative flex max-h-[88vh] w-full ${maxWidth} flex-col overflow-hidden rounded-3xl border border-gold/30 bg-gradient-to-b from-[#121830] via-[#0d1124] to-[#090c19] shadow-[0_24px_80px_-20px_rgba(0,0,0,0.9)]`}
           >
             <div className="pointer-events-none absolute inset-x-0 top-0 h-28 bg-gradient-to-b from-gold/[0.08] to-transparent" />
-            <div className="relative flex items-start justify-between border-b border-gold/15 px-5 py-4 sm:px-6 sm:py-5">
+            <div className={`relative flex items-start justify-between border-b border-gold/15 ${conciseMode ? 'px-4 py-3' : 'px-5 py-4 sm:px-6 sm:py-5'}`}>
               <div>
-                <h2 className={`font-serif text-xl font-semibold tracking-[0.18em] sm:text-2xl ${accentClass}`}>{title}</h2>
+                <h2 className={`font-serif font-semibold ${conciseMode ? 'text-lg tracking-[0.14em]' : 'text-xl tracking-[0.18em] sm:text-2xl'} ${accentClass}`}>{title}</h2>
                 {subtitle && <p className="detail-note mt-1 text-xs text-slate-400">{subtitle}</p>}
               </div>
               <button
@@ -66,9 +68,9 @@ export default function Modal({ open, onClose, title, subtitle, children, maxWid
                 <X className="h-4 w-4" />
               </button>
             </div>
-            <div className="relative flex-1 overflow-y-auto px-5 py-5 sm:px-6">{children}</div>
+            <div className={`relative flex-1 overflow-y-auto ${conciseMode ? 'px-4 py-4' : 'px-5 py-5 sm:px-6'}`}>{children}</div>
             {footer && (
-              <div className="relative z-10 shrink-0 border-t border-gold/15 bg-slate-950/85 px-5 py-3.5 backdrop-blur-md sm:px-6">
+              <div className={`relative z-10 shrink-0 border-t border-gold/15 bg-slate-950/85 backdrop-blur-md ${conciseMode ? 'px-4 py-2.5' : 'px-5 py-3.5 sm:px-6'}`}>
                 {footer}
               </div>
             )}

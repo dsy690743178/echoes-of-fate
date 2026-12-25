@@ -14,6 +14,8 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
   const submitSeedInput = useGameStore((s) => s.submitSeedInput);
   const openDailyFateModal = useGameStore((s) => s.openDailyFateModal);
   const showToast = useGameStore((s) => s.showToast);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
   const [seedInput, setSeedInput] = useState('');
 
   const talents = selectedIds.map((id) => TALENT_MAP[id]).filter(Boolean);
@@ -30,7 +32,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
   };
 
   return (
-    <section id="attribute-tuner" className="glass-panel p-4 sm:p-5">
+    <section id="attribute-tuner" className={`glass-panel ${conciseMode ? 'p-3.5' : 'p-4 sm:p-5'}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <p className="text-xs text-slate-300">
           自由加点
@@ -69,7 +71,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
         </div>
       </div>
 
-      <div className="mt-3 grid grid-cols-2 gap-2 sm:grid-cols-3 xl:grid-cols-6">
+      <div className={`grid grid-cols-2 gap-2 sm:grid-cols-3 ${conciseMode ? 'mt-2.5 xl:grid-cols-6' : 'mt-3 xl:grid-cols-6'}`}>
         {ATTRIBUTE_ORDER.map((key) => {
           const meta = ATTRIBUTE_META[key];
           const total = finalAttributes[key];
@@ -118,7 +120,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
         })}
       </div>
 
-      <div className="detail-note mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.05] pt-3">
+      <div className={`flex flex-wrap items-center gap-2 border-t border-white/[0.05] ${conciseMode ? 'mt-2.5 pt-2' : 'mt-3 pt-3'}`}>
         <span className="text-xs text-slate-400">命签：</span>
         <input
           value={seedInput}

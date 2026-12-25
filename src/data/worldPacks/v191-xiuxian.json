@@ -1,0 +1,263 @@
+[
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_xx_sword_sneeze",
+    "title": "云巅喷嚏",
+    "ageRange": [18, 320],
+    "weight": 42,
+    "attrAffinity": { "comprehension": 0.3, "serendipity": 0.2 },
+    "tags": ["attr_interact"],
+    "text": "你正御剑穿行于万丈云海之上，衣袂猎猎。忽然一股灵气乱流扑面而来，鼻子一痒，一个天大的喷嚏憋也憋不住——脚下飞剑顿时像脱了缰的野马，载着你在云里翻出好几个跟头！",
+    "options": [
+      {
+        "label": "稳住心神掐诀，强行以念驭剑",
+        "outcomes": [
+          {
+            "weight": 46,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "电光火石间你反而摸到了剑气失衡的那一瞬规律，心念微转便卸去了乱劲，连剑带人划出一道漂亮弧线。这一摔没摔着，倒让你悟透了御剑中剑随念动的关窍。",
+            "effects": { "comprehension": 2, "spiritRoot": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "你死死抱住剑柄喊了半天定身诀，总算在撞上山尖前刹住了剑。狼狈归狼狈，好歹毫发无伤，只有头顶道髻歪到了一边。",
+            "effects": { "comprehension": 1 },
+            "temperament": { "will": 1 }
+          }
+        ]
+      },
+      {
+        "label": "闭着眼随剑乱飞，听天由命落到哪儿算哪儿",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "conditions": { "minAttrs": { "serendipity": 6 } },
+            "text": "飞剑打着旋儿一头扎进云海深处，咔嚓一声砸进一片松软的花田。你灰头土脸爬起身，抬头一看，四周竟长满了外界千金难求的凝露灵花——这喷嚏打了个现成的药园！",
+            "effects": { "serendipity": 2, "karma": 1 }
+          },
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "text": "你在一片竹林顶上摔了个结结实实，竹叶落了一身。爬起来拍拍土，只是扭到了一点脚踝，倒没伤到根本，权当云游途中摔了个跟头。",
+            "effects": { "spiritRoot": -1, "serendipity": 1 },
+            "temperament": { "nerve": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_xx_dan_boom",
+    "title": "一炉黑烟",
+    "ageRange": [18, 320],
+    "weight": 40,
+    "attrAffinity": { "spiritRoot": 0.25, "comprehension": 0.25 },
+    "tags": ["attr_interact"],
+    "text": "你在丹房闭关开炉，按丹方炼一炉最拿手的回灵丹。眼看开炉在即，炉底火苗忽然窜起一丈多高，丹炉里传来一阵古怪的咕噜声——这火候怎么看都不太对劲！",
+    "options": [
+      {
+        "label": "不退反进，以灵力护住炉心强压火气",
+        "outcomes": [
+          {
+            "weight": 46,
+            "tone": "good",
+            "conditions": { "minAttrs": { "spiritRoot": 7 } },
+            "text": "你灵根浑厚，灵力如臂使指，硬是顺着炉壁把那股暴烈的火气一寸寸揉了回去。轰的一声轻响，炉盖揭开，里面滚出五粒圆滚滚的丹药，药香浓郁得化不开——竟是炸炉边缘逼出了丹纹！",
+            "effects": { "spiritRoot": 1, "serendipity": 2 },
+            "flagsSet": ["v191_dan_survivor"]
+          },
+          {
+            "weight": 34,
+            "tone": "bad",
+            "deathChance": 0.02,
+            "deathText": "丹炉积压的灵气猛地炸开，屋瓦掀飞，气浪正正撞在你丹田气海之上。你在硝烟里挣扎了几下便没了气息，只在丹房墙壁上留下一道深深的焦痕。",
+            "text": "炉火彻底压不住了，丹炉砰然炸开。你被气浪掀飞撞在石墙上，吐了一口黑血，半条命差点交代在这间破丹房里。好在捡回了一条命，屋里也炸成了废墟。",
+            "effects": { "spiritRoot": -2, "daoHeart": -1 }
+          }
+        ]
+      },
+      {
+        "label": "先保小命，踹翻丹炉拔腿跑出丹房",
+        "outcomes": [
+          {
+            "weight": 44,
+            "tone": "neutral",
+            "text": "你一个箭步蹿出丹房，顺手把门带上。身后轰隆一声巨响，浓烟滚滚冲上屋顶。你被熏得满脸黢黑，只剩牙是白的，蹲在台阶上咳了半天，却活蹦乱跳一点没伤着。留得青山在，不愁没柴烧。",
+            "effects": { "daoHeart": 1, "comprehension": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_xx_jade_scam",
+    "title": "祖传玉简",
+    "ageRange": [20, 380],
+    "weight": 38,
+    "attrAffinity": { "comprehension": 0.3, "karma": 0.15 },
+    "tags": ["attr_interact"],
+    "text": "坊市散摊前，一个神秘兮兮的老道拦住你，从怀里摸出一块温润玉简，压低声音说这是某位坐化真君的独门传承，只因看你骨骼清奇才肯便宜转手，机不可失。周围几个散修听了都露出心动的神色。",
+    "options": [
+      {
+        "label": "接过玉简凝神探查，辨别其中真伪",
+        "outcomes": [
+          {
+            "weight": 48,
+            "tone": "good",
+            "conditions": { "minAttrs": { "comprehension": 7 } },
+            "text": "神识刚探进去半寸你就乐了：这玉简边角磨痕极新，所谓功法不过是把大路货炼气诀换了几个词拼凑的，末尾还刻漏了一行。你当众点破几处破绽，老道脸红脖子粗地收起摊子就想跑，被你拦住退回灵石还白赚一笔封口谢礼。",
+            "effects": { "comprehension": 1, "serendipity": 1, "karma": 1 }
+          },
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "text": "你探查半晌没看出门道，老道催得又紧，你心里生疑，只把玉简推回去说囊中羞涩。走出坊市才想起旁边一位散修似笑非笑的眼神——多半是看穿了的明白人，幸亏没贪这便宜。",
+            "effects": { "comprehension": 1, "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "笑而不语转身便走，不沾来历不明的因果",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "good",
+            "conditions": { "minAttrs": { "daoHeart": 6 } },
+            "text": "你连还价都懒得还，拂袖便走。走出老远，依稀听见身后那个摊子方向传来争吵和呵斥声——原来方才那位买主已经跟老道闹起来了。你不由莞尔，道心愈发澄澈。",
+            "effects": { "daoHeart": 2, "karma": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "你没搭理老道，径直去相熟的老铺买了几本正经拓本。虽没捡着什么大漏，每一页却也踏实，回洞府读了个通宵，收获倒比那玉简实在。",
+            "effects": { "comprehension": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "epic",
+    "once": true,
+    "keyEvent": true,
+    "id": "v191_xx_tribulation_guard",
+    "title": "雷劫前的托付",
+    "ageRange": [28, 500],
+    "weight": 44,
+    "attrAffinity": { "daoHeart": 0.3, "spiritRoot": 0.2 },
+    "flagsRequired": ["realm_qi"],
+    "tags": ["attr_interact", "encounter"],
+    "text": "与你相熟的道友突破在即，却苦于身边无人护法，特意来求你相助。他坦言自己囊中羞涩，只能凑出两块中品灵石酬谢；若渡劫时心魔反扑，护法者也可能被雷弧波及。你望着远处已然开始聚拢的劫云，需要拿定主意。",
+    "options": [
+      {
+        "label": "收下托付倾力护法，雷来我挡",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "conditions": { "minAttrs": { "spiritRoot": 8, "daoHeart": 7 } },
+            "text": "你灵根磅礴，更兼道心稳如磐石。第七道紫霄神雷劈落时，你一声清啸御剑而上，剑光如匹练将雷弧生生引向山巅空地。老友就在雷光下方气息节节攀升，一举破境！事后他拉着你的手半晌说不出话，把你当作过命的交情。",
+            "effects": { "daoHeart": 2, "karma": 2, "serendipity": 1 },
+            "flagsSet": ["v191_guarded_ascension"],
+            "npcRole": "friend",
+            "npcBond": 5,
+            "temperament": { "nerve": 1, "heart": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "good",
+            "conditions": { "minAttrs": { "daoHeart": 6 } },
+            "text": "你道心澄明，任劫云下杂念如潮也不为所动，只守好阵脚替他挡住邪风扰神。最后一道雷落下时，他撑了过去，你也被散逸的电弧麻了半身，躺了三天才缓过劲，情谊却就此扎实了。",
+            "effects": { "daoHeart": 1, "karma": 2 },
+            "npcRole": "friend",
+            "npcBond": 4
+          },
+          {
+            "weight": 23,
+            "tone": "bad",
+            "deathChance": 0.08,
+            "deathText": "劫云深处忽然劈下一道暗紫雷火，你匆忙撑起护身灵光却被一击洞穿。雷火入体，经脉寸断，你护着同门渡过了劫，自己却永远留在了那片焦黑的山坡上。",
+            "text": "你硬着头皮迎雷而上，可护体灵光撑到第五道雷便碎裂了。几道余雷狠狠劈在肩头，把你从半空砸落，浑身焦伤。虽保住了性命，修为却受创不轻。",
+            "effects": { "spiritRoot": -2, "daoHeart": -2 }
+          }
+        ]
+      },
+      {
+        "label": "婉言推辞，在远处山头陪他渡劫",
+        "outcomes": [
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "text": "你坦言自己修为浅薄不敢近前，只在百里外给他留了一壶静心茶。老友理解地笑了笑便去了。后来雷云散去，他或成或败与你再无干系，你守着自己的洞府道途，清净自安。",
+            "effects": { "daoHeart": 1 },
+            "temperament": { "worldly": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "xiuxian",
+    "type": "奇遇",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_xx_herb_sprite",
+    "title": "药园里的白胡子贼",
+    "ageRange": [20, 360],
+    "weight": 36,
+    "attrAffinity": { "serendipity": 0.25, "karma": 0.2 },
+    "tags": ["attr_interact"],
+    "text": "宗门后山药园近来总丢灵草，管事烦得焦头烂额。你今夜去巡园，果然撞见一道白胡子小身影蹲在田埂上，捧着一株百年灵参啃得满脸是土——那小家伙头顶还长着两片嫩叶，分明是个刚化形的药灵。",
+    "options": [
+      {
+        "label": "不抓不骂，蹲下来分它半块辟谷饼",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "conditions": { "minAttrs": { "karma": 6, "daoHeart": 6 } },
+            "text": "小家伙吓坏了，见你笑眯眯递来饼子才敢接过。它啃了两口饼，又依依不舍地瞅瞅灵参，最后把手里啃剩的灵参塞回你手里，还从兜里掏出两颗更大年份的灵果送你，从此每晚都来陪你守园说悄悄话。",
+            "effects": { "karma": 2, "serendipity": 2, "daoHeart": 1 },
+            "flagsSet": ["v191_sprite_friend"],
+            "temperament": { "heart": 2 }
+          },
+          {
+            "weight": 34,
+            "tone": "good",
+            "text": "小药灵抱着饼子一溜烟跑了，跑出几步又回头冲你摆摆小爪。它没再回来偷灵参，你巡园时倒时常能在脚边发现几株刚冒头的小灵芽，像是它偷偷补给你的。",
+            "effects": { "serendipity": 1, "karma": 1, "daoHeart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "悄悄通知管事来抓，换一份执法赏钱",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "neutral",
+            "text": "管事带人布下禁制把小家伙捉了个正着，赏了你一瓶丹药。小药灵被关在琉璃瓶里，蹬着小腿气鼓鼓地瞪着你。赏钱拿了，可每次路过丹房听见里面呜呜的动静，你心里多少有点不是滋味。",
+            "effects": { "serendipity": 1, "karma": -1 },
+            "temperament": { "worldly": 1 }
+          }
+        ]
+      }
+    ]
+  }
+]

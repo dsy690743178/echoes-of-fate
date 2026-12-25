@@ -21,6 +21,7 @@ export default function TalentCodexModal({ open, onClose }: { open: boolean; onC
   const equipHiddenTalentStart = useGameStore((s) => s.equipHiddenTalentStart);
 
   const list = TALENTS.filter((t) => (filter === 'all' ? true : t.rarity === filter));
+  const totalHidden = TALENTS.filter((t) => t.rarity === 'hidden').length;
 
   return (
     <Modal
@@ -47,7 +48,12 @@ export default function TalentCodexModal({ open, onClose }: { open: boolean; onC
             </button>
           ))}
         </div>
-        <span className="detail-note text-xs text-slate-500">共收录 {TALENTS.length} 枚原创天赋</span>
+        <div className="flex flex-wrap items-center gap-2 text-xs">
+          <span className="rounded-full border border-purple-400/30 bg-purple-500/10 px-2.5 py-1 text-purple-200">
+            隐藏命格已觉醒 <span className="font-mono font-bold text-gold-light">{unlockedHidden.length}</span> / {totalHidden}
+          </span>
+          <span className="detail-note text-slate-500">共收录 {TALENTS.length} 枚原创天赋</span>
+        </div>
       </div>
 
       {unlockedHidden.length > 0 && (

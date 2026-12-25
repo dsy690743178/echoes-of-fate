@@ -446,6 +446,8 @@ export function personalizeEventBody(ev: EventDef, run: SimRunState): string {
   if (ev.id === 'm_line_finale') return marketFinaleBody(run);
   if (ev.id === 'w_line_finale') return wuxiaFinaleBody(run);
   let text = renderNpcTokens(ev.text ?? '', run);
+  // 自指性别成语轻校正：女性与双性命盘不套「男儿」自称（路人对男儿志的讨论也顺势中性化）
+  text = text.replace(/男儿志在四方/g, run.gender === 'male' ? '男儿志在四方' : '此身志在四方');
   const opener = dailyGenreOpener(ev, run);
   if (opener) text = `${opener}${text}`;
   if (ev.world === 'mortal' && !ev.anomalyTag && isRomanceEvent(ev)) {
@@ -596,12 +598,12 @@ export function activeMysteryHint(run: SimRunState): string | null {
 }
 
 // 回响 2.0：五条主线回响的标签与配色
-export const ECHO_LINE_META: Record<EchoLine, { label: string; short: string; color: string; bg: string; border: string }> = {
-  book: { label: '书香回响', short: '书香', color: '#e9d5ff', bg: 'rgba(147,197,253,0.12)', border: 'rgba(147,197,253,0.45)' },
-  wuxia: { label: '武道回响', short: '武道', color: '#fde68a', bg: 'rgba(251,191,36,0.12)', border: 'rgba(251,191,36,0.45)' },
-  trade: { label: '商路回响', short: '商路', color: '#bbf7d0', bg: 'rgba(74,222,128,0.12)', border: 'rgba(74,222,128,0.45)' },
-  family: { label: '亲情回响', short: '亲情', color: '#fecdd3', bg: 'rgba(251,113,133,0.12)', border: 'rgba(251,113,133,0.45)' },
-  wound: { label: '旧伤回响', short: '旧伤', color: '#fdba74', bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.45)' },
+export const ECHO_LINE_META: Record<EchoLine, { label: string; short: string; color: string; ink: string; bg: string; border: string }> = {
+  book: { label: '书香回响', short: '书香', color: '#e9d5ff', ink: 'var(--echo-book-ink)', bg: 'rgba(147,197,253,0.12)', border: 'rgba(147,197,253,0.45)' },
+  wuxia: { label: '武道回响', short: '武道', color: '#fde68a', ink: 'var(--echo-wuxia-ink)', bg: 'rgba(251,191,36,0.12)', border: 'rgba(251,191,36,0.45)' },
+  trade: { label: '商路回响', short: '商路', color: '#bbf7d0', ink: 'var(--echo-trade-ink)', bg: 'rgba(74,222,128,0.12)', border: 'rgba(74,222,128,0.45)' },
+  family: { label: '亲情回响', short: '亲情', color: '#fecdd3', ink: 'var(--echo-family-ink)', bg: 'rgba(251,113,133,0.12)', border: 'rgba(251,113,133,0.45)' },
+  wound: { label: '旧伤回响', short: '旧伤', color: '#fdba74', ink: 'var(--echo-wound-ink)', bg: 'rgba(251,146,60,0.12)', border: 'rgba(251,146,60,0.45)' },
 };
 
 export function isEchoEvent(ev: Pick<EventDef, 'id' | 'tags' | 'echoLine' | 'conditions'>): boolean {

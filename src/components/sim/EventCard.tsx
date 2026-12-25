@@ -65,6 +65,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
   const isEcho = isEchoEvent(ev);
   const isChapterDestiny = Boolean(ev.tags?.includes('chapter_destiny'));
   const isKeyChoice = Boolean(ev.keyEvent) || ev.rarity === 'epic' || ev.rarity === 'legendary' || isChapterDestiny;
+  const isAttrInteract = Boolean(ev.tags?.includes('attr_interact'));
   const npcBadge = ev.npcRole
     ? `故人 · ${renderNpcTokens(
         ev.npcRole === 'friend'
@@ -92,7 +93,11 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
 
   const options = getVisibleOptions(ev, sim);
   const rm = RARITY_META[ev.rarity] ?? RARITY_META.common;
-  const sceneArt = sceneArtForEvent(ev, { age: card.age, enteredCultivation: sim.flags.includes('entered_cultivation') });
+  const sceneArt = sceneArtForEvent(ev, {
+    age: card.age,
+    enteredCultivation: sim.flags.includes('entered_cultivation'),
+    gender: sim.gender,
+  });
 
   const choose = (idx: number) => {
     if (resolved || !sim.alive) return;
@@ -134,7 +139,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
             ? '0 0 44px -10px rgba(62,198,192,0.45), inset 0 1px 0 rgba(255,255,255,0.12)'
             : `0 20px 50px -24px rgba(0,0,0,0.85), 0 0 28px -14px ${rm.glow}`,
       }}
-      className={`glass-panel relative overflow-hidden p-6 sm:p-8 ${
+      className={`glass-panel relative overflow-hidden ${conciseMode ? 'p-4 sm:p-5' : 'p-6 sm:p-8'} ${
         isAnomaly ? 'bg-gradient-to-b from-[#19122c]/90 via-[#0f1020]/92 to-[#0b0b18]/95' : ''
       } ${record?.died ? 'bg-gradient-to-b from-[#1a1528]/92 via-[#101322]/95 to-[#0b0c17]' : ''}`}
     >
@@ -155,7 +160,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
 
       {/* 顶部标签栏 */}
       <div className="relative flex flex-wrap items-center justify-between gap-3">
-        <div className="detail-note flex flex-wrap items-center gap-2">
+        <div className="flex flex-wrap items-center gap-1.5 sm:gap-2">
           <span
             className="rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
             style={{
@@ -172,8 +177,8 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
               className="flex items-center gap-1 rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
               style={
                 echoLine
-                  ? { borderColor: ECHO_LINE_META[echoLine].border, color: ECHO_LINE_META[echoLine].color, backgroundColor: ECHO_LINE_META[echoLine].bg }
-                  : { borderColor: 'rgba(212,175,55,0.45)', color: '#f5e0a3', backgroundColor: 'rgba(212,175,55,0.12)' }
+                  ? { borderColor: ECHO_LINE_META[echoLine].border, color: ECHO_LINE_META[echoLine].ink, backgroundColor: ECHO_LINE_META[echoLine].bg }
+                  : { borderColor: 'rgba(212,175,55,0.45)', color: 'var(--ink-gold-bright)', backgroundColor: 'rgba(212,175,55,0.12)' }
               }
             >
               <Sparkles className="h-3 w-3" />
@@ -210,11 +215,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
         <ParticleBurst key={`burst-${record.order}`} tone={record.ascended ? 'ascension' : isAnomaly ? 'anomaly' : 'gold'} />
       )}
 
-      {sceneArt && (
-        <div className="relative mt-4">
-          <SceneBanner src={sceneArt.src} caption={sceneArt.caption} />
-        </div>
-      )}
+      {sceneArt && <SceneBanner src={sceneArt.src} caption={sceneArt.caption} className={conciseMode ? 'mt-3' : 'mt-4'} />}
 
       {aiPolished && (
         <motion.div
@@ -226,34 +227,44 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           灵笔润色
         </motion.div>
       )}
-      <div className="reading-body relative mt-2 min-h-[72px] whitespace-pre-line font-serif text-[16px] text-slate-100 sm:text-[17px]">
-        {aiPolished ?? display}
-        {!done && !aiPolished && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-gold/70 align-middle" />}
-      </div>
+      {(evText.trim().length > 0 || !record) && (
+        <div className={`reading-body relative whitespace-pre-line font-serif text-slate-100 ${conciseMode ? 'mt-1.5 min-h-0 text-[15px] leading-relaxed' : 'mt-2 min-h-[72px] text-[16px] sm:text-[17px]'}`}>
+          {aiPolished ?? display}
+          {!done && !aiPolished && <span className="ml-0.5 inline-block h-4 w-1.5 animate-pulse bg-gold/70 align-middle" />}
+        </div>
+      )}
 
       {/* 选项区 */}
       {!resolved && sim.alive && (
-        <div className="relative mt-6 space-y-2.5" onClick={(e) => e.stopPropagation()}>
-          {isKeyChoice && (
+        <div className={`relative space-y-2.5 ${conciseMode ? 'mt-3.5' : 'mt-6'}`} onClick={(e) => e.stopPropagation()}>
+          {isKeyChoice && !conciseMode && (
             <p className="flex items-center gap-1.5 text-[11px] tracking-wider text-gold-light/85">
               <Sparkles className="h-3 w-3" />
               关键抉择 · 已为你标出后果倾向与风险，落子无悔
             </p>
           )}
+          {!isKeyChoice && isAttrInteract && !conciseMode && (
+            <p className="flex items-center gap-1.5 text-[11px] tracking-wider text-spirit">
+              <Sparkles className="h-3 w-3" />
+              六维感应 · 顺遂度与风险已按你当前的六维属性推演
+            </p>
+          )}
           <AnimatePresence>
             {options.map((opt, idx) => {
-              const preview = isKeyChoice ? getOptionPreview(opt, sim) : null;
+              const preview = isKeyChoice || isAttrInteract ? getOptionPreview(opt, sim) : null;
               const pct = getPublicChoicePercent(ev, idx, sim);
               return (
                 <motion.button
                   key={opt.label}
                   type="button"
+                  data-option-index={idx}
                   initial={{ opacity: 0, y: 10 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ delay: Math.min(idx * 0.08, 0.3) + (done ? 0 : 0.1), duration: 0.3 }}
                   onClick={() => choose(idx)}
-                  className={`group flex w-full items-start justify-between gap-3 rounded-xl border px-4 py-3.5 text-left transition ${
-                    opt.talentTags?.length
+                  className={`group flex w-full items-start justify-between gap-3 rounded-xl border px-4 text-left transition ${
+                    conciseMode ? 'py-2.5' : 'py-3.5'
+                  } ${opt.talentTags?.length
                       ? 'border-gold/40 bg-gold/[0.08] hover:bg-gold/15'
                       : 'border-white/10 bg-slate-950/55 hover:border-gold/45 hover:bg-gold/[0.06]'
                   }`}
@@ -270,9 +281,23 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <span className="text-sm font-medium text-slate-100 sm:text-[15px]">{renderNpcTokens(opt.label, sim)}</span>
-                      {preview && (
+                      {preview && (isKeyChoice || isAttrInteract) && (
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-                          {preview.deltas.map((d) => (
+                          {isAttrInteract && preview.favorable !== undefined && (
+                            <span
+                              title="顺遂度：按你当前六维命盘满足条件的分支计算出的正向结果权重占比"
+                              className={`rounded border px-1.5 py-0.5 font-medium ${
+                                preview.favorable >= 65
+                                  ? 'border-spirit/40 bg-spirit/10 text-spirit'
+                                  : preview.favorable >= 40
+                                    ? 'border-gold/30 bg-gold/10 text-gold-light'
+                                    : 'border-rose-400/35 bg-rose-500/10 text-rose-300'
+                              }`}
+                            >
+                              顺遂 {preview.favorable}%
+                            </span>
+                          )}
+                          {(isKeyChoice || !conciseMode) && preview.deltas.map((d) => (
                             <span
                               key={d.key}
                               className={`rounded border px-1.5 py-0.5 font-mono ${
@@ -284,21 +309,21 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                               {getAttrLabel(d.key)} {d.value > 0 ? `+${d.value}` : d.value}
                             </span>
                           ))}
-                          {preview.random && (
+                          {(isKeyChoice || !conciseMode) && preview.random && (
                             <span className="rounded border border-sky-400/25 bg-sky-500/[0.08] px-1.5 py-0.5 text-sky-200/90">结果难料</span>
                           )}
-                          {preview.risk >= 0.12 && (
+                          {(isKeyChoice || !conciseMode) && preview.risk >= 0.16 && (
                             <span
                               className={`rounded border px-1.5 py-0.5 ${
-                                preview.risk >= 0.35
+                                preview.risk >= 0.5
                                   ? 'border-rose-400/40 bg-rose-500/15 text-rose-200'
                                   : 'border-amber-400/30 bg-amber-500/10 text-amber-200'
                               }`}
                             >
-                              风险{preview.risk >= 0.35 ? '高' : '中'}
+                              风险{preview.risk >= 0.5 ? '高' : '中'}
                             </span>
                           )}
-                          {preview.deltas.length === 0 && !preview.random && preview.risk < 0.12 && (
+                          {preview.deltas.length === 0 && !preview.random && preview.risk < 0.16 && preview.favorable === undefined && (
                             <span className="rounded border border-slate-600/60 bg-slate-800/40 px-1.5 py-0.5 text-slate-300">后果平稳</span>
                           )}
                         </div>
@@ -350,7 +375,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.4, delay: done ? 0.05 : 0.2 }}
-          className="relative mt-6 border-t border-white/10 pt-5"
+          className={`relative border-white/10 ${evText.trim().length > 0 ? `border-t ${conciseMode ? 'mt-3.5 pt-3.5' : 'mt-6 pt-5'}` : conciseMode ? 'mt-1.5 pt-0' : 'mt-3 pt-0'}`}
         >
           {record.chosenOption && (
             <div className="mb-3 flex flex-wrap items-center gap-2 text-xs">

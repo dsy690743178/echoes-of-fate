@@ -1,0 +1,489 @@
+[
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_pickpocket_bus",
+    "title": "车厢里的小手",
+    "ageRange": [16, 48],
+    "weight": 36,
+    "attrAffinity": { "constitution": 0.25, "intelligence": 0.25 },
+    "tags": ["attr_interact"],
+    "text": "下班的公交车挤得像沙丁鱼罐头。你眼尖，瞥见一只手正悄悄伸进前面大娘的布兜。车厢一晃，那人的手已经碰到了零钱袋，而你离他只有半步远。",
+    "options": [
+      {
+        "label": "一把攥住那只手腕，当场喝破",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "你五指如铁钳，稳稳扣住那人手腕，顺势一拧就把人按在了扶杆上。全车人哗然叫好，大娘摸着失而复得的钱袋直抹眼泪，直夸你身手利索。",
+            "effects": { "constitution": 1, "luck": 1 },
+            "flagsSet": ["v191_caught_thief"],
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 35,
+            "tone": "neutral",
+            "text": "你扑过去抓了个空，被那人甩了一膀子，差点撞在座椅角上。好在大娘听见动静捂紧了布兜，小偷趁下一站开门溜下了车。惊险一场，也算没吃大亏。",
+            "effects": { "constitution": -1 },
+            "temperament": { "will": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不硬碰硬，扬声提醒司机并挤过去挡住车门",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你不喊抓贼，只高声说师傅我晕车麻烦靠边停一下，顺势卡在下车门内侧。小偷挤不出去，脸色发白地被全车人盯住，司机锁门打了报警电话，人赃并获。",
+            "effects": { "intelligence": 1, "insight": 1 },
+            "temperament": { "worldly": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "good",
+            "text": "你故意把身子往大妈旁边一挤，又高声招呼熟人，愣是把她和老贼隔开了。小偷悻悻收手，下一站灰溜溜地挤下了车。",
+            "effects": { "luck": 1 },
+            "temperament": { "heart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "友情",
+    "rarity": "common",
+    "once": true,
+    "id": "v191_noodles_egg",
+    "title": "深夜面馆的一颗蛋",
+    "ageRange": [8, 24],
+    "weight": 40,
+    "attrAffinity": { "family": 0.2, "heart": 0.1 },
+    "tags": ["attr_interact", "warm"],
+    "text": "冬天晚自习结束已经快十点，街角面馆的灯还亮着。你摸遍口袋，只剩几张皱巴巴的零钱。老板娘掀开热气腾腾的锅盖，抬头看了你一眼，问你还是老样子吗。",
+    "options": [
+      {
+        "label": "老实说钱不太够，问能不能只要一碗素面",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "conditions": { "maxAttrs": { "family": 4 } },
+            "text": "老板娘麻利地下面，卧蛋时顺手多打进了一个鸡蛋，嘴上只说今晚蛋多怕放坏。那碗热汤面烫得你鼻尖冒汗，却暖到了胃里。许多年后你仍记得那股葱花味。",
+            "effects": { "insight": 1, "luck": 1 },
+            "flagsSet": ["v191_noodle_warmth"],
+            "temperament": { "heart": 2 }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "老板娘笑着把你的钱推回来一半，说素面算你便宜些，考试争气比啥都强。清汤寡水的面里泡着两根青菜，你吃得连汤都喝了个干净。",
+            "effects": { "insight": 1, "family": 1 },
+            "temperament": { "heart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "先把面吃上，帮老板娘把碗筷收洗干净抵账",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 6 } },
+            "text": "你麻利地卷起袖子刷了一池子碗，半点不含糊。老板娘看得直乐，不但没收面钱，临走还塞给你两个热乎乎的茶叶蛋当明早的早饭。",
+            "effects": { "constitution": 1, "family": 1 },
+            "temperament": { "heart": 1, "will": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "你笨手笨脚地擦桌子，差点碰翻醋壶，逗得老板娘直摆手让你坐下吃面。她说读书娃的手是用来拿笔的，账记着等你出息了再还。",
+            "effects": { "insight": 1 },
+            "temperament": { "heart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_arcade_coin",
+    "title": "一枚游戏币的下午",
+    "ageRange": [8, 19],
+    "weight": 38,
+    "attrAffinity": { "constitution": 0.2, "intelligence": 0.2 },
+    "tags": ["attr_interact", "nostalgia"],
+    "text": "放学路过街角游戏机厅，玻璃门里传出震天的格斗音效和呐喊声。你兜里刚好剩一枚舍不得花的硬币，机台上最火的格斗机旁边围着一圈半大孩子。",
+    "options": [
+      {
+        "label": "投币上场，挑战守擂的高年级老大",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7, "intelligence": 6 } },
+            "text": "你手腕极稳，还记得上次偷看来的搓招口诀，愣是一穿三守住了擂。周围爆出一片叫好声，高年级老大目瞪口呆地把他的备用币都输给了你。那天你走路都是飘的。",
+            "effects": { "constitution": 1, "insight": 1, "intelligence": 1 },
+            "flagsSet": ["v191_arcade_legend"],
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 35,
+            "tone": "neutral",
+            "text": "你一顿猛按，招式放得乱七八糟，三十秒就被人一套连招带走。旁边小孩笑你瞎按键，你嘴硬说是让着他，灰溜溜把位置让了出来，心里却复盘了一路。",
+            "effects": { "intelligence": 1 },
+            "temperament": { "will": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不打了，把币收回去，趴在机台边看别人打",
+        "outcomes": [
+          {
+            "weight": 36,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你站在旁边看了一下午，硬把高手出招的顺序和血条计算看明白了，回家用纸笔把连招表默了一遍。币没花出去，一身本领却像是已经学在了脑子里。",
+            "effects": { "intelligence": 1, "insight": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "一个打输的小孩看你眼巴巴看着，把手里多出来的一枚币塞给了你，说请你看场精彩的。你攥着那枚还带着体温的硬币，觉得这一天真好。",
+            "effects": { "luck": 1, "family": 1 },
+            "temperament": { "heart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "事业",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_aftersale_reply",
+    "title": "买家秀与卖家秀",
+    "ageRange": [18, 60],
+    "weight": 34,
+    "attrAffinity": { "intelligence": 0.3, "luck": 0.2 },
+    "tags": ["attr_interact"],
+    "text": "网购图省事买的东西寄到了，实物和图片差着十万八千里，薄得像一张纸不说，颜色还黄得发暗。客服却不咸不淡地回你一句：亲，可能是灯光和拍摄角度问题呢。",
+    "options": [
+      {
+        "label": "拍对比图列条款，有理有据走官方申诉",
+        "outcomes": [
+          {
+            "weight": 48,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你把自然光对比图、尺寸测量和材质说明按条排好发过去，又附上平台细则截图。不到半小时，店铺主动提出退货包运费并赔付补偿红包，客服连发了六个道歉表情。",
+            "effects": { "intelligence": 1, "insight": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 35,
+            "tone": "neutral",
+            "text": "来来回回扯了几轮皮，客服终于松口退了部分货款，只让你别再给差评。钱虽没全回来，但出了一口恶气，也算没惯着他们。",
+            "effects": { "insight": 1 },
+            "temperament": { "will": 1 }
+          }
+        ]
+      },
+      {
+        "label": "跟客服好言商量，说大家都不容易各退一步",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "conditions": { "minAttrs": { "looks": 6 } },
+            "text": "你语气软和又讲得清楚，客服大概平时被骂怕了，碰上你好说话反倒很不好意思，特意申请了全额仅退款，还送你一张无门槛券。歪打正着捡了便宜。",
+            "effects": { "luck": 1, "family": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "客服回得客气，就是只肯给一张五块钱优惠券。你懒得再磨，把东西搁一边改天擦灰用，权当花钱买了个小摆件，倒也不怎么生气。",
+            "effects": { "insight": 1 },
+            "temperament": { "worldly": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "学业",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_library_note",
+    "title": "借阅证下的纸条",
+    "ageRange": [16, 27],
+    "weight": 36,
+    "attrAffinity": { "insight": 0.3, "looks": 0.15 },
+    "tags": ["attr_interact"],
+    "text": "市图书馆靠窗的位置总是抢手。你连去了三天都坐同一个角落，对面那个总穿浅色毛衣的年轻人似乎也总在同一时间出现。今天摊开借来的书里，忽然滑出一张折得很小的便签。",
+    "options": [
+      {
+        "label": "打开纸条，认真回一段字压在对方书下",
+        "outcomes": [
+          {
+            "weight": 44,
+            "tone": "good",
+            "conditions": { "minAttrs": { "insight": 7 } },
+            "text": "纸条上问的是书里一道你没注意的旁证，你顺着页码写下自己的理解与出处。隔天便签又回来了，末尾多了一行小字，说你的思路很有意思。往后的周末，你们常隔着一张桌子一起看书。",
+            "effects": { "insight": 1, "intelligence": 1, "luck": 1 },
+            "npcRole": "crush",
+            "npcBond": 3,
+            "flagsSet": ["v191_library_ink"],
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 32,
+            "tone": "good",
+            "text": "纸条只是夸你写的批注清秀好看。你回了句谢谢，隔天门口碰见时对方冲你笑了笑，像窗外晒进来的太阳一样干净。有些好感不必说破，留着就很好。",
+            "effects": { "luck": 1 },
+            "npcRole": "crush",
+            "npcBond": 2,
+            "temperament": { "heart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "专心备考，把纸条夹回书里继续刷题",
+        "outcomes": [
+          {
+            "weight": 45,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "你把这点小插曲抛在脑后，一口气刷完了两套真题，正确率出奇地高。合上书时夕阳正好落在卷子上，那股清清楚楚掌握知识的踏实感，比什么都让人上瘾。",
+            "effects": { "intelligence": 1, "insight": 1 },
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "neutral",
+            "text": "你收起纸条看了会书，心却静不太下来，隔一会就忍不住瞟一眼对面的座位。索性合上书本去楼下走了两圈，回来倒是精神了不少。",
+            "effects": { "constitution": 1, "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "亲情",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_repair_radio",
+    "title": "阁楼里的旧收音机",
+    "ageRange": [10, 58],
+    "weight": 32,
+    "attrAffinity": { "intelligence": 0.25, "insight": 0.2 },
+    "tags": ["attr_interact", "nostalgia"],
+    "text": "大扫除时你在阁楼的纸箱底下翻出家里那台老式木壳收音机。旋钮早就生了锈，喇叭布也破了洞。长辈说早坏透了让扔了，你却想起小时候夏夜全家围着它听戏听新闻的样子。",
+    "options": [
+      {
+        "label": "拆开背板，用酒精擦干净触点试着把它修好",
+        "outcomes": [
+          {
+            "weight": 44,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 7 } },
+            "text": "顺着线路图找到脱焊的那根细线，拿旧电烙铁补上锡，指尖一拧旋钮，沙沙的电流声里忽然飘出一句清晰的唱词。楼下老人听见动静跑上楼，愣了好半天，跟着哼起了年轻时最熟的那段腔。",
+            "effects": { "insight": 2, "intelligence": 1, "family": 1 },
+            "flagsSet": ["v191_radio_restored"],
+            "temperament": { "will": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "good",
+            "text": "修了大半天也只弄出一阵沙沙杂音，没修好。你拿干布把木壳擦得发亮，摆回了客厅原来的位置。长辈摸着光滑的边角笑了笑，说摆着看着也亲切。",
+            "effects": { "family": 2 },
+            "temperament": { "heart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "不拆零件，擦干净收进抽屉留作念想",
+        "outcomes": [
+          {
+            "weight": 36,
+            "tone": "good",
+            "text": "你用软布蘸着清水把它擦得干干净净，连旋钮缝里的灰都剔了出来，摆在书架最显眼的一层。往后每次抬头看见它，都像看见那些慢悠悠流走的旧日子。",
+            "effects": { "family": 1, "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "意外",
+    "rarity": "common",
+    "once": false,
+    "maxTimes": 2,
+    "id": "v191_spring_firecracker",
+    "title": "除夕巷口的摔炮",
+    "ageRange": [6, 15],
+    "weight": 38,
+    "attrAffinity": { "constitution": 0.25, "luck": 0.2 },
+    "tags": ["attr_interact", "nostalgia"],
+    "text": "除夕下午，大人们还在厨房里忙得脚不沾地，巷子里已经噼里啪啦响起了小孩放的摔炮。隔壁几个玩伴捂着耳朵又蹦又跳，递给你一盒红纸包着的摔炮，问你敢不敢丢进破铁罐里。",
+    "options": [
+      {
+        "label": "瞄准铁罐丢过去，打响除夕第一响",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 6, "luck": 5 } },
+            "text": "你抬手一扬，摔炮不偏不倚砸进铁罐，嘭的一声脆响震得铁皮直嗡嗡，把一帮小孩惊得后跳半步又齐声欢呼。年夜饭前，他们都要封你当巷口的孩子王。",
+            "effects": { "constitution": 1, "luck": 1 },
+            "temperament": { "nerve": 1 }
+          },
+          {
+            "weight": 34,
+            "tone": "neutral",
+            "text": "劲儿使大了，摔炮砸在铁罐沿上弹回来落在雪堆里，半天没响。你凑过去想看，它才啪地炸开，吓得你蹦起来，弄得满手泥水，惹来一片哄笑。",
+            "effects": { "constitution": -1, "insight": 1 }
+          }
+        ]
+      },
+      {
+        "label": "把炮竹摆成一圈小花，跟大伙一起点个大的",
+        "outcomes": [
+          {
+            "weight": 40,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 6 } },
+            "text": "你把擦炮头朝外摆成一朵梅花，引线拧在一起点燃，退开两步看它噼噼啪啪开出一地金花。连厨房里的大人都探出头来看，夸你们今年这花样摆得巧。",
+            "effects": { "intelligence": 1, "insight": 1, "family": 1 }
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "烟花窜起来映得整条巷子金红一片，你仰着脸看到脖子酸，鼻子冻得通红却舍不得眨眼。那一刻你觉得过年真好，日子长得永远过不完。",
+            "effects": { "luck": 1, "insight": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "事业",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_karaoke_classmate",
+    "title": "同学会的点歌台",
+    "ageRange": [22, 55],
+    "weight": 30,
+    "attrAffinity": { "looks": 0.2, "luck": 0.25 },
+    "tags": ["attr_interact", "nostalgia"],
+    "text": "好多年没聚的老同学凑了一桌饭，饭后被起哄拉进包间唱歌。霓虹灯一闪一闪，有人把话筒塞进你手里，屏幕上正好跳出一首当年全班都在哼的老歌前奏。",
+    "options": [
+      {
+        "label": "大大方方站起来，自信开嗓",
+        "outcomes": [
+          {
+            "weight": 42,
+            "tone": "good",
+            "conditions": { "minAttrs": { "looks": 7, "luck": 6 } },
+            "text": "第一句刚出口，包间里忽然安静了。没想到你嗓子状态奇好，感情到位气息也稳，副歌时半个包间的人都跟着哼起来。有人悄悄录了段视频发到班群，说没想到你藏得这么深。",
+            "effects": { "looks": 1, "luck": 1, "insight": 1 },
+            "npcRole": "friend",
+            "npcBond": 3
+          },
+          {
+            "weight": 38,
+            "tone": "good",
+            "text": "刚唱两句就跑了调，你也愣了一下，索性把话筒往桌上一放哈哈大笑，带大家改成大合唱。调跑到了天边，笑声倒是掀翻了屋顶。老同学拍着你的肩说，还是跟你在一块儿最自在。",
+            "effects": { "family": 1, "insight": 1 },
+            "npcRole": "friend",
+            "npcBond": 4,
+            "temperament": { "heart": 1 }
+          }
+        ]
+      },
+      {
+        "label": "笑着推辞，坐回角落帮大家递果盘拍照片",
+        "outcomes": [
+          {
+            "weight": 35,
+            "tone": "good",
+            "text": "你不抢风头，忙着给酒杯续茶、帮老同学拍合影，把拍立得相纸一张张塞到他们手里。合照洗出来，一群人挤着脑袋笑，你站在最边上比了个手势，青春仿佛又回来了。",
+            "effects": { "insight": 1 },
+            "npcRole": "friend",
+            "npcBond": 3,
+            "temperament": { "heart": 1 }
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "world": "mortal",
+    "type": "健康",
+    "rarity": "rare",
+    "once": true,
+    "id": "v191_park_speaker",
+    "title": "广场上的音响",
+    "ageRange": [35, 80],
+    "weight": 30,
+    "attrAffinity": { "constitution": 0.3, "looks": 0.15 },
+    "tags": ["attr_interact"],
+    "text": "傍晚路过中心广场，一队跳舞的阿姨把音响开得震天响，动作整齐得像排练过千百遍。领舞大姐嗓门一亮，问围观的大家要不要上来跟着学两步，别整天坐着不动。",
+    "options": [
+      {
+        "label": "大大方方站到队伍末尾跟着跳",
+        "outcomes": [
+          {
+            "weight": 44,
+            "tone": "good",
+            "conditions": { "minAttrs": { "constitution": 7 } },
+            "text": "别人跳两首就喘，你愣是气不喘脸不红地跟下了整场。腿脚轻快得像年轻了十岁，第二天早起浑身舒畅，连困扰你许久的肩颈僵硬都松快了。",
+            "effects": { "constitution": 2, "looks": 1 },
+            "temperament": { "heart": 1 }
+          },
+          {
+            "weight": 36,
+            "tone": "neutral",
+            "text": "同手同脚跳得乱七八糟，把旁边大爷带得也跟着错了拍。大家笑得前仰后合，领舞大姐说你这舞步自创得不错，下回还来。一身微汗出透，倒也十分痛快。",
+            "effects": { "constitution": 1, "luck": 1 }
+          }
+        ]
+      },
+      {
+        "label": "帮着调试音量、记下曲目，在旁边给他们录像",
+        "outcomes": [
+          {
+            "weight": 38,
+            "tone": "good",
+            "conditions": { "minAttrs": { "intelligence": 6 } },
+            "text": "你帮他们把杂乱的歌单整理得清清楚楚，还顺手调好了蓝牙不断连。大伙儿把你夸得不行，硬拉着你吃了顿附近最有名的小馄饨，你一下子多了十来个热心肠的朋友。",
+            "effects": { "luck": 1, "family": 2 },
+            "npcRole": "friend",
+            "npcBond": 2
+          },
+          {
+            "weight": 30,
+            "tone": "good",
+            "text": "晚风习习，你在场边看了半小时热闹，顺带散步走了三公里。看陌生人开心地跳着舞，你也觉得心里松快得很。",
+            "effects": { "constitution": 1, "insight": 1 }
+          }
+        ]
+      }
+    ]
+  }
+]

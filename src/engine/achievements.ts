@@ -153,3 +153,12 @@ export function evaluateTalentUnlocks(meta: MetaState, run?: SimRunState): strin
 
   return newly;
 }
+
+/** 幂等对齐 meta：剔除误写入的非隐藏天赋 id，并补齐所有已满足条件的隐藏天赋（保证图鉴已解锁绝不再显示问号） */
+export function reconcileMetaUnlocks(meta: MetaState): MetaState {
+  const validHiddenIds = meta.unlockedTalents.filter((id) => TALENT_MAP[id]?.rarity === 'hidden');
+  const base: MetaState = { ...meta, unlockedTalents: [...new Set(validHiddenIds)] };
+  const extra = evaluateTalentUnlocks(base);
+  if (extra.length === 0) return base;
+  return { ...base, unlockedTalents: [...base.unlockedTalents, ...extra] };
+}

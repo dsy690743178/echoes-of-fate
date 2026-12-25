@@ -1674,6 +1674,8 @@ export interface OptionPreview {
   deltas: { key: string; value: number }[];
   risk: number; // 0 无风险，越高越险
   random: boolean;
+  /** 按当前六维门控过滤后，正向分支的权重占比（0–100 的顺遂度），仅分支带 tone 时给出 */
+  favorable?: number;
 }
 
 // 关键抉择的后果预览：汇总选项（含随机分支按权重折算）的属性倾向与风险，供卡面轻量提示
@@ -1687,28 +1689,38 @@ export function getOptionPreview(opt: EventOption, run?: SimRunState): OptionPre
       if (typeof v === 'number' && Number.isFinite(v) && k !== 'karma') acc[k] = (acc[k] ?? 0) + v * scale;
     }
   };
+  let favorable: number | undefined;
   if (opt.outcomes && opt.outcomes.length > 0) {
     const eligible = run ? opt.outcomes.filter((b) => branchEligible(b, run)) : opt.outcomes;
     const usable = eligible.length > 0 ? eligible : opt.outcomes;
     random = usable.length > 1;
     const totalW = usable.reduce((s, b) => s + Math.max(0, b.weight), 0) || 1;
     if (opt.effects) applyEff(opt.effects);
+    let deathProb = opt.deathChance ?? 0;
+    let badShare = 0;
+    const toneBranches = usable.filter((b) => b.tone);
+    const toneW = toneBranches.reduce((s, b) => s + Math.max(0, b.weight), 0) || 1;
     for (const b of usable) {
       const p = Math.max(0, b.weight) / totalW;
       applyEff(b.effects, p);
-      if (b.deathChance) risk = Math.max(risk, b.deathChance * p + 0.12);
+      if (b.deathChance) deathProb += (b.deathChance ?? 0) * p;
+      if (b.tone === 'bad') badShare += p;
     }
-    if (opt.deathChance) risk = Math.max(risk, opt.deathChance);
+    risk = Math.min(1, badShare * 0.72 + Math.min(0.5, deathProb * 4));
+    if (toneBranches.length > 0) {
+      const goodW = toneBranches.filter((b) => b.tone === 'good').reduce((s, b) => s + Math.max(0, b.weight), 0);
+      favorable = Math.round((goodW / toneW) * 100);
+    }
   } else {
     applyEff(opt.effects);
-    if (opt.deathChance) risk = Math.max(risk, opt.deathChance);
+    risk = opt.deathChance ? Math.min(1, 0.3 + opt.deathChance * 4) : 0;
   }
   const deltas = Object.entries(acc)
     .map(([key, v]) => ({ key, value: Math.round(v) }))
     .filter((d) => d.value !== 0)
     .sort((a, b) => Math.abs(b.value) - Math.abs(a.value))
     .slice(0, 4);
-  return { deltas, risk, random };
+  return { deltas, risk, random, favorable };
 }
 
 export function getAttrLabel(key: string): string {

@@ -25,9 +25,11 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
   const attrCap = getAttributeCap(talentDefs);
   const mortalMaxVal = Math.max(0, ...ATTRIBUTE_ORDER.map((k) => finalAttributes[k] ?? 0));
   const radarScaleMax = Math.max(12, Math.min(20, Math.ceil(mortalMaxVal / 4) * 4));
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
 
   return (
-    <section className="glass-panel flex flex-col p-5 sm:p-6">
+    <section className={`glass-panel flex flex-col ${conciseMode ? 'p-3.5' : 'p-5 sm:p-6'}`}>
       <div className="flex flex-wrap items-center justify-between gap-2">
         <div className="flex items-center gap-2">
           <Orbit className="h-4 w-4 text-gold" />
@@ -43,25 +45,28 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
         </span>
       </div>
 
-      <div className="mt-1 grid grid-cols-1 items-center gap-4 sm:grid-cols-12 sm:gap-6 lg:grid-cols-12">
-        <div className="mx-auto w-full max-w-[310px] sm:col-span-6 lg:col-span-5">
+      <div className={`grid grid-cols-1 items-center gap-3 sm:grid-cols-12 ${conciseMode ? 'mt-1.5' : 'mt-1 sm:gap-6 lg:gap-6'}`}>
+        <div className={`mx-auto w-full sm:col-span-5 ${conciseMode ? 'max-w-[205px] lg:col-span-4' : 'max-w-[310px] sm:col-span-6 lg:col-span-5'}`}>
           <AstrolabeRadar attributes={finalAttributes} bonus={bonus} scaleMax={radarScaleMax} />
         </div>
-        <div className="sm:col-span-6 lg:col-span-7">
+        <div className={`sm:col-span-7 ${conciseMode ? 'lg:col-span-8' : 'sm:col-span-6 lg:col-span-7'}`}>
           <DestinyProfileCard profile={profile} />
         </div>
       </div>
 
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
-        {/* 精简模式也保留这条基础注释，避免命盘面板显得空 */}
-        <p className="max-w-xl text-xs leading-relaxed text-slate-300">
-          天生十二点已定基，自由{freeTotal}点任你书{attrCap > 10 ? `（单项上限${attrCap}点）` : ''}。重掷天生只换先天六维，<span className="text-gold-light">不改命签、不动已选天赋</span>。
+      <div className={`flex flex-wrap items-center justify-between gap-2.5 ${conciseMode ? 'mt-2' : 'mt-4'}`}>
+        <p className={`text-xs text-slate-300 ${conciseMode ? 'text-[11px] text-slate-400' : 'max-w-xl leading-relaxed'}`}>
+          {conciseMode ? (
+            <>自由 {freeTotal} 点可配{attrCap > 10 ? ` · 上限 ${attrCap}` : ''} · 重掷只换先天，不动命签与天赋</>
+          ) : (
+            <>天生十二点已定基，自由{freeTotal}点任你书{attrCap > 10 ? `（单项上限${attrCap}点）` : ''}。重掷天生只换先天六维，<span className="text-gold-light">不改命签、不动已选天赋</span>。</>
+          )}
         </p>
         <button
           type="button"
           onClick={rerollInnate}
           title="仅重掷先天六维（保底每维至少 1 点，有机会触发六边形战士），不会刷新天赋候选"
-          className="flex shrink-0 items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-3.5 py-2 text-xs font-medium text-spirit transition hover:bg-spirit/20 active:scale-95"
+          className={`flex shrink-0 items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 font-medium text-spirit transition hover:bg-spirit/20 active:scale-95 ${conciseMode ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-xs'}`}
         >
           <Dices className="h-3.5 w-3.5" />
           重掷天生

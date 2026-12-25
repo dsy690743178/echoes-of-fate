@@ -121,7 +121,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
       maxWidth="max-w-2xl"
       footer={footer}
     >
-      <div className={`relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-b from-gold/[0.08] via-slate-950/70 to-spirit/[0.06] ${conciseMode ? 'p-4' : 'p-5 sm:p-6'}`}>
+      <div className={`relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-b from-gold/[0.08] via-slate-950/70 to-spirit/[0.06] ${conciseMode ? 'p-3.5' : 'p-5 sm:p-6'}`}>
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="detail-note text-xs tracking-[0.3em] text-spirit">此生判词</p>
@@ -164,7 +164,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           )
         )}
 
-        <div className="mt-5 grid grid-cols-3 gap-2.5 sm:grid-cols-6">
+        <div className={`grid grid-cols-3 gap-2.5 sm:grid-cols-6 ${conciseMode ? 'mt-3.5' : 'mt-5'}`}>
           {ATTRIBUTE_ORDER.map((k) => (
             <div key={k} className="rounded-xl border border-white/[0.07] bg-slate-950/50 py-2.5 text-center">
               <p className="text-[11px] text-slate-400">{ATTRIBUTE_META[k].label}</p>
@@ -204,21 +204,23 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           </div>
         )}
 
-        <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-          <span className="flex items-center gap-2">
-            <span className="detail-note">六维总评 {sumAttributes(finalAttributes)}</span>
-            {getFreePoolTotal(talents) - sumAttributes(bonus) > 0 && (
-              <button
-                type="button"
-                onClick={autoFillBonus}
-                className="rounded-md border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] text-gold-light hover:bg-gold/20"
-              >
-                自由余点 {getFreePoolTotal(talents) - sumAttributes(bonus)} 未配 · 一键配满
-              </button>
-            )}
-          </span>
-          <span className="detail-note">同命帖继承天赋与六维，起点分毫不差</span>
-        </div>
+        {(!conciseMode || getFreePoolTotal(talents) - sumAttributes(bonus) > 0) && (
+          <div className={`flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 ${conciseMode ? 'mt-3' : 'mt-4'}`}>
+            <span className="flex items-center gap-2">
+              {!conciseMode && <span>六维总评 {sumAttributes(finalAttributes)}</span>}
+              {getFreePoolTotal(talents) - sumAttributes(bonus) > 0 && (
+                <button
+                  type="button"
+                  onClick={autoFillBonus}
+                  className="rounded-md border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] text-gold-light hover:bg-gold/20"
+                >
+                  自由余点 {getFreePoolTotal(talents) - sumAttributes(bonus)} 未配 · 一键配满
+                </button>
+              )}
+            </span>
+            {!conciseMode && <span>同命帖继承天赋与六维，起点分毫不差</span>}
+          </div>
+        )}
       </div>
 
       {hasOngoing && sim && (

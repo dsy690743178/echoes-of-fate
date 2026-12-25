@@ -19,6 +19,8 @@ import easterEggsJson from './worldPacks/easter-eggs.json';
 import horrorJson from './worldPacks/horror.json';
 import sagaLegaciesJson from './worldPacks/saga-legacies.json';
 import npcCameoJson from './worldPacks/npc-cameo.json';
+import v191MortalJson from './worldPacks/v191-mortal.json';
+import v191XiuxianJson from './worldPacks/v191-xiuxian.json';
 import { registerEventPool } from '../engine/simEngine';
 
 export const BASE_MORTAL_EVENTS = mortalJson as unknown as EventDef[];
@@ -40,6 +42,8 @@ export const EASTER_EGG_EVENTS = easterEggsJson as unknown as EventDef[];
 export const HORROR_EVENTS = horrorJson as unknown as EventDef[];
 export const SAGA_LEGACY_EVENTS = sagaLegaciesJson as unknown as EventDef[];
 export const NPC_CAMEO_EVENTS = npcCameoJson as unknown as EventDef[];
+export const V191_MORTAL_EVENTS = v191MortalJson as unknown as EventDef[];
+export const V191_XIUXIAN_EVENTS = v191XiuxianJson as unknown as EventDef[];
 
 export const MORTAL_EVENTS = [
   ...BASE_MORTAL_EVENTS,
@@ -60,10 +64,12 @@ export const MORTAL_EVENTS = [
   ...SAGA_LEGACY_EVENTS,
   ...NPC_CAMEO_EVENTS,
   ...HORROR_EVENTS.filter((ev) => ev.world === 'mortal'),
+  ...V191_MORTAL_EVENTS,
 ];
 export const XIUXIAN_EVENTS = [
   ...(xiuxianJson as unknown as EventDef[]),
   ...XIUXIAN_EXTRA_EVENTS,
+  ...V191_XIUXIAN_EVENTS,
   ...HORROR_EVENTS.filter((ev) => ev.world === 'xiuxian'),
 ];
 

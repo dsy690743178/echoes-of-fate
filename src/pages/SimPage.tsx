@@ -511,9 +511,9 @@ export default function SimPage() {
           )}
 
           {sim.lastInterlude && (
-            <div className="detail-note mb-3 rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/[0.07] via-slate-900/75 to-spirit/[0.05] px-4 py-3 shadow-sm">
+            <div className={`rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/[0.07] via-slate-900/75 to-spirit/[0.05] shadow-sm ${conciseMode ? 'mb-2.5 px-3.5 py-2' : 'mb-3 px-4 py-3'}`}>
               <p className="font-serif text-xs font-semibold tracking-[0.22em] text-gold-light">岁月掠影 · 翻过一页</p>
-              <p className="reading-body mt-1 text-sm text-slate-200">{sim.lastInterlude}</p>
+              <p className={`reading-body text-slate-200 ${conciseMode ? 'mt-0.5 text-xs leading-relaxed' : 'mt-1 text-sm'}`}>{sim.lastInterlude}</p>
             </div>
           )}
 

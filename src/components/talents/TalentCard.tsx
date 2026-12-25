@@ -11,6 +11,8 @@ interface TalentCardProps {
   selected?: boolean;
   selectable?: boolean;
   compact?: boolean;
+  /** 精简模式：取消最小高度与 h-full 拉伸，卡片高度完全贴合内容，消除底部留白 */
+  concise?: boolean;
   onClick?: () => void;
 }
 
@@ -21,6 +23,7 @@ export default function TalentCard({
   selected = false,
   selectable = false,
   compact = false,
+  concise = false,
   onClick,
 }: TalentCardProps) {
   if (!talent) {
@@ -44,10 +47,10 @@ export default function TalentCard({
     <motion.button
       type="button"
       key={`${drawKey}-${index}-${talent.id}`}
-      initial={{ opacity: 0, rotateY: -85, y: 16 }}
-      animate={{ opacity: 1, rotateY: 0, y: 0 }}
-      transition={{ delay: index * 0.045, duration: 0.45, ease: [0.22, 1, 0.36, 1] }}
-      whileHover={selectable ? { y: -4 } : undefined}
+      initial={concise ? { opacity: 0 } : { opacity: 0, rotateY: -85, y: 16 }}
+      animate={concise ? { opacity: 1 } : { opacity: 1, rotateY: 0, y: 0 }}
+      transition={{ delay: concise ? index * 0.02 : index * 0.045, duration: concise ? 0.18 : 0.45, ease: [0.22, 1, 0.36, 1] }}
+      whileHover={selectable && !concise ? { y: -4 } : undefined}
       onClick={onClick}
       disabled={!selectable}
       style={{
@@ -57,11 +60,12 @@ export default function TalentCard({
           ? `0 0 26px -4px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.14), 0 0 0 1px ${r.accent}`
           : `0 0 20px -8px ${glowColor}, inset 0 1px 0 rgba(255,255,255,0.06)`,
       }}
-      className={`group relative flex h-full w-full flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-slate-900/90 to-slate-950/95 p-3 sm:p-3.5 text-left transition-opacity ${
-        compact ? 'min-h-[166px]' : 'min-h-[192px]'
+      className={`group relative flex w-full flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-slate-900/90 to-slate-950/95 text-left transition-opacity ${
+        concise
+          ? 'min-h-0 h-auto p-3'
+          : `h-full p-3 sm:p-3.5 ${compact ? 'min-h-[166px]' : 'min-h-[192px]'}`
       } ${selectable ? 'cursor-pointer' : 'cursor-default opacity-95'}`}
     >
-      {/* 顶部稀有度光晕 */}
       <div
         className="pointer-events-none absolute inset-x-0 top-0 h-16 opacity-40"
         style={{
@@ -81,7 +85,7 @@ export default function TalentCard({
             >
               {stillbirth ? '劫命 · 早夭' : '凶签'}
             </span>
-            <span className="text-[10px] text-slate-500">{r.label}</span>
+            {!concise && <span className="text-[10px] text-slate-500">{r.label}</span>}
           </span>
         ) : (
           <span className={`rounded-full border px-2 py-0.5 text-[10px] font-medium ${r.badgeClass}`}>{r.label}</span>
@@ -95,11 +99,11 @@ export default function TalentCard({
         ) : null}
       </div>
 
-      <h3 className={`relative mt-2 font-serif ${compact ? 'text-lg' : 'text-base sm:text-lg'} font-semibold tracking-wider ${r.textClass}`}>
+      <h3 className={`relative font-serif font-semibold tracking-wider ${concise ? 'mt-1.5 text-base' : `mt-2 ${compact ? 'text-lg' : 'text-base sm:text-lg'}`} ${r.textClass}`}>
         {talent.name}
       </h3>
 
-      <div className="relative mt-1.5 flex flex-wrap gap-1">
+      <div className={`relative flex flex-wrap gap-1 ${concise ? 'mt-1' : 'mt-1.5'}`}>
         {attrEntries.map(([k, v]) => (
           <span
             key={k}
@@ -124,12 +128,12 @@ export default function TalentCard({
         ) : null}
       </div>
 
-      <p className={`relative mt-1.5 ${compact ? 'line-clamp-3 text-xs' : 'line-clamp-3 sm:line-clamp-2 text-xs'} leading-relaxed text-slate-300`}>
+      <p className={`relative font-sans leading-relaxed text-slate-300 ${concise ? 'mt-1.5 line-clamp-2 text-xs' : `mt-1.5 ${compact ? 'line-clamp-3 text-xs' : 'line-clamp-3 sm:line-clamp-2 text-xs'}`}`}>
         {talent.description}
       </p>
 
       {talent.flavor && (
-        <p className="detail-note relative mt-auto line-clamp-1 pt-1 font-serif text-[10px] italic text-slate-500">
+        <p className={`detail-note relative font-serif text-[10px] italic text-slate-500 ${concise ? 'hidden' : 'mt-auto line-clamp-1 pt-1'}`}>
           「{talent.flavor}」
         </p>
       )}

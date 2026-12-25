@@ -60,9 +60,9 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
   };
 
   return (
-    <section className={`glass-panel relative overflow-hidden ${conciseMode ? 'p-4' : 'p-5 sm:p-6'}`}>
-      <div className="detail-note pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(ellipse_at_right,rgba(212,175,55,0.14),transparent_70%)]" />
-      <div className={`relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between ${conciseMode ? 'lg:flex-row lg:items-center' : ''}`}>
+    <section className={`glass-panel relative overflow-hidden ${conciseMode ? 'p-3.5' : 'p-5 sm:p-6'}`}>
+      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(ellipse_at_right,rgba(212,175,55,0.14),transparent_70%)]" />
+      <div className="relative flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
             <span className="detail-note text-xs tracking-[0.25em] text-spirit">此生卷首</span>
@@ -82,7 +82,7 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
             )}
           </div>
 
-          <div className="detail-note mt-3 flex flex-wrap items-center gap-2">
+          <div className={`flex flex-wrap items-center gap-2 ${conciseMode ? 'hidden' : 'mt-3'}`}>
             {selectedDefs.length === 0 ? (
               <span className="text-xs text-slate-500">尚未择定天赋 —— 往上择取三枚天赋星签，推演方可启程。</span>
             ) : (

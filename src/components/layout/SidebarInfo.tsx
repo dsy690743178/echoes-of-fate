@@ -6,7 +6,7 @@ import { dailyVerseForSeed } from '../../engine/dailyVerse';
 import { useGameStore } from '../../store/useGameStore';
 import MoonlightBoxCard from '../box/MoonlightBoxCard';
 
-export default function SidebarInfo() {
+export default function SidebarInfo({ compact = false }: { compact?: boolean }) {
   const meta = useGameStore((s) => s.meta);
   const recentLives = useGameStore((s) => s.recentLives);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
@@ -25,6 +25,104 @@ export default function SidebarInfo() {
   const todayLabel = getTodayKey(nowDate).replace(/-/g, '.');
   const verse = dailyVerseForSeed(dailySeed);
   const lives = recentLives.length > 0 ? recentLives.slice(0, 2) : RECENT_LIVES_MOCK;
+
+  if (compact) {
+    return (
+      <aside className="space-y-3">
+        <section className="glass-panel p-3.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="flex items-center gap-1.5 font-serif font-semibold text-slate-100">
+              <Coins className="h-3.5 w-3.5 text-gold" />
+              因果传承
+            </span>
+            <span className="font-mono text-xs text-slate-300">
+              因果 <span className="font-bold text-gold-light">{meta.causality}</span> · 印记{' '}
+              <span className="font-bold text-purple-300">{meta.reincarnationMarks}</span>
+            </span>
+          </div>
+          <div className="mt-2.5 grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={() => setActiveModal('archive')}
+              className="flex items-center justify-between rounded-lg border border-gold/25 bg-gold/[0.06] px-2.5 py-2 text-xs text-slate-100 transition hover:border-gold/50"
+            >
+              <span className="flex items-center gap-1.5">
+                <BookOpen className="h-3.5 w-3.5 text-gold" />
+                人生卷宗
+              </span>
+              <span className="font-mono text-[10px] text-spirit">本地</span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveModal('achievements')}
+              className="flex items-center justify-between rounded-lg border border-gold/25 bg-gold/[0.06] px-2.5 py-2 text-xs text-slate-100 transition hover:border-gold/50"
+            >
+              <span className="flex items-center gap-1.5">
+                <Award className="h-3.5 w-3.5 text-gold" />
+                成就图鉴
+              </span>
+              <span className="font-mono text-[10px] text-gold-light">
+                {unlockedCount}/{totalAch}
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={() => setActiveModal('talents')}
+              className="flex items-center justify-between rounded-lg border border-white/10 bg-white/[0.03] px-2.5 py-2 text-xs text-slate-200 transition hover:border-gold/40"
+            >
+              <span className="flex items-center gap-1.5">
+                <Sparkles className="h-3.5 w-3.5 text-purple-300" />
+                天赋图鉴
+              </span>
+            </button>
+            <button
+              type="button"
+              onClick={openDailyFateModal}
+              className="flex items-center justify-between rounded-lg border border-spirit/25 bg-spirit/[0.06] px-2.5 py-2 text-xs text-spirit transition hover:bg-spirit/15"
+            >
+              <span className="flex items-center gap-1.5">
+                <CalendarClock className="h-3.5 w-3.5" />
+                今日命途
+              </span>
+            </button>
+          </div>
+          <div className="mt-2 flex items-center justify-between text-[10px] text-slate-400">
+            <span>碎片 {meta.fragments.boxFragment} · 铜钱 {meta.fragments.oldCoin} · 梦余响 {meta.fragments.dreamEcho}</span>
+            <span className="font-mono text-spirit/90">#{dailySeed}</span>
+          </div>
+        </section>
+
+        <section className="glass-panel p-3.5">
+          <div className="flex items-center justify-between text-xs">
+            <span className="flex items-center gap-1.5 font-serif font-semibold text-slate-100">
+              <History className="h-3.5 w-3.5 text-gold" />
+              最近人生
+            </span>
+            <button type="button" onClick={() => setActiveModal('archive')} className="text-[11px] text-gold-light/85 hover:text-gold-light">
+              全部卷宗
+            </button>
+          </div>
+          <div className="mt-2 space-y-1.5">
+            {lives.slice(0, 2).map((life) => (
+              <button
+                key={life.id}
+                type="button"
+                onClick={() => setActiveModal('archive')}
+                className={`flex w-full items-center justify-between gap-2 rounded-lg border px-2.5 py-1.5 text-left text-xs transition ${
+                  life.anomaly ? 'border-purple-400/25 bg-purple-950/20' : 'border-white/[0.06] bg-white/[0.025] hover:border-gold/25'
+                }`}
+              >
+                <span className="truncate font-serif text-slate-200">{life.title}</span>
+                <span className="shrink-0 font-mono text-[11px] text-gold-light">
+                  {life.age} 岁 · {life.evaluation}
+                </span>
+              </button>
+            ))}
+          </div>
+        </section>
+      </aside>
+    );
+  }
 
   return (
     <aside className="space-y-4">

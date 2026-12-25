@@ -30,7 +30,7 @@ import {
 } from '../engine/simEngine';
 import { computeLifeVerdict, type LifeVerdict } from '../engine/verdict';
 import { ensureCrushNpc } from '../engine/narrative';
-import { evaluateRunAchievements, evaluateTalentUnlocks } from '../engine/achievements';
+import { evaluateRunAchievements, evaluateTalentUnlocks, reconcileMetaUnlocks } from '../engine/achievements';
 import { playSceneFxSound, type SceneFxKind } from '../utils/fxSound';
 import {
   buildArchiveLife,
@@ -336,7 +336,7 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     Array.isArray(v) ? (v.filter((x): x is WorldId => typeof x === 'string') as WorldId[]) : fallback;
   const fragIn = (metaIn.fragments ?? {}) as Partial<MetaState['fragments']>;
   const unlockedWorldsIn = worldArray(metaIn.unlockedWorlds, []);
-  const meta: MetaState = {
+  const meta: MetaState = reconcileMetaUnlocks({
     causality: nonNegativeInt(metaIn.causality, defaults.causality),
     reincarnationMarks: nonNegativeInt(metaIn.reincarnationMarks, defaults.reincarnationMarks),
     fragments: {
@@ -351,7 +351,7 @@ function normalizeSliceFields(raw: Partial<SavedStateSlice> & Record<string, unk
     totalDeaths: nonNegativeInt(metaIn.totalDeaths, 0),
     livesLived: nonNegativeInt(metaIn.livesLived, 0),
     clueFlags: stringArray(metaIn.clueFlags, []),
-  };
+  });
   const seed = typeof raw.seed === 'string' && raw.seed.trim() ? raw.seed.trim().toUpperCase() : INITIAL_SEED;
   // v1.4.0：innateSalt 语义改为「本世已重掷次数（0 或 1）」，旧档 salt>1 一律视为已用掉本次机会
   const innateSalt = Math.max(0, Math.min(1, Math.floor(Number(raw.innateSalt ?? 0) || 0)));
@@ -826,7 +826,7 @@ export const useGameStore = create<GameStore>()(
           newCausality >= XIUXIAN_BOX_CAUSALITY &&
           newMarks >= XIUXIAN_BOX_MARKS;
 
-        const updatedMeta: MetaState = {
+        const updatedMeta: MetaState = reconcileMetaUnlocks({
           ...prevMeta,
           causality: newCausality,
           reincarnationMarks: newMarks,
@@ -845,10 +845,11 @@ export const useGameStore = create<GameStore>()(
               ...evaluateRunAchievements(simForSettle, prevMeta, { fragmentGains: verdict.fragmentGains }),
             ]),
           ],
-        };
+        });
         const newAchievements = updatedMeta.achievements.filter((id) => !prevMeta.achievements.includes(id));
-        const newTalents = evaluateTalentUnlocks(updatedMeta, simForSettle);
-        updatedMeta.unlockedTalents = [...prevMeta.unlockedTalents, ...newTalents];
+        const withAchTalents = evaluateTalentUnlocks(updatedMeta, simForSettle);
+        updatedMeta.unlockedTalents = [...new Set([...updatedMeta.unlockedTalents, ...withAchTalents])];
+        const newTalents = updatedMeta.unlockedTalents.filter((id) => !prevMeta.unlockedTalents.includes(id));
 
         const recent: RecentLifeRecord = {
           id: `${simForSettle.seed}_${simForSettle.age}_${(prevMeta.livesLived ?? 0) + 1}`,
@@ -1407,6 +1408,22 @@ export const useGameStore = create<GameStore>()(
         return {
           ...obj,
           ...normalized,
+          meta: reconcileMetaUnlocks(normalized.meta as MetaState),
+          soundEnabled: obj.soundEnabled ?? true,
+          devMode: obj.devMode ?? false,
+          readingDetail: obj.readingDetail === 'full' ? 'full' : 'concise',
+          themeMode: obj.themeMode === 'auto' || obj.themeMode === 'light' || obj.themeMode === 'dark' ? obj.themeMode : 'auto',
+        } as GameStore;
+      },
+      // 版本号不变时 persist 走 merge 而非 migrate：在此同样做字段归一与隐藏天赋觉醒补算，保证同版本升级/老存档也立即生效
+      merge: (persistedState, currentState) => {
+        const obj = (persistedState ?? {}) as Partial<GameStore> & Record<string, unknown>;
+        const normalized = normalizeSliceFields(obj as SavedStateSlice & Record<string, unknown>);
+        return {
+          ...currentState,
+          ...obj,
+          ...normalized,
+          meta: reconcileMetaUnlocks(normalized.meta as MetaState),
           soundEnabled: obj.soundEnabled ?? true,
           devMode: obj.devMode ?? false,
           readingDetail: obj.readingDetail === 'full' ? 'full' : 'concise',

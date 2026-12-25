@@ -1,18 +1,20 @@
 import { useState } from 'react';
+import { sceneImageUrl } from '../../data/sceneArt';
 
 interface SceneBannerProps {
   src: string;
   caption?: string;
+  className?: string;
 }
 
-export default function SceneBanner({ src, caption }: SceneBannerProps) {
+export default function SceneBanner({ src, caption, className = '' }: SceneBannerProps) {
   const [failed, setFailed] = useState(false);
   if (failed) return null;
 
   return (
-    <div className="relative overflow-hidden rounded-xl border border-gold/25 bg-slate-950/40">
+    <div className={`relative overflow-hidden rounded-xl border border-gold/25 bg-slate-950/40 ${className}`}>
       <img
-        src={src}
+        src={sceneImageUrl(src)}
         alt={caption ?? ''}
         loading="lazy"
         onError={() => setFailed(true)}

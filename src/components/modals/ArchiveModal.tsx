@@ -176,7 +176,7 @@ export default function ArchiveModal() {
       subtitle="全部保存在本机浏览器 · 不上传云端 · 导出文件可随时迁移"
       maxWidth="max-w-5xl"
     >
-      <div className="flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] px-4 py-3 sm:px-6">
+      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 border-b border-white/[0.06] pb-3">
         <div className="flex flex-wrap items-center gap-2">
           {(
             [
@@ -214,7 +214,7 @@ export default function ArchiveModal() {
         </button>
       </div>
 
-      <div className="flex-1 overflow-y-auto px-4 py-4 sm:px-6">
+      <div>
         {tab === 'lives' && (
           <div>
             {lives.length === 0 ? (

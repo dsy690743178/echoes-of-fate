@@ -1,6 +1,7 @@
 import { useMemo, useState } from 'react';
 import { Play } from 'lucide-react';
 import SidebarInfo from '../components/layout/SidebarInfo';
+import MoonlightBoxCard from '../components/box/MoonlightBoxCard';
 import LaunchBanner from '../components/layout/LaunchBanner';
 import AstrolabePanel from '../components/attributes/AstrolabePanel';
 import AttributePanel from '../components/attributes/AttributePanel';
@@ -87,20 +88,23 @@ export default function HomePage() {
         </div>
       )}
 
-      <div className={`grid grid-cols-1 gap-5 ${conciseMode ? '' : 'lg:grid-cols-12'}`}>
-        <div className={`space-y-4 sm:space-y-5 ${conciseMode ? 'mx-auto w-full max-w-3xl' : 'order-1 sm:order-2 lg:col-span-9'}`}>
+      <div className={`grid grid-cols-1 items-start gap-3 lg:grid-cols-12 ${conciseMode ? '' : 'sm:gap-5'}`}>
+        <div className={`space-y-3 ${conciseMode ? 'order-1 lg:col-span-8 xl:col-span-9' : 'order-1 sm:order-2 lg:col-span-9 sm:space-y-5'}`}>
           <AstrolabePanel finalAttributes={finalAttributes} profile={profile} />
-
+          {conciseMode && <AttributePanel finalAttributes={finalAttributes} />}
           <div id="talent-section">
             <TalentSection />
           </div>
-
-          <AttributePanel finalAttributes={finalAttributes} />
-
+          {!conciseMode && <AttributePanel finalAttributes={finalAttributes} />}
           <LaunchBanner finalAttributes={finalAttributes} profile={profile} />
         </div>
 
-        {!conciseMode && (
+        {conciseMode ? (
+          <div className="order-2 space-y-3 lg:col-span-4 xl:col-span-3">
+            <MoonlightBoxCard />
+            <SidebarInfo compact />
+          </div>
+        ) : (
           <div className="order-2 lg:order-1 lg:col-span-3">
             <SidebarInfo />
           </div>

@@ -27,7 +27,7 @@ import { randomSeedCode } from '../engine/rng';
 import { BookOpen } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
-import { sceneArtForHighlight } from '../data/sceneArt';
+import { sceneArtForHighlight, sceneImageUrl } from '../data/sceneArt';
 import { renderChronicleCanvas } from '../utils/chronicleCard';
 import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../utils/fatePost';
 import { computeDaoName } from '../utils/daoNameHelper';
@@ -55,6 +55,7 @@ export default function SummaryPage() {
   const applySeed = useGameStore((s) => s.applySeed);
   const setView = useGameStore((s) => s.setView);
   const setActiveModal = useGameStore((s) => s.setActiveModal);
+  const equipHiddenTalentStart = useGameStore((s) => s.equipHiddenTalentStart);
   const readingDetail = useGameStore((s) => s.readingDetail);
   const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
   const showToast = useGameStore((s) => s.showToast);
@@ -109,7 +110,13 @@ export default function SummaryPage() {
   const highlightArt = useMemo(() => {
     if (!sim || !lifeHighlight) return null;
     return sceneArtForHighlight(
-      { key: lifeHighlight.record.eventId, title: lifeHighlight.record.title, text: lifeHighlight.blurb, age: lifeHighlight.record.age },
+      {
+        key: lifeHighlight.record.eventId,
+        title: lifeHighlight.record.title,
+        text: lifeHighlight.blurb,
+        age: lifeHighlight.record.age,
+        gender: sim.gender,
+      },
       isCultForArt,
     );
   }, [sim, lifeHighlight, isCultForArt]);
@@ -124,8 +131,9 @@ export default function SummaryPage() {
         {
           key: `${sim?.seed ?? ''}-${ev.order}-${ev.title}`,
           title: ev.title,
-          text: `${ev.text} ${ev.outcomeText ?? ''} ${ev.deathText ?? ''}`,
+          text: `${ev.text ?? ''} ${ev.outcomeText ?? ''} ${ev.deathText ?? ''}`,
           age: ev.age,
+          gender: sim?.gender,
           anomalyTag: ev.anomalyTag ?? undefined,
           died: ev.died,
         },
@@ -136,7 +144,7 @@ export default function SummaryPage() {
       map.set(ev.order, art);
     }
     return map;
-  }, [verdict, sim?.seed, isCultForArt, highlightArt]);
+  }, [verdict, sim?.seed, sim?.gender, isCultForArt, highlightArt]);
 
   const isWeChat = typeof navigator !== 'undefined' && /MicroMessenger/i.test(navigator.userAgent);
 
@@ -540,10 +548,10 @@ export default function SummaryPage() {
           initial={{ opacity: 0, y: 16 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.45, delay: 0.05 }}
-          className="mt-5 grid gap-5 lg:grid-cols-12"
+          className="mt-5 grid items-start gap-5 lg:grid-cols-12"
         >
           {lifeHighlight && (
-            <div className={`glass-panel overflow-hidden border-gold/30 p-5 sm:p-6 ${npcList.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
+            <div className={`glass-panel overflow-hidden border-gold/30 ${conciseMode ? 'p-4 sm:p-5' : 'p-5 sm:p-6'} ${npcList.length > 0 ? 'lg:col-span-7' : 'lg:col-span-12'}`}>
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <div>
                   <p className="font-mono text-xs tracking-[0.3em] text-gold-light/80">这一生最念的一件事</p>
@@ -555,10 +563,10 @@ export default function SummaryPage() {
                     lifeHighlight.line
                       ? {
                           borderColor: ECHO_LINE_META[lifeHighlight.line].border,
-                          color: ECHO_LINE_META[lifeHighlight.line].color,
+                          color: ECHO_LINE_META[lifeHighlight.line].ink,
                           backgroundColor: ECHO_LINE_META[lifeHighlight.line].bg,
                         }
-                      : { borderColor: 'rgba(212,175,55,0.4)', color: '#f5e0a3', backgroundColor: 'rgba(212,175,55,0.1)' }
+                      : { borderColor: 'rgba(212,175,55,0.4)', color: 'var(--ink-gold-bright)', backgroundColor: 'rgba(212,175,55,0.1)' }
                   }
                 >
                   {lifeHighlight.label}
@@ -580,7 +588,7 @@ export default function SummaryPage() {
             </div>
           )}
           {npcList.length > 0 && (
-            <div className={`glass-panel p-5 sm:p-6 ${lifeHighlight ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
+            <div className={`glass-panel ${conciseMode ? 'p-4 sm:p-5' : 'p-5 sm:p-6'} ${lifeHighlight ? 'lg:col-span-5' : 'lg:col-span-12'}`}>
               <p className="font-mono text-xs tracking-[0.3em] text-spirit">人物关系网 · 一生牵绊</p>
               <h2 className="mt-1 font-serif text-xl font-bold text-slate-100 sm:text-2xl">记住你的人</h2>
               <div className="mt-4 space-y-2.5">
@@ -698,7 +706,7 @@ export default function SummaryPage() {
                                 className="rounded-full border px-2 py-0.5 text-[10px]"
                                 style={{
                                   borderColor: ECHO_LINE_META[p.line].border,
-                                  color: ECHO_LINE_META[p.line].color,
+                                  color: ECHO_LINE_META[p.line].ink,
                                   backgroundColor: ECHO_LINE_META[p.line].bg,
                                 }}
                               >
@@ -896,8 +904,20 @@ export default function SummaryPage() {
                 const t = TALENT_MAP[id];
                 return (
                   <div key={id} className="rounded-xl border border-purple-400/40 bg-purple-500/[0.1] px-3.5 py-2.5">
-                    <p className="text-sm font-semibold text-purple-200">隐藏天赋觉醒入池 · {t?.name ?? id}</p>
-                    <p className="mt-0.5 text-xs text-slate-300">{t?.description}（后续开局抽卡与图鉴已解锁）</p>
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <p className="text-sm font-semibold text-purple-200">隐藏天赋觉醒 · {t?.name ?? id}</p>
+                      <button
+                        type="button"
+                        onClick={() => equipHiddenTalentStart(id)}
+                        className="rounded-lg border border-gold/40 bg-gold/15 px-3 py-1 text-xs font-medium text-gold-light transition hover:bg-gold/25"
+                      >
+                        携入下一世首签
+                      </button>
+                    </div>
+                    <p className="mt-1 text-xs text-slate-300">{t?.description}</p>
+                    <p className="detail-note mt-1 text-[11px] text-purple-200/75">
+                      已点亮图鉴；公共三选一池保持命签纯净，点此按钮可直接将它放入下一世首签，再择两枚即可推演。
+                    </p>
                   </div>
                 );
               })}
@@ -939,7 +959,7 @@ export default function SummaryPage() {
                 <div key={ev.order} className="overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.02]">
                   {art && (
                     <div className="relative h-28 w-full overflow-hidden sm:h-24">
-                      <img src={art.src} alt={art.caption} loading="lazy" className="h-full w-full object-cover" />
+                      <img src={sceneImageUrl(art.src)} alt={art.caption} loading="lazy" className="h-full w-full object-cover" />
                       <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
                       <span className="detail-note absolute bottom-2 left-3 font-serif text-[11px] tracking-[0.25em] text-amber-100/90">{art.caption}</span>
                     </div>
@@ -1124,7 +1144,7 @@ export default function SummaryPage() {
         <button
           type="button"
           onClick={() => setActiveModal('archive')}
-          className="detail-note flex items-center gap-2 rounded-2xl border border-spirit/35 bg-spirit/10 px-6 py-4 text-sm text-spirit transition hover:bg-spirit/20"
+          className={`flex items-center gap-2 rounded-2xl border border-spirit/35 bg-spirit/10 text-spirit transition hover:bg-spirit/20 ${conciseMode ? 'px-4 py-3 text-xs' : 'px-6 py-4 text-sm'}`}
         >
           <BookOpen className="h-4 w-4" />
           人生卷宗 · 回看此生
@@ -1132,7 +1152,7 @@ export default function SummaryPage() {
         <button
           type="button"
           onClick={() => setView('home')}
-          className="rounded-2xl border border-slate-700 px-6 py-4 text-sm text-slate-300 transition hover:text-white"
+          className={`rounded-2xl border border-slate-700 text-slate-300 transition hover:text-white ${conciseMode ? 'px-4 py-3 text-xs' : 'px-6 py-4 text-sm'}`}
         >
           返回主命盘
         </button>
