@@ -121,12 +121,12 @@ export default function App() {
         <button
           type="button"
           onClick={handleVersionTap}
-          title="命途回响 v1.4.1"
+          title="命途回响 v1.5.0"
           className="rounded-lg px-3 py-1.5 transition hover:text-gold-light"
         >
-          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.4.1</span>
-          <span className="mx-2 text-gold/30">◆</span>
-          原创人生推演与多维叙事
+          命途回响 · 月光宝盒 <span className="font-mono text-gold/60">v1.5.0</span>
+          <span className="detail-note mx-2 text-gold/30">◆</span>
+          <span className="detail-note">原创人生推演与多维叙事</span>
         </button>
       </footer>
 

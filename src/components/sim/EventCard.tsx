@@ -24,6 +24,8 @@ const OPTION_NUMERALS = ['壹', '贰', '叁', '肆'];
 export default function EventCard({ card, sim, speed }: EventCardProps) {
   const simChoose = useGameStore((s) => s.simChoose);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
 
   const ev = card.event;
   const record = card.record;
@@ -34,7 +36,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
 
   const [aiPolished, setAiPolished] = useState<string | null>(null);
   const canPolish =
-    !isAnomaly && (ev.rarity === 'epic' || ev.rarity === 'legendary' || (Boolean(ev.keyEvent) && ev.rarity === 'rare')) && ev.text.length <= 160;
+    !conciseMode && !isAnomaly && (ev.rarity === 'epic' || ev.rarity === 'legendary' || (Boolean(ev.keyEvent) && ev.rarity === 'rare')) && ev.text.length <= 160;
 
   useEffect(() => {
     setAiPolished(null);
@@ -119,7 +121,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
 
       {/* 顶部标签栏 */}
       <div className="relative flex flex-wrap items-center justify-between gap-3">
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="detail-note flex flex-wrap items-center gap-2">
           <span
             className="rounded-full border px-2.5 py-0.5 text-[11px] font-medium"
             style={{
@@ -141,7 +143,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
 
       {/* 事件标题与正文 */}
       <h3
-        className={`relative mt-4 font-serif text-2xl font-semibold tracking-wider sm:text-3xl ${
+        className={`relative ${conciseMode ? 'mt-2' : 'mt-4'} font-serif text-2xl font-semibold tracking-wider sm:text-3xl ${
           isAnomaly ? 'text-purple-100' : 'gold-text'
         }`}
       >
@@ -162,7 +164,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
         <motion.div
           initial={{ opacity: 0, x: -4 }}
           animate={{ opacity: 1, x: 0 }}
-          className="relative mt-3 inline-flex items-center gap-1 rounded-md border border-gold/25 bg-gold/[0.06] px-2 py-0.5 text-[10px] text-gold-light/90"
+          className="detail-note relative mt-3 inline-flex items-center gap-1 rounded-md border border-gold/25 bg-gold/[0.06] px-2 py-0.5 text-[10px] text-gold-light/90"
         >
           <Sparkles className="h-2.5 w-2.5" />
           灵笔润色
@@ -212,7 +214,7 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                   ) : null}
                   <span
                     title="大众选择参考占比（数据积累初期展示参考值）"
-                    className="rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
+                    className="detail-note rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
                   >
                     众 {getPublicChoicePercent(ev, idx, sim)}%
                   </span>

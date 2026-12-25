@@ -95,7 +95,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
             </svg>
             <div>
               <h3 className="font-serif text-2xl font-semibold tracking-[0.2em] gold-text">修仙残卷</h3>
-              <p className="mt-1 text-xs text-slate-300">灵根 · 悟性 · 道心 · 机缘 · 根骨因果</p>
+              <p className="mt-1 text-xs text-slate-300">灵根 · 悟性 · 道心 · 机缘</p>
             </div>
           </div>
 
@@ -152,13 +152,13 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
           </div>
         </motion.div>
 
-        {/* 其余未照见星位 */}
+        {/* 其余未照见星位（简洁模式收起未解锁占位） */}
         {LOCKED_SLOTS.map((slot) => (
           <button
             key={slot.numeral}
             type="button"
             onClick={() => showToast('此世尚未照见', 'violet')}
-            className="group relative flex min-h-[250px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-gold/[0.16] bg-gradient-to-b from-slate-900/70 via-[#0b0f20]/90 to-[#0b0c1a] p-4 text-center transition hover:border-gold/35 hover:bg-slate-900/80"
+            className="detail-note group relative flex min-h-[250px] flex-col items-center justify-between overflow-hidden rounded-2xl border border-gold/[0.16] bg-gradient-to-b from-slate-900/70 via-[#0b0f20]/90 to-[#0b0c1a] p-4 text-center transition hover:border-gold/35 hover:bg-slate-900/80"
           >
             {/* 古旧裂纹纹理 */}
             <svg viewBox="0 0 200 300" className="pointer-events-none absolute inset-0 h-full w-full opacity-25" fill="none">
@@ -193,7 +193,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
       </div>
 
       {/* 底部印记栏 */}
-      <div className="mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gold/20 bg-slate-950/60 px-5 py-3">
+      <div className="detail-note mt-4 flex flex-wrap items-center justify-between gap-4 rounded-2xl border border-gold/20 bg-slate-950/60 px-5 py-3">
         <div className="font-serif text-sm tracking-widest text-slate-200">
           轮回印记 <span className="font-mono text-lg font-bold text-purple-300">{meta.reincarnationMarks}</span>
           <span className="mx-2 text-slate-500">/</span>需要 <span className="font-mono text-gold-light">{BOX_REQUIRED_MARKS}</span>

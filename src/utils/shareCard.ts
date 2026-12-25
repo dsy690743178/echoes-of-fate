@@ -6,13 +6,13 @@ import { computeDaoName } from './daoNameHelper';
 import { getCultivationRealmLabel } from '../engine/verdict';
 import QRCode from 'qrcode';
 
-const XIU_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
+// 分享卡修仙线只展示四个主修维度，不再出现显示为 0 的业力/根骨因果维度
+const XIU_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity'];
 const XIU_LABELS: Record<string, string> = {
   spiritRoot: '灵根',
   comprehension: '悟性',
   daoHeart: '道心',
   serendipity: '机缘',
-  karma: '根骨因果',
 };
 
 function wrapText(ctx: CanvasRenderingContext2D, text: string, maxWidth: number): string[] {
@@ -185,8 +185,10 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
     : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
   const rcx = 270;
   const rcy = 650;
-  const rMax = 165;
-  const scaleMax = isXiuxian ? 24 : 12;
+  const rMax = 128;
+  // 修仙属性软上限 50，常规区间跨度大，比例尺按当前峰值自适应（16～50），避免全挤在外圈或过小
+  const cultMaxVal = isXiuxian ? Math.max(0, ...XIU_KEYS.map((k) => sim.attributes[k] ?? 0)) : 0;
+  const scaleMax = isXiuxian ? Math.max(16, Math.min(50, Math.ceil(cultMaxVal / 10) * 10)) : 12;
   const n = keys.length;
   const pt = (i: number, v: number) => {
     const a = ((-90 + (i * 360) / n) * Math.PI) / 180;
@@ -242,27 +244,21 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
     ctx.fill();
     const a = ((-90 + (i * 360) / n) * Math.PI) / 180;
     const cosA = Math.cos(a);
-    const [lx0, ly] = pt(i, scaleMax * 1.2);
+    const labelR = rMax + 22;
+    const lx0 = rcx + Math.cos(a) * labelR;
+    const ly = rcy + Math.sin(a) * labelR;
     const labelText = `${labels[k]} ${sim.attributes[k] ?? 0}`;
     ctx.fillStyle = '#e2e8f0';
-    ctx.font = `bold 20px ${sansFont}`;
+    ctx.font = `bold 19px ${sansFont}`;
     if (cosA < -0.3) {
       ctx.textAlign = 'right';
-      if (labels[k].length >= 4) {
-        // 长标签（如「根骨因果」）分两行并略缩字号，避免超出画布左缘与边框
-        ctx.font = `bold 18px ${sansFont}`;
-        ctx.fillText(labels[k], lx0 - 4, ly - 4);
-        ctx.fillText(String(sim.attributes[k] ?? 0), lx0 - 4, ly + 20);
-        ctx.font = `bold 20px ${sansFont}`;
-      } else {
-        ctx.fillText(labelText, lx0 - 4, ly + 6);
-      }
+      ctx.fillText(labelText, lx0 - 4, ly + 6);
     } else if (cosA > 0.3) {
       ctx.textAlign = 'left';
       ctx.fillText(labelText, lx0 + 4, ly + 6);
     } else {
       ctx.textAlign = 'center';
-      ctx.fillText(labelText, lx0, ly + (Math.sin(a) < 0 ? -8 : 18));
+      ctx.fillText(labelText, lx0, ly + (Math.sin(a) < 0 ? -4 : 20));
     }
   }
   ctx.textAlign = 'left';

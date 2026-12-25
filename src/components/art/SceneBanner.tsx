@@ -20,7 +20,7 @@ export default function SceneBanner({ src, caption }: SceneBannerProps) {
       />
       <div className="pointer-events-none absolute inset-x-0 bottom-0 h-14 bg-gradient-to-t from-black/65 to-transparent" />
       {caption && (
-        <span className="absolute bottom-2 left-3 font-serif text-[11px] tracking-[0.3em] text-amber-100/90">{caption}</span>
+        <span className="detail-note absolute bottom-2 left-3 font-serif text-[11px] tracking-[0.3em] text-amber-100/90">{caption}</span>
       )}
       <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_center,transparent_55%,rgba(0,0,0,0.22))]" />
     </div>

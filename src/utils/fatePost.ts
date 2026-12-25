@@ -19,6 +19,13 @@ const POST_TALENT_TABLE: string[] = [
   't_leaky_roof', 't_willow_frail', 't_dull_mirror', 't_rough_countenance', 't_solitary_star', 't_wealth_leak',
   't_inner_knot', 't_frost_blight', 't_fading_lamp',
   't_chosen_one', 't_wisdom_root_epic', 't_wisdom_root_common', 't_flaw_defect',
+  't_bamboo_shadow', 't_steady_hands', 't_warm_apron', 't_keen_ear', 't_sunlit_stride',
+  't_peach_breeze', 't_iron_skeleton', 't_early_sprout', 't_inherited_silver', 't_noble_aid',
+  't_book_devotion', 't_steadfast_heart', 't_martial_bone', 't_sweet_tongue', 't_frost_endurance',
+  't_starlight_fate', 't_sword_bone', 't_silk_palace', 't_moon_beauty', 't_still_water',
+  't_lingxi_point', 't_wind_cloud', 't_samsara_guard', 't_nine_turn_immortal', 't_innate_dao_womb',
+  't_purple_star', 't_qilin_omen', 't_foot_stones', 't_restless_mind', 't_thin_fortune',
+  't_thorn_road', 't_jade_mirror', 't_heart_sword_lamp', 't_samsara_lotus',
 ];
 
 export interface FatePost {

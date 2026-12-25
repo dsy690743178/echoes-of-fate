@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { Copy, Play, ScrollText } from 'lucide-react';
-import { ATTRIBUTE_META, ATTRIBUTE_ORDER, sumAttributes, type DestinyProfile } from '../../engine/attributes';
+import { ATTRIBUTE_META, ATTRIBUTE_ORDER, getFreePoolTotal, sumAttributes, type DestinyProfile } from '../../engine/attributes';
 import { createRng } from '../../engine/rng';
 import { GENRE_META, genreForSeed } from '../../engine/narrative';
 import { RARITY_META } from '../../data/talents';
@@ -75,7 +75,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
         <button
           type="button"
           onClick={() => void copyFateCard()}
-          className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+          className="detail-note flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
         >
           <Copy className="h-3.5 w-3.5" />
           复制命帖邀请
@@ -121,14 +121,14 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
       maxWidth="max-w-2xl"
       footer={footer}
     >
-      <div className="relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-b from-gold/[0.08] via-slate-950/70 to-spirit/[0.06] p-5 sm:p-6">
+      <div className={`relative overflow-hidden rounded-2xl border border-gold/35 bg-gradient-to-b from-gold/[0.08] via-slate-950/70 to-spirit/[0.06] ${conciseMode ? 'p-4' : 'p-5 sm:p-6'}`}>
         <div className="flex items-start justify-between gap-4">
           <div>
-            <p className="text-xs tracking-[0.3em] text-spirit">此生判词</p>
-            <h3 className="mt-1.5 font-serif text-3xl font-bold tracking-[0.25em] gold-text">{profile.name}</h3>
-            <p className="mt-2 text-xs leading-relaxed text-slate-300">{profileLines.join(' ')}</p>
+            <p className="detail-note text-xs tracking-[0.3em] text-spirit">此生判词</p>
+            <h3 className={`font-serif font-bold tracking-[0.25em] gold-text ${conciseMode ? 'text-2xl' : 'mt-1.5 text-3xl'}`}>{profile.name}</h3>
+            {!conciseMode && <p className="mt-2 text-xs leading-relaxed text-slate-300">{profileLines.join(' ')}</p>}
           </div>
-          <div className="seal-stamp flex h-16 w-16 shrink-0 -rotate-6 items-center justify-center rounded-lg">
+          <div className={`seal-stamp flex shrink-0 -rotate-6 items-center justify-center rounded-lg ${conciseMode ? 'h-14 w-14' : 'h-16 w-16'}`}>
             <span className="px-1 text-center font-serif text-xs font-bold leading-tight text-amber-50">
               {profile.name.slice(0, 2)}
               <br />
@@ -173,34 +173,47 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
           ))}
         </div>
 
-        <div className="mt-5 space-y-2">
-          {talents.map((t) => (
-            <div
-              key={t.id}
-              className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5"
-              style={{ borderColor: RARITY_META[t.rarity].border, backgroundColor: 'var(--fate-tile-bg)' }}
-            >
-              <div className="flex flex-wrap items-center gap-2.5">
-                <span className={`font-serif text-sm font-semibold ${RARITY_META[t.rarity].textClass}`}>{t.name}</span>
-                <span className="text-xs text-slate-300">{t.description}</span>
-              </div>
-              <span className={`rounded px-1.5 py-0.5 text-[10px] ${RARITY_META[t.rarity].badgeClass}`}>
-                {RARITY_META[t.rarity].label}
+        {conciseMode ? (
+          <div className="mt-3.5 flex flex-wrap gap-2">
+            {talents.map((t) => (
+              <span
+                key={t.id}
+                className={`rounded-lg border px-3 py-1.5 font-serif text-xs font-medium ${RARITY_META[t.rarity].badgeClass}`}
+              >
+                {t.name}
               </span>
-            </div>
-          ))}
-        </div>
+            ))}
+          </div>
+        ) : (
+          <div className="mt-5 space-y-2">
+            {talents.map((t) => (
+              <div
+                key={t.id}
+                className="flex flex-wrap items-center justify-between gap-2 rounded-xl border px-3.5 py-2.5"
+                style={{ borderColor: RARITY_META[t.rarity].border, backgroundColor: 'var(--fate-tile-bg)' }}
+              >
+                <div className="flex flex-wrap items-center gap-2.5">
+                  <span className={`font-serif text-sm font-semibold ${RARITY_META[t.rarity].textClass}`}>{t.name}</span>
+                  <span className="text-xs text-slate-300">{t.description}</span>
+                </div>
+                <span className={`rounded px-1.5 py-0.5 text-[10px] ${RARITY_META[t.rarity].badgeClass}`}>
+                  {RARITY_META[t.rarity].label}
+                </span>
+              </div>
+            ))}
+          </div>
+        )}
 
         <div className="mt-4 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
           <span className="flex items-center gap-2">
-            六维总评 {sumAttributes(finalAttributes)}
-            {sumAttributes(bonus) < 10 && (
+            <span className="detail-note">六维总评 {sumAttributes(finalAttributes)}</span>
+            {getFreePoolTotal(talents) - sumAttributes(bonus) > 0 && (
               <button
                 type="button"
                 onClick={autoFillBonus}
                 className="rounded-md border border-gold/35 bg-gold/10 px-2 py-0.5 text-[11px] text-gold-light hover:bg-gold/20"
               >
-                自由余点 {10 - sumAttributes(bonus)} 未配 · 一键配满
+                自由余点 {getFreePoolTotal(talents) - sumAttributes(bonus)} 未配 · 一键配满
               </button>
             )}
           </span>

@@ -113,7 +113,7 @@ export default function AchievementModal({ open, onClose }: { open: boolean; onC
                     已点亮
                   </span>
                 ) : (
-                  <span className="text-slate-500">未竟 · 缘法未到</span>
+                  <span className="detail-note text-slate-500">未竟 · 缘法未到</span>
                 )}
               </div>
             </div>

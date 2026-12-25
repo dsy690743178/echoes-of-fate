@@ -26,6 +26,7 @@ import { randomSeedCode } from '../engine/rng';
 import { BookOpen } from 'lucide-react';
 import { XIUXIAN_BOX_CAUSALITY, XIUXIAN_BOX_MARKS, TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { renderShareCardCanvas } from '../utils/shareCard';
+import { sceneArtForHighlight } from '../data/sceneArt';
 import { buildFatePostFull, buildFatePostLink, encodeFatePost } from '../utils/fatePost';
 import { computeDaoName } from '../utils/daoNameHelper';
 import { fetchAiEnhance } from '../utils/aiNarrative';
@@ -177,11 +178,15 @@ export default function SummaryPage() {
 
   const isXiuxian = sim.world === 'xiuxian';
   const isCultivation = isXiuxian || sim.flags.includes('entered_cultivation');
+  const conciseMode = readingDetail === 'concise';
   const xiuxianUnlocked = meta.unlockedWorlds.includes('xiuxian');
-  const keys = isCultivation ? ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'] : ATTRIBUTE_ORDER;
+  // 修仙线终局命盘只展示四个主修维度，去掉容易显示为 0 的业力/根骨因果轴
+  const keys = isCultivation ? ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity'] : ATTRIBUTE_ORDER;
   const labels: Record<string, string> = isCultivation
-    ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘', karma: '根骨因果' }
+    ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘' }
     : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
+  const cultMaxVal = isCultivation ? Math.max(0, ...keys.map((k) => sim.attributes[k] ?? 0)) : 0;
+  const radarScaleMax = isCultivation ? Math.max(16, Math.min(50, Math.ceil(cultMaxVal / 10) * 10)) : 12;
   const genderMeta = getGenderMeta(sim.gender);
   const realmDisplay = isCultivation ? getCultivationRealmLabel(sim) : '';
 
@@ -335,7 +340,8 @@ export default function SummaryPage() {
           <div className="flex-1">
             <div className="flex flex-wrap items-center justify-between gap-2">
               <p className="font-mono text-xs tracking-[0.3em] text-spirit">
-                {isXiuxian ? '修仙残卷 · 仙途结算' : isCultivation ? '凡尘入道 · 仙途结算' : '凡尘人间 · 此生结算'} <span className="ml-2 text-slate-500">命签 #{sim.seed}</span>
+                {isXiuxian ? '仙途结算' : isCultivation ? '仙途结算' : '此生结算'}
+                <span className="detail-note ml-2 text-slate-500">命签 #{sim.seed}</span>
               </p>
               <button
                 type="button"
@@ -360,14 +366,16 @@ export default function SummaryPage() {
               <span className="text-slate-600">|</span>
               {isCultivation ? (
                 <>
-                  <span className="flex items-center gap-1 text-spirit">
+                  <span className="detail-note flex items-center gap-1 text-spirit">
                     道号 · {daoName}
                     {aiDaoName && <Sparkles className="h-3 w-3 text-gold-light" />}
                   </span>
-                  <span className="text-slate-600">|</span>
+                  <span className="detail-note text-slate-600">|</span>
                   <span>终境 · {realmDisplay}</span>
                   <span className="text-slate-600">|</span>
                   <span>{endedByChoice ? `仙途 ${sim.age} 载` : `仙寿 ${sim.age} 载`}</span>
+                  <span className="text-slate-600">|</span>
+                  <span>评分 {verdict.score}</span>
                 </>
               ) : (
                 <>
@@ -412,7 +420,7 @@ export default function SummaryPage() {
                 type="button"
                 disabled={aiBusy}
                 onClick={() => runAiEpitaph(aiVariant, true)}
-                className="mt-4 flex items-center gap-1.5 rounded-lg border border-gold/20 bg-gold/[0.05] px-3 py-1.5 text-xs text-gold-light/85 transition hover:bg-gold/10 disabled:opacity-50"
+                className="detail-note mt-4 flex items-center gap-1.5 rounded-lg border border-gold/20 bg-gold/[0.05] px-3 py-1.5 text-xs text-gold-light/85 transition hover:bg-gold/10 disabled:opacity-50"
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 {aiBusy ? '灵笔酝酿中（本地判词照常可用）…' : '✦ 请 AI 灵笔题写此生判词'}
@@ -445,7 +453,7 @@ export default function SummaryPage() {
             <button
               type="button"
               onClick={() => void copySummary()}
-              className="flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs text-gold-light transition hover:bg-gold/20"
+              className="detail-note flex items-center gap-1.5 rounded-xl border border-gold/30 bg-gold/10 px-3 py-2 text-xs text-gold-light transition hover:bg-gold/20"
             >
               <Copy className="h-3.5 w-3.5" />
               复制判词
@@ -558,7 +566,7 @@ export default function SummaryPage() {
       )}
 
       <section className="mt-6 grid grid-cols-1 gap-4 lg:grid-cols-12">
-        <div className="glass-panel p-5 lg:col-span-5">
+        <div className={`glass-panel p-5 ${conciseMode && newlyAchievements.length === 0 && newlyTalents.length === 0 ? 'lg:col-span-12' : 'lg:col-span-5'}`}>
           <h3 className="font-serif text-base font-semibold tracking-widest text-gold-light">此生因果结算</h3>
           <div className="mt-3 grid grid-cols-2 gap-3">
             <div className="rounded-xl border border-gold/25 bg-gold/[0.06] p-3.5">
@@ -607,6 +615,7 @@ export default function SummaryPage() {
           )}
         </div>
 
+        {(!conciseMode || newlyAchievements.length > 0 || newlyTalents.length > 0) && (
         <div className="glass-panel p-5 lg:col-span-7">
           <h3 className="font-serif text-base font-semibold tracking-widest text-gold-light">图鉴与隐藏命格回响</h3>
           {newlyAchievements.length > 0 || newlyTalents.length > 0 ? (
@@ -639,13 +648,14 @@ export default function SummaryPage() {
             </p>
           )}
         </div>
+        )}
       </section>
 
       <section className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-12">
         <div className="glass-panel p-5 lg:col-span-4">
           <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">终局命盘</h3>
-          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} scaleMax={isCultivation ? 22 : 12} />
-          <div className="mt-3 space-y-2">
+          <AstrolabeRadar attributes={sim.attributes} keys={keys} labels={labels} scaleMax={radarScaleMax} />
+          <div className="detail-note mt-3 space-y-2">
             <p className="text-xs text-slate-400">此生携带天赋</p>
             <div className="flex flex-wrap gap-1.5">
               {sim.talentIds.map((id) => {
@@ -662,19 +672,38 @@ export default function SummaryPage() {
 
         <div className="glass-panel p-5 lg:col-span-8">
           <h3 className="font-serif text-base font-semibold tracking-widest text-slate-100">此生关键节点</h3>
-          <div className="mt-4 max-h-[360px] space-y-3 overflow-y-auto pr-1">
-            {verdict.keyEvents.map((ev) => (
-              <div key={ev.order} className="flex gap-3 rounded-xl border border-white/[0.06] bg-white/[0.02] p-3.5">
-                <span className="shrink-0 font-mono text-sm font-bold text-gold-light">{ev.age}岁</span>
-                <div className="min-w-0">
-                  <p className={`text-sm font-medium ${ev.anomalyTag ? 'text-purple-200' : 'text-slate-100'}`}>
-                    {ev.title}
-                    {ev.chosenOption && <span className="ml-2 text-xs text-gold-light/80">· 择「{ev.chosenOption}」</span>}
-                  </p>
-                  <p className="mt-1 text-xs leading-relaxed text-slate-400">{ev.died ? ev.deathText : ev.outcomeText || ev.text}</p>
+          <div className="mt-4 max-h-[480px] space-y-3 overflow-y-auto pr-1">
+            {verdict.keyEvents.map((ev) => {
+              const art = sceneArtForHighlight({
+                key: `${sim.seed}-${ev.order}-${ev.title}`,
+                title: ev.title,
+                text: `${ev.text} ${ev.outcomeText ?? ''} ${ev.deathText ?? ''}`,
+                age: ev.age,
+                anomalyTag: ev.anomalyTag ?? undefined,
+                died: ev.died,
+              }, isCultivation);
+              return (
+                <div key={ev.order} className="overflow-hidden rounded-xl border border-white/[0.06] bg-white/[0.02]">
+                  {art && (
+                    <div className="relative h-28 w-full overflow-hidden sm:h-24">
+                      <img src={art.src} alt={art.caption} loading="lazy" className="h-full w-full object-cover" />
+                      <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 to-transparent" />
+                      <span className="detail-note absolute bottom-2 left-3 font-serif text-[11px] tracking-[0.25em] text-amber-100/90">{art.caption}</span>
+                    </div>
+                  )}
+                  <div className="flex flex-wrap items-start gap-3 p-3">
+                    <span className="shrink-0 rounded bg-gold/10 px-2 py-0.5 font-mono text-xs font-bold text-gold-light">{ev.age} 岁</span>
+                    <div className="min-w-0 flex-1">
+                      <p className={`text-sm font-medium ${ev.anomalyTag ? 'text-purple-200' : 'text-slate-100'}`}>
+                        {ev.title}
+                        {ev.chosenOption && <span className="ml-2 text-xs text-gold-light/80">· 择「{ev.chosenOption}」</span>}
+                      </p>
+                      <p className="detail-note mt-1 text-xs leading-relaxed text-slate-400">{ev.died ? ev.deathText : ev.outcomeText || ev.text}</p>
+                    </div>
+                  </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
         </div>
       </section>
@@ -683,7 +712,7 @@ export default function SummaryPage() {
       <section className="glass-panel mt-6 p-5 sm:p-6">
         <div className="flex flex-col justify-between gap-4 md:flex-row md:items-center">
           <div>
-            <p className="text-xs tracking-[0.3em] text-spirit">命途定格 · 邀友同签</p>
+            <p className="detail-note text-xs tracking-[0.3em] text-spirit">命途定格 · 邀友同签</p>
             <h3 className="mt-1.5 font-serif text-xl font-semibold tracking-widest gold-text sm:text-2xl">分享这一世</h3>
             <p className="detail-note mt-1.5 text-xs leading-relaxed text-slate-400 sm:text-sm">
               专属分享卡已在后台绘好，点击分享即可查看卡片大图、微信扫码或复制链接，不占用结算页版面。
@@ -696,7 +725,7 @@ export default function SummaryPage() {
               className="btn-gold flex items-center gap-2 rounded-xl px-5 py-3 text-sm font-bold tracking-wider"
             >
               <Share2 className="h-4 w-4" />
-              打开分享（图片 / 链接 / 二维码）
+              打开分享卡片
             </button>
             <button
               type="button"
@@ -842,7 +871,7 @@ export default function SummaryPage() {
         <button
           type="button"
           onClick={() => setActiveModal('archive')}
-          className="flex items-center gap-2 rounded-2xl border border-spirit/35 bg-spirit/10 px-6 py-4 text-sm text-spirit transition hover:bg-spirit/20"
+          className="detail-note flex items-center gap-2 rounded-2xl border border-spirit/35 bg-spirit/10 px-6 py-4 text-sm text-spirit transition hover:bg-spirit/20"
         >
           <BookOpen className="h-4 w-4" />
           人生卷宗 · 回看此生

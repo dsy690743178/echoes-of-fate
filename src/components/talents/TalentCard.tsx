@@ -113,6 +113,15 @@ export default function TalentCard({
         {waiver && (
           <span className="rounded bg-amber-500/10 px-1.5 py-0.5 text-[10px] font-medium text-amber-300">护命</span>
         )}
+        {talent.effects.freePoints ? (
+          <span
+            className={`rounded px-1.5 py-0.5 text-[10px] font-medium ${
+              talent.effects.freePoints > 0 ? 'bg-gold/10 text-gold-light' : 'bg-rose-500/10 text-rose-300'
+            }`}
+          >
+            自由点 {talent.effects.freePoints > 0 ? `+${talent.effects.freePoints}` : talent.effects.freePoints}
+          </span>
+        ) : null}
       </div>
 
       <p className={`relative mt-1.5 ${compact ? 'line-clamp-3 text-xs' : 'line-clamp-3 sm:line-clamp-2 text-xs'} leading-relaxed text-slate-300`}>
@@ -120,7 +129,7 @@ export default function TalentCard({
       </p>
 
       {talent.flavor && (
-        <p className="relative mt-auto line-clamp-1 pt-1 font-serif text-[10px] italic text-slate-500">
+        <p className="detail-note relative mt-auto line-clamp-1 pt-1 font-serif text-[10px] italic text-slate-500">
           「{talent.flavor}」
         </p>
       )}

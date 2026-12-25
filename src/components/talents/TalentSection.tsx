@@ -12,6 +12,10 @@ export default function TalentSection() {
   const draftPick = useGameStore((s) => s.draftPick);
   const draftReroll = useGameStore((s) => s.draftReroll);
   const draftUndo = useGameStore((s) => s.draftUndo);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
+  const unlockedHiddenCount = useGameStore((s) => s.meta.unlockedTalents.length);
+  const setActiveModal = useGameStore((s) => s.setActiveModal);
 
   const selectedDefs = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
   const draftDefs = draftCurrent.candidates.map((id) => TALENT_MAP[id]).filter(Boolean);
@@ -25,15 +29,26 @@ export default function TalentSection() {
           <span className="detail-note hidden text-xs text-slate-400 sm:inline">天赋入命，吉凶难料</span>
         </div>
 
-        <div className="flex items-center gap-1.5 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-1.5 text-xs font-medium text-spirit">
-          <ListChecks className="h-3.5 w-3.5" />
-          三选一（三轮）
-        </div>
+        {conciseMode && unlockedHiddenCount > 0 ? (
+          <button
+            type="button"
+            onClick={() => setActiveModal('talents')}
+            className="rounded-xl border border-purple-400/35 bg-purple-500/10 px-3 py-1.5 text-xs text-purple-200 hover:bg-purple-500/20"
+          >
+            隐藏天赋入池 ({unlockedHiddenCount})
+          </button>
+        ) : (
+          <div className="detail-note flex items-center gap-1.5 rounded-xl border border-spirit/30 bg-spirit/10 px-3 py-1.5 text-xs font-medium text-spirit">
+            <ListChecks className="h-3.5 w-3.5" />
+            三选一（三轮）
+          </div>
+        )}
       </div>
 
-      {/* 已选 3 槽位 */}
+      {/* 已选槽位：简洁模式只显示已选签，不摆空占位框 */}
+      {(!conciseMode || selected.length > 0) && (
       <div className="mt-3 rounded-xl border border-gold/15 bg-slate-950/40 p-3">
-        <div className="mb-2.5 flex items-center justify-between">
+        <div className="detail-note mb-2.5 flex items-center justify-between">
           <span className="text-xs text-slate-300">
             携带命格 <span className="font-mono font-bold text-gold-light">{selected.length}</span> / 3
             {selected.length > 0 && (
@@ -42,7 +57,7 @@ export default function TalentSection() {
           </span>
         </div>
         <div className="grid grid-cols-3 gap-2">
-          {[0, 1, 2].map((slot) => {
+          {Array.from({ length: conciseMode ? selectedDefs.length : 3 }, (_, slot) => {
             const t = selectedDefs[slot];
             if (!t) {
               return (
@@ -83,13 +98,18 @@ export default function TalentSection() {
           })}
         </div>
       </div>
+      )}
 
       {/* 三轮三选一抽卡区 */}
       <div className="mt-4">
         <div className="flex flex-wrap items-center justify-between gap-3">
           <p className="text-xs text-slate-300">
             {selected.length >= 3 ? (
-              <span className="text-spirit">三签皆已入命 · 可下拉点击「推演这一生」启程</span>
+              <span className="text-spirit">{conciseMode ? '三签已定' : '三签皆已入命 · 可下拉点击「推演这一生」启程'}</span>
+            ) : conciseMode ? (
+              <>
+                第 <span className="font-mono font-bold text-gold-light">{selected.length + 1}</span>/3 择
+              </>
             ) : (
               <>
                 第 <span className="font-mono font-bold text-gold-light">{selected.length + 1}</span> / 3 择 · 点选一枚，自动进入下一择
@@ -104,7 +124,7 @@ export default function TalentSection() {
               className="flex items-center gap-1.5 rounded-xl border border-slate-600/80 bg-slate-900/70 px-3 py-2 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light disabled:cursor-not-allowed disabled:opacity-35"
             >
               <Undo2 className="h-3.5 w-3.5" />
-              回退上一择
+              {conciseMode ? '回退' : '回退上一择'}
             </button>
             <button
               type="button"
@@ -118,7 +138,13 @@ export default function TalentSection() {
               }`}
             >
               <RefreshCw className="h-3.5 w-3.5" />
-              {draftCurrent.rerolled ? '本轮已换批（0 次）' : '本轮换一批（限 1 次）'}
+              {conciseMode
+                ? draftCurrent.rerolled
+                  ? '已换批'
+                  : '换一批'
+                : draftCurrent.rerolled
+                  ? '本轮已换批（0 次）'
+                  : '本轮换一批（限 1 次）'}
             </button>
           </div>
         </div>
@@ -149,7 +175,7 @@ export default function TalentSection() {
               ))}
             </motion.div>
           </AnimatePresence>
-        ) : (
+        ) : conciseMode ? null : (
           <div className="mt-4 rounded-xl border border-spirit/25 bg-spirit/[0.05] px-4 py-5 text-center">
             <p className="font-serif text-sm font-medium tracking-widest text-spirit">三签皆已入命，命盘已定</p>
             <p className="detail-note mt-1.5 text-xs text-slate-400">

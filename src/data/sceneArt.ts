@@ -1,83 +1,153 @@
-// 关键大事件国风插画映射：只给特定氛围卡返回插画，普通日常卡返回 null 不打断阅读节奏
-// 路径统一写 ./scenes/...（与 vite base:'./' 兼容，GitHub Pages 子路径下也能正确解析）
+// 场景插画：24 张国风横幅插画库，按事件标题/正文/标签匹配；
+// 高光节点（keyEvent / 异常 / 稀有高阶）若无特定命中也会按内容池兜底配图，保证高光时刻有画面。
+import type { EventDef } from '../types';
 
 export interface SceneArt {
   src: string;
   caption: string;
 }
 
-export interface SceneArtEventInput {
-  id?: string;
-  title?: string;
-  type?: string;
-  rarity?: string;
-  tags?: string[];
-  anomalyTag?: string | null;
+const ART = {
+  ascension: { src: '/scenes/ascension.jpg', caption: '九霄雷散 · 白日登仙' },
+  boxMoonlight: { src: '/scenes/box-moonlight.jpg', caption: '匣中月光 · 因果暗线' },
+  breakthrough: { src: '/scenes/breakthrough.jpg', caption: '灵台破壁 · 境界跃迁' },
+  childFamily: { src: '/scenes/child-family.jpg', caption: '檐下稚子 · 人间烟火' },
+  coreFormation: { src: '/scenes/core-formation.jpg', caption: '金丹一粒 · 万法归宗' },
+  heartDemon: { src: '/scenes/heart-demon.jpg', caption: '心猿意马 · 一念成魔' },
+  lightning: { src: '/scenes/lightning-tribulation.jpg', caption: '九霄雷劫 · 逆天而行' },
+  mortalBirth: { src: '/scenes/mortal-birth.jpg', caption: '初啼入尘 · 一世开篇' },
+  mortalTwilight: { src: '/scenes/mortal-twilight.jpg', caption: '斜阳归暮 · 岁月成章' },
+  secretRealm: { src: '/scenes/secret-realm.jpg', caption: '秘境古府 · 另有机缘' },
+  sectGate: { src: '/scenes/sect-gate.jpg', caption: '山门云深 · 仙缘叩首' },
+  swordFlight: { src: '/scenes/sword-flight.jpg', caption: '剑光破空 · 一苇渡江' },
+  // 新增 12 幅
+  alchemyFurnace: { src: '/scenes/alchemy-furnace.jpg', caption: '炉香冉冉 · 丹成九转' },
+  caveMeditation: { src: '/scenes/cave-meditation.jpg', caption: '洞天静坐 · 一气归根' },
+  sectDuel: { src: '/scenes/sect-duel.jpg', caption: '演武论剑 · 锋芒初试' },
+  battleClash: { src: '/scenes/battle-clash.jpg', caption: '剑气纵横 · 正邪交锋' },
+  scholarLamp: { src: '/scenes/scholar-lamp.jpg', caption: '青灯古卷 · 十年寒窗' },
+  marketFair: { src: '/scenes/market-fair.jpg', caption: '长街灯暖 · 人间烟火' },
+  weddingJoy: { src: '/scenes/wedding-joy.jpg', caption: '红烛映堂 · 喜结连理' },
+  riverJourney: { src: '/scenes/river-journey.jpg', caption: '孤舟远影 · 江湖万里' },
+  frostLotus: { src: '/scenes/frost-lotus.jpg', caption: '雪岭冰莲 · 绝境逢生' },
+  herbValley: { src: '/scenes/herb-valley.jpg', caption: '灵谷芝兰 · 仙草生香' },
+  farewell: { src: '/scenes/lantern-farewell.jpg', caption: '长亭烟柳 · 故人别绪' },
+  starry: { src: '/scenes/star-observatory.jpg', caption: '星垂平野 · 夜观天象' },
+};
+
+type ArtKey = keyof typeof ART;
+
+const pickArt = (k: ArtKey): SceneArt => ART[k];
+
+// 顺序即优先级：越专属、越高光的场景越靠前
+const RULES: Array<[ArtKey, RegExp]> = [
+  ['ascension', /飞升|登仙|仙籍|接引天梯|霞举|白日飞|肉身成圣|飞升雷劫/],
+  ['lightning', /雷劫|天雷|渡劫|雷海|紫霄雷|九重雷|雷光|劫云|雷罚/],
+  ['heartDemon', /心魔|走火入魔|心猿|梦魇|幻境试心|红尘问心|问心关|魔障|妄念丛生/],
+  ['boxMoonlight', /月光宝盒|宝盒|月光匣|旧木盒|紫檀匣|神秘铁盒|小木匣|星匣|铜匣/],
+  ['battleClash', /斗法|大战|魔修|邪修|魔门|妖潮|兽潮|妖兽|劫修|护宗|血战|围攻|入侵|破阵|正邪|杀上|围攻山|魔头|斗剑/],
+  ['alchemyFurnace', /炼丹|丹炉|炼药|灵丹|丹药|开炉|九转金丹|培元丹|筑基丹|炉鼎|丹房|炼器|锻造|铸剑/],
+  ['coreFormation', /结丹|金丹|凝丹|结金丹/],
+  ['breakthrough', /突破|破境|筑基|元婴|化神|炼虚|合体|渡劫期|炼气期|晋升|冲击瓶颈|瓶颈松动/],
+  ['swordFlight', /御剑|飞剑|剑遁|御空飞行|踏剑|剑仙|本命法宝|法器|神兵/],
+  ['frostLotus', /冰莲|雪岭|冰原|寒潭|极寒|冰窟|雪山|冰封|天山|昆仑雪|雪崩/],
+  ['herbValley', /采药|灵药|仙草|灵草|药园|灵田|灵植|灵芝|草药|药谷|灵泉|采芝|灵谷|仙谷/],
+  ['secretRealm', /秘境|古遗迹|古墓|禁地|地宫|遗迹|洞天福地|秘境古府|古修士洞府|探宝|藏宝/],
+  ['sectDuel', /小比|比武|切磋|演武|擂台|论剑|大比|比试|试剑|剑术|剑法|夺魁|外门考核|内门选拔|比武招亲/],
+  ['sectGate', /仙门|拜师|入派|测灵根|山门|求仙|仙缘|收徒|宗门入门|外门弟子|仙长|道人传法/],
+  ['caveMeditation', /闭关|打坐|静修|吐纳|悟道|参悟|入定|潜修|苦修|修炼|洞府静居/],
+  ['weddingJoy', /成亲|婚嫁|婚礼|洞房|红烛|娶亲|出嫁|提亲|媒妁|姻缘|喜结|新婚|良缘|拜堂|结发|大婚|订婚/],
+  ['scholarLamp', /读书|科举|学堂|书院|赶考|秀才|举人|状元|私塾|考场|求学|考试|学业|高考|应试|书院|寒窗|夜读|金榜|功名/],
+  ['marketFair', /市集|集市|夜市|经商|商铺|摆摊|生意|商贾|店铺|掌柜|买卖|钱庄|灯会|庙会|古镇|市井|商贸|客商|开张|铺子|摊贩|坊市/],
+  ['riverJourney', /远行|远游|漂泊|行舟|渡口|旅途|游历|闯荡|离乡|坐船|水路|驿路|远行他乡|江湖|剑侠|侠客|武林|镖局/],
+  ['starry', /星象|观星|星辰|星轨|天文|星盘|天机|命数|银河|流星|占卜|算命|浑天仪|推命|观星台/],
+  ['farewell', /送别|离别|道别|故人|老友|重逢|故友|怀旧|旧友|故地重游|长亭|挚友来访/],
+  ['childFamily', /童年|幼年|父母|娘亲|爹爹|父亲|母亲|家人|孩童|捉迷藏|私塾启蒙|亲情|爷爷|奶奶|外公|外婆|玩伴|竹马/],
+  ['mortalTwilight', /暮年|白首|寿终|弥留|病逝|离世|辞世|病重|大限|油尽灯枯|古稀|耄耋|寿辰|临终|走完一生/],
+];
+
+const CULT_FALLBACKS: ArtKey[] = [
+  'sectGate',
+  'caveMeditation',
+  'swordFlight',
+  'herbValley',
+  'starry',
+  'secretRealm',
+  'alchemyFurnace',
+];
+
+const MORTAL_FALLBACKS: ArtKey[] = [
+  'marketFair',
+  'scholarLamp',
+  'riverJourney',
+  'weddingJoy',
+  'starry',
+  'childFamily',
+];
+
+function hashStr(s: string): number {
+  let h = 2166136261;
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return Math.abs(h >>> 0);
 }
 
-export interface SceneArtOpts {
-  age?: number;
-  enteredCultivation?: boolean;
-  cultStageFlag?: string;
+export interface SceneContext {
+  age: number;
+  enteredCultivation: boolean;
+  /** 高光节点传 true：即使未命中关键词也按题材兜底给一张图 */
+  force?: boolean;
+  /** 高光节点多候选轮替池，避免结算页多张连续卡片撞同一张图 */
+  preferKey?: string;
 }
 
-function hasTag(ev: SceneArtEventInput, tag: string): boolean {
-  return (ev.tags ?? []).includes(tag);
-}
-
-function titleOf(ev: SceneArtEventInput): string {
-  return ev.title ?? '';
-}
-
-export function sceneArtForEvent(ev: SceneArtEventInput, opts: SceneArtOpts = {}): SceneArt | null {
-  const id = ev.id ?? '';
-  const title = titleOf(ev);
-  const type = ev.type ?? '';
-
-  // 飞升（最高优先级）
-  if (/ascend|feisheng/.test(id) || /飞升/.test(title)) {
-    return { src: './scenes/ascension.jpg', caption: '白日飞升' };
+function resolveArt(
+  parts: { id: string; title: string; text: string; tags: string[] },
+  ctx: SceneContext,
+): SceneArt | null {
+  const hay = `${parts.id} ${parts.title} ${parts.text} ${parts.tags.join(' ')}`;
+  for (const [k, re] of RULES) {
+    if (re.test(hay)) return pickArt(k);
   }
-  // 雷劫/天劫
-  if (/tribulation/.test(id) || hasTag(ev, 'tribulation') || /雷劫|天劫|渡劫/.test(title)) {
-    return { src: './scenes/lightning-tribulation.jpg', caption: '雷劫临顶' };
-  }
-  // 心魔/走火入魔
-  if (/demon|inner_demon|heart_demon/.test(id) || /心魔|走火入魔/.test(title)) {
-    return { src: './scenes/heart-demon.jpg', caption: '心魔幻境' };
-  }
-  // 秘境链（入口与后续节点）
-  if (/chain_(entry_secret|entry_wild_cave|secret_|cave_)/.test(id) || hasTag(ev, 'chain_secret_realm') || hasTag(ev, 'chain_wild_cave') || /秘境/.test(title)) {
-    return { src: './scenes/secret-realm.jpg', caption: '秘境探幽' };
-  }
-  // 突破大境界：金丹/结丹/元婴及以上用金莲意象
-  if (hasTag(ev, 'cult_breakthrough') || /突破|冲关|破境|结丹|金丹|元婴|化神|炼虚|合体|大乘/.test(title)) {
-    if (/金丹|结丹|core/.test(id + title)) return { src: './scenes/core-formation.jpg', caption: '金丹大成' };
-    return { src: './scenes/breakthrough.jpg', caption: '闭关破境' };
-  }
-  // 御剑/飞剑
-  if (/御剑|飞剑|剑行/.test(title)) {
-    return { src: './scenes/sword-flight.jpg', caption: '御剑千里' };
-  }
-  // 入道拜师/宗门山门（非宝盒共鸣）
-  if ((hasTag(ev, 'cult_entry') && id !== 'mx_entry_box_resonance') || /entry_sect/.test(id) || /拜入|山门/.test(title)) {
-    return { src: './scenes/sect-gate.jpg', caption: '仙门初叩' };
-  }
-  // 月光宝盒
-  if (id === 'mx_entry_box_resonance' || hasTag(ev, 'box') || /box_/.test(id) || /月光宝盒|朽木小盒/.test(title)) {
-    return { src: './scenes/box-moonlight.jpg', caption: '盒中月华' };
-  }
-  // 童年家境感人卡（克制使用：只认特定 id 前缀）
-  if (/cf_poor_egg_mother|cf_poor_newyear_meat|cf_rich_family_fall|cf_gen_grandma_egg/.test(id)) {
-    return { src: './scenes/child-family.jpg', caption: '童年烟火' };
-  }
-  // 凡尘寿终正寝
-  if (/natural_end/.test(id) && (opts.age ?? 0) >= 85) {
-    return { src: './scenes/mortal-twilight.jpg', caption: '暮年安然' };
-  }
-  // 0 岁出生凡尘卡（只给少数关键的出生卡）
-  if (opts.age === 0 && !ev.anomalyTag && /出生|降生|襁褓|啼哭/.test(title + type)) {
-    return { src: './scenes/mortal-birth.jpg', caption: '降生人间' };
+  if (ctx.force) {
+    const key = ctx.preferKey ?? parts.id;
+    const pool = ctx.enteredCultivation ? CULT_FALLBACKS : MORTAL_FALLBACKS;
+    // 幼年时期优先童年插画，高龄优先暮年插画
+    if (ctx.age <= 6) return pickArt('childFamily');
+    if (ctx.age >= 75 && !ctx.enteredCultivation) return pickArt('mortalTwilight');
+    const idx = hashStr(key) % pool.length;
+    return pickArt(pool[idx]);
   }
   return null;
+}
+
+export function sceneArtForEvent(ev: EventDef, ctx: SceneContext): SceneArt | null {
+  const isHighlight = Boolean(ev.keyEvent) || Boolean(ev.anomalyTag) || ev.rarity === 'epic' || ev.rarity === 'legendary';
+  return resolveArt(
+    { id: ev.id, title: ev.title, text: ev.text, tags: ev.tags ?? [] },
+    { ...ctx, force: ctx.force ?? isHighlight },
+  );
+}
+
+export interface HighlightArtInput {
+  key: string;
+  title: string;
+  text?: string;
+  age: number;
+  anomalyTag?: string;
+  died?: boolean;
+}
+
+export function sceneArtForHighlight(item: HighlightArtInput, isCultivation: boolean): SceneArt | null {
+  const combinedText = item.text ?? '';
+  if (item.died && !/飞升|登仙/.test(`${item.title} ${combinedText}`)) {
+    // 离世节点若未命中病因/暮年，用长亭送别图，更具告别意境
+    if (!/病逝|寿终|弥留|大限|暮年/.test(`${item.title} ${combinedText}`)) return pickArt('farewell');
+  }
+  return resolveArt(
+    { id: item.key, title: item.title, text: combinedText, tags: [] },
+    { age: item.age, enteredCultivation: isCultivation, force: true, preferKey: item.key },
+  );
 }

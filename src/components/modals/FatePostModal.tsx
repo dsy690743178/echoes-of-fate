@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react';
 import { CalendarClock, Check, Compass, Link2, ScrollText, Sparkles } from 'lucide-react';
 import Modal from './Modal';
 import { useGameStore } from '../../store/useGameStore';
-import { ATTRIBUTE_META, ATTRIBUTE_ORDER, FREE_TOTAL, computeFinalAttributes, rollInnateAttributes, sumAttributes } from '../../engine/attributes';
+import { ATTRIBUTE_META, ATTRIBUTE_ORDER, computeFinalAttributes, getFreePoolTotal, rollInnateAttributes, sumAttributes } from '../../engine/attributes';
 import { createRng, getTodayKey } from '../../engine/rng';
 import { GENRE_META, genreForSeed } from '../../engine/narrative';
 import { dailyVerseForSeed } from '../../engine/dailyVerse';
@@ -51,7 +51,8 @@ export default function FatePostModal() {
   const close = () => setActiveModal(null);
   const hasOngoing = Boolean(sim && sim.alive && !sim.settled);
   const freeUsed = sumAttributes(bonus);
-  const freeLeft = Math.max(0, FREE_TOTAL - freeUsed);
+  const draftFreeTotal = getFreePoolTotal(selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean));
+  const freeLeft = Math.max(0, draftFreeTotal - freeUsed);
 
   const scrollToTalents = () => {
     window.setTimeout(() => {
@@ -150,7 +151,7 @@ export default function FatePostModal() {
 
               <div className="mt-3 flex flex-wrap items-center gap-2 text-[11px]">
                 <span className="rounded-md border border-white/10 bg-slate-900/60 px-2 py-1 text-slate-300">
-                  自由加点 {bonusSum} / {FREE_TOTAL}
+                  自由加点 {bonusSum} / {getFreePoolTotal(talentDefs)}
                 </span>
                 <span
                   className={`rounded-md border px-2 py-1 ${
@@ -250,11 +251,11 @@ export default function FatePostModal() {
                   </div>
                 ))}
               </div>
-              <p className="detail-note mt-2 text-[11px] text-slate-500">上方六维已暂按你当前自由点 {freeUsed}/10 点试算预览，换签本身不会清空你的自由点。</p>
+              <p className="detail-note mt-2 text-[11px] text-slate-500">上方六维已暂按你当前自由点 {freeUsed}/{draftFreeTotal} 点试算预览，换签本身不会清空你的自由点。</p>
             </div>
 
             <div className="rounded-xl border border-white/[0.06] bg-slate-950/40 p-3.5 text-xs leading-relaxed text-slate-300">
-              <p>当前你的命盘草稿：<span className="text-slate-100">已选天赋 {selectedTalents.length} / 3 枚</span>，<span className="text-slate-100">自由点已配 {freeUsed} / {FREE_TOTAL} 点</span>。</p>
+              <p>当前你的命盘草稿：<span className="text-slate-100">已选天赋 {selectedTalents.length} / 3 枚</span>，<span className="text-slate-100">自由点已配 {freeUsed} / {draftFreeTotal} 点</span>。</p>
               <p className="detail-note mt-1 text-slate-400">注意：只输入命签码只能继承「命格种子与先天六维」，不含好友的天赋、自由点和仙缘加持。若对方已给你完整「命帖口令（MT1. 开头）」或链接，直接粘贴进来可完整继承。</p>
             </div>
 
@@ -405,7 +406,7 @@ export default function FatePostModal() {
             </div>
 
             <div className="flex flex-wrap items-center justify-between gap-2 rounded-xl border border-white/[0.06] bg-slate-950/40 px-3.5 py-2.5 text-xs text-slate-300">
-              <span>自由点沿用你已配的 <strong className="text-slate-100">{freeUsed}/{FREE_TOTAL}</strong> 点（切签不清自由点）{freeLeft > 0 ? `，还差 ${freeLeft} 点未配` : '（已配满）'}。</span>
+              <span>自由点沿用你已配的 <strong className="text-slate-100">{freeUsed}/{draftFreeTotal}</strong> 点（切签不清自由点）{freeLeft > 0 ? `，还差 ${freeLeft} 点未配` : '（已配满）'}。</span>
               {freeLeft > 0 && (
                 <button
                   type="button"

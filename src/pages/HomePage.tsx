@@ -90,11 +90,12 @@ export default function HomePage() {
       <div className={`grid grid-cols-1 gap-5 ${conciseMode ? '' : 'lg:grid-cols-12'}`}>
         <div className={`space-y-4 sm:space-y-5 ${conciseMode ? 'mx-auto w-full max-w-3xl' : 'order-1 sm:order-2 lg:col-span-9'}`}>
           <AstrolabePanel finalAttributes={finalAttributes} profile={profile} />
-          <AttributePanel finalAttributes={finalAttributes} />
 
           <div id="talent-section">
             <TalentSection />
           </div>
+
+          <AttributePanel finalAttributes={finalAttributes} />
 
           <LaunchBanner finalAttributes={finalAttributes} profile={profile} />
         </div>

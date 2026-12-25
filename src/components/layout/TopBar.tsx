@@ -10,6 +10,7 @@ export default function TopBar() {
   const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
   const themeMode = useGameStore((s) => s.themeMode);
   const toggleThemeMode = useGameStore((s) => s.toggleThemeMode);
+  const conciseMode = readingDetail === 'concise';
 
   const openModal = (m: 'achievements' | 'talents') => {
     playClick(soundEnabled);
@@ -18,17 +19,21 @@ export default function TopBar() {
 
   return (
     <header className="relative z-20 mx-auto w-full max-w-[1440px] px-4 pt-5 sm:px-6">
-      <div className="glass-panel flex flex-col gap-4 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:px-6">
-        <div className="flex items-center gap-3.5">
-          <div className="seal-stamp flex h-12 w-12 shrink-0 items-center justify-center rounded-lg sm:h-14 sm:w-14">
-            <span className="font-serif text-2xl font-bold text-amber-50 sm:text-3xl">命</span>
+      <div
+        className={`glass-panel flex flex-col gap-3 px-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 ${
+          conciseMode ? 'py-2.5' : 'gap-4 py-3.5'
+        }`}
+      >
+        <div className="flex items-center gap-3">
+          <div className={`seal-stamp flex shrink-0 items-center justify-center rounded-lg ${conciseMode ? 'h-10 w-10' : 'h-12 w-12 sm:h-14 sm:w-14'}`}>
+            <span className={`font-serif font-bold text-amber-50 ${conciseMode ? 'text-xl' : 'text-2xl sm:text-3xl'}`}>命</span>
           </div>
           <div>
             <div className="flex flex-wrap items-baseline gap-x-3 gap-y-0.5">
-              <h1 className="font-serif text-2xl font-bold tracking-[0.16em] gold-text sm:text-3xl">命途回响</h1>
-              <span className="font-serif text-base tracking-[0.2em] text-spirit sm:text-lg">月光宝盒</span>
+              <h1 className={`font-serif font-bold tracking-[0.16em] gold-text ${conciseMode ? 'text-xl sm:text-2xl' : 'text-2xl sm:text-3xl'}`}>命途回响</h1>
+              <span className={`font-serif tracking-[0.2em] text-spirit ${conciseMode ? 'text-sm' : 'text-base sm:text-lg'}`}>月光宝盒</span>
             </div>
-            <p className="mt-0.5 text-xs tracking-[0.24em] text-slate-400">
+            <p className="detail-note mt-0.5 text-xs tracking-[0.24em] text-slate-400">
               一掷因果 · 照见命途
               <span className="ml-2 hidden whitespace-nowrap font-mono text-[10px] tracking-widest text-slate-400 lg:inline">
                 ECHOES OF FATE
@@ -66,7 +71,7 @@ export default function TopBar() {
             className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
           >
             {themeMode === 'auto' ? <Orbit className="h-4 w-4" /> : themeMode === 'light' ? <Moon className="h-4 w-4" /> : <Sun className="h-4 w-4" />}
-            <span className="hidden sm:inline">{themeMode === 'auto' ? '自动' : themeMode === 'light' ? '暗夜' : '明亮'}</span>
+            <span className="detail-note hidden sm:inline">{themeMode === 'auto' ? '自动' : themeMode === 'light' ? '暗夜' : '明亮'}</span>
           </button>
 
           <button
@@ -81,26 +86,30 @@ export default function TopBar() {
             }`}
           >
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
-            <span className="hidden sm:inline">{soundEnabled ? '音律' : '静音'}</span>
+            <span className="detail-note hidden sm:inline">{soundEnabled ? '音律' : '静音'}</span>
           </button>
 
-          <button
-            type="button"
-            onClick={() => openModal('talents')}
-            className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
-          >
-            <ScrollText className="h-4 w-4 text-gold/80" />
-            天赋图鉴
-          </button>
+          {!conciseMode && (
+            <>
+              <button
+                type="button"
+                onClick={() => openModal('talents')}
+                className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
+              >
+                <ScrollText className="h-4 w-4 text-gold/80" />
+                天赋图鉴
+              </button>
 
-          <button
-            type="button"
-            onClick={() => openModal('achievements')}
-            className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
-          >
-            <Award className="h-4 w-4 text-gold/80" />
-            成就图鉴
-          </button>
+              <button
+                type="button"
+                onClick={() => openModal('achievements')}
+                className="flex h-10 items-center gap-1.5 rounded-xl border border-slate-700/80 bg-slate-900/60 px-3 text-xs text-slate-200 transition hover:border-gold/40 hover:text-gold-light"
+              >
+                <Award className="h-4 w-4 text-gold/80" />
+                成就图鉴
+              </button>
+            </>
+          )}
         </nav>
       </div>
     </header>

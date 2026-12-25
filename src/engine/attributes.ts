@@ -91,6 +91,32 @@ export function getFreePoolTotal(talents: TalentDef[]): number {
   return Math.max(4, FREE_TOTAL + getTalentFreeDelta(talents));
 }
 
+/**
+ * 让已分配自由点与天赋自由点池保持一致：
+ * 抽到「缺陷」等削减自由点的天赋（或撤销「慧根」等增益天赋）时，超出的点数确定性收回，避免负余点或误报未分配。
+ */
+export function normalizeBonusToPool(bonus: Partial<Attributes>, talents: TalentDef[]): Attributes {
+  const freeTotal = getFreePoolTotal(talents);
+  const out = createZeroAttributes();
+  for (const k of ATTRIBUTE_ORDER) {
+    const v = Number(bonus[k]);
+    out[k] = Number.isFinite(v) ? Math.max(0, Math.round(v)) : 0;
+  }
+  let sum = sumAttributes(out);
+  const order = [...ATTRIBUTE_ORDER].sort((a, b) => out[b] - out[a]);
+  let guard = 0;
+  while (sum > freeTotal && guard++ < 500) {
+    for (const k of order) {
+      if (sum <= freeTotal) break;
+      if (out[k] > 0) {
+        out[k] -= 1;
+        sum -= 1;
+      }
+    }
+  }
+  return out;
+}
+
 export function getAttributeCap(talents: TalentDef[]): number {
   return Math.max(10, getFreePoolTotal(talents));
 }

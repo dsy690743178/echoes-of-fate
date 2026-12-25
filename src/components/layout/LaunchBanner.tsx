@@ -3,7 +3,7 @@ import { createPortal } from 'react-dom';
 import { motion } from 'framer-motion';
 import { AlertTriangle, ArrowRight, Sparkles, SlidersHorizontal } from 'lucide-react';
 import { RARITY_META } from '../../data/talents';
-import { FREE_TOTAL, sumAttributes, type DestinyProfile } from '../../engine/attributes';
+import { getFreePoolTotal, sumAttributes, type DestinyProfile } from '../../engine/attributes';
 import type { Attributes } from '../../types';
 import { TALENT_MAP, useGameStore } from '../../store/useGameStore';
 import { playChime } from '../../utils/sound';
@@ -20,12 +20,16 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
   const setActiveModal = useGameStore((s) => s.setActiveModal);
   const showToast = useGameStore((s) => s.showToast);
   const soundEnabled = useGameStore((s) => s.soundEnabled);
+  const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
   const [shake, setShake] = useState(0);
   const [pointsModalOpen, setPointsModalOpen] = useState(false);
 
   const ready = selected.length === 3;
   const selectedDefs = selected.map((id) => TALENT_MAP[id]).filter(Boolean);
-  const freeLeft = Math.max(0, FREE_TOTAL - sumAttributes(bonus));
+  // 自由点总额随天赋增减（如「缺陷」-1、「慧根」+1/+3），不能写死为 10
+  const freeTotal = getFreePoolTotal(selectedDefs);
+  const freeLeft = Math.max(0, freeTotal - sumAttributes(bonus));
 
   const proceedLaunch = () => {
     setPointsModalOpen(false);
@@ -56,14 +60,17 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
   };
 
   return (
-    <section className="glass-panel relative overflow-hidden p-5 sm:p-6">
-      <div className="pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(ellipse_at_right,rgba(212,175,55,0.14),transparent_70%)]" />
-      <div className="relative flex flex-col gap-5 lg:flex-row lg:items-center lg:justify-between">
+    <section className={`glass-panel relative overflow-hidden ${conciseMode ? 'p-4' : 'p-5 sm:p-6'}`}>
+      <div className="detail-note pointer-events-none absolute inset-y-0 right-0 w-1/2 bg-[radial-gradient(ellipse_at_right,rgba(212,175,55,0.14),transparent_70%)]" />
+      <div className={`relative flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between ${conciseMode ? 'lg:flex-row lg:items-center' : ''}`}>
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1">
-            <span className="text-xs tracking-[0.25em] text-spirit">此生卷首</span>
-            <span className="font-serif text-xl font-semibold tracking-widest gold-text">{profile.name}</span>
-            <span className="text-xs text-slate-400">六维总值 {sumAttributes(finalAttributes)}</span>
+            <span className="detail-note text-xs tracking-[0.25em] text-spirit">此生卷首</span>
+            <span className={`font-serif font-semibold tracking-widest gold-text ${conciseMode ? 'text-lg' : 'text-xl'}`}>{profile.name}</span>
+            <span className="detail-note text-xs text-slate-400">六维总值 {sumAttributes(finalAttributes)}</span>
+            {conciseMode && !ready && (
+              <span className="text-xs text-slate-400">天赋 {selected.length}/3</span>
+            )}
             {freeLeft > 0 && (
               <button
                 type="button"
@@ -75,7 +82,7 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
             )}
           </div>
 
-          <div className="mt-3 flex flex-wrap items-center gap-2">
+          <div className="detail-note mt-3 flex flex-wrap items-center gap-2">
             {selectedDefs.length === 0 ? (
               <span className="text-xs text-slate-500">尚未择定天赋 —— 往上择取三枚天赋星签，推演方可启程。</span>
             ) : (
@@ -103,7 +110,9 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
           <button
             type="button"
             onClick={handleLaunch}
-            className={`group flex w-full items-center justify-center gap-3 rounded-2xl px-8 py-4 font-serif text-lg font-bold tracking-[0.22em] sm:w-auto sm:min-w-[260px] sm:text-xl ${
+            className={`group flex w-full items-center justify-center gap-3 rounded-2xl px-8 font-serif font-bold tracking-[0.22em] ${
+              conciseMode ? 'py-3 text-base sm:text-lg' : 'py-4 text-lg sm:text-xl'
+            } sm:w-auto sm:min-w-[240px] ${
               ready ? 'btn-gold' : 'btn-gold opacity-90 saturate-75'
             }`}
           >
@@ -119,7 +128,7 @@ export default function LaunchBanner({ finalAttributes, profile }: LaunchBannerP
         open={pointsModalOpen}
         onClose={() => setPointsModalOpen(false)}
         title="尚有自由属性点未配置"
-        subtitle={`自由余点 ${freeLeft} / ${FREE_TOTAL} 未分配`}
+        subtitle={`自由余点 ${freeLeft} / ${freeTotal} 未分配`}
         maxWidth="max-w-lg"
       >
         <div className="rounded-2xl border border-gold/30 bg-gold/[0.06] p-4 text-sm leading-relaxed text-slate-200">

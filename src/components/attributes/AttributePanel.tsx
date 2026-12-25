@@ -38,7 +38,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
             自由余点 <span className={`font-mono font-bold ${freeLeft > 0 ? 'text-gold-light' : 'text-slate-400'}`}>{freeLeft}</span> / {freeTotal}
           </span>
           {capBroken && (
-            <span className="ml-2 rounded-md border border-gold/40 bg-gold/10 px-1.5 py-0.5 text-[11px] text-gold-light">
+            <span className="detail-note ml-2 rounded-md border border-gold/40 bg-gold/10 px-1.5 py-0.5 text-[11px] text-gold-light">
               天赋破限中 · 单项上限 {attrCap}
             </span>
           )}
@@ -118,7 +118,7 @@ export default function AttributePanel({ finalAttributes }: { finalAttributes: A
         })}
       </div>
 
-      <div className="mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.05] pt-3">
+      <div className="detail-note mt-3 flex flex-wrap items-center gap-2 border-t border-white/[0.05] pt-3">
         <span className="text-xs text-slate-400">命签：</span>
         <input
           value={seedInput}

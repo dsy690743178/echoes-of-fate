@@ -5,6 +5,7 @@ import {
   createZeroAttributes,
   getAttributeCap,
   getFreePoolTotal,
+  normalizeBonusToPool,
   rollInnateAttributes,
   sumAttributes,
 } from '../engine/attributes';
@@ -143,6 +144,7 @@ interface GameStore {
   draftPick: (id: string) => void;
   draftReroll: () => void;
   draftUndo: () => void;
+  equipHiddenTalentStart: (talentId: string) => void;
   draftCurrent: DraftRoundState;
   draftHistory: { picked: string; candidates: string[]; rerolled: boolean }[];
   draftResetCount: number;
@@ -947,8 +949,11 @@ export const useGameStore = create<GameStore>()(
         const seed = post.seed.trim().toUpperCase();
         const salt = Math.max(0, Math.floor(post.innateSalt || 0));
         const innate = innateForSeedAndSalt(seed, salt);
-        const bonus: Attributes = { ...createZeroAttributes(), ...post.bonus };
         const draftPack = buildDraftForTalents(seed, post.talents);
+        const bonus: Attributes = normalizeBonusToPool(
+          { ...createZeroAttributes(), ...post.bonus },
+          draftPack.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean),
+        );
         const talentIds = draftPack.selectedTalents;
         const world: WorldId = post.world === 'xiuxian' ? 'xiuxian' : 'mortal';
 
@@ -1005,8 +1010,11 @@ export const useGameStore = create<GameStore>()(
         const seed = post.seed.trim().toUpperCase();
         const salt = Math.max(0, Math.floor(post.innateSalt || 0));
         const innate = innateForSeedAndSalt(seed, salt);
-        const bonus: Attributes = { ...createZeroAttributes(), ...post.bonus };
         const draftPack = buildDraftForTalents(seed, post.talents);
+        const bonus: Attributes = normalizeBonusToPool(
+          { ...createZeroAttributes(), ...post.bonus },
+          draftPack.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean),
+        );
         set({
           seed,
           innate,
@@ -1159,7 +1167,9 @@ export const useGameStore = create<GameStore>()(
                 rerolled: false,
               }
             : draftCurrent;
-        set({ selectedTalents: nextSelected, draftHistory: nextHistory, draftCurrent: nextDraft });
+        // 天赋改变自由点池时，同步裁剪已分配自由点，保证不会出现负数余点或提示误判
+        const nextBonus = normalizeBonusToPool(get().bonus, nextSelected.map((tid) => TALENT_MAP[tid]).filter(Boolean));
+        set({ selectedTalents: nextSelected, draftHistory: nextHistory, draftCurrent: nextDraft, bonus: nextBonus });
         if (TALENT_MAP[id]?.effects.tags?.includes('stillbirth')) playRareChime(soundEnabled);
         else playChime(soundEnabled);
       },
@@ -1183,12 +1193,39 @@ export const useGameStore = create<GameStore>()(
         const { selectedTalents, draftHistory, soundEnabled } = get();
         if (draftHistory.length === 0) return;
         const prev = draftHistory[draftHistory.length - 1];
+        const nextSelected = selectedTalents.slice(0, -1);
+        const nextBonus = normalizeBonusToPool(get().bonus, nextSelected.map((tid) => TALENT_MAP[tid]).filter(Boolean));
         set({
-          selectedTalents: selectedTalents.slice(0, -1),
+          selectedTalents: nextSelected,
           draftHistory: draftHistory.slice(0, -1),
           draftCurrent: { candidates: prev.candidates, rerolled: prev.rerolled },
+          bonus: nextBonus,
         });
         playClick(soundEnabled);
+      },
+
+      // 已觉醒的隐藏天赋可在图鉴中点击携入：作为第 1 签放入草稿，其余两签仍走正常三选一，不改公共池确定性
+      equipHiddenTalentStart: (talentId) => {
+        const s = get();
+        const t = TALENT_MAP[talentId];
+        if (!t || t.rarity !== 'hidden' || !s.meta.unlockedTalents.includes(talentId)) return;
+        const pack = buildDraftForTalents(s.seed, [talentId]);
+        const nextBonus = normalizeBonusToPool(s.bonus, [t]);
+        set({
+          selectedTalents: pack.selectedTalents,
+          draftHistory: pack.draftHistory,
+          draftCurrent: pack.draftCurrent,
+          draftResetCount: 0,
+          bonus: nextBonus,
+          view: 'home',
+          activeModal: null,
+          slotsRevision: s.slotsRevision + 1,
+        });
+        playChime(s.soundEnabled);
+        s.showToast(`已携隐藏天赋「${t.name}」落座首签，再择两枚即可推演`, 'gold');
+        if (typeof window !== 'undefined') {
+          window.setTimeout(() => document.getElementById('talent-section')?.scrollIntoView({ behavior: 'smooth', block: 'center' }), 120);
+        }
       },
 
       saveToManualSlot: (slot, name) => {

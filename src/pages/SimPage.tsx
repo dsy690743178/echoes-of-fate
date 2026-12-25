@@ -27,20 +27,19 @@ import { TALENT_MAP, useGameStore } from '../store/useGameStore';
 import { getGenderMeta, type SimAttributes } from '../types';
 import { activeMysteryHint, chapterForAge, temperamentSummary } from '../engine/narrative';
 
-const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity', 'karma'];
+// 修仙线只展示四个主修维度：灵根 / 悟性 / 道心 / 机缘（不展示 0 值业力维度）
+const XIUXIAN_KEYS = ['spiritRoot', 'comprehension', 'daoHeart', 'serendipity'];
 const XIUXIAN_LABELS: Record<string, string> = {
   spiritRoot: '灵根',
   comprehension: '悟性',
   daoHeart: '道心',
   serendipity: '机缘',
-  karma: '根骨因果',
 };
 const XIUXIAN_COLORS: Record<string, string> = {
   spiritRoot: '#3ec6c0',
   comprehension: '#60a5fa',
   daoHeart: '#d4af37',
   serendipity: '#e879a9',
-  karma: '#c084fc',
 };
 
 function mortalStageLabel(age: number): string {
@@ -80,6 +79,7 @@ export default function SimPage() {
   const simNarrativeFastForward = useGameStore((s) => s.simNarrativeFastForward);
   const devMode = useGameStore((s) => s.devMode);
   const readingDetail = useGameStore((s) => s.readingDetail);
+  const conciseMode = readingDetail === 'concise';
   const toggleReadingDetail = useGameStore((s) => s.toggleReadingDetail);
   const themeMode = useGameStore((s) => s.themeMode);
   const toggleThemeMode = useGameStore((s) => s.toggleThemeMode);
@@ -266,21 +266,21 @@ export default function SimPage() {
               {genderMeta.short}
             </span>
             {isCultivation && !isXiuxian && (
-              <span className="hidden rounded-full border border-spirit/25 bg-spirit/5 px-2 py-0.5 text-[11px] text-spirit sm:inline">
+              <span className="detail-note hidden rounded-full border border-spirit/25 bg-spirit/5 px-2 py-0.5 text-[11px] text-spirit sm:inline">
                 凡尘入道
               </span>
             )}
             {/* 需求4：隐藏题材卷标（江湖/市井等），保持神秘感，不在推演页直接点破 */}
           </div>
           {isXiuxian && rootTier && (
-            <span className="hidden rounded-md border border-spirit/30 bg-spirit/5 px-2 py-0.5 text-xs text-spirit md:inline">
+            <span className="detail-note hidden rounded-md border border-spirit/30 bg-spirit/5 px-2 py-0.5 text-xs text-spirit md:inline">
               {rootTier} · {sim.flags.some((f) => f === 'ascended') ? '已登仙' : '仙途推演中'}
             </span>
           )}
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <span className="hidden rounded-md border border-gold/15 bg-slate-950/40 px-2.5 py-1 font-mono text-xs text-slate-400 sm:inline">
+          <span className="detail-note hidden rounded-md border border-gold/15 bg-slate-950/40 px-2.5 py-1 font-mono text-xs text-slate-400 sm:inline">
             命签 #{sim.seed}
           </span>
           <button
@@ -313,14 +313,16 @@ export default function SimPage() {
           >
             {soundEnabled ? <Volume2 className="h-4 w-4" /> : <VolumeX className="h-4 w-4" />}
           </button>
-          <button
-            type="button"
-            onClick={() => setActiveModal('achievements')}
-            className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 text-xs text-slate-200 hover:border-gold/40"
-          >
-            <Award className="h-3.5 w-3.5 text-gold" />
-            成就
-          </button>
+          {!conciseMode && (
+            <button
+              type="button"
+              onClick={() => setActiveModal('achievements')}
+              className="flex h-9 items-center gap-1.5 rounded-lg border border-slate-700/80 bg-slate-900/60 px-3 text-xs text-slate-200 hover:border-gold/40"
+            >
+              <Award className="h-3.5 w-3.5 text-gold" />
+              成就
+            </button>
+          )}
         </div>
       </header>
 
@@ -329,14 +331,14 @@ export default function SimPage() {
         <span className="font-serif font-medium tracking-widest text-gold-light">
           {currentChapter.numeral} · {currentChapter.title}
         </span>
-        <span className="text-slate-400">{currentChapter.motto}</span>
-        <span className="text-slate-600">|</span>
-        <span>
+        <span className="detail-note text-slate-400">{currentChapter.motto}</span>
+        <span className="detail-note text-slate-600">|</span>
+        <span className="detail-note">
           性情 · <span className="text-slate-200">{temperText}</span>
         </span>
       </div>
 
-      <div className={`mt-3 grid grid-cols-3 gap-2 sm:gap-2.5 ${isCultivation ? 'sm:grid-cols-5' : 'sm:grid-cols-6'}`}>
+      <div className={`mt-3 grid gap-2 sm:gap-2.5 ${isCultivation ? 'grid-cols-2 sm:grid-cols-4' : 'grid-cols-3 sm:grid-cols-6'}`}>
         {keys.map((k) => {
           const val = sim.attributes[k] ?? 0;
           const f = flash[k];
@@ -369,7 +371,8 @@ export default function SimPage() {
 
       {/* 主内容：左雷达+时间轴，右事件卡 */}
       <main className="mt-4 grid flex-1 grid-cols-1 gap-5 lg:grid-cols-12">
-        <div className="order-2 space-y-4 lg:order-1 lg:col-span-3">
+        {/* 简洁模式不显示侧栏命格卡与历史时间轴，专注当前步进事件 */}
+        <div className={conciseMode ? 'hidden' : 'order-2 space-y-4 lg:order-1 lg:col-span-3'}>
           <section className="glass-panel p-4">
             <div className="flex items-center justify-between text-xs">
               <span className="font-serif tracking-widest text-slate-300">命格与天赋</span>
@@ -403,9 +406,6 @@ export default function SimPage() {
                           于 {sim.cultivationStartAge} 岁凡尘入道 · 突破境界可增长寿元
                         </p>
                       )}
-                      {(sim.attributes.karma ?? 0) >= 8 && (
-                        <p className="mt-2 text-[11px] text-purple-300">根骨因果深重（{sim.attributes.karma}）：心魔与天雷威势加重，宜静心化解。</p>
-                      )}
                     </>
                   );
                 })()}
@@ -438,9 +438,28 @@ export default function SimPage() {
           />
         </div>
 
-        <div className="order-1 flex flex-col lg:order-2 lg:col-span-9">
+        <div className={conciseMode ? 'order-1 mx-auto flex w-full max-w-3xl flex-col lg:order-2 lg:col-span-12' : 'order-1 flex flex-col lg:order-2 lg:col-span-9'}>
+          {conciseMode && isCultivation && (
+            <div className="mb-3 rounded-xl border border-spirit/20 bg-spirit/[0.04] px-3.5 py-2 text-xs">
+              {(() => {
+                const life = getCurrentXiuxianLifespan(sim);
+                const label = !isXiuxian && life.label === '凡人' ? '淬体' : life.label;
+                const pctLeft = Math.max(0, Math.min(100, Math.round((1 - sim.age / life.limit) * 100)));
+                return (
+                  <div className="flex items-center gap-3">
+                    <span className="shrink-0 text-slate-300">寿元 · {label}境</span>
+                    <div className="h-1.5 flex-1 overflow-hidden rounded-full bg-gold/15">
+                      <div className={`h-full rounded-full ${pctLeft < 15 ? 'bg-purple-400' : 'bg-gradient-to-r from-spirit to-gold'}`} style={{ width: `${Math.max(pctLeft, 2)}%` }} />
+                    </div>
+                    <span className="font-mono text-spirit">{sim.age}/{life.limit}</span>
+                  </div>
+                );
+              })()}
+            </div>
+          )}
+
           {sim.lastInterlude && (
-            <div className="mb-3 rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/[0.07] via-slate-900/75 to-spirit/[0.05] px-4 py-3 shadow-sm">
+            <div className="detail-note mb-3 rounded-2xl border border-gold/25 bg-gradient-to-r from-gold/[0.07] via-slate-900/75 to-spirit/[0.05] px-4 py-3 shadow-sm">
               <p className="font-serif text-xs font-semibold tracking-[0.22em] text-gold-light">岁月掠影 · 翻过一页</p>
               <p className="reading-body mt-1 text-sm text-slate-200">{sim.lastInterlude}</p>
             </div>
@@ -459,7 +478,7 @@ export default function SimPage() {
           </div>
 
           {mysteryHint && (
-            <p className="mt-3 rounded-xl border border-purple-400/20 bg-purple-500/[0.04] px-3.5 py-2.5 text-xs italic leading-relaxed text-purple-200/85">
+            <p className="detail-note mt-3 rounded-xl border border-purple-400/20 bg-purple-500/[0.04] px-3.5 py-2.5 text-xs italic leading-relaxed text-purple-200/85">
               命途余音：{mysteryHint}
             </p>
           )}
@@ -546,7 +565,7 @@ export default function SimPage() {
                 {autoPlay ? '暂停推演' : '自动推演'}
               </button>
 
-              <div className="flex rounded-xl border border-slate-700/80 bg-slate-950/60 p-0.5 sm:p-1">
+              <div className="detail-note flex rounded-xl border border-slate-700/80 bg-slate-950/60 p-0.5 sm:p-1">
                 {[1, 2, 4].map((s) => (
                   <button
                     key={s}

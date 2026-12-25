@@ -18,6 +18,7 @@ const FILTERS: { key: Rarity | 'all'; label: string }[] = [
 export default function TalentCodexModal({ open, onClose }: { open: boolean; onClose: () => void }) {
   const [filter, setFilter] = useState<Rarity | 'all'>('all');
   const unlockedHidden = useGameStore((s) => s.meta.unlockedTalents);
+  const equipHiddenTalentStart = useGameStore((s) => s.equipHiddenTalentStart);
 
   const list = TALENTS.filter((t) => (filter === 'all' ? true : t.rarity === filter));
 
@@ -49,6 +50,12 @@ export default function TalentCodexModal({ open, onClose }: { open: boolean; onC
         <span className="detail-note text-xs text-slate-500">共收录 {TALENTS.length} 枚原创天赋</span>
       </div>
 
+      {unlockedHidden.length > 0 && (
+        <p className="mt-3 rounded-xl border border-purple-400/25 bg-purple-500/[0.06] px-3.5 py-2 text-xs text-purple-200">
+          已觉醒 {unlockedHidden.length} 枚隐藏天赋：点击对应星签可携入下一世首签，再择两枚即可推演。
+        </p>
+      )}
+
       <div className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 lg:grid-cols-4">
         {list.map((t, i) => {
           const isHiddenLocked = t.rarity === 'hidden' && !unlockedHidden.includes(t.id);
@@ -70,6 +77,22 @@ export default function TalentCodexModal({ open, onClose }: { open: boolean; onC
               </div>
             );
           }
+          const isUnlockedHidden = t.rarity === 'hidden' && unlockedHidden.includes(t.id);
+          if (isUnlockedHidden) {
+            return (
+              <div key={t.id} className="flex flex-col gap-1.5">
+                <TalentCard
+                  talent={t}
+                  index={i}
+                  drawKey={`codex-${filter}`}
+                  selectable
+                  onClick={() => equipHiddenTalentStart(t.id)}
+                  compact
+                />
+                <span className="text-center text-[11px] text-purple-200/90">点击携入下一世首签</span>
+              </div>
+            );
+          }
           return (
             <TalentCard
               key={t.id}
@@ -84,7 +107,7 @@ export default function TalentCodexModal({ open, onClose }: { open: boolean; onC
       </div>
 
       {filter !== 'hidden' && (
-        <p className="mt-4 text-center text-[11px] text-slate-500">
+        <p className="detail-note mt-4 text-center text-[11px] text-slate-500">
           <span style={{ color: RARITY_META.hidden.accent }}>绛紫星纹</span> 标记的天赋带有不易察觉的前世气息，勿忘留意。
         </p>
       )}

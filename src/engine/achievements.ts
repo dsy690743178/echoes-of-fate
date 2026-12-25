@@ -44,6 +44,49 @@ export function evaluateRunAchievements(run: SimRunState, meta: MetaState): stri
   check('a_secret_coin', run.anomalyTags.includes('coin') || meta.fragments.oldCoin > 0);
   check('a_secret_memory', died && (hasCrossTalent || run.flags.includes('soul_echo_used')) || (meta.totalDeaths ?? 0) >= 5);
 
+  // 凡尘人生线
+  const isCult = isXiuxian || run.flags.includes('entered_cultivation');
+  check('a_centenarian', isMortal && (run.age >= 100 || run.flags.includes('centenarian')));
+  check('a_golden_marriage', isMortal && run.flags.includes('golden_marriage'));
+  check('a_grandparent', isMortal && run.flags.includes('grandparent'));
+  check('a_memoir', isMortal && run.flags.includes('memoir_written'));
+  check('a_financial_free', isMortal && run.flags.includes('financial_free'));
+  check('a_own_house', isMortal && run.flags.includes('own_house'));
+  check('a_mountaineer', isMortal && run.flags.includes('mountain_climber'));
+  check('a_marathon', isMortal && run.flags.includes('marathon_finisher'));
+  check('a_heroic', isMortal && run.flags.includes('heroic'));
+  check('a_charity', isMortal && run.flags.includes('charity_soul'));
+  check('a_jianghu_end', isMortal && (run.flags.includes('w_sect_clear') || run.flags.includes('w_line_done') || run.flags.includes('w_mid_done')));
+  check('a_craft_master', isMortal && (run.flags.includes('scientist') || run.flags.includes('doctor') || run.flags.includes('artist') || run.flags.includes('senior_exec')));
+  check(
+    'a_abundant_life',
+    isMortal && run.age >= 80 && run.flags.includes('golden_marriage') && (run.flags.includes('grandparent') || run.flags.includes('own_house')),
+  );
+
+  // 跨周目与事件链（注意此处 meta 为结算前 meta，故累加当前这一世）
+  check('a_lives_ten', (meta.livesLived ?? 0) + 1 >= 10);
+  check('a_lives_thirty', (meta.livesLived ?? 0) + 1 >= 30);
+  check('a_deaths_ten', (meta.totalDeaths ?? 0) + (run.deathText ? 1 : 0) >= 10);
+  check('a_anomaly_three', run.anomalies.length >= 3 || run.anomalyTags.length >= 3);
+  check('a_chain_secret', run.flags.includes('secret_sword_gained') || run.flags.includes('chain_secret_done'));
+  check('a_chain_cave', run.flags.includes('chain_cave_done'));
+  check('a_chain_temple', run.flags.includes('chain_temple_done'));
+  check('a_chain_business', run.flags.includes('chain_business_done'));
+  check('a_chain_box', run.flags.includes('chain_box_done'));
+
+  // 修仙线
+  check('a_qi_entry', isCult && run.flags.includes('realm_qi'));
+  check('a_foundation', isCult && run.flags.includes('realm_foundation'));
+  check('a_core', isCult && run.flags.includes('realm_core'));
+  check('a_sword_intent', isCult && run.flags.includes('sword_intent_awake'));
+  check('a_sect_guardian', isCult && run.flags.includes('sect_guardian'));
+  check('a_immortal_roots', isCult && (run.attributes.spiritRoot ?? 0) >= 8);
+
+  // 隐秘异常
+  check('a_secret_mirror', run.anomalyTags.includes('mirror'));
+  check('a_secret_door', run.anomalyTags.includes('door'));
+  check('a_secret_dream', run.anomalyTags.includes('dream'));
+
   return unlocked;
 }
 
@@ -63,6 +106,12 @@ export function evaluateTalentUnlocks(meta: MetaState, run?: SimRunState): strin
   if (hasAch('a_fly_up') || hasAch('a_secret_memory') || (meta.totalDeaths ?? 0) >= 5 || run?.flags.includes('ascended')) {
     add('t_time_rebeller');
   }
+  // 照骨玉镜：同时照见过盒子与前世记忆（注意此处 meta 已是结算后的 updatedMeta）
+  if (hasAch('a_deja_cycle') && hasAch('a_first_light')) add('t_jade_mirror');
+  // 心剑如灯：领悟剑意
+  if (hasAch('a_sword_intent') || run?.flags.includes('sword_intent_awake')) add('t_heart_sword_lamp');
+  // 轮回青莲：十世轮回初心不改
+  if ((meta.livesLived ?? 0) >= 10) add('t_samsara_lotus');
 
   return newly;
 }
