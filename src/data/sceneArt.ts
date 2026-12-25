@@ -15,7 +15,7 @@ const ART = {
   coreFormation: { src: '/scenes/core-formation.jpg', caption: '金丹一粒 · 万法归宗' },
   heartDemon: { src: '/scenes/heart-demon.jpg', caption: '心猿意马 · 一念成魔' },
   lightning: { src: '/scenes/lightning-tribulation.jpg', caption: '九霄雷劫 · 逆天而行' },
-  mortalBirth: { src: '/scenes/mortal-birth.jpg', caption: '初啼入尘 · 一世开篇' },
+  mortalBirth: { src: '/scenes/mortal-birth.jpg', caption: '初啼入尘 · 襁褓新安' },
   mortalTwilight: { src: '/scenes/mortal-twilight.jpg', caption: '斜阳归暮 · 岁月成章' },
   secretRealm: { src: '/scenes/secret-realm.jpg', caption: '秘境古府 · 另有机缘' },
   sectGate: { src: '/scenes/sect-gate.jpg', caption: '山门云深 · 仙缘叩首' },
@@ -108,6 +108,8 @@ function resolveArt(
   ctx: SceneContext,
 ): SceneArt | null {
   const hay = `${parts.id} ${parts.title} ${parts.text} ${parts.tags.join(' ')}`;
+  // 0 岁为初生章：固定使用新生儿襁褓插画，避免被童年或市井关键词误配
+  if (ctx.age === 0) return pickArt('mortalBirth');
   for (const [k, re] of RULES) {
     if (re.test(hay)) return pickArt(k);
   }
@@ -142,6 +144,8 @@ export interface HighlightArtInput {
 
 export function sceneArtForHighlight(item: HighlightArtInput, isCultivation: boolean): SceneArt | null {
   const combinedText = item.text ?? '';
+  // 婴幼儿早夭：用襁褓初生图，不套用长亭送别
+  if (item.died && item.age <= 2 && !/飞升|登仙/.test(`${item.title} ${combinedText}`)) return pickArt('mortalBirth');
   if (item.died && !/飞升|登仙/.test(`${item.title} ${combinedText}`)) {
     // 离世节点若未命中病因/暮年，用长亭送别图，更具告别意境
     if (!/病逝|寿终|弥留|大限|暮年/.test(`${item.title} ${combinedText}`)) return pickArt('farewell');

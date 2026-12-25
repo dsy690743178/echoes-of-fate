@@ -330,7 +330,9 @@ export function personalizeEventBody(ev: EventDef, run: SimRunState): string {
   if (ev.world === 'mortal' && !ev.anomalyTag && isRomanceEvent(ev)) {
     text = personalizeGenderWording(text, run);
   }
-  if (run.age === 0 && ev.world === 'mortal' && !ev.anomalyTag) {
+  // 仅给「初生卡」补性别报喜句：满月、取名等 0 岁选项卡或跨岁风险卡不再错加接生台词
+  const isBirthCard = ev.ageRange[0] === 0 && ev.ageRange[1] === 0 && !(ev.options && ev.options.length > 0);
+  if (run.age === 0 && isBirthCard && ev.world === 'mortal' && !ev.anomalyTag) {
     if (!/男娃|女娃|男孩|女孩|小子|小姑娘|小闺女/.test(text)) {
       const pool = BIRTH_GENDER_LINES[run.gender] ?? BIRTH_GENDER_LINES.male;
       const r = createRng(`${run.seed}:birth-gender:${ev.id}`)();

@@ -1,0 +1,482 @@
+[
+  {
+    "id": "echo_teen_math",
+    "world": "mortal",
+    "title": "黑板上的那道题",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [12, 16],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["math_seed", "math_award"] },
+    "text": "数学老师把一道无人解出的题写在黑板右上角，说谁做出来就免一周作业。你盯着那几行数字看了许久，忽然觉得它们像排好队的小人，等着你去点破关键的那一步。",
+    "options": [
+      {
+        "label": "放学留下来，一个人试到天黑",
+        "outcomeText": "你终于把答案算了出来。锁门的老师看了看草稿纸，破天荒地给你画了个大大的红勾。",
+        "effects": { "intelligence": 2, "insight": 1 }
+      },
+      {
+        "label": "和同学一起凑在课桌前琢磨",
+        "outcomeText": "几个脑袋挤在一起，草稿纸撕了七八张，最后有人拍桌喊了一声：成了。",
+        "effects": { "intelligence": 1, "looks": 1 }
+      },
+      {
+        "label": "悄悄把题抄进本子，回去慢慢想",
+        "outcomeText": "那个小本子后来被你翻得起了毛边，最后一页写着：其实没那么难。",
+        "effects": { "insight": 1, "luck": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_teen_art",
+    "world": "mortal",
+    "title": "文化馆的窗",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [13, 17],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["art_seed", "art_talent"] },
+    "text": "文化馆办了一场书画展，你在一幅水墨山水前站了很久。看管展厅的老先生走过来，问你喜不喜欢。你点点头，视线还落在那片留白的水面上。",
+    "outcomeText": "老先生送你一张旧宣纸和半锭墨，说喜欢就常来。",
+    "effects": { "looks": 1, "insight": 1 }
+  },
+  {
+    "id": "echo_teen_star",
+    "world": "mortal",
+    "title": "天台上的星图",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [14, 18],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["stargazer"] },
+    "text": "你偷偷攒钱买了本旧星图，夜里爬上楼顶去对。城里的灯太亮，星星稀稀落落，可你还是认出了北斗的第七颗。风把你的纸页吹得哗啦响。",
+    "outcomeText": "那一刻你忽然想，宇宙这么大，自己的烦恼好像也没那么重了。",
+    "effects": { "insight": 2, "luck": 1 }
+  },
+  {
+    "id": "echo_teen_crush",
+    "world": "mortal",
+    "title": "同学录里的那页",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [15, 19],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["first_crush", "quiet_love", "puppy_love", "heartbroken_teen"] },
+    "text": "毕业照发下来那天，你翻到一张熟悉的脸。那点曾经藏在心里的心事，早已淡成了浅浅的影子，可笔尖落在同学录上时，你还是多写了一句：愿你前程似锦。",
+    "outcomeText": "合上本子，你听见窗外的蝉叫得很响。有些名字，后来就再没见过了。",
+    "effects": { "looks": 1, "family": 1, "luck": 1 }
+  },
+  {
+    "id": "echo_teen_band",
+    "world": "mortal",
+    "title": "旧琴房里的歌",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [14, 19],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["lyric_writer"] },
+    "text": "学校文艺汇演的节目单上，你的名字排在最后一个。琴房漏风，你把那首自己写的歌又唱了一遍，声音有点抖，副歌却唱得格外用力。",
+    "options": [
+      {
+        "label": "上台唱给全校听",
+        "outcomeText": "台下先是一静，接着有人跟着拍手。那天放学，好几个同学来问你歌词。",
+        "effects": { "looks": 2, "luck": 1 }
+      },
+      {
+        "label": "把琴房的门关严，只唱给自己听",
+        "outcomeText": "唱完最后一句，你合上琴盖。窗外黄昏正好，没人知道那首歌多好听。",
+        "effects": { "insight": 2, "looks": 1 }
+      },
+      {
+        "label": "把歌词抄给好友，让他去唱",
+        "outcomeText": "好友在台上唱火了，回来搂着你肩膀说：这里头一半是你的名字。",
+        "effects": { "family": 1, "looks": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_teen_play",
+    "world": "mortal",
+    "title": "走廊尽头的旧账",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [13, 18],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["playful", "teacher_warning", "caught_cheating"] },
+    "text": "班主任把你叫到走廊尽头，手里捏着一张发黄的纸。你以为又要翻旧账，她却只是问：这些年过去了，你还记不记得当初为什么挨那顿训。你愣了一下。",
+    "options": [
+      {
+        "label": "老实说记得，也承认那时候确实不懂事",
+        "outcomeText": "班主任笑了，把纸折好塞回抽屉：记得就好，比考一百分强。",
+        "effects": { "insight": 1, "intelligence": 1 }
+      },
+      {
+        "label": "嘴硬说早忘干净了",
+        "outcomeText": "班主任看你一眼，没揭穿，只摆摆手让人回去。你走出门，才悄悄松了口气。",
+        "effects": { "looks": 1, "luck": -1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_teen_sports",
+    "world": "mortal",
+    "title": "操场上的那道线",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [13, 18],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["sports_pride", "swim_skill", "stood_ground"] },
+    "text": "校运会的哨声响了。你站在起跑线前，风把校服吹得鼓起来。看台上有人喊你的名字，声音被嘈杂的人群吞掉一半。你低下头，盯着脚尖前那道白线。",
+    "options": [
+      {
+        "label": "发令一响，拼尽全力冲出去",
+        "outcomeText": "冲刺时耳边什么声音都没有。撞线那一刻，你只知道，自己没给自己丢脸。",
+        "effects": { "constitution": 2, "looks": 1 }
+      },
+      {
+        "label": "按自己的节奏稳稳跑完",
+        "outcomeText": "跑过终点时还有人没到。你弯腰喘气，觉得自己的心跳声格外清楚。",
+        "effects": { "constitution": 1, "insight": 1 }
+      },
+      {
+        "label": "把外套递给中暑的朋友，陪他去阴凉处",
+        "outcomeText": "名次是没了，朋友却记了你很久。多年后见面，他第一句话还是这个。",
+        "effects": { "family": 2, "looks": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_youth_craft",
+    "world": "mortal",
+    "title": "师傅的旧工具",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [19, 27],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["work_early", "path_skill", "vocational_college"] },
+    "text": "你跟着师傅学徒那几年，天不亮就得起身扫院子、磨工具。师傅话不多，只在一次收工后把一套用旧了的工具推到你面前：手艺这碗饭，不丢人，丢人的是糊弄。",
+    "outcomeText": "你手上的老茧一天厚过一天，做出来的东西也越来越像样。",
+    "effects": { "family": 1, "constitution": 1, "intelligence": 1 }
+  },
+  {
+    "id": "echo_youth_street",
+    "world": "mortal",
+    "title": "旧站台与行囊",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [22, 35],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["self_made", "wandering", "frugal"] },
+    "text": "你背着旧行囊又路过那个站台。当年就是从这里出发，揣着不多的盘缠，去往一座只在地图上见过的城市。如今站台的墙重新刷过了，风还是从前那个风向。",
+    "options": [
+      {
+        "label": "买张票，去城里再看看当年的铺面",
+        "outcomeText": "铺面早换了招牌，可你还是一眼认出了门口那棵歪脖子树。",
+        "effects": { "family": 1, "luck": 1 }
+      },
+      {
+        "label": "转身回家，把这段路留给记忆",
+        "outcomeText": "你站了一会儿，把行囊往肩上一提，往灯火的方向走去。",
+        "effects": { "insight": 1, "family": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_mid_health",
+    "world": "mortal",
+    "title": "体检单上的箭头",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [33, 50],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["health_neglect", "burnout", "alcohol_habit"] },
+    "text": "体检报告发下来，几处箭头向上。医生把单子往桌上一放，说你这都是熬出来的，再这么下去迟早要出大问题。回家的路上，你破天荒地在公园长椅上坐了很久。",
+    "options": [
+      {
+        "label": "从明天起，早睡早起，每天走五公里",
+        "outcomeText": "头一周浑身酸痛，第二周腿脚轻了，第三周你竟然开始惦记清晨的风。",
+        "effects": { "constitution": 2, "looks": 1 },
+        "flagsSet": ["fitness_habit"]
+      },
+      {
+        "label": "先把这阵子忙完，再谈养生",
+        "outcomeText": "你把体检单折好塞进抽屉，又熬了一个通宵。身体记着这笔账。",
+        "effects": { "family": 1, "constitution": -2 }
+      }
+    ]
+  },
+  {
+    "id": "echo_mid_fitness",
+    "world": "mortal",
+    "title": "天未亮的跑道",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [30, 52],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["fitness_habit", "marathon_finisher"] },
+    "text": "天没亮透，操场上已经有人在跑。你系紧鞋带，呵出的白气在路灯下散开。跑过第三圈，身体忽然轻了下来，脑子里那些乱糟糟的事也一件件往后退。",
+    "outcomeText": "跑到最后，你忘了自己在赶路，只觉得连呼吸都是痛快的事。",
+    "effects": { "constitution": 2, "looks": 1 }
+  },
+  {
+    "id": "echo_mid_family_lamp",
+    "world": "mortal",
+    "title": "饭桌上的一句话",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [32, 55],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["mature_early", "family_warm", "wise_parent", "strict_parent"] },
+    "text": "吃饭时，家里的小辈忽然问你：你小时候，家里是什么样子？你握着筷子想了想，想起那盏总也擦不亮的灯，想起大人们吵架后假装没事的脸，也想起某个冬夜被塞进手里的热鸡蛋。",
+    "options": [
+      {
+        "label": "把那些难处，也讲给他们听",
+        "outcomeText": "饭桌安静下来。说完你才发现，那些以为忘不掉的事，早被岁月磨得温和了。",
+        "effects": { "family": 1, "insight": 1 }
+      },
+      {
+        "label": "只说些暖的，让他们安心",
+        "outcomeText": "他们听得眼睛发亮。你夹了一筷子菜，悄悄在心里对过去的自己说了声：辛苦了。",
+        "effects": { "family": 1, "looks": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_mid_mentor",
+    "world": "mortal",
+    "title": "登门的旧人",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [35, 58],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["mentor_blessing", "teacher", "mentor_others", "senior_expert"] },
+    "text": "门被敲响时，你正在收拾屋子。门外站着个眉眼熟悉的中年人，一开口还是当年的语气：当年您教我的那句话，我现在用上了。你怔了半天才把人认出来。",
+    "outcomeText": "你泡了一壶茶，听他从头讲到尾。送走他时，天已经黑了，心里却亮堂堂的。",
+    "effects": { "insight": 1, "family": 1, "luck": 1 }
+  },
+  {
+    "id": "echo_mid_hometown",
+    "world": "mortal",
+    "title": "老街的新招牌",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [32, 55],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["returned_hometown", "career_pivot", "small_boss"] },
+    "text": "你再次走进那条老街。旧铺子翻新了一半，卖早点的换了人家，可拐角那口老井还在。有人在井边洗菜，抬头问你是哪家的，你报出旧门牌号，对方一拍大腿：哟，都长这么大了。",
+    "outcomeText": "你在巷口站了许久。原来走多远，脚底总有一块地是热的。",
+    "effects": { "family": 1, "luck": 1, "insight": 1 }
+  },
+  {
+    "id": "echo_mid_helped",
+    "world": "mortal",
+    "title": "不期而遇的谢意",
+    "type": "社交",
+    "rarity": "rare",
+    "ageRange": [30, 60],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["heroic", "good_karma", "charity_soul"] },
+    "text": "你早已忘了当年那件顺手做过的事。这天在街口避雨，一个陌生中年人盯着你看了一会儿，忽然问道：那年巷子里，是不是您伸出过手？他报出时间地点，你才慢慢想起。",
+    "outcomeText": "他说这些年一直想当面道谢。雨停了，你走出很远，心里还暖着。",
+    "effects": { "looks": 1, "luck": 1, "insight": 1 }
+  },
+  {
+    "id": "echo_elder_move",
+    "world": "mortal",
+    "title": "新居窗台上的花",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [55, 80],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["moved_1", "moved_2", "moved_3", "seaside_life"] },
+    "text": "搬到新住处之后，你把旧屋带来的那盆花摆在窗台上。花叶蔫了几天，终于在某个清晨抬起头来。你给它浇水，忽然觉得，人到了新地方，也会慢慢重新扎根。",
+    "outcomeText": "楼下有人遛狗，有人下棋。你放下水壶，想：这地方，大概能一直住下去了。",
+    "effects": { "constitution": 1, "family": 1 }
+  },
+  {
+    "id": "echo_elder_homework",
+    "world": "mortal",
+    "title": "黄昏时的旧本子",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [55, 85],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["inner_peace", "recluse", "mentor_others", "memoir_written"] },
+    "text": "黄昏的光斜斜铺在书桌上，你翻出一摞旧本子。里头有些是账目，有些是随手记下的字句，笔迹从年轻时的凌厉，慢慢变成如今的平和。邻家的孩子来敲门，探头问：能教教我写这个字吗？",
+    "options": [
+      {
+        "label": "拉过小凳子，一笔一画教他",
+        "outcomeText": "孩子学得很认真。你忽然明白，有些东西传下去，比留在本子里更有用。",
+        "effects": { "insight": 2, "looks": 1 }
+      },
+      {
+        "label": "合上本子，独自再看一会儿夕阳",
+        "outcomeText": "窗外晚霞正红，你什么都没想，只觉得这一刻很好。",
+        "effects": { "insight": 1, "constitution": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_elder_golden",
+    "world": "mortal",
+    "title": "灶台上的两副碗筷",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [58, 88],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["quiet_heart", "golden_marriage", "family_warm"] },
+    "text": "晚饭时，桌上照旧摆着两副碗筷。你们话都不多，只偶尔抬头笑一下。窗外天黑了又亮，这样的日子算起来，已经过了不知多少年。",
+    "outcomeText": "汤还温着，你忽然想起年轻时也想过轰轰烈烈，如今才知，眼前这点平常最难得。",
+    "effects": { "family": 2, "constitution": 1, "luck": 1 }
+  },
+  {
+    "id": "echo_teen_honor",
+    "world": "mortal",
+    "title": "领奖台上的风",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [12, 16],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["good_student", "class_star", "self_discipline"] },
+    "text": "期末表彰名单贴在公告栏上，你的名字排在前头。领奖那天风很大，奖状边角被吹得直卷。台下有同学起哄，也有人认真地朝你鼓掌。",
+    "outcomeText": "你把奖状夹进课本最里面，回家路上走得比平时慢一些。",
+    "effects": { "intelligence": 1, "looks": 1, "family": 1 }
+  },
+  {
+    "id": "echo_teen_track",
+    "world": "mortal",
+    "title": "分科表上的那一栏",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [16, 19],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["elite_track", "science_track", "liberal_track", "art_exam_path"] },
+    "text": "分科的表发下来，你盯着那几栏看了很久。老师把你叫到办公室，问你自己到底想走哪一条路。窗外的梧桐叶落了一片，贴在玻璃上。",
+    "options": [
+      {
+        "label": "选自己最拿手的那一科",
+        "outcomeText": "你把表交上去时，心里反而踏实了。拿手的事做着不累，也容易做出样子。",
+        "effects": { "intelligence": 2 }
+      },
+      {
+        "label": "选自己最喜欢却不太稳的那一科",
+        "outcomeText": "老师叹了口气，还是签了字：路是你自己挑的，别回头怨人。",
+        "effects": { "insight": 2, "luck": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_youth_university",
+    "world": "mortal",
+    "title": "录取通知书上的印章",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [19, 26],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["top_school", "top_high_school", "scholar_habit"] },
+    "text": "红色的录取通知书送到家里，母亲把它捧在手里看了又看，连字都不敢碰重。你站在旁边，忽然想起许多个伏案的深夜，和台灯下凉了又热的茶。",
+    "outcomeText": "那晚家里多炒了两个菜。你把通知书压在枕头下，睡得很沉，梦里还在赶考。",
+    "effects": { "family": 1, "intelligence": 1, "luck": 1 }
+  },
+  {
+    "id": "echo_youth_old_injury",
+    "world": "mortal",
+    "title": "阴雨天的旧伤",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [22, 40],
+    "weight": 6,
+    "once": true,
+    "conditions": { "flagsAny": ["fracture_history", "chronic"] },
+    "text": "每到阴雨天，旧伤就隐隐作痛。你揉着那处骨头，想起当年摔在雪地或石阶上的那一跤。那时候只觉得疼，现在才知道，有些伤会陪人很久。",
+    "outcomeText": "你给自己倒了杯热水，把护膝找出来戴上，动作比从前熟练多了。",
+    "effects": { "constitution": 1, "insight": 1 }
+  },
+  {
+    "id": "echo_youth_career",
+    "world": "mortal",
+    "title": "深夜办公室的灯",
+    "type": "事业",
+    "rarity": "rare",
+    "ageRange": [24, 38],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["entrepreneur", "elite_career", "work_life_balance", "research_exp"] },
+    "text": "整层楼只剩你这一盏灯。窗外是城市的万家灯火，屏幕的光映在脸上。你伸了个懒腰，忽然想起小时候，家里那盏灯下也总有人忙碌到很晚。",
+    "options": [
+      {
+        "label": "把手里的事做完，再回家",
+        "outcomeText": "合上电脑时天已发白。你站在窗前看第一班公交驶过，心里说不上值不值，只是踏实。",
+        "effects": { "intelligence": 1, "family": 1 }
+      },
+      {
+        "label": "关灯下班，给自己煮一碗面",
+        "outcomeText": "夜风扑面而来，你在路边小店吃了一碗热汤面，忽然觉得生活还在自己手里。",
+        "effects": { "insight": 1, "constitution": 1 }
+      }
+    ]
+  },
+  {
+    "id": "echo_mid_care",
+    "world": "mortal",
+    "title": "病床前的那盏灯",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [36, 62],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["filial", "caregiver", "family_warm"] },
+    "text": "医院走廊的灯彻夜亮着，消毒水味钻进衣领。你守在病床边，学着护工的样子替人翻身、擦脸，忽然想起小时候，也有人这样守过你。",
+    "outcomeText": "天亮时病人醒过来，第一句话是问你饿不饿。你鼻子一酸，说没事，都挺好。",
+    "effects": { "family": 2, "insight": 1 }
+  },
+  {
+    "id": "echo_elder_wisdom",
+    "world": "mortal",
+    "title": "山道上慢慢走",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [55, 85],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["wisdom_bloom", "mountain_climber", "famous", "scientist", "doctor", "artist"] },
+    "text": "清晨的山道湿漉漉的，你走一段歇一段，不急着登顶。路过的人问还有多远，你指了指云雾里的石阶，说快了，可别只顾着赶路。",
+    "outcomeText": "登到半山腰，你回头看见来路在雾里时隐时现，心里竟比从前任何时候都清亮。",
+    "effects": { "insight": 2, "constitution": 1, "luck": 1 }
+  },
+  {
+    "id": "echo_elder_kindness",
+    "world": "mortal",
+    "title": "院里的那把旧藤椅",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [58, 90],
+    "weight": 6,
+    "once": true,
+    "conditions": { "flagsAny": ["self_heal", "inner_peace", "recluse"] },
+    "text": "午后，你搬出那把吱呀作响的旧藤椅，坐在院里晒太阳。猫跳上墙头，隔壁传来剁菜的声音。你想起年轻时总想走远些，如今只觉得这样也很好。",
+    "outcomeText": "茶凉了半杯，你没急着起身。这一生有过风雨，如今也终于有了这样安静的片刻。",
+    "effects": { "insight": 1, "family": 1, "constitution": 1 }
+  }
+]

@@ -213,10 +213,10 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                     </span>
                   ) : null}
                   <span
-                    title="大众选择参考占比（数据积累初期展示参考值）"
+                    title="命途倾向参考值（按当前选择与命盘推演，并非实时玩家统计）"
                     className="detail-note rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
                   >
-                    众 {getPublicChoicePercent(ev, idx, sim)}%
+                    倾向 {getPublicChoicePercent(ev, idx, sim)}%
                   </span>
                   <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-1 group-hover:text-gold-light" />
                 </div>

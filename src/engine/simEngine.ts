@@ -924,7 +924,11 @@ function infantMortalityCheck(run: SimRunState, age: number): EventDef | null {
   let deathText = '天快亮时，襁褓里的哭声停了。爹娘抱着那床小被子坐了一整夜，谁也没舍得撒手。';
   let deathType: EventDef['deathType'] = 'illness';
 
-  if (age >= 3) {
+  if (stillbirth && age === 0) {
+    title = '命灯如豆';
+    text = '产房里忙了半宿，你却迟迟没有哭出声。小小的胸口起伏得极轻，像一盏被风吹到将熄的灯芯，守在一旁的人都屏住了呼吸。';
+    deathText = '天蒙蒙亮时，那一点点气息还是散了。你来过这人间一遭，只来得及让爹娘抱一抱，便如朝露般匆匆回去了。';
+  } else if (age >= 3) {
     const variant = Math.floor(nextRandom(run) * 3);
     if (variant === 0) {
       title = '戏溪无归';

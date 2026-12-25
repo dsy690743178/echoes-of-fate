@@ -1,0 +1,493 @@
+[
+  {
+    "id": "id_birth_river_town",
+    "world": "mortal",
+    "genre": "classic",
+    "title": "河埠头的摇橹声",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 9,
+    "text": "你出生在江南水乡一间临河的木屋里。那夜下着细雨，乌篷船从窗下摇过，橹声吱呀，接生婆把你裹进蓝印花布的小被，说这孩子的哭声跟河水一样清亮。",
+    "outcomeText": "河风穿过木格窗，带来水草与炊烟的气味。你睁开眼，看见一盏昏黄的油灯。",
+    "effects": { "looks": 1, "luck": 1 },
+    "flagsSet": ["birth_river"],
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_snow_gate",
+    "world": "mortal",
+    "genre": "classic",
+    "title": "大雪封门",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 9,
+    "text": "你落地那夜正赶上大雪封门。爹踩着没膝的雪去请接生婆，回来时棉鞋湿透，眉毛上挂着冰碴。屋里炭盆烧得通红，你裹在旧棉絮里，哭声震得窗纸直颤。",
+    "outcomeText": "接生婆说，这么大的雪还能生得这般顺当，是这家人积了福。",
+    "effects": { "constitution": 1, "family": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_lantern_night",
+    "world": "mortal",
+    "genre": "classic",
+    "title": "灯会夜落草",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [0, 0],
+    "weight": 5,
+    "text": "你赶在元宵灯会的锣鼓声里落了地。巷口挂满红灯笼，锣鼓队从门前经过，接生婆笑着朝外喊：这娃挑了个好时辰，往后的日子差不了。",
+    "outcomeText": "母亲说，那晚满街灯火映在窗纸上，你睡得格外安稳。",
+    "effects": { "looks": 1, "luck": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_old_alley",
+    "world": "mortal",
+    "genre": "classic",
+    "title": "老巷尽头的啼哭",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 9,
+    "text": "你出生在县城老街尽头的一家小院里。院里有棵老槐树，树下吊着一口铜钟。你出生时母亲疼得厉害，隔壁大娘听见动静，隔着墙头递过来一碗滚烫的红糖水。",
+    "outcomeText": "整条巷子都听见了你的哭声，第二天门口多了几包不知谁送的挂面。",
+    "effects": { "family": 1, "constitution": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_countryside_spring",
+    "world": "mortal",
+    "genre": "classic",
+    "title": "开春的第一场雨",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [0, 0],
+    "weight": 5,
+    "text": "开春第一场雨落下时，你出生在乡下一间青瓦土屋里。田埂上的草芽刚冒头，母亲说你是随雨水来的。父亲给你取名时想了半天，最后只落了个最朴素的字：安。",
+    "outcomeText": "愿你这一生，平平安安。那两个字刻在木床头，陪了你很多年。",
+    "effects": { "constitution": 1, "family": 1, "luck": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_naming_choice",
+    "world": "mortal",
+    "genre": "classic",
+    "title": "翻旧字典的夜",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 8,
+    "text": "满月前，爹娘为你的名字翻了好几个晚上。爷爷把旧字典翻得卷了边，说名字里得带个念想，往后叫起来也响亮。他们看着摇篮里的你，一时拿不定主意。",
+    "options": [
+      {
+        "label": "取名带个“书”字，盼你知书明理",
+        "outcomeText": "后来你上学，先生总说这名字取得斯文，像翻开一本旧书的第一页。",
+        "effects": { "intelligence": 1, "insight": 1 }
+      },
+      {
+        "label": "取名带个“安”字，只求一世安稳",
+        "outcomeText": "爹把这两个字写在红纸上压在箱底，说这辈子不求别的，只求你平安。",
+        "effects": { "family": 1, "constitution": 1 }
+      },
+      {
+        "label": "取名带个“川”字，取山河辽阔之意",
+        "outcomeText": "爷爷把那个字念得很响，说水流千里不回头，这孩子往后心气大。",
+        "effects": { "luck": 1, "constitution": 1 }
+      }
+    ],
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_factory_dorm",
+    "world": "mortal",
+    "genre": "market",
+    "title": "筒子楼里的第一声",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 10,
+    "text": "你出生在厂区筒子楼的一间小屋里。父亲是车间工人，母亲在纺织厂上三班，走廊里飘着各家煤炉和白菜汤的味道。你第一声啼哭响起时，厂里下班的广播正好拉响。",
+    "outcomeText": "邻居们端来红糖水和鸡蛋，说这孩子嗓门大，将来有力气。",
+    "effects": { "constitution": 1, "family": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_county_clinic",
+    "world": "mortal",
+    "genre": "market",
+    "title": "县城卫生院",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 9,
+    "text": "你出生在县城卫生院的走廊尽头。父亲攥着皱巴巴的粮票在门外来回踱步，母亲咬着一块旧毛巾，直到听见你的哭声才松了劲。窗外的白杨树正落着絮。",
+    "outcomeText": "护士把你抱出来时，父亲愣了好一会儿，才伸手接过这团软乎乎的重量。",
+    "effects": { "constitution": 1, "family": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_wheat_season",
+    "world": "mortal",
+    "genre": "market",
+    "title": "麦收时节",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [0, 0],
+    "weight": 5,
+    "text": "麦子刚割倒的那几天，你急着来到了人间。打谷场上还堆着金黄的麦秸，母亲在田埂边的土屋里生下你，远处拖拉机突突地响。奶奶说你是被麦香引来的。",
+    "outcomeText": "队里分了新麦，家里蒸了白面馒头，算是给你办了满月。",
+    "effects": { "constitution": 1, "luck": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_tailor_shop",
+    "world": "mortal",
+    "genre": "market",
+    "title": "裁缝铺后屋",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 8,
+    "text": "你出生在供销社旁边一间裁缝铺的后屋。缝纫机嗒嗒响了一整天，父亲踩机子赶着缝一件红棉袄，赶在你落地前收了最后一道线。你裹在那件新棉袄里，浑身都是棉花和皂角的味道。",
+    "outcomeText": "母亲说，那件红棉袄后来你穿到六岁，袖口接了三回。",
+    "effects": { "looks": 1, "family": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_unit_yard",
+    "world": "mortal",
+    "genre": "market",
+    "title": "家属院里的广播",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 8,
+    "text": "你出生在单位家属院的一间平房里。院子里晾着床单，广播喇叭挂在电线杆上，每天早晚准时响起。你落地那天正播着一首老歌，隔壁屋的收音机也跟着轻轻哼。",
+    "outcomeText": "满院子的人都说，这孩子是听着歌来的，怪不得哭起来都带调。",
+    "effects": { "looks": 1, "luck": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_escort_yard",
+    "world": "mortal",
+    "genre": "wuxia",
+    "title": "镖局后院",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 10,
+    "text": "你出生在长风镖局的后院。那夜走北道的镖师刚回来，马还没卸鞍，院里就传出了婴啼。老镖头把大刀往墙上一靠，咧嘴笑道：又添了一张吃饭的嘴，也给咱镖局添了股阳气。",
+    "outcomeText": "满院汉子手忙脚乱，谁也不敢抱你，最后是厨娘把你裹进一件洗得发白的旧战袍。",
+    "effects": { "constitution": 1, "family": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_herb_shop",
+    "world": "mortal",
+    "genre": "wuxia",
+    "title": "药铺里的苦香",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 9,
+    "text": "你出生在镇上一间药铺的后屋。前堂飘着甘草、陈皮和艾草的味道，爷爷正给穷人抓药，听见你哭才想起灶上的药罐差点熬干。他抱着你瞧了瞧，说这孩子眼神清亮，像一味好药材。",
+    "outcomeText": "你人生最初闻到的，是满屋子苦苦的、却让人安心的药香。",
+    "effects": { "constitution": 1, "insight": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_mountain_hut",
+    "world": "mortal",
+    "genre": "wuxia",
+    "title": "山脚下的雪夜",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 9,
+    "text": "你出生在山脚的一间猎户小屋里。那天夜里外头有狼嚎，火塘里的柴噼啪作响，母亲咬着牙挨到天亮。父亲守了一夜门，把猎叉立在门后，直到你的哭声盖过了山风。",
+    "outcomeText": "父亲说，山里的孩子只要第一夜没被吓退，往后就什么都不怕。",
+    "effects": { "constitution": 2, "family": -1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_ferry_boat",
+    "world": "mortal",
+    "genre": "wuxia",
+    "title": "渡口来的孩子",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [0, 0],
+    "weight": 5,
+    "text": "你出生在渡口的一条乌篷船上。江上起雾，船家说那晚的雾浓得像棉絮，怎么划都找不到岸。你落地时雾忽然散开，露出一线月色，照得江面银亮亮的。",
+    "outcomeText": "老船夫叼着烟杆说，这孩子命里带水，将来走哪条路都饿不着。",
+    "effects": { "luck": 1, "insight": 1 },
+    "flagsSet": ["birth_river"],
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_dojo_side",
+    "world": "mortal",
+    "genre": "wuxia",
+    "title": "木人桩旁的摇篮",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 8,
+    "text": "你出生在城南武馆的偏院。前院弟子们正光着膀子打木人桩，喊声一阵高过一阵；后院一声啼哭，师娘笑着骂了句：你们练你们的，别把小娃娃吓着。没人真舍得停。",
+    "outcomeText": "师父给你起了个小名，叫“桩子”，说你这孩子落地就伴着拳风，怕是也是个练武的胚子。",
+    "effects": { "constitution": 1, "looks": 1 },
+    "keyEvent": true
+  },
+  {
+    "id": "id_birth_fullmoon",
+    "world": "mortal",
+    "title": "满月那天的红蛋",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [0, 0],
+    "weight": 8,
+    "text": "满月这天，家里按老规矩煮了一盆红蛋，左邻右舍都来道喜。有人提议大办几桌，有人说日子紧，关起门来吃碗面也算圆满。",
+    "options": [
+      {
+        "label": "摆两桌酒席，热热闹闹请街坊",
+        "outcomeText": "院里摆了满满两桌，碗不够就借了邻居家的。那天的喧闹声，后来常被长辈提起。",
+        "effects": { "family": 1, "looks": 1 }
+      },
+      {
+        "label": "只煮一锅面，一家人在灯下吃",
+        "outcomeText": "清汤挂面卧两个荷包蛋，吃得简单，屋里的灯却一直亮到很晚。",
+        "effects": { "family": 1, "constitution": 1 }
+      },
+      {
+        "label": "把红蛋分给巷子里的孩子",
+        "outcomeText": "孩子们揣着红蛋跑远了，此后你在巷子里从没缺过玩伴。",
+        "effects": { "looks": 1, "luck": 1 }
+      }
+    ],
+    "keyEvent": true
+  },
+  {
+    "id": "id_toddler_first_steps",
+    "world": "mortal",
+    "title": "第一步",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [1, 1],
+    "weight": 11,
+    "once": true,
+    "text": "你扶着板凳站稳，松开手，摇摇晃晃朝前迈了一步，又一步，最后一屁股坐在了地上。屋里的大人先是惊叫，随即笑作一团。",
+    "outcomeText": "你愣愣地看着自己的腿，也跟着笑出了声。那天起，你的世界开始变大。",
+    "effects": { "constitution": 1, "luck": 1 }
+  },
+  {
+    "id": "id_toddler_first_tooth",
+    "world": "mortal",
+    "title": "第一颗乳牙",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [1, 2],
+    "weight": 10,
+    "once": true,
+    "text": "你忽然变得爱咬东西：咬被角，咬木勺，咬大人的手指。某天清晨，你咧嘴一笑，下唇边露出一丁点白白的牙尖。",
+    "outcomeText": "从那天起，家里的饭桌多了你的一小碗软饭。",
+    "effects": { "constitution": 1 }
+  },
+  {
+    "id": "id_toddler_night_cry",
+    "world": "mortal",
+    "title": "夜半啼声",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [1, 2],
+    "weight": 9,
+    "once": true,
+    "text": "入夜后你莫名惊哭，怎么哄都停不下来。旧窗纸被风吹得沙沙响，外头不知谁家的狗在叫。大人们轮流抱着你，在屋里来回踱步。",
+    "options": [
+      {
+        "label": "抱着你轻声哼曲子，哄到天亮",
+        "outcomeText": "后来你在低低的哼唱声里抽噎着睡去，梦里很安稳。",
+        "effects": { "family": 1, "luck": 1 }
+      },
+      {
+        "label": "点亮油灯，把影子指给你看",
+        "outcomeText": "你盯着墙上晃动的灯影，抽噎渐渐停了，伸出小手去够那团光。",
+        "effects": { "insight": 1, "intelligence": 1 }
+      },
+      {
+        "label": "由着你哭，等哭累了自然睡",
+        "outcomeText": "哭声最后真的停了，只是那夜屋里的床板声，谁也没睡踏实。",
+        "effects": { "constitution": 1, "family": -1 }
+      }
+    ]
+  },
+  {
+    "id": "id_toddler_photo",
+    "world": "mortal",
+    "title": "照相馆的小木椅",
+    "type": "成长",
+    "rarity": "common",
+    "ageRange": [1, 2],
+    "weight": 9,
+    "once": true,
+    "text": "家里第一次带你去照相馆。师傅让你坐在小木椅上，刚把镜头对准，你就把手指塞进了嘴里。快门按下那一刻，你眨了一下眼。",
+    "outcomeText": "那张照片后来被摆在柜子上，一摆就是几代人。",
+    "effects": { "looks": 1, "family": 1 }
+  },
+  {
+    "id": "id_toddler_grandma_basket",
+    "world": "mortal",
+    "title": "竹背篓里的集市",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [2, 3],
+    "weight": 10,
+    "once": true,
+    "text": "外婆用竹背篓背你去赶集。竹篓里垫着旧棉袄，你只露出半个脑袋，看街边的糖人、布老虎和挂得高高的秤盘。外婆走一步，你就在篓里颠一下，咯咯地笑。",
+    "outcomeText": "回程时你在背篓里睡熟，手里还攥着外婆买的一小块麦芽糖。",
+    "effects": { "family": 1, "looks": 1 }
+  },
+  {
+    "id": "id_toddler_sandcastle",
+    "world": "mortal",
+    "title": "沙堆边的玩伴",
+    "type": "社交",
+    "rarity": "common",
+    "ageRange": [2, 4],
+    "weight": 9,
+    "once": true,
+    "text": "巷口沙堆旁有个和你差不多大的孩子，正摆弄着一只缺了耳朵的泥兔子。他抬头看看你，把一个沙团递了过来。",
+    "options": [
+      {
+        "label": "接过沙团，一起堆一座城墙",
+        "outcomeText": "两个泥人坐成了半座城，直到各家大人喊吃饭才肯散。",
+        "effects": { "luck": 1, "family": 1 }
+      },
+      {
+        "label": "把自己的小木勺分给他玩",
+        "outcomeText": "他把泥兔子塞进你怀里，算是交换。那泥兔子后来一直放在你的枕头边。",
+        "effects": { "looks": 1, "family": 1 }
+      },
+      {
+        "label": "抢过泥兔子，转身就跑",
+        "outcomeText": "他哇地哭了起来。你娘闻声过来，追着你把泥兔子还了回去。",
+        "effects": { "constitution": 1, "looks": -1 }
+      }
+    ]
+  },
+  {
+    "id": "id_toddler_word_book",
+    "world": "mortal",
+    "title": "旧书里的图画",
+    "type": "家庭",
+    "rarity": "common",
+    "ageRange": [2, 3],
+    "weight": 9,
+    "once": true,
+    "conditions": { "flagsAny": ["birth_books"] },
+    "text": "家里书架最下层的旧书，被你翻得哗哗响。你不识字，却总爱指着那些印着小人的插图啊呀地念。大人们见了，索性把一本旧画册专门放在你够得着的地方。",
+    "outcomeText": "那些图画和淡淡的墨香，是你最早的识字课。",
+    "effects": { "intelligence": 1, "insight": 1 },
+    "flagsSet": ["early_literary"]
+  },
+  {
+    "id": "id_toddler_adopted",
+    "world": "mortal",
+    "title": "红绳旧荷包",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [3, 6],
+    "weight": 9,
+    "once": true,
+    "conditions": { "flagsAny": ["adopted_in_infancy"] },
+    "text": "你无意间翻出那只缝着红绳的旧荷包。养母坐在灶边，把荷包重新系回你衣襟上，说这是你亲娘留下的，等你长大了再讲给你听。那天她多给你卧了一个鸡蛋。",
+    "outcomeText": "荷包上并蒂莲绣得有些歪斜，针脚却密实。你把它攥在手心，心里似懂非懂。",
+    "effects": { "family": 1, "insight": 1 }
+  },
+  {
+    "id": "id_toddler_weak_lung",
+    "world": "mortal",
+    "title": "换季那阵咳",
+    "type": "健康",
+    "rarity": "rare",
+    "ageRange": [2, 5],
+    "weight": 8,
+    "once": true,
+    "conditions": { "flagsAny": ["weak_lung"] },
+    "text": "每年换季，你总要咳上十天半月。别的孩子在院里追跑，你只能坐在门槛上看。母亲给你熬梨水，父亲把旧棉袄改成小坎肩，说开春养好了，往后就能跟他们一块跑。",
+    "outcomeText": "那一年，你比谁都盼着开春。",
+    "effects": { "constitution": 1, "insight": 1 }
+  },
+  {
+    "id": "id_child_dog_old",
+    "world": "mortal",
+    "title": "纸箱那年养大的狗",
+    "type": "家庭",
+    "rarity": "rare",
+    "ageRange": [5, 10],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["had_dog"] },
+    "text": "纸箱里抱回来的小狗如今已长得半人高，毛色发白，走起路来慢慢悠悠。每天你放学，它还是第一个冲到院门口，尾巴摇得像要把自己甩出去。",
+    "outcomeText": "它陪你把一个个夏夜听了过去，院子里的月亮，好像都比从前圆。",
+    "effects": { "family": 1, "luck": 1, "constitution": 1 }
+  },
+  {
+    "id": "id_child_books_echo",
+    "world": "mortal",
+    "title": "书页间的旧字",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [4, 8],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["birth_books", "early_literary"] },
+    "text": "大人们忙时，就把你放在旧书堆旁。你从认得的第一个字开始，一个字一个字往下念，念到不认识的地方就跳过去。某天你发现自己竟读完了一整页，心里像推开了一扇小窗。",
+    "outcomeText": "那天傍晚你把那页纸翻来覆去看了三遍，墨香混着窗外的饭味，格外好闻。",
+    "effects": { "intelligence": 1, "insight": 1 }
+  },
+  {
+    "id": "id_child_myth_echo",
+    "world": "mortal",
+    "title": "讲给同学的奇兽",
+    "type": "校园",
+    "rarity": "rare",
+    "ageRange": [5, 10],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["myth_seed"] },
+    "text": "学堂里先生讲字，你却在底下给同学讲山海经里的奇兽，讲得眉飞色舞。讲到兴头上，你还在纸上画了一只长着九条尾巴的兽，同桌看得连下课铃都没听见。",
+    "outcomeText": "先生没收了你那张画，看了一会儿，却夹进了自己的书里。",
+    "effects": { "insight": 1, "looks": 1 }
+  },
+  {
+    "id": "id_child_river_echo",
+    "world": "mortal",
+    "title": "河埠头的夏天",
+    "type": "成长",
+    "rarity": "rare",
+    "ageRange": [4, 9],
+    "weight": 7,
+    "once": true,
+    "conditions": { "flagsAny": ["birth_river"] },
+    "text": "家旁的河埠头一到夏天就热闹。你学大人的样子蹲在石阶上洗脚，看小鱼从脚边溜走。水性好的大孩子一个猛子扎下去，你的心也跟着那只水花跳。",
+    "options": [
+      {
+        "label": "跟着大孩子下水学游",
+        "outcomeText": "呛了两口水，你竟然真的浮了起来。河面上洒满碎金似的阳光。",
+        "effects": { "constitution": 2, "luck": 1 }
+      },
+      {
+        "label": "只在岸上捡鹅卵石",
+        "outcomeText": "你捡回一兜圆润的石子，在窗台上排成一条小小的鱼。",
+        "effects": { "insight": 1, "luck": 1 }
+      },
+      {
+        "label": "蹲在岸边帮人看衣服",
+        "outcomeText": "大人们都夸你懂事，回来给你塞了一块灶糖。",
+        "effects": { "family": 1, "looks": 1 }
+      }
+    ]
+  }
+]

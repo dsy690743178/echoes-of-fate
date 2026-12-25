@@ -1,6 +1,7 @@
 [
   {
     "id": "birth_scholar_home",
+    "genre": "classic",
     "world": "mortal",
     "title": "书香里的啼哭",
     "type": "家庭",
@@ -26,6 +27,7 @@
   },
   {
     "id": "birth_market_stall",
+    "genre": "classic",
     "world": "mortal",
     "title": "菜市场旁的晨光",
     "type": "家庭",
@@ -44,6 +46,7 @@
   },
   {
     "id": "birth_warm_spring",
+    "genre": "classic",
     "world": "mortal",
     "title": "春分落地",
     "type": "成长",
@@ -63,6 +66,7 @@
   },
   {
     "id": "birth_rain_porch",
+    "genre": "market",
     "world": "mortal",
     "title": "屋檐下的薄霜",
     "type": "家庭",
@@ -82,6 +86,7 @@
   },
   {
     "id": "birth_bright_eyes",
+    "genre": "classic",
     "world": "mortal",
     "title": "初见天光",
     "type": "成长",
@@ -101,6 +106,7 @@
   },
   {
     "id": "birth_city_apartment",
+    "genre": "classic",
     "world": "mortal",
     "title": "落地窗前的摇篮",
     "type": "家庭",
