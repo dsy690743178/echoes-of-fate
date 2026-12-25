@@ -1,6 +1,7 @@
 import { Dices, Orbit } from 'lucide-react';
 import type { DestinyProfile } from '../../engine/attributes';
-import { isHexagonInnate } from '../../engine/attributes';
+import { ATTRIBUTE_ORDER, getAttributeCap, getFreePoolTotal, isHexagonInnate } from '../../engine/attributes';
+import { TALENT_MAP } from '../../data/talents';
 import { useGameStore } from '../../store/useGameStore';
 import AstrolabeRadar from './AstrolabeRadar';
 import DestinyProfileCard from './DestinyProfileCard';
@@ -16,8 +17,14 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
   const seed = useGameStore((s) => s.seed);
   const innateSalt = useGameStore((s) => s.innateSalt);
   const innate = useGameStore((s) => s.innate);
+  const selectedTalents = useGameStore((s) => s.selectedTalents);
   const rerollInnate = useGameStore((s) => s.rerollInnate);
   const hexagon = isHexagonInnate(innate);
+  const talentDefs = selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
+  const freeTotal = getFreePoolTotal(talentDefs);
+  const attrCap = getAttributeCap(talentDefs);
+  const mortalMaxVal = Math.max(0, ...ATTRIBUTE_ORDER.map((k) => finalAttributes[k] ?? 0));
+  const radarScaleMax = Math.max(12, Math.min(20, Math.ceil(mortalMaxVal / 4) * 4));
 
   return (
     <section className="glass-panel flex flex-col p-5 sm:p-6">
@@ -38,7 +45,7 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
 
       <div className="mt-1 grid grid-cols-1 items-center gap-4 sm:grid-cols-12 sm:gap-6 lg:grid-cols-12">
         <div className="mx-auto w-full max-w-[310px] sm:col-span-6 lg:col-span-5">
-          <AstrolabeRadar attributes={finalAttributes} bonus={bonus} />
+          <AstrolabeRadar attributes={finalAttributes} bonus={bonus} scaleMax={radarScaleMax} />
         </div>
         <div className="sm:col-span-6 lg:col-span-7">
           <DestinyProfileCard profile={profile} />
@@ -48,7 +55,7 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
       <div className="mt-4 flex flex-wrap items-center justify-between gap-3">
         {/* 精简模式也保留这条基础注释，避免命盘面板显得空 */}
         <p className="max-w-xl text-xs leading-relaxed text-slate-300">
-          天生十二点已定基，自由十点任你书。重掷天生只换先天六维，<span className="text-gold-light">不改命签、不动已选天赋</span>。
+          天生十二点已定基，自由{freeTotal}点任你书{attrCap > 10 ? `（单项上限${attrCap}点）` : ''}。重掷天生只换先天六维，<span className="text-gold-light">不改命签、不动已选天赋</span>。
         </p>
         <button
           type="button"

@@ -188,7 +188,10 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
   const rMax = 128;
   // 修仙属性软上限 50，常规区间跨度大，比例尺按当前峰值自适应（16～50），避免全挤在外圈或过小
   const cultMaxVal = isXiuxian ? Math.max(0, ...XIU_KEYS.map((k) => sim.attributes[k] ?? 0)) : 0;
-  const scaleMax = isXiuxian ? Math.max(16, Math.min(50, Math.ceil(cultMaxVal / 10) * 10)) : 12;
+  const mortalMaxVal = isXiuxian ? 0 : Math.max(0, ...ATTRIBUTE_ORDER.map((k) => sim.attributes[k] ?? 0));
+  const scaleMax = isXiuxian
+    ? Math.max(16, Math.min(50, Math.ceil(cultMaxVal / 10) * 10))
+    : Math.max(12, Math.min(20, Math.ceil(mortalMaxVal / 4) * 4));
   const n = keys.length;
   const pt = (i: number, v: number) => {
     const a = ((-90 + (i * 360) / n) * Math.PI) / 180;

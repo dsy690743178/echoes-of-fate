@@ -186,7 +186,10 @@ export default function SummaryPage() {
     ? { spiritRoot: '灵根', comprehension: '悟性', daoHeart: '道心', serendipity: '机缘' }
     : Object.fromEntries(ATTRIBUTE_ORDER.map((k) => [k, ATTRIBUTE_META[k].label]));
   const cultMaxVal = isCultivation ? Math.max(0, ...keys.map((k) => sim.attributes[k] ?? 0)) : 0;
-  const radarScaleMax = isCultivation ? Math.max(16, Math.min(50, Math.ceil(cultMaxVal / 10) * 10)) : 12;
+  const mortalMaxVal = isCultivation ? 0 : Math.max(0, ...keys.map((k) => sim.attributes[k] ?? 0));
+  const radarScaleMax = isCultivation
+    ? Math.max(16, Math.min(50, Math.ceil(cultMaxVal / 10) * 10))
+    : Math.max(12, Math.min(20, Math.ceil(mortalMaxVal / 4) * 4));
   const genderMeta = getGenderMeta(sim.gender);
   const realmDisplay = isCultivation ? getCultivationRealmLabel(sim) : '';
 

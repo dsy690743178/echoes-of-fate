@@ -80,7 +80,7 @@ export default function MoonlightBoxModal({ open, onClose }: { open: boolean; on
         >
           <div className="flex items-center justify-between">
             <span className="rounded-full border border-spirit/40 bg-spirit/15 px-2.5 py-0.5 text-[11px] font-medium text-spirit">
-              {canOpenXiuxian ? '仙缘感应 · 第一卷' : '已点亮 · 第一卷'}
+              {canOpenXiuxian ? '已点亮 · 第一卷 · 仙缘感应' : '已点亮 · 第一卷'}
             </span>
             <Sparkles className="h-4 w-4 text-gold-light" />
           </div>
