@@ -364,7 +364,7 @@ export async function renderShareCardCanvas(sim: SimRunState, verdict: LifeVerdi
         el.onerror = reject;
         el.src = qrDataUrl;
       });
-      const qrSize = 78;
+      const qrSize = 120;
       const qrX = W - 74 - qrSize;
       const qrY = H - 116;
       roundRect(ctx, qrX - 4, qrY - 4, qrSize + 8, qrSize + 8, 10);

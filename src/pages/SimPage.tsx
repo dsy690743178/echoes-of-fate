@@ -627,7 +627,7 @@ export default function SimPage() {
                 {autoPlay ? '暂停推演' : '自动推演'}
               </button>
 
-              <div className="detail-note flex rounded-xl border border-slate-700/80 bg-slate-950/60 p-0.5 sm:p-1">
+              <div className="flex rounded-xl border border-slate-700/80 bg-slate-950/60 p-0.5 sm:p-1">
                 {[1, 2, 4].map((s) => (
                   <button
                     key={s}

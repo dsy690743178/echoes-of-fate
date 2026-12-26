@@ -3,7 +3,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { ArrowRight, MoonStar, ShieldCheck, Sparkles } from 'lucide-react';
 import type { ActiveSimCard, SimRunState } from '../../types';
 import { RARITY_META } from '../../data/talents';
-import { getAttrLabel, getOptionPreview, getPublicChoicePercent, getVisibleOptions } from '../../engine/simEngine';
+import { getAttrLabel, getOptionPreview, getVisibleOptions } from '../../engine/simEngine';
 import { ECHO_LINE_META, echoLineOf, isEchoEvent, renderNpcTokens } from '../../engine/narrative';
 import { sceneArtForEvent } from '../../data/sceneArt';
 import SceneBanner from '../art/SceneBanner';
@@ -240,19 +240,18 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
           {isKeyChoice && !conciseMode && (
             <p className="flex items-center gap-1.5 text-[11px] tracking-wider text-gold-light/85">
               <Sparkles className="h-3 w-3" />
-              关键抉择 · 已为你标出后果倾向与风险，落子无悔
+              关键抉择 · 落子无悔，命途自有分晓
             </p>
           )}
           {!isKeyChoice && isAttrInteract && !conciseMode && (
             <p className="flex items-center gap-1.5 text-[11px] tracking-wider text-spirit">
               <Sparkles className="h-3 w-3" />
-              六维感应 · 顺遂度与风险已按你当前的六维属性推演
+              六维感应 · 你的命盘正悄悄影响着这次抉择的走向
             </p>
           )}
           <AnimatePresence>
             {options.map((opt, idx) => {
               const preview = isKeyChoice || isAttrInteract ? getOptionPreview(opt, sim) : null;
-              const pct = getPublicChoicePercent(ev, idx, sim);
               return (
                 <motion.button
                   key={opt.label}
@@ -281,23 +280,9 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                     </span>
                     <div className="min-w-0 flex-1">
                       <span className="text-sm font-medium text-slate-100 sm:text-[15px]">{renderNpcTokens(opt.label, sim)}</span>
-                      {preview && (isKeyChoice || isAttrInteract) && (
+                      {preview && (isKeyChoice || isAttrInteract) && preview.deltas.length > 0 && (
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-[11px]">
-                          {isAttrInteract && preview.favorable !== undefined && (
-                            <span
-                              title="顺遂度：按你当前六维命盘满足条件的分支计算出的正向结果权重占比"
-                              className={`rounded border px-1.5 py-0.5 font-medium ${
-                                preview.favorable >= 65
-                                  ? 'border-spirit/40 bg-spirit/10 text-spirit'
-                                  : preview.favorable >= 40
-                                    ? 'border-gold/30 bg-gold/10 text-gold-light'
-                                    : 'border-rose-400/35 bg-rose-500/10 text-rose-300'
-                              }`}
-                            >
-                              顺遂 {preview.favorable}%
-                            </span>
-                          )}
-                          {(isKeyChoice || !conciseMode) && preview.deltas.map((d) => (
+                          {preview.deltas.map((d) => (
                             <span
                               key={d.key}
                               className={`rounded border px-1.5 py-0.5 font-mono ${
@@ -309,23 +294,6 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                               {getAttrLabel(d.key)} {d.value > 0 ? `+${d.value}` : d.value}
                             </span>
                           ))}
-                          {(isKeyChoice || !conciseMode) && preview.random && (
-                            <span className="rounded border border-sky-400/25 bg-sky-500/[0.08] px-1.5 py-0.5 text-sky-200/90">结果难料</span>
-                          )}
-                          {(isKeyChoice || !conciseMode) && preview.risk >= 0.16 && (
-                            <span
-                              className={`rounded border px-1.5 py-0.5 ${
-                                preview.risk >= 0.5
-                                  ? 'border-rose-400/40 bg-rose-500/15 text-rose-200'
-                                  : 'border-amber-400/30 bg-amber-500/10 text-amber-200'
-                              }`}
-                            >
-                              风险{preview.risk >= 0.5 ? '高' : '中'}
-                            </span>
-                          )}
-                          {preview.deltas.length === 0 && !preview.random && preview.risk < 0.16 && preview.favorable === undefined && (
-                            <span className="rounded border border-slate-600/60 bg-slate-800/40 px-1.5 py-0.5 text-slate-300">后果平稳</span>
-                          )}
                         </div>
                       )}
                     </div>
@@ -337,28 +305,6 @@ export default function EventCard({ card, sim, speed }: EventCardProps) {
                         命格感应
                       </span>
                     ) : null}
-                    {isKeyChoice ? (
-                      <span
-                        title="命途倾向：按当前命盘推演的倾向占比，并非实时玩家统计"
-                        className="flex items-center gap-1.5 rounded-md border border-gold/35 bg-gold/[0.08] px-2 py-0.5 text-[11px] text-gold-light"
-                      >
-                        <span className="detail-note">倾向</span>
-                        <span className="font-mono font-bold">{pct}%</span>
-                        <span className="relative h-1 w-10 overflow-hidden rounded-full bg-slate-700/70">
-                          <span
-                            className="absolute inset-y-0 left-0 rounded-full bg-gradient-to-r from-gold to-gold-light"
-                            style={{ width: `${Math.max(4, Math.min(100, pct))}%` }}
-                          />
-                        </span>
-                      </span>
-                    ) : (
-                      <span
-                        title="命途倾向参考值（按当前选择与命盘推演，并非实时玩家统计）"
-                        className="detail-note rounded-md border border-slate-700/60 px-1.5 py-0.5 font-mono text-[11px] text-slate-400"
-                      >
-                        倾向 {pct}%
-                      </span>
-                    )}
                     <ArrowRight className="h-4 w-4 text-slate-600 transition group-hover:translate-x-1 group-hover:text-gold-light" />
                   </div>
                 </motion.button>

@@ -75,7 +75,7 @@ export default function LaunchPreviewModal({ open, onClose, finalAttributes, pro
         <button
           type="button"
           onClick={() => void copyFateCard()}
-          className="detail-note flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
+          className="flex items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 px-4 py-2.5 text-xs font-medium text-spirit transition hover:bg-spirit/20"
         >
           <Copy className="h-3.5 w-3.5" />
           复制命帖邀请

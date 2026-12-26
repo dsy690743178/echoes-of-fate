@@ -393,7 +393,10 @@ export default function ArchiveModal() {
 
                     {mode === 'timeline' ? (
                       <div className="mt-3 max-h-[44vh] space-y-2 overflow-y-auto pr-1">
-                        {selected.records.map(renderRecordCard)}
+                        {selected.records.slice(0, 80).map(renderRecordCard)}
+                        {selected.records.length > 80 && (
+                          <p className="pt-2 text-center text-[11px] text-slate-500">仅展示前 80 条，共 {selected.records.length} 条（修仙长卷可切「五折」模式回看）</p>
+                        )}
                       </div>
                     ) : mode === 'chronicle' ? (
                       <div className="mt-3 max-h-[44vh] overflow-y-auto rounded-xl border border-white/[0.05] bg-slate-900/35 p-4 sm:p-5">

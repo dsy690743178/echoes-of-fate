@@ -65,8 +65,9 @@ export default function AstrolabePanel({ finalAttributes, profile }: AstrolabePa
         <button
           type="button"
           onClick={rerollInnate}
-          title="仅重掷先天六维（保底每维至少 1 点，有机会触发六边形战士），不会刷新天赋候选"
-          className={`flex shrink-0 items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 font-medium text-spirit transition hover:bg-spirit/20 active:scale-95 ${conciseMode ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-xs'}`}
+          disabled={innateSalt >= 1}
+          title={innateSalt >= 1 ? '本世天生已重掷过一次，完整走完这一世入轮回后方可再掷' : '仅重掷先天六维（保底每维至少 1 点，有机会触发六边形战士），不会刷新天赋候选'}
+          className={`flex shrink-0 items-center gap-1.5 rounded-xl border border-spirit/35 bg-spirit/10 font-medium text-spirit transition active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 ${innateSalt >= 1 ? '' : 'hover:bg-spirit/20'} ${conciseMode ? 'px-2.5 py-1.5 text-xs' : 'px-3.5 py-2 text-xs'}`}
         >
           <Dices className="h-3.5 w-3.5" />
           重掷天生

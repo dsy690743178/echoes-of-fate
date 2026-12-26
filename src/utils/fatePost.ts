@@ -138,7 +138,7 @@ function sanitizeMetaCard(raw: unknown): FateSourceCard | undefined {
     realm: typeof r.realm === 'string' ? r.realm.slice(0, 24) : undefined,
     score: clampInt(r.score, 0, 999999),
     isCult: Boolean(r.isCult),
-    epitaph: typeof r.epitaph === 'string' && r.epitaph ? r.epitaph.slice(0, 180) : undefined,
+    epitaph: typeof r.epitaph === 'string' && r.epitaph ? r.epitaph.slice(0, 60) : undefined,
   };
 }
 
@@ -235,7 +235,7 @@ export function buildFatePostFromSim(sim: SimRunState, verdict: LifeVerdict, ext
   // 自由点还原：从 originSnapshot.startAttributes 与当前最终属性差值不易反推时，优先从当前持久化 bonus 快照传参覆盖；
   // 本函数允许调用方传入 bonus，见下方 buildFatePostFromRun 三参完整版。
   const bonus: Attributes = { looks: 0, intelligence: 0, constitution: 0, family: 0, luck: 0, insight: 0 };
-  const epitaphText = (extra?.epitaph ?? verdict.epitaph).replace(/\s+/g, ' ').trim().slice(0, 120);
+  const epitaphText = (extra?.epitaph ?? verdict.epitaph).replace(/\s+/g, ' ').trim().slice(0, 60);
   return {
     v: 1,
     seed: sim.seed,

@@ -70,6 +70,7 @@ export default function SummaryPage() {
   const [linkCopied, setLinkCopied] = useState(false);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const lastRequestRef = useRef(0);
+  const epitaphReqSeqRef = useRef(0);
 
   const sharePost = useMemo(() => {
     if (!sim || !verdict) return null;
@@ -156,6 +157,7 @@ export default function SummaryPage() {
       return;
     }
     lastRequestRef.current = now;
+    const reqSeq = ++epitaphReqSeqRef.current;
     setAiBusy(true);
     const topFlags = sim.flags.slice(-12);
     void fetchAiEnhance(
@@ -178,6 +180,7 @@ export default function SummaryPage() {
       },
       variant,
     ).then((res) => {
+      if (reqSeq !== epitaphReqSeqRef.current) return; // 已有更新的请求发出，丢弃本次过期响应
       setAiBusy(false);
       if (res) setAiEpitaph(res);
       else if (manual) showToast('天机暂隐，已为你保留本地命途判词', 'spirit');
@@ -501,7 +504,7 @@ export default function SummaryPage() {
                 type="button"
                 disabled={aiBusy}
                 onClick={() => runAiEpitaph(aiVariant, true)}
-                className="detail-note mt-4 flex items-center gap-1.5 rounded-lg border border-gold/20 bg-gold/[0.05] px-3 py-1.5 text-xs text-gold-light/85 transition hover:bg-gold/10 disabled:opacity-50"
+                className="mt-4 flex items-center gap-1.5 rounded-lg border border-gold/20 bg-gold/[0.05] px-3 py-1.5 text-xs text-gold-light/85 transition hover:bg-gold/10 disabled:opacity-50"
               >
                 <Wand2 className="h-3.5 w-3.5" />
                 {aiBusy ? '灵笔酝酿中（本地判词照常可用）…' : '✦ 请 AI 灵笔题写此生判词'}

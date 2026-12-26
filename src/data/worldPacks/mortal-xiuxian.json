@@ -1909,7 +1909,7 @@
             "weight": 40,
             "text": "雷劫之威终究超出了符箓的极限。符幕碎尽的刹那，万道紫电同时落下，山巅只剩一缕直上青天的清风。",
             "tone": "bad",
-            "deathChance": 1,
+            "deathChance": 0.6,
             "deathType": "tribulation",
             "deathText": "雷符护住了你肉身最后一刻的体面，却未能挡住第九重天雷。你在雷海深处兵解，残存的一点真灵随清风散去。"
           }
@@ -1943,7 +1943,7 @@
             "weight": 46,
             "text": "第八道天雷落下时，你的护体灵光便已寸寸碎裂。你没有退，可天地不仁，雷海无情。",
             "tone": "bad",
-            "deathChance": 1,
+            "deathChance": 0.6,
             "deathType": "tribulation",
             "deathText": "九天雷海倾泻而下，你的道基与肉身同碎。山巅雷火烧了整整一夜，天亮时只余剑匣半截，静静插在焦土里。"
           }
@@ -1954,7 +1954,10 @@
         "outcomeText": "你把已到嘴边的冲关口诀硬生生咽了回去。欲速则不达，接下来的日子里你只把经脉一寸寸温养、心湖一寸寸抚平，静待真正水到渠成的那一天。",
         "effects": {
           "daoHeart": 1
-        }
+        },
+        "flagsSet": [
+          "ascension_paused"
+        ]
       }
     ]
   },

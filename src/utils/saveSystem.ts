@@ -19,6 +19,8 @@ export interface SavedStateSlice {
   lastRunStart: unknown;
   settledLedger: Record<string, number>;
   view?: string;
+  themeMode?: string;
+  readingDetail?: string;
 }
 
 export interface ManualSlotEnvelope {

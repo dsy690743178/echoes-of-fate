@@ -1151,14 +1151,18 @@ function buildYearQueue(run: SimRunState, age: number): string[] {
   }
 
   // 人生必经里程碑保底注入（weight >= 90 且 once / 飞升大劫 / 凡尘突破契机 在首个符合条件年份必触发）
+  // 例外：飞升大劫 mx_ascend_tribulation 若被玩家选「暂缓冲关」(ascension_paused)，不再被强制注入——
+  // 该事件 weight 120 仍会在普通冷却池里高概率自然出现，玩家可择机再战，不再每 4 年强制弹窗打断。
   const mandatory = pool
-    .filter(
-      (ev) =>
-        !ev.anomalyTag &&
-        (ev.weight ?? 0) >= 90 &&
-        (isOnceEvent(ev) || ev.flagsRequired?.includes('ready_ascension') || ev.tags?.includes('cult_breakthrough')) &&
-        isEventEligible(ev, run, age),
-    )
+    .filter((ev) => {
+      if (ev.anomalyTag) return false;
+      if ((ev.weight ?? 0) < 90) return false;
+      const isAscensionFinal = ev.flagsRequired?.includes('ready_ascension') || ev.tags?.includes('cult_ascend_final');
+      if (isAscensionFinal && run.flags.includes('ascension_paused')) return false;
+      const isCultBreakthrough = isAscensionFinal || ev.tags?.includes('cult_breakthrough');
+      if (!(isOnceEvent(ev) || isCultBreakthrough)) return false;
+      return isEventEligible(ev, run, age);
+    })
     .sort((a, b) => b.weight - a.weight);
   if (mandatory.length > 0) {
     queue.push(mandatory[0].id);

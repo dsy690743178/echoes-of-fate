@@ -319,6 +319,8 @@ function buildCurrentSlice(s: GameStore): SavedStateSlice {
     lastRunStart: s.lastRunStart,
     settledLedger: s.settledLedger,
     view: s.view,
+    themeMode: s.themeMode,
+    readingDetail: s.readingDetail,
   };
 }
 
@@ -835,7 +837,7 @@ export const useGameStore = create<GameStore>()(
             oldCoin: prevMeta.fragments.oldCoin + verdict.fragmentGains.oldCoin,
             dreamEcho: prevMeta.fragments.dreamEcho + verdict.fragmentGains.dreamEcho,
           },
-          totalDeaths: (prevMeta.totalDeaths ?? 0) + (simForSettle.deathText !== null || !simForSettle.alive ? 1 : 0),
+          totalDeaths: (prevMeta.totalDeaths ?? 0) + (simForSettle.flags.includes('ascended') ? 0 : simForSettle.deathText !== null || !simForSettle.alive ? 1 : 0),
           livesLived: (prevMeta.livesLived ?? 0) + 1,
           unlockedWorlds: unlockXiuxian ? [...prevMeta.unlockedWorlds, 'xiuxian'] : prevMeta.unlockedWorlds,
           lockedWorldHints: unlockXiuxian ? prevMeta.lockedWorldHints.filter((w) => w !== 'xiuxian') : prevMeta.lockedWorldHints,
@@ -887,10 +889,14 @@ export const useGameStore = create<GameStore>()(
         });
         playChime(s.soundEnabled);
 
-        // 异步写入 IndexedDB 完整人生卷宗库（不影响游戏结算，失败静默兜底）
+        // 异步写入 IndexedDB 完整人生卷宗库（不影响游戏结算，失败时提示用户）
         const archiveRec = buildArchiveLife(simForSettle, verdict, (id) => TALENT_MAP[id]?.name ?? id);
         void saveArchiveLife(archiveRec).then((ok) => {
-          if (ok) set((st) => ({ archiveTick: st.archiveTick + 1 }));
+          if (ok) {
+            set((st) => ({ archiveTick: st.archiveTick + 1 }));
+          } else {
+            get().showToast('卷宗收录失败：浏览器本地存储已满，可导出存档备份后清理', 'violet');
+          }
         });
       },
 
@@ -1090,19 +1096,22 @@ export const useGameStore = create<GameStore>()(
 
       applyDailyDraft: (mode, dailySeedRaw) => {
         const dailySeed = (dailySeedRaw ?? '').trim().toUpperCase() || getDailySeedCode();
+        // v1.9.3 漏洞修复：每日签沿用当前局已用掉的重掷次数，不再把 innateSalt 重置为 0——
+        // 否则玩家只要刷每日签就能无限白嫖「重掷天生」，违背「一世限一次」的设计。
+        const carriedSalt = get().innateSalt;
         if (mode === 'keep-current-draft') {
-          get().changeSeedDraft(dailySeed, 0, true);
+          get().changeSeedDraft(dailySeed, carriedSalt, true);
           return 'talents';
         }
         const recommended = rollDraftThree(dailySeed, 0, 0, 0, []);
         const targetTalents = mode === 'recommended' ? recommended : get().selectedTalents;
-        const innate = innateForSeedAndSalt(dailySeed, 0);
+        const innate = innateForSeedAndSalt(dailySeed, carriedSalt);
         const draftPack = buildDraftForTalents(dailySeed, targetTalents);
         const nextTalents = draftPack.selectedTalents.map((id) => TALENT_MAP[id]).filter(Boolean);
         set({
           seed: dailySeed,
           innate,
-          innateSalt: 0,
+          innateSalt: carriedSalt,
           bonus: normalizeBonusToPool(get().bonus, nextTalents),
           selectedTalents: draftPack.selectedTalents,
           draftHistory: draftPack.draftHistory,
